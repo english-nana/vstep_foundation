@@ -16,6 +16,7 @@ var LESSON_REGISTRY = {
   "Từ nối": LessonTuNoi,
   "Tính từ": LessonTinhTu,
   "Trạng từ": LessonTrangTu,
+  "Câu đơn": LessonCauDon,
   "Câu ghép": LessonCauGhep,
   "Câu phức": LessonVietCau,
   "Mệnh đề quan hệ": LessonMenhDeQuanHe

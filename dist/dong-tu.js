@@ -547,6 +547,7 @@ var VerbTranslationCard = function VerbTranslationCard(_ref7) {
     setCheckStatus(matched ? "correct" : "wrong");
   };
   var handleReveal = function handleReveal() {
+    if (!sentence.trim()) return;
     setSelectedSubj(item.subject);
     setSelectedVerb(item.verb);
     setSelectedTense(item.tense);
@@ -673,7 +674,8 @@ var VerbTranslationCard = function VerbTranslationCard(_ref7) {
   }, checkStatus === "correct" ? "Chính xác ✓" : "Kiểm tra"), checkStatus !== "correct" && /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: handleReveal,
-    className: "px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 bg-white border border-slate-200 hover:bg-slate-50 transition-colors"
+    disabled: !sentence.trim(),
+    className: "px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 bg-white border border-slate-200 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
   }, "Xem \u0111\xE1p \xE1n"))), checkStatus === "wrong" && /*#__PURE__*/React.createElement("div", {
     className: "mt-2.5 text-xs sm:text-sm text-rose-700 bg-rose-50/80 border border-rose-200 rounded-lg px-3.5 py-2.5"
   }, "C\xE2u d\u1ECBch ch\u01B0a ch\xEDnh x\xE1c. H\xE3y ki\u1EC3m tra l\u1EA1i c\xE1ch chia \u0111\u1ED9ng t\u1EEB ", /*#__PURE__*/React.createElement("strong", null, item.conjugatedHint), " ho\u1EB7c ch\xEDnh t\u1EA3 c\xE1c t\u1EEB trong c\xE2u nh\xE9."), (checkStatus === "correct" || checkStatus === "revealed") && /*#__PURE__*/React.createElement("div", {

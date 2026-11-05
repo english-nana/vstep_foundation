@@ -1,57 +1,154 @@
+### Phần Câu Đơn
+- **VN**: Quê mình là một thành phố ven biển rất yên bình ở miền Trung Việt Nam.
+  **EN**: My hometown is a very peaceful coastal city in central Vietnam.
+
+- **VN**: Quê hương mình nổi tiếng với nhiều bãi biển đẹp và hải sản tươi sống.
+  **EN**: My hometown is famous for many beautiful beaches and fresh seafood.
+
+- **VN**: Người dân ở quê mình cực kỳ thân thiện và hiếu khách.
+  **EN**: People in my hometown are extremely friendly and hospitable.
+
+- **VN**: Mình thường đi ăn ngoài với bạn bè vào dịp cuối tuần.
+  **EN**: I usually eat out with my friends on weekends.
+
+- **VN**: Có một quán ăn địa phương rất ấm cúng ở gần nhà mình.
+  **EN**: There is a very cozy local restaurant near my house.
+
+- **VN**: Đồ ăn đường phố ở thành phố của mình rất đa dạng và hợp túi tiền.
+  **EN**: Street food in my city is very diverse and affordable.
+
+- **VN**: Mình đã đến thăm Đà Lạt ba lần cùng với gia đình.
+  **EN**: I have visited Da Lat three times with my family.
+
+- **VN**: Mùa hè năm ngoái mình đã đi Phú Quốc để tận hưởng không khí biển trong lành.
+  **EN**: Last summer, I went to Phu Quoc to enjoy the fresh sea air.
+
+- **VN**: Chuyến bay của chúng tôi đã bị hoãn hai tiếng vì thời tiết xấu.
+  **EN**: Our flight was delayed for two hours because of bad weather.
+
+- **VN**: Mình dự định đi du lịch Đà Nẵng cùng nhóm bạn thân vào tháng tới.
+  **EN**: I plan to travel to Da Nang with my close friends next month.
+
+- **VN**: Cảm ơn bạn rất nhiều vì bức thư dễ thương tuần trước.
+  **EN**: Thank you very much for your lovely letter last week.
+
+- **VN**: Mình thực sự xin lỗi vì đã trả lời thư của bạn muộn như vậy.
+  **EN**: I am really sorry for replying to your letter so late.
+
+- **VN**: Thời tiết ở Đà Nẵng vào mùa thu thường rất mát mẻ và dễ chịu.
+  **EN**: The weather in Da Nang in autumn is usually very cool and pleasant.
+
+- **VN**: Bạn nên mang theo quần áo mỏng nhẹ và một đôi giày đi bộ thoải mái.
+  **EN**: You should bring light clothes and a pair of comfortable walking shoes.
+
+- **VN**: Có rất nhiều địa điểm du lịch nổi tiếng gần khu vực trung tâm thành phố.
+  **EN**: There are many famous tourist attractions near the city center.
+
+- **VN**: Chúng ta có thể thưởng thức nhiều món ăn truyền thống ngon miệng ở chợ đêm.
+  **EN**: We can enjoy many delicious traditional dishes at the night market.
+
+- **VN**: Mình muốn mời bạn đến dự bữa tiệc sinh nhật của mình vào tối Chủ nhật tuần này.
+  **EN**: I would like to invite you to my birthday party this Sunday evening.
+
+- **VN**: Mình rất mong sớm nhận được hồi âm từ bạn.
+  **EN**: I really look forward to hearing from you soon.
+
+- **VN**: Tôi viết email này để hỏi một số thông tin về khóa học giao tiếp tiếng Anh.
+  **EN**: I am writing this email to ask for some information about the English communication course.
+
+- **VN**: Tôi muốn đăng ký một lớp học buổi tối cho người mới bắt đầu vào tháng tới.
+  **EN**: I would like to register for an evening class for beginners next month.
+
+- **VN**: Bạn vui lòng gửi cho tôi lịch học chi tiết và mức học phí được không?
+  **EN**: Could you please send me the detailed schedule and the tuition fee?
+
+- **VN**: Tôi viết thư này để phản ánh về chất lượng dịch vụ tại nhà hàng của quý vị tối qua.
+  **EN**: I am writing this letter to complain about the service quality at your restaurant last night.
+
+- **VN**: Hơn nữa, máy điều hòa trong phòng của tôi đã không hoạt động tốt suốt cả đêm.
+  **EN**: Moreover, the air conditioner in my room did not work properly all night.
+
+- **VN**: Tuy nhiên, nhân viên lễ tân tại khách sạn lại rất lịch sự và nhiệt tình hỗ trợ.
+  **EN**: However, the receptionists at the hotel were very polite and helpful.
+
+- **VN**: Các trang thiết bị cũ trong phòng tập nên được kiểm tra thường xuyên hơn.
+  **EN**: The old equipment in the gym should be checked more regularly.
+
+- **VN**: Rất tiếc tôi không thể tham dự buổi hội thảo ngày mai vì một cuộc họp khẩn cấp.
+  **EN**: Unfortunately, I cannot attend the workshop tomorrow because of an urgent meeting.
+
 ### Phần Câu Ghép
-- **VN**: Nó rất ngon và có hương vị độc đáo.
-  **EN**: It's very tasty and it has a unique flavor.
+- **VN**: Quê mình khá nhỏ, nhưng nhịp sống ở đây rất yên bình và dễ chịu.
+  **EN**: My hometown is quite small, but the pace of life here is very peaceful and pleasant.
 
-- **VN**: Bạn có thể tận hưởng không khí trong lành và cảm thấy gần gũi với thiên nhiên.
-  **EN**: You can enjoy the fresh air and feel connected to nature.
+- **VN**: Người dân ở quê mình rất thân thiện, họ luôn sẵn sàng giúp đỡ khách du lịch.
+  **EN**: People in my hometown are very friendly, and they are always willing to help tourists.
 
-- **VN**: Cô ấy lịch sự, gọn gàng và luôn tôn trọng không gian riêng tư của người khác.
-  **EN**: She is polite, tidy and always respects other people's personal space.
+- **VN**: Căn hộ hiện tại của mình không quá rộng, nhưng nó rất ấm cúng và tràn ngập ánh sáng tự nhiên.
+  **EN**: My current apartment is not very spacious, but it is very cozy and full of natural light.
 
-- **VN**: Cô ấy không hút thuốc hay tiệc tùng, vì vậy bạn không cần lo lắng về tiếng ồn.
-  **EN**: She doesn't smoke or party, so you don't need to worry about noise.
+- **VN**: Nhà mình nằm gần một công viên lớn, vì vậy mình thường đi dạo ở đó vào mỗi buổi tối.
+  **EN**: My house is near a big park, so I usually go for a walk there every evening.
 
-- **VN**: Nhân viên thân thiện và lịch sự, và họ luôn cố gắng giúp đỡ tôi khi tôi cần gì đó.
-  **EN**: The staff were friendly and polite, and they always tried to help me when I needed something.
+- **VN**: Mùa hè ở thành phố của mình cực kỳ nóng và oi bức, nên mình thích ở trong phòng có máy lạnh hơn.
+  **EN**: Summer in my city is extremely hot and humid, so I prefer staying in an air-conditioned room.
 
-- **VN**: Phòng của tôi sạch sẽ và thoải mái, và bữa sáng ngon với nhiều món ăn đa dạng.
-  **EN**: My room was clean and comfortable, and the breakfast was tasty with a nice variety of food.
+- **VN**: Chi phí sinh hoạt ở đây khá hợp lý, và giao thông công cộng cũng rất thuận tiện.
+  **EN**: The cost of living here is quite reasonable, and public transport is also very convenient.
 
-- **VN**: Kết nối Wi-Fi yếu vào buổi tối, và máy điều hòa không hoạt động tốt trong đêm đầu tiên.
-  **EN**: The Wi-Fi connection was weak in the evening, and the air conditioner did not work properly on the first night.
+- **VN**: Mình rất thích tự nấu ăn ở nhà, nhưng các ngày trong tuần mình thường quá bận rộn.
+  **EN**: I really love cooking at home, but I am usually too busy on weekdays.
 
-- **VN**: Một số thiết bị trong phòng hơi cũ, và ánh sáng khá tối, điều đó khiến việc thư giãn trở nên khó khăn.
-  **EN**: Some equipment in the room was a bit old, and the lighting was dim, which made it hard to relax.
+- **VN**: Cà phê giúp mình tỉnh táo và tập trung hơn, vì vậy mình luôn uống một tách vào mỗi buổi sáng.
+  **EN**: Coffee helps me stay awake and focused, so I always drink a cup every morning.
 
-- **VN**: Mình có thể mang nó đến nhà bạn sau giờ học, hoặc nếu bạn thích, mình có thể đưa cho bạn khi chúng ta gặp nhau ở thư viện.
-  **EN**: I can bring it to your house after school, or if you prefer, I can give it to you when we meet at the library.
+- **VN**: Quán ăn nhỏ đó nằm trong một con hẻm yên tĩnh, đồ ăn ở đó lại cực kỳ ngon và rẻ.
+  **EN**: That small restaurant is in a quiet alley, but the food there is extremely delicious and cheap.
 
-- **VN**: Nhân viên có thể nhanh chóng gọi điện hoặc gửi tin nhắn cho đồng nghiệp hay khách hàng.
-  **EN**: Employees can quickly call or send messages to their colleagues or clients.
+- **VN**: Mình rất mê đồ ăn cay Hàn Quốc, nhưng dạ dày của mình không tốt lắm.
+  **EN**: I am really into spicy Korean food, but my stomach is not very good.
 
-- **VN**: Các vấn đề có thể được giải quyết nhanh hơn và công việc có thể trở nên hiệu quả hơn.
-  **EN**: Problems can be solved faster and work can become more efficient.
+- **VN**: Sau bữa tối, mình thường nghe nhạc nhẹ để thư giãn, hoặc mình trò chuyện với bố mẹ ở phòng khách.
+  **EN**: After dinner, I usually listen to soft music to relax, or I chat with my parents in the living room.
 
-- **VN**: Học sinh có thể kết bạn, giao tiếp với bạn bè và tham gia các hoạt động nhóm.
-  **EN**: Students can make friends, communicate with their peers and do group activities.
+- **VN**: Tối qua mình đã thức quá khuya để hoàn thành bài tập, nên sáng nay mình cảm thấy hơi mệt.
+  **EN**: Last night I stayed up too late to finish my assignment, so I feel a bit tired this morning.
 
-- **VN**: Mọi người có thể gửi tin nhắn hoặc gọi video với bạn bè và gia đình bất cứ lúc nào.
-  **EN**: People can send messages, or make video calls with friends and family at any time.
+- **VN**: Chuyên ngành đại học của mình khá thử thách, nhưng các giảng viên luôn hỗ trợ sinh viên rất nhiệt tình.
+  **EN**: My university major is quite challenging, but the lecturers are always very supportive of students.
 
-- **VN**: Mọi người có thể cảm thấy mệt mỏi, mất động lực và khó tận hưởng cuộc sống hằng ngày.
-  **EN**: People may feel tired, lose motivation, and find it difficult to enjoy their daily lives.
+- **VN**: Tiếng Anh rất cần thiết cho công việc tương lai của mình, vì vậy mình luyện nghe podcast mỗi ngày.
+  **EN**: English is very important for my future career, so I practice listening to podcasts every day.
 
-- **VN**: Mọi người có khả năng mất tiền hoặc thông tin cá nhân.
-  **EN**: People may lose their money or personal information.
+- **VN**: Vào cuối tuần, mình thường đi cà phê với bạn thân, hoặc mình chỉ ở nhà đọc sách.
+  **EN**: On weekends, I usually go to a coffee shop with my close friends, or I just stay at home to read books.
 
-- **VN**: Trẻ em có thể trở nên bớt năng động đi và kém khỏe mạnh hơn.
-  **EN**: Children may become less active and less healthy.
+- **VN**: Mình chạy bộ ở công viên ba lần một tuần, và thói quen này giúp mình giảm căng thẳng rất hiệu quả.
+  **EN**: I go jogging in the park three times a week, and this habit helps me reduce stress very effectively.
 
-- **VN**: Mọi người có thể tự quyết định giờ làm việc và chọn loại công việc mà họ yêu thích.
-  **EN**: People can decide their own working hours and choose the type of work they enjoy.
+- **VN**: Mình rất muốn học chơi đàn guitar, nhưng hiện tại mình chưa có đủ thời gian rảnh.
+  **EN**: I really want to learn to play the guitar, but I do not have enough free time right now.
 
-- **VN**: Họ có thể bỏ bê bài tập về nhà hoặc cảm thấy mệt mỏi trong lớp học.
-  **EN**: They may ignore homework or feel tired in class.
+- **VN**: Đồng nghiệp ở công ty mình rất hòa đồng, không khí làm việc lúc nào cũng vui vẻ và thoải mái.
+  **EN**: My coworkers are very sociable, so the working atmosphere is always cheerful and comfortable.
+
+- **VN**: Giao thông vào giờ cao điểm cực kỳ đông đúc, nên mình thường đi học bằng xe buýt.
+  **EN**: Traffic during rush hour is extremely crowded, so I usually go to school by bus.
+
+- **VN**: Đà Lạt có phong cảnh thiên nhiên tuyệt đẹp, và thời tiết ở đó mát mẻ quanh năm.
+  **EN**: Da Lat has beautiful natural scenery, and the weather there is cool all year round.
+
+- **VN**: Đi du lịch tự túc đòi hỏi nhiều sự chuẩn bị hơn, nhưng nó mang lại cho mình sự tự do và linh hoạt.
+  **EN**: Travelling independently requires more preparation, but it gives me freedom and flexibility.
+
+- **VN**: Điện thoại thông minh giúp việc liên lạc nhanh chóng hơn rất nhiều, nhưng việc lướt mạng xã hội quá lâu khá tốn thời gian.
+  **EN**: Smartphones make communication much faster, but scrolling through social media for too long is quite time-consuming.
+
+- **VN**: Mình và bạn thân hiện sống ở hai thành phố khác nhau, nhưng bọn mình vẫn gọi video cho nhau vào mỗi cuối tuần.
+  **EN**: My best friend and I currently live in two different cities, but we still video call each other every weekend.
+
+- **VN**: Mình thường mua quần áo trực tuyến vào các đợt giảm giá, hoặc mình đi dạo trung tâm thương mại cùng chị gái.
+  **EN**: I usually buy clothes online during sales, or I go window-shopping at the mall with my sister.
 
 ### Phần Câu Phức
 - **VN**: Mình rất vui khi nghe rằng bạn đang dự định đến thăm Hà Nội vào tháng 6 này.

@@ -345,6 +345,7 @@ const FormatVerb = ({ text }) => {
             };
 
             const handleReveal = () => {
+                if (!sentence.trim()) return;
                 setSelectedSubj(item.subject);
                 setSelectedVerb(item.verb);
                 setSelectedTense(item.tense);
@@ -496,7 +497,8 @@ const FormatVerb = ({ text }) => {
                                     <button
                                         type="button"
                                         onClick={handleReveal}
-                                        className="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 bg-white border border-slate-200 hover:bg-slate-50 transition-colors"
+                                        disabled={!sentence.trim()}
+                                        className="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 bg-white border border-slate-200 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                                     >
                                         Xem đáp án
                                     </button>
