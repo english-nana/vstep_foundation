@@ -151,95 +151,220 @@
   **EN**: I usually buy clothes online during sales, or I go window-shopping at the mall with my sister.
 
 ### Phần Câu Phức
-- **VN**: Mình rất vui khi nghe rằng bạn đang dự định đến thăm Hà Nội vào tháng 6 này.
-  **EN**: I'm glad to hear that you are planning to visit Hanoi this June.
+- **VN**: Mình thích mua sắm trực tuyến hơn vì nó giúp mình tiết kiệm rất nhiều thời gian và công sức.
+  **EN**: I prefer shopping online because it helps me save a lot of time and effort.
 
-- **VN**: Mình khuyên bạn nên ở khách sạn gần trung tâm thành phố vì nó gần nhiều địa điểm du lịch ở Hà Nội.
-  **EN**: I recommend staying in a hotel near the city center because it's close to many tourist attractions in Hanoi.
+- **VN**: Vì chỗ làm khá xa nhà nên mình phải dậy sớm mỗi sáng để tránh kẹt xe.
+  **EN**: Since my workplace is quite far from home, I have to get up early every morning to avoid traffic jams.
 
-- **VN**: Mình nghĩ bạn nên mang theo một số quần áo nhẹ và thoải mái vì thời tiết tháng 6 thì nóng và ẩm.
-  **EN**: I think you should pack some light and comfortable clothes since the weather during June is hot and humid.
+- **VN**: Mình nghĩ rằng sống ở một thành phố nhỏ thì thoải mái hơn vì chi phí sinh hoạt thấp và không khí trong lành.
+  **EN**: I think that living in a small city is more comfortable because the cost of living is low and the air is fresh.
 
-- **VN**: Mình nghe nói bạn đang dự định đi du lịch nước ngoài trong năm gap year của mình.
-  **EN**: I heard that you are planning to travel abroad during your gap year.
+- **VN**: Mình hiếm khi ăn đồ ăn nhanh vì nó chứa quá nhiều dầu mỡ và không tốt cho sức khỏe.
+  **EN**: I rarely eat fast food because it contains too much oil and is not good for my health.
 
-- **VN**: Nếu bạn có thể hiểu và nói tiếng Anh trôi chảy thì việc du lịch nước ngoài sẽ rất dễ dàng.
-  **EN**: If you can understand and speak English fluently, it's very easy for you to travel abroad.
+- **VN**: Mình đang cố gắng cải thiện kỹ năng giao tiếp tiếng Anh vì mình muốn làm việc cho một công ty đa quốc gia.
+  **EN**: I am trying to improve my English communication skills because I want to work for a multinational company.
 
-- **VN**: Bạn cũng cần kỹ năng giải quyết vấn đề vì bạn có thể gặp nhiều khó khăn trong chuyến đi.
-  **EN**: You also need problem-solving skills because you might face many problems during your journey.
+- **VN**: Mình thích đọc sách điện tử trên máy tính bảng vì mình có thể mang theo hàng trăm cuốn sách đi bất cứ đâu.
+  **EN**: I like reading e-books on my tablet because I can carry hundreds of books with me anywhere.
 
-- **VN**: Mình nghĩ bạn nên lập danh sách những nơi bạn muốn đến trước.
-  **EN**: I think you should make a list of the places you want to visit in advance.
+- **VN**: Mỗi khi cảm thấy căng thẳng hay mệt mỏi sau giờ làm, mình thường đi dạo ở công viên để đầu óc thư thái.
+  **EN**: Whenever I feel stressed or tired after work, I usually go for a walk in the park to clear my mind.
 
-- **VN**: Bằng cách này, bạn không chỉ nhớ bài mà còn tận hưởng chuyến đi mà không cảm thấy căng thẳng.
-  **EN**: By doing this, you not only remember the lessons, but also enjoy the trip without feeling stressed.
+- **VN**: Mình thường nghe podcast tiếng Anh trong lúc mình đi xe buýt đến trường vào mỗi buổi sáng.
+  **EN**: I usually listen to English podcasts while I take the bus to school every morning.
 
-- **VN**: Mình nghe nói bạn vừa hoàn thành khóa học tiếng Anh tại River English Center và rất thích nó.
-  **EN**: I heard that you've just finished an English course at River English Center and really enjoyed it.
+- **VN**: Khi mình còn nhỏ, mình thường dành cả kỳ nghỉ hè ở quê với ông bà.
+  **EN**: When I was a child, I usually spent the whole summer holiday in the countryside with my grandparents.
 
-- **VN**: Mình viết thư để hỏi một số thông tin về khóa học trước khi đăng ký.
-  **EN**: I'm writing to ask for some information about the course before I register.
+- **VN**: Trước khi đi ngủ, mình luôn kiểm tra lịch làm việc cho ngày hôm sau và đọc vài trang sách.
+  **EN**: Before I go to bed, I always check my schedule for the next day and read a few pages of a book.
 
-- **VN**: Mình muốn biết liệu trung tâm có gần trung tâm thành phố và dễ tìm hay không.
-  **EN**: I would like to know whether it is near the city center and easy to find.
+- **VN**: Ngay khi tiết kiệm đủ tiền, mình sẽ đăng ký một khóa học nhiếp ảnh chuyên nghiệp.
+  **EN**: As soon as I save enough money, I will sign up for a professional photography course.
 
-- **VN**: Mình tự hỏi liệu bạn có thể cho mình biết giáo viên ở đó như thế nào không.
-  **EN**: I wonder if you could tell me how the teachers are.
+- **VN**: Mình đã trở nên tự tin hơn rất nhiều kể từ khi mình tham gia câu lạc bộ tiếng Anh ở trường đại học.
+  **EN**: I have become much more confident since I joined the English club at university.
 
-- **VN**: Mình mong sớm nhận được hồi âm từ bạn.
-  **EN**: I'm looking forward to hearing from you soon.
+- **VN**: Nếu cuối tuần này thời tiết đẹp, mình và bạn bè sẽ đi dã ngoại bên bờ hồ.
+  **EN**: If the weather is nice this weekend, my friends and I will have a picnic by the lake.
 
-- **VN**: Mình rất vui khi biết rằng bạn sẵn lòng cho Hoa ở cùng gia đình mình.
-  **EN**: I'm glad to hear that you are willing to let Hoa stay with your family.
+- **VN**: Nếu bạn muốn nói tiếng Anh trôi chảy hơn, bạn nên luyện nói mỗi ngày thay vì chỉ học ngữ pháp.
+  **EN**: If you want to speak English more fluently, you should practice speaking every day instead of only learning grammar.
 
-- **VN**: Mình chắc rằng cô ấy sẽ hòa đồng tốt với mọi người trong nhà bạn.
-  **EN**: I'm sure she will get along well with everyone in your house.
+- **VN**: Trừ khi có việc thật sự khẩn cấp, mình không bao giờ kiểm tra email công việc vào dịp cuối tuần.
+  **EN**: Unless there is something really urgent, I never check work emails on weekends.
 
-- **VN**: Tôi viết thư này để bày tỏ sự không hài lòng về tình trạng phòng thay đồ tại trung tâm của bạn.
-  **EN**: I am writing to express my dissatisfaction with the condition of the changing room at your center.
+- **VN**: Mặc dù công việc hiện tại khá bận rộn và áp lực, nhưng mình vẫn cố gắng tập thể dục ít nhất ba lần một tuần.
+  **EN**: Although my current job is quite busy and stressful, I still try to exercise at least three times a week.
 
-- **VN**: Sàn nhà ướt và trơn trượt, điều này khiến các thành viên khó đi lại an toàn.
-  **EN**: The floor was wet and slippery, which made it difficult for members to walk safely.
+- **VN**: Mình rất thích làm việc ở quán cà phê nhỏ đó mặc dù đồ uống ở đấy hơi đắt một chút.
+  **EN**: I really enjoy working at that small coffee shop even though the drinks there are a bit pricey.
 
-- **VN**: Có mùi khó chịu nồng nặc trong phòng, điều đó khiến mọi người cảm thấy không thoải mái khi ở trong phòng quá lâu.
-  **EN**: There was a strong and unpleasant smell in the room, which made people feel uncomfortable when staying in the room for too long.
+- **VN**: Trong khi các thành phố lớn mang lại nhiều cơ hội việc làm tốt, thì cuộc sống ở nông thôn lại yên bình và đỡ tốn kém hơn.
+  **EN**: While big cities offer many good job opportunities, life in the countryside is more peaceful and less expensive.
 
-- **VN**: Khi làm việc từ xa, nhân viên có thể làm việc ở nhà hoặc bất cứ nơi nào họ muốn.
-  **EN**: When working remotely, employees can work at home or anywhere they want.
+- **VN**: Mình vẫn chưa chắc liệu cuối tuần này mình có thể tham gia bữa tiệc sinh nhật của bạn được hay không.
+  **EN**: I am still not sure whether I can join your birthday party this weekend.
 
-- **VN**: Vì người lao động chỉ tương tác với nhau qua email hoặc các cuộc họp trực tuyến nên họ không thường giao tiếp trực tiếp.
-  **EN**: Since workers only interact with each other through emails or online meetings, they do not communicate directly very often.
+- **VN**: Mình tự hỏi liệu bạn có thể gửi giúp mình tài liệu cuộc họp trước chiều thứ Sáu được không.
+  **EN**: I wonder whether you could send me the meeting documents before Friday afternoon.
 
-- **VN**: Khi học sinh không hiểu điều gì đó, họ có thể hỏi giáo viên ngay lập tức.
-  **EN**: When students do not understand something, they can ask their teacher immediately.
+- **VN**: Điều đó còn tùy thuộc vào việc liệu thứ Bảy tuần này mình có phải làm thêm giờ ở công ty hay không.
+  **EN**: It depends on whether I have to work overtime at the company this Saturday.
 
-- **VN**: Vì học sinh không được phép dùng điện thoại hoặc mang đồ ăn vặt vào lớp nên chúng có thể tập trung hoàn toàn vào bài học.
-  **EN**: Since students are not allowed to use smartphones or bring snacks in class, they can fully concentrate on the lessons.
+- **VN**: Hiện tại mình đang phân vân liệu mình nên tìm một công việc mới hay tiếp tục làm việc ở công ty cũ.
+  **EN**: I am currently wondering whether I should find a new job or continue working at my old company.
 
-- **VN**: Nếu người học không có đam mê với nhạc cụ, họ có thể dễ cảm thấy nản.
-  **EN**: If young learners do not have a strong passion for musical instruments, they might feel discouraged.
+- **VN**: Mình muốn biết liệu giá phòng khách sạn đã bao gồm bữa sáng cho hai người hay chưa.
+  **EN**: I would like to know whether the room price includes breakfast for two people.
 
-- **VN**: Tôi hiểu vì sao một số người cho rằng điện thoại di động gây ra nhiều vấn đề ở nơi làm việc.
-  **EN**: I understand why some people argue that mobile phones create many problems at work.
+- **VN**: Bạn có thể kiểm tra giúp mình xem liệu hiệu sách đó có còn mở cửa vào tối Chủ nhật hay không?
+  **EN**: Could you check for me whether that bookstore is still open on Sunday evening?
 
-- **VN**: Một vấn đề rõ ràng là các tòa nhà kính có thể trở nên rất nóng khi có ánh nắng mạnh.
-  **EN**: One obvious problem is that glass buildings can become very hot when there is strong sunlight.
+- **VN**: Điều đó còn tùy thuộc vào việc mình có bao nhiêu thời gian rảnh và thời tiết vào cuối tuần như thế nào.
+  **EN**: It depends on how much free time I have and what the weather is like on the weekend.
 
-- **VN**: Khi mọi người chủ yếu giao tiếp qua điện thoại hoặc máy tính, họ cảm thấy kém tự tin hơn khi nói chuyện trực tiếp với người khác.
-  **EN**: When individuals communicate mainly through phones or computers, they feel less confident when talking directly with others.
+- **VN**: Bạn có thể cho mình biết khóa học giao tiếp tiếng Anh này kéo dài bao lâu và học phí là bao nhiêu được không?
+  **EN**: Could you tell me how long this English communication course lasts and how much the tuition fee is?
 
-- **VN**: Bằng cách nhìn thấy những hiện vật này, khách tham quan có thể hiểu rõ hơn những gì đã xảy ra trong quá khứ.
-  **EN**: By seeing these objects, visitors can better understand what happened in the past.
+- **VN**: Xin lỗi, bạn có biết hiệu thuốc gần nhất nằm ở đâu và mấy giờ nó đóng cửa không?
+  **EN**: Excuse me, do you know where the nearest pharmacy is and what time it closes?
 
-- **VN**: Khi mọi người thấy bạn bè đạt được mục tiêu, họ có thể tin rằng họ cũng có thể thành công.
-  **EN**: When people see their friends achieve their goals, they may believe that success is possible for them too.
+- **VN**: Mình thực sự không hiểu tại sao dạo này máy tính xách tay của mình lại chạy chậm như vậy.
+  **EN**: I really do not understand why my laptop is running so slowly these days.
 
-- **VN**: Những người chịu quá nhiều căng thẳng có thể bị đau đầu, mất ngủ hoặc thậm chí mắc các bệnh nghiêm trọng.
-  **EN**: People who experience too much stress may suffer from headaches, sleep problems, or even serious illnesses.
+- **VN**: Mình vẫn nhớ mình đã cảm thấy hào hứng và tự hào như thế nào khi nhận được tháng lương đầu tiên.
+  **EN**: I still remember how excited and proud I felt when I received my first monthly salary.
 
-- **VN**: Nếu họ nhập thông tin ngân hàng trên một trang web không an toàn, họ có thể gặp những vấn đề nghiêm trọng.
-  **EN**: If they enter their bank details on an unsafe website, they may face serious problems.
+- **VN**: Hãy báo cho mình biết mấy giờ ngày mai bạn đến sân bay để mình có thể ra đón bạn nhé.
+  **EN**: Please let me know what time you arrive at the airport tomorrow so that I can pick you up.
 
-- **VN**: Khi trẻ em xem và chơi những trò chơi này trong thời gian dài, chúng có thể bắt chước hành vi đó ngoài đời thực.
-  **EN**: When children watch and play these games for a long time, they may imitate this behavior in real life.
+### Phần Mệnh Đề Quan Hệ — Bước 1: Dịch Cụm Từ Mở Rộng
+- **VN**: những người thích thú cưng
+  **EN**: people who like pets
+
+- **VN**: những người sống ở xa
+  **EN**: people who live far away
+
+- **VN**: một người bạn luôn lắng nghe và ủng hộ mình
+  **EN**: a friend who always listens to and supports me
+
+- **VN**: những sinh viên vừa mới tốt nghiệp đại học
+  **EN**: students who have just graduated from university
+
+- **VN**: những người trẻ làm việc trong lĩnh vực công nghệ
+  **EN**: young people who work in the technology sector
+
+- **VN**: một giáo viên có nhiều kinh nghiệm giảng dạy
+  **EN**: a teacher who has a lot of teaching experience
+
+- **VN**: một trường đại học có thứ hạng cao
+  **EN**: a university with a high ranking
+
+- **VN**: một công việc mang lại thu nhập ổn định
+  **EN**: a job that offers a stable income
+
+- **VN**: những hoạt động giúp mình giảm căng thẳng
+  **EN**: activities that help me reduce stress
+
+- **VN**: một căn hộ có ban công rộng và nhiều ánh sáng tự nhiên
+  **EN**: an apartment with a big balcony and a lot of natural light
+
+- **VN**: một ứng dụng giúp mình học từ vựng tiếng Anh mỗi ngày
+  **EN**: an app that helps me learn English vocabulary every day
+
+- **VN**: những bộ phim dựa trên các câu chuyện có thật
+  **EN**: movies that are based on true stories
+
+- **VN**: một quán cà phê yên tĩnh nơi mình có thể tập trung học bài
+  **EN**: a quiet coffee shop where I can focus on studying
+
+- **VN**: một thành phố ven biển nơi không khí luôn trong lành và mát mẻ
+  **EN**: a coastal city where the air is always fresh and cool
+
+- **VN**: khoảnh khắc khi mình nhận được kết quả kỳ thi đại học
+  **EN**: the moment when I received my university exam results
+
+- **VN**: những ngày khi thời tiết trở nên lạnh và mưa nhiều
+  **EN**: days when the weather becomes cold and rainy
+
+- **VN**: lý do chính tại sao mình chọn theo học chuyên ngành này
+  **EN**: the main reason why I chose to study this major
+
+- **VN**: một lý do tại sao nhiều người trẻ thích làm việc từ xa
+  **EN**: one reason why many young people prefer working remotely
+
+### Phần Mệnh Đề Quan Hệ — Bước 2: Dịch Câu Hoàn Chỉnh
+- **VN**: Những người thích thú cưng thường rất kiên nhẫn và biết quan tâm đến người khác.
+  **EN**: People who like pets are usually very patient and caring towards others.
+
+- **VN**: Công việc từ xa cực kỳ phù hợp với những người sống ở xa trung tâm thành phố.
+  **EN**: Remote work is extremely suitable for people who live far away from the city center.
+
+- **VN**: Mình thật sự ngưỡng mộ những người có thể giữ bình tĩnh khi đối mặt với áp lực lớn.
+  **EN**: I really admire people who can stay calm when facing high pressure.
+
+- **VN**: Mình có một người bạn thân luôn sẵn sàng lắng nghe và cho mình những lời khuyên hữu ích.
+  **EN**: I have a close friend who is always willing to listen and give me useful advice.
+
+- **VN**: Chị gái mình là kiểu người rất thích khám phá những nền văn hóa mới và ẩm thực địa phương.
+  **EN**: My sister is the kind of person who really loves exploring new cultures and local food.
+
+- **VN**: Các công ty hiện nay thường ưu tiên tuyển dụng những ứng viên có kỹ năng giao tiếp tiếng Anh tốt.
+  **EN**: Companies nowadays usually prefer to hire candidates who have good English communication skills.
+
+- **VN**: Em trai mình đang học tập rất chăm chỉ để thi đỗ vào một trường đại học có thứ hạng cao.
+  **EN**: My younger brother is studying very hard to get into a university with a high ranking.
+
+- **VN**: Cuối tuần trước, mình đã xem một bộ phim tài liệu khiến mình thay đổi hoàn toàn góc nhìn về cuộc sống.
+  **EN**: Last weekend, I watched a documentary that completely changed my perspective on life.
+
+- **VN**: Mình đang sử dụng một ứng dụng miễn phí giúp mình luyện phát âm tiếng Anh mỗi ngày.
+  **EN**: I am using a free app that helps me practice English pronunciation every day.
+
+- **VN**: Đạp xe vào buổi sáng là một thói quen lành mạnh giúp mình cải thiện cả sức khỏe thể chất lẫn tinh thần.
+  **EN**: Cycling in the morning is a healthy habit that helps me improve both my physical and mental health.
+
+- **VN**: Mình vừa mua một chiếc máy tính xách tay mới có thời lượng pin rất ấn tượng và màn hình sắc nét.
+  **EN**: I have just bought a new laptop that has an impressive battery life and a sharp screen.
+
+- **VN**: Chiếc áo khoác mà mẹ tặng mình vào dịp sinh nhật năm ngoái vẫn là món đồ yêu thích nhất của mình.
+  **EN**: The jacket that my mom gave me on my birthday last year is still my favorite item.
+
+- **VN**: Gần trường mình có một quán cà phê nhỏ nơi sinh viên thường đến để học nhóm và đọc sách.
+  **EN**: Near my school, there is a small coffee shop where students usually come to study in groups and read books.
+
+- **VN**: Mình muốn chuyển đến một thành phố nơi có nhiều không gian xanh và giao thông công cộng thuận tiện.
+  **EN**: I want to move to a city where there are many green spaces and convenient public transport.
+
+- **VN**: Đà Lạt là địa điểm lý tưởng nơi mình luôn tìm đến mỗi khi muốn tạm rời xa sự ồn ào của thành phố.
+  **EN**: Da Lat is the ideal place where I always go whenever I want to get away from the noise of the city.
+
+- **VN**: Buổi sáng sớm là khoảng thời gian trong ngày khi mình cảm thấy tỉnh táo và làm việc năng suất nhất.
+  **EN**: Early morning is the time of day when I feel most alert and productive.
+
+- **VN**: Mình sẽ không bao giờ quên ngày khi mình nhận được giấy báo trúng tuyển từ ngôi trường đại học mơ ước.
+  **EN**: I will never forget the day when I received the admission letter from my dream university.
+
+- **VN**: Lý do lớn nhất tại sao mình thích tự nấu ăn ở nhà là mình có thể kiểm soát được chất lượng nguyên liệu.
+  **EN**: The biggest reason why I like cooking at home is that I can control the quality of ingredients.
+
+- **VN**: Hiện tại mình đang ở ghép căn hộ với một người bạn đại học, điều này giúp bọn mình tiết kiệm được rất nhiều tiền thuê nhà.
+  **EN**: I am currently sharing an apartment with a university friend, which helps us save a lot of money on rent.
+
+- **VN**: Mình luôn cố gắng ngủ đủ giấc mỗi đêm, điều này giúp mình giữ được sự tỉnh táo và tập trung vào ngày hôm sau.
+  **EN**: I always try to get enough sleep every night, which helps me stay alert and focused the next day.
+
+- **VN**: Công ty mới cho phép nhân viên làm việc linh hoạt tại nhà hai ngày một tuần, điều này làm mọi người rất hài lòng.
+  **EN**: The new company allows employees to work flexibly from home two days a week, which makes everyone very happy.
+
+- **VN**: Ngày càng nhiều người trẻ có thói quen thức quá khuya để lướt điện thoại, điều này ảnh hưởng xấu đến giấc ngủ của họ.
+  **EN**: More and more young people have a habit of staying up too late to scroll through their phones, which negatively affects their sleep.
+
+- **VN**: Mùa hè năm ngoái chuyến bay của bọn mình bị hoãn gần bốn tiếng đồng hồ, điều này khiến cả nhóm khá mệt mỏi.
+  **EN**: Last summer, our flight was delayed for nearly four hours, which made the whole group quite tired.
+
+- **VN**: Anh trai mình đã kiên trì luyện nói tiếng Anh mỗi ngày suốt một năm qua, điều này giúp anh ấy tự tin hơn hẳn trong các buổi phỏng vấn.
+  **EN**: My older brother has persistently practiced speaking English every day for the past year, which makes him much more confident in interviews.
