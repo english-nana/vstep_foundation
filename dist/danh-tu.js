@@ -53,16 +53,16 @@ var DT_STRUCTURES = [{
     exp: ""
   }, {
     id: 3,
-    html: "<span class='text-red-600 font-bold'>Educate</span> changes our life.",
+    html: "<span class='text-red-600 font-bold'>Educate</span> changes our lives.",
     vn: "Giáo dục thay đổi cuộc sống của chúng ta.",
     isCorrect: false,
-    exp: "Sai vì 'Educate' là Động từ, không thể đứng đầu câu làm Chủ ngữ. Phải dùng Danh từ: Education changes our life."
+    exp: "Sai vì 'Educate' là Động từ, không thể đứng đầu câu làm Chủ ngữ. Phải dùng Danh từ: Education changes our lives."
   }, {
     id: 4,
-    html: "Money cannot buy <span class='text-red-600 font-bold'>happy</span>.",
+    html: "Money can't buy <span class='text-red-600 font-bold'>happy</span>.",
     vn: "Tiền không thể mua được hạnh phúc.",
     isCorrect: false,
-    exp: "Sai vì 'happy' là Tính từ, không thể đứng sau động từ 'buy' để làm Tân ngữ. Phải dùng Danh từ: Money cannot buy happiness."
+    exp: "Sai vì 'happy' là Tính từ, không thể đứng sau động từ 'buy' để làm Tân ngữ. Phải dùng Danh từ: Money can't buy happiness."
   }]
 }, {
   tokens: [{
@@ -90,7 +90,7 @@ var DT_STRUCTURES = [{
   examples: [{
     id: 5,
     html: "<span class='text-red-600 font-bold'>Health</span> is very important.",
-    vn: "Sức khỏe thì rất quan trọng.",
+    vn: "Sức khỏe rất quan trọng.",
     isCorrect: true,
     exp: ""
   }, {
@@ -102,15 +102,15 @@ var DT_STRUCTURES = [{
   }, {
     id: 7,
     html: "<span class='text-red-600 font-bold'>Healthy</span> is very important.",
-    vn: "Sức khỏe thì rất quan trọng.",
+    vn: "Sức khỏe rất quan trọng.",
     isCorrect: false,
     exp: "Sai vì 'Healthy' (khỏe mạnh) là Tính từ, không thể làm Chủ ngữ. Phải dùng Danh từ: Health (sức khỏe) is very important."
   }, {
     id: 8,
-    html: "<span class='text-red-600 font-bold'>Learn English</span> is necessary.",
-    vn: "Việc học tiếng Anh là cần thiết.",
+    html: "<span class='text-red-600 font-bold'>Learn English</span> is really useful.",
+    vn: "Việc học tiếng Anh rất hữu ích.",
     isCorrect: false,
-    exp: "Sai vì 'Learn' là Động từ nguyên mẫu, không thể làm Chủ ngữ. Phải chuyển thành Danh động từ (V-ing): Learning English is necessary."
+    exp: "Sai vì 'Learn' là Động từ nguyên mẫu, không thể làm Chủ ngữ. Phải chuyển thành Danh động từ (V-ing): Learning English is really useful."
   }]
 }, {
   tokens: [{
@@ -150,22 +150,22 @@ var DT_STRUCTURES = [{
     exp: ""
   }, {
     id: 10,
-    html: "<span class='text-red-600 font-bold'>The company</span> sent <span class='text-red-600 font-bold'>customers</span> an <span class='text-red-600 font-bold'>email</span>.",
-    vn: "Công ty đã gửi một email cho khách hàng.",
+    html: "<span class='text-red-600 font-bold'>The shop</span> sent <span class='text-red-600 font-bold'>me</span> an <span class='text-red-600 font-bold'>email</span>.",
+    vn: "Cửa hàng đã gửi cho tôi một email.",
     isCorrect: true,
     exp: ""
   }, {
     id: 11,
-    html: "My parents gave my brother <span class='text-red-600 font-bold'>advise</span>.",
-    vn: "Bố mẹ tôi đã cho em trai tôi lời khuyên.",
+    html: "My parents gave my brother <span class='text-red-600 font-bold'>some advise</span>.",
+    vn: "Bố mẹ tôi đã cho em trai tôi vài lời khuyên.",
     isCorrect: false,
-    exp: "Sai vì 'advise' (khuyên bảo) là Động từ, không thể làm Tân ngữ trực tiếp. Phải dùng Danh từ: My parents gave my brother advice (lời khuyên)."
+    exp: "Sai vì 'advise' (khuyên bảo) là Động từ, không thể làm Tân ngữ trực tiếp. Phải dùng Danh từ: My parents gave my brother some advice (vài lời khuyên)."
   }, {
     id: 12,
-    html: "The manager offered the <span class='text-red-600 font-bold'>employ</span> a new job.",
-    vn: "Người quản lý đã đề nghị cho nhân viên một công việc mới.",
+    html: "The manager offered <span class='text-red-600 font-bold'>an employ</span> a new job.",
+    vn: "Người quản lý đã đề nghị cho một nhân viên công việc mới.",
     isCorrect: false,
-    exp: "Sai vì 'employ' (tuyển dụng) là Động từ, không thể làm Tân ngữ gián tiếp chỉ người nhận. Phải dùng Danh từ chỉ người: The manager offered the employee (nhân viên) a new job."
+    exp: "Sai vì 'employ' (tuyển dụng) là Động từ, không thể làm Tân ngữ gián tiếp chỉ người nhận. Phải dùng Danh từ chỉ người: The manager offered an employee (một nhân viên) a new job."
   }]
 }];
 var DT_CONCRETE_GROUPS = [{
@@ -616,15 +616,15 @@ var DT_RAW_WORDS = [{
 }];
 var DT_SENTENCES_B = [{
   id: 1,
-  text: "Reading books can help me gain a lot of knowledges.",
+  text: "Reading books helps me learn a lot of knowledges.",
   isCorrectStr: false,
   wrongWord: "knowledges",
   correctWord: "knowledge",
-  vn: "Đọc sách có thể giúp tôi thu nhận nhiều kiến thức.",
+  vn: "Đọc sách giúp tôi học được nhiều kiến thức.",
   exp: "'knowledge' (kiến thức) là danh từ không đếm được, không được thêm 's'."
 }, {
   id: 2,
-  text: "You should take part in many activity at school.",
+  text: "You should join many activity at school.",
   isCorrectStr: false,
   wrongWord: "activity",
   correctWord: "activities",
@@ -632,11 +632,11 @@ var DT_SENTENCES_B = [{
   exp: "Sau 'many' (nhiều) phải là danh từ đếm được số nhiều (activities)."
 }, {
   id: 3,
-  text: "We need to order additional furniture for the meeting room.",
+  text: "We need to buy more furniture for the living room.",
   isCorrectStr: true,
   wrongWord: "",
   correctWord: "",
-  vn: "Chúng ta cần đặt thêm nội thất cho phòng họp.",
+  vn: "Chúng ta cần mua thêm đồ nội thất cho phòng khách.",
   exp: "'furniture' là danh từ không đếm được, dạng nguyên mẫu ở đây là đúng."
 }, {
   id: 4,
@@ -648,7 +648,7 @@ var DT_SENTENCES_B = [{
   exp: "Các danh từ 'cleaner', 'office', 'kitchen' đều được dùng chính xác."
 }, {
   id: 5,
-  text: "I purchased some furnitures at your store last week.",
+  text: "I bought some furnitures at your store last week.",
   isCorrectStr: false,
   wrongWord: "furnitures",
   correctWord: "furniture",
@@ -656,11 +656,11 @@ var DT_SENTENCES_B = [{
   exp: "'furniture' là danh từ không đếm được, tuyệt đối không thêm 's'."
 }, {
   id: 6,
-  text: "The staff took a lot of times to complete the task.",
+  text: "The team took a lot of times to finish the job.",
   isCorrectStr: false,
   wrongWord: "times",
   correctWord: "time",
-  vn: "Nhân viên đã mất rất nhiều thời gian để hoàn thành nhiệm vụ.",
+  vn: "Cả nhóm đã mất rất nhiều thời gian để làm xong việc.",
   exp: "'time' mang nghĩa thời gian là danh từ không đếm được, không thêm 's'. (Times số nhiều mang nghĩa là 'số lần')."
 }, {
   id: 7,

@@ -24,13 +24,13 @@ var LESSON_REGISTRY = {
 var ComingSoon = function ComingSoon(_ref) {
   var lesson = _ref.lesson;
   return /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-col items-center justify-center py-16 sm:py-24 animate-pop px-4 text-center"
+    className: "rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] flex flex-col items-center justify-center py-16 px-4 text-center shadow-[0_1px_2px_rgba(15,23,42,0.05)] animate-pop"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "w-20 h-20 sm:w-24 sm:h-24 bg-slate-50 text-slate-400 rounded-full flex items-center justify-center mb-6 shadow-sm border border-slate-200"
+    className: "w-14 h-14 bg-[#f0eee8] text-[#64748b] rounded-[10px] flex items-center justify-center mb-4 border border-[#e6e3da]"
   }, /*#__PURE__*/React.createElement("svg", {
     xmlns: "http://www.w3.org/2000/svg",
-    width: "40",
-    height: "40",
+    width: "26",
+    height: "26",
     viewBox: "0 0 24 24",
     fill: "none",
     stroke: "currentColor",
@@ -54,31 +54,76 @@ var ComingSoon = function ComingSoon(_ref) {
   }), /*#__PURE__*/React.createElement("path", {
     d: "M16.24 7.76l2.83-2.83"
   }))), /*#__PURE__*/React.createElement("h2", {
-    className: "text-2xl sm:text-3xl font-extrabold text-slate-800 mb-3"
+    className: "text-xl font-bold text-[#0f172a] mb-2"
   }, "B\xE0i h\u1ECDc ", /*#__PURE__*/React.createElement("span", {
-    className: "text-blue-600"
-  }, "\"", lesson, "\""), " \u0111ang \u0111\u01B0\u1EE3c c\u1EADp nh\u1EADt!"), /*#__PURE__*/React.createElement("p", {
-    className: "text-base sm:text-lg text-slate-500 max-w-lg"
-  }, "N\u1ED9i dung b\xE0i h\u1ECDc n\xE0y \u0111ang trong qu\xE1 tr\xECnh bi\xEAn so\u1EA1n \u0111\u1EC3 mang l\u1EA1i tr\u1EA3i nghi\u1EC7m h\u1ECDc t\u1EADp t\u1ED1t nh\u1EA5t cho c\xE1c b\u1EA1n h\u1ECDc vi\xEAn. Vui l\xF2ng quay l\u1EA1i sau nh\xE9!"));
+    className: "text-[#2563eb]"
+  }, "\"", lesson, "\""), " \u0111ang \u0111\u01B0\u1EE3c c\u1EADp nh\u1EADt"), /*#__PURE__*/React.createElement("p", {
+    className: "text-sm text-[#475569] max-w-md"
+  }, "N\u1ED9i dung \u0111ang \u0111\u01B0\u1EE3c bi\xEAn so\u1EA1n. Vui l\xF2ng ch\u1ECDn b\xE0i h\u1ECDc kh\xE1c trong danh m\u1EE5c."));
 };
 var App = function App() {
   var _useState = useState("Danh từ"),
     _useState2 = _slicedToArray(_useState, 2),
     activeLesson = _useState2[0],
     setActiveLesson = _useState2[1];
-
-  // Lấy Component tương ứng từ Registry
   var ActiveComponent = LESSON_REGISTRY[activeLesson];
+  var currentIdx = ALL_MENU_ITEMS.findIndex(function (item) {
+    return item.name === activeLesson;
+  });
+  var prevLesson = currentIdx > 0 ? ALL_MENU_ITEMS[currentIdx - 1].name : null;
+  var nextLesson = currentIdx >= 0 && currentIdx < ALL_MENU_ITEMS.length - 1 ? ALL_MENU_ITEMS[currentIdx + 1].name : null;
+  var groupLabel = MENU_DATA.tuDon.some(function (item) {
+    return item.name === activeLesson;
+  }) ? "Từ & Cụm từ" : "Cấu trúc câu";
+  var goToLesson = function goToLesson(name) {
+    if (!name) return;
+    setActiveLesson(name);
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  };
   return /*#__PURE__*/React.createElement("div", {
-    className: "min-h-screen flex flex-col md:flex-row bg-slate-50"
+    className: "min-h-screen flex flex-col md:flex-row bg-[#f6f5f1] text-[#0f172a]"
   }, /*#__PURE__*/React.createElement(Header, {
     activePage: activeLesson,
     setActivePage: setActiveLesson
-  }), /*#__PURE__*/React.createElement("main", {
-    className: "flex-1 min-w-0 w-full px-3 sm:px-6 lg:px-10 xl:px-12 py-4 sm:py-8 pb-20 overflow-x-hidden"
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "flex-1 min-w-0 flex flex-col"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "hidden md:flex sticky top-0 z-20 h-[60px] bg-[#fdfcfa] border-b border-[#e6e3da] px-6 lg:px-8 items-center justify-between gap-4"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-2.5 min-w-0"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "px-2.5 py-1 rounded-[6px] bg-[#0f172a] text-white text-[11px] font-bold uppercase tracking-wide shrink-0"
+  }, groupLabel), /*#__PURE__*/React.createElement("span", {
+    className: "font-bold text-[15px] text-[#0f172a] truncate"
+  }, activeLesson), currentIdx >= 0 && /*#__PURE__*/React.createElement("span", {
+    className: "text-xs text-[#64748b] shrink-0"
+  }, currentIdx + 1, "/", ALL_MENU_ITEMS.length)), /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-2 shrink-0"
+  }, /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: function onClick() {
+      return goToLesson(prevLesson);
+    },
+    disabled: !prevLesson,
+    className: "px-3 py-1.5 rounded-[7px] border border-[#d4d0c5] bg-[#fdfcfa] text-[#0f172a] text-xs font-medium hover:bg-[#f0eee8] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+  }, "\u2190 B\xE0i tr\u01B0\u1EDBc"), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: function onClick() {
+      return goToLesson(nextLesson);
+    },
+    disabled: !nextLesson,
+    className: "px-3 py-1.5 rounded-[7px] border border-[#2563eb] bg-[#2563eb] text-white text-xs font-medium hover:bg-[#1d4ed8] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+  }, "B\xE0i ti\u1EBFp \u2192"))), /*#__PURE__*/React.createElement("main", {
+    id: "app-main",
+    className: "flex-1 min-w-0 w-full px-3 sm:px-6 lg:px-8 py-5 sm:py-6 pb-16 overflow-x-clip"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "app-shell"
   }, ActiveComponent ? /*#__PURE__*/React.createElement(ActiveComponent, null) : /*#__PURE__*/React.createElement(ComingSoon, {
     lesson: activeLesson
-  })));
+  })))));
 };
 var root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(/*#__PURE__*/React.createElement(App, null));

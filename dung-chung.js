@@ -64,67 +64,82 @@ const Header = ({ activePage, setActivePage }) => {
             <button
                 key={item.name}
                 onClick={(e) => handleNavigate(e, item.name)}
-                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-left text-sm font-bold transition-all duration-150 ${
+                className={`w-full flex items-center justify-between px-3 py-2 rounded-[7px] text-left text-[13.5px] transition-colors ${
                     isActive
-                        ? 'bg-blue-600 text-white shadow-sm shadow-blue-600/20'
-                        : 'text-slate-600 hover:bg-slate-100 hover:text-blue-600'
+                        ? 'bg-[#eff6ff] text-[#2563eb] font-semibold'
+                        : 'text-[#475569] font-normal hover:bg-[#f0eee8] hover:text-[#0f172a]'
                 }`}
             >
                 <span className="truncate">{item.name}</span>
                 {isActive && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-white shrink-0"></span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#2563eb] shrink-0"></span>
                 )}
             </button>
         );
     };
 
     const renderSidebarContent = () => (
-        <div className="flex flex-col h-full select-none">
+        <div className="flex flex-col h-full select-none bg-[#fdfcfa]">
             {/* LOGO VÀ TÊN TRANG */}
-            <div className="h-16 px-4 border-b border-slate-200 flex items-center shrink-0">
+            <div className="h-[60px] px-4 border-b border-[#e6e3da] flex items-center shrink-0">
                 <div
                     className="flex items-center gap-2.5 cursor-pointer group min-w-0"
                     onClick={(e) => handleNavigate(e, "Danh từ")}
                 >
-                    <div className="w-9 h-9 bg-blue-600 text-white rounded-xl flex items-center justify-center shadow-sm group-hover:bg-blue-700 transition-colors shrink-0">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <div className="w-[34px] h-[34px] bg-[#0f172a] text-white rounded-[9px] flex items-center justify-center shrink-0">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                             <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
                         </svg>
                     </div>
                     <div className="min-w-0">
-                        <div className="font-extrabold text-slate-800 text-[15px] leading-tight truncate group-hover:text-blue-700 transition-colors">
-                            Lấy Lại Gốc Tiếng Anh
+                        <div className="font-extrabold text-[#0f172a] text-[13.5px] uppercase tracking-[0.015em] leading-tight truncate">
+                            Lấy Lại Gốc
                         </div>
-                        <div className="text-[11px] font-medium text-slate-400 truncate mt-0.5">
-                            Lộ trình ngữ pháp nền tảng
+                        <div className="text-[11px] font-normal text-[#64748b] truncate">
+                            Ngữ pháp nền tảng
                         </div>
                     </div>
                 </div>
             </div>
 
             {/* DANH SÁCH BÀI HỌC */}
-            <div className="flex-1 overflow-y-auto px-3 py-4 space-y-5">
+            <div className="flex-1 overflow-y-auto px-2.5 py-3.5 space-y-4">
                 {/* Nhóm 1: Từ & Cụm từ */}
                 <div>
-                    <div className="px-3.5 mb-2 text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
-                        Từ & Cụm từ
+                    <div className="px-2.5 pb-2 flex items-center justify-between">
+                        <span className="text-[11px] font-bold uppercase tracking-[0.05em] text-[#64748b]">
+                            Từ &amp; Cụm từ
+                        </span>
+                        <span className="text-[10.5px] font-semibold px-1.5 py-0.5 rounded-full bg-[#f0eee8] text-[#64748b]">
+                            {MENU_DATA.tuDon.length}
+                        </span>
                     </div>
-                    <div className="space-y-1">
+                    <div className="space-y-0.5 pl-2 ml-1.5 border-l-2 border-[#e6e3da]">
                         {MENU_DATA.tuDon.map(renderNavButton)}
                     </div>
                 </div>
 
-                <div className="h-px bg-slate-100 mx-2"></div>
+                <div className="h-px bg-[#e6e3da] mx-2"></div>
 
                 {/* Nhóm 2: Cấu trúc câu */}
                 <div>
-                    <div className="px-3.5 mb-2 text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
-                        Cấu trúc câu
+                    <div className="px-2.5 pb-2 flex items-center justify-between">
+                        <span className="text-[11px] font-bold uppercase tracking-[0.05em] text-[#64748b]">
+                            Cấu trúc câu
+                        </span>
+                        <span className="text-[10.5px] font-semibold px-1.5 py-0.5 rounded-full bg-[#f0eee8] text-[#64748b]">
+                            {MENU_DATA.cau.length}
+                        </span>
                     </div>
-                    <div className="space-y-1">
+                    <div className="space-y-0.5 pl-2 ml-1.5 border-l-2 border-[#e6e3da]">
                         {MENU_DATA.cau.map(renderNavButton)}
                     </div>
                 </div>
+            </div>
+
+            {/* FOOTER SIDEBAR */}
+            <div className="px-4 py-3 border-t border-[#e6e3da] bg-[#f6f5f1]/60 text-[11px] text-[#64748b]">
+                {ALL_MENU_ITEMS.length} bài học • Giao tiếp &amp; VSTEP
             </div>
         </div>
     );
@@ -132,38 +147,38 @@ const Header = ({ activePage, setActivePage }) => {
     return (
         <Fragment>
             {/* THANH TOP BAR TRÊN MOBILE */}
-            <header className="md:hidden sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
-                <div className="px-3.5 h-13 py-2.5 flex items-center justify-between">
+            <header className="md:hidden sticky top-0 z-40 w-full bg-[#fdfcfa] border-b border-[#e6e3da]">
+                <div className="px-3.5 h-[56px] flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2 min-w-0">
                         <button
                             onClick={() => setIsMobileOpen(true)}
-                            className="p-2 -ml-1.5 text-slate-700 hover:bg-slate-100 active:bg-slate-200 rounded-xl transition-colors shrink-0"
+                            className="p-2 -ml-1 text-[#0f172a] border border-[#d4d0c5] bg-[#fdfcfa] hover:bg-[#f0eee8] rounded-[7px] transition-colors shrink-0"
                             aria-label="Mở danh mục bài học"
                         >
-                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                                 <line x1="4" x2="20" y1="12" y2="12" />
                                 <line x1="4" x2="20" y1="6" y2="6" />
                                 <line x1="4" x2="20" y1="18" y2="18" />
                             </svg>
                         </button>
-                        <span className="font-extrabold text-slate-800 text-[15px] truncate">Lấy Lại Gốc Tiếng Anh</span>
+                        <span className="font-extrabold text-[#0f172a] text-[13.5px] uppercase tracking-[0.015em] truncate">Lấy Lại Gốc</span>
                     </div>
-                    <span className="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 font-bold text-xs border border-blue-200 shrink-0">
+                    <span className="px-2.5 py-1 rounded-[6px] bg-[#0f172a] text-white font-semibold text-[11.5px] shrink-0">
                         {activePage}
                     </span>
                 </div>
                 {/* Thanh cuộn ngang chuyển bài nhanh trên điện thoại */}
-                <div className="flex items-center gap-1.5 overflow-x-auto hide-scrollbar px-3 py-2 bg-slate-50/90 border-t border-slate-100">
+                <div className="flex items-center gap-1.5 overflow-x-auto hide-scrollbar px-3 py-2 bg-[#f6f5f1] border-t border-[#e6e3da]">
                     {ALL_MENU_ITEMS.map((item) => {
                         const isActive = activePage === item.name;
                         return (
                             <button
                                 key={item.name}
                                 onClick={(e) => handleNavigate(e, item.name)}
-                                className={`shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                                className={`shrink-0 px-2.5 py-1 rounded-[6px] text-xs transition-colors ${
                                     isActive
-                                        ? 'bg-blue-600 text-white shadow-sm'
-                                        : 'bg-white text-slate-600 border border-slate-200/80 active:bg-slate-100'
+                                        ? 'bg-[#2563eb] text-white font-semibold'
+                                        : 'bg-[#fdfcfa] text-[#475569] border border-[#e6e3da] font-normal'
                                 }`}
                             >
                                 {item.name}
@@ -177,15 +192,16 @@ const Header = ({ activePage, setActivePage }) => {
             {isMobileOpen && (
                 <div className="md:hidden fixed inset-0 z-50 flex">
                     <div
-                        className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm"
+                        className="fixed inset-0 bg-[#0f172a]/40"
                         onClick={() => setIsMobileOpen(false)}
                     ></div>
-                    <aside className="relative w-64 max-w-[82vw] bg-white h-full shadow-2xl flex flex-col z-10 animate-pop">
+                    <aside className="relative w-[268px] max-w-[82vw] bg-[#fdfcfa] h-full border-r border-[#e6e3da] shadow-xl flex flex-col z-10 animate-pop">
                         <button
                             onClick={() => setIsMobileOpen(false)}
-                            className="absolute top-4 right-3 p-1.5 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg"
+                            className="absolute top-3.5 right-3 p-1.5 text-[#64748b] hover:text-[#0f172a] hover:bg-[#f0eee8] rounded-[7px]"
+                            aria-label="Đóng danh mục"
                         >
-                            <IconX size={20} />
+                            <IconX size={18} />
                         </button>
                         {renderSidebarContent()}
                     </aside>
@@ -193,7 +209,7 @@ const Header = ({ activePage, setActivePage }) => {
             )}
 
             {/* SIDEBAR CỐ ĐỊNH BÊN TRÁI TRÊN DESKTOP */}
-            <aside className="hidden md:flex flex-col shrink-0 w-60 lg:w-64 bg-white border-r border-slate-200 sticky top-0 h-screen z-30">
+            <aside className="hidden md:flex flex-col shrink-0 w-[256px] lg:w-[264px] bg-[#fdfcfa] border-r border-[#e6e3da] sticky top-0 h-screen z-30">
                 {renderSidebarContent()}
             </aside>
         </Fragment>
@@ -207,11 +223,11 @@ const ClickableSentence = ({ en, vn }) => {
     const [show, setShow] = useState(false);
     return (
         <div className="mb-1.5 last:mb-0 w-full">
-            <div className="cursor-pointer group inline-flex flex-wrap items-center gap-x-3 gap-y-1 w-full" onClick={() => setShow(!show)}>
-                <span className="hover:bg-slate-100 transition-colors rounded px-2 py-1 leading-snug text-slate-700 font-medium whitespace-normal" dangerouslySetInnerHTML={{ __html: en }}></span>
+            <div className="cursor-pointer group inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 w-full" onClick={() => setShow(!show)}>
+                <span className="hover:bg-[#f0eee8] transition-colors rounded-[6px] px-2 py-1 leading-snug text-[#0f172a] font-normal whitespace-normal" dangerouslySetInnerHTML={{ __html: en }}></span>
                 {show && (
-                    <span className="text-[13px] sm:text-sm text-slate-600 bg-white px-3 py-1 rounded-lg shadow-sm border border-slate-200 animate-pop border-l-4 border-l-blue-400 whitespace-normal">
-                        🇻🇳 {vn}
+                    <span className="text-[13px] text-[#475569] bg-[#fdfcfa] px-2.5 py-1 rounded-[6px] border border-[#e6e3da] border-l-[3px] border-l-[#2563eb] animate-pop whitespace-normal">
+                        {vn}
                     </span>
                 )}
             </div>
@@ -224,23 +240,23 @@ const ClickableSentenceInline = ({ en, vn }) => {
     return (
         <div className="w-full animate-pop">
             <div className="cursor-pointer group flex flex-row items-center flex-wrap gap-2 w-full" onClick={() => setShow(!show)}>
-                <span className="hover:bg-slate-100 transition-colors rounded px-2 py-1.5 leading-relaxed text-slate-700 font-medium whitespace-normal" dangerouslySetInnerHTML={{ __html: en }}></span>
-                {show && <span className="text-[13px] sm:text-sm text-slate-600 bg-yellow-50 px-3 py-1.5 rounded-lg shadow-sm border border-yellow-200 animate-pop border-l-4 border-l-yellow-400 whitespace-normal">🇻🇳 {vn}</span>}
+                <span className="hover:bg-[#f0eee8] transition-colors rounded-[6px] px-2 py-1 leading-relaxed text-[#0f172a] font-normal whitespace-normal" dangerouslySetInnerHTML={{ __html: en }}></span>
+                {show && <span className="text-[13px] text-[#78350f] bg-[#fef3c7] px-2.5 py-1 rounded-[6px] border border-[#fcd34d] animate-pop whitespace-normal">{vn}</span>}
             </div>
         </div>
     );
 };
 
-const ClickableItem = ({ en, vn, textClass = "text-slate-700" }) => {
+const ClickableItem = ({ en, vn, textClass = "text-[#0f172a]" }) => {
     const [show, setShow] = useState(false);
     return (
-        <li className="mb-1.5 last:mb-0 text-slate-800">
+        <li className="mb-1.5 last:mb-0 text-[#0f172a]">
             <span
                 onClick={() => setShow(!show)}
-                className={`cursor-pointer transition-colors duration-200 rounded px-1.5 py-0.5 leading-snug font-medium ${show ? 'bg-blue-600 text-white' : `hover:bg-blue-50 ${textClass}`}`}
+                className={`cursor-pointer transition-colors rounded-[5px] px-1.5 py-0.5 leading-snug font-normal ${show ? 'bg-[#2563eb] text-white' : `hover:bg-[#eff6ff] ${textClass}`}`}
                 dangerouslySetInnerHTML={{ __html: en }}
             ></span>
-            {show && <span className="ml-2 text-slate-500 text-sm italic animate-pop">({vn})</span>}
+            {show && <span className="ml-2 text-[#64748b] text-sm animate-pop">({vn})</span>}
         </li>
     );
 };
@@ -249,42 +265,40 @@ const ClickableItem = ({ en, vn, textClass = "text-slate-700" }) => {
 const StructureExample = ({ ex }) => {
     const [showDetails, setShowDetails] = useState(false);
     return (
-        <div className="py-1.5 border-b border-slate-100 last:border-b-0">
+        <div className="py-2 border-b border-[#e6e3da] last:border-b-0">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
-
-                {/* ĐÃ THAY ĐỔI Ở ĐÂY: Thêm cursor-pointer và onClick vào thẻ div bao bọc toàn bộ câu */}
                 <div
-                    className="flex items-start sm:items-center gap-2.5 sm:gap-3 flex-1 cursor-pointer group"
+                    className="flex items-start sm:items-center gap-2.5 flex-1 cursor-pointer group"
                     onClick={() => setShowDetails(!showDetails)}
                     title="Bấm để xem/ẩn chi tiết"
                 >
                     {ex.isCorrect ? (
-                        <div className="w-5 h-5 mt-0.5 sm:mt-0 rounded bg-green-500 text-white flex items-center justify-center shrink-0 shadow-sm group-hover:bg-green-600 transition-colors">
+                        <div className="w-5 h-5 mt-0.5 sm:mt-0 rounded-[5px] bg-[#dcfce7] border border-[#86efac] text-[#15803d] flex items-center justify-center shrink-0">
                             <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor">
                                 <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                             </svg>
                         </div>
                     ) : (
-                        <div className="w-5 h-5 mt-0.5 sm:mt-0 text-red-600 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+                        <div className="w-5 h-5 mt-0.5 sm:mt-0 rounded-[5px] bg-[#fee2e2] border border-[#fca5a5] text-[#b91c1c] flex items-center justify-center shrink-0">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
                         </div>
                     )}
-                    <div className="text-sm sm:text-base text-slate-800 leading-relaxed" dangerouslySetInnerHTML={{ __html: ex.html }}></div>
+                    <div className="text-sm sm:text-[15px] text-[#0f172a] leading-relaxed" dangerouslySetInnerHTML={{ __html: ex.html }}></div>
                 </div>
 
                 <button
                     onClick={() => setShowDetails(!showDetails)}
-                    className="self-start sm:self-auto ml-7 sm:ml-0 px-2.5 sm:px-3 py-1 rounded-full border border-slate-200 text-slate-500 text-[11px] sm:text-xs font-medium hover:bg-slate-50 whitespace-nowrap transition-colors"
+                    className="self-start sm:self-auto ml-7 sm:ml-0 px-2.5 py-1 rounded-[6px] border border-[#d4d0c5] bg-[#fdfcfa] text-[#475569] text-[11.5px] font-medium hover:bg-[#f0eee8] whitespace-nowrap transition-colors"
                 >
-                    {showDetails ? "Đóng chi tiết" : "Bấm xem chi tiết"}
+                    {showDetails ? "Ẩn giải thích" : "Xem chi tiết"}
                 </button>
             </div>
 
             {showDetails && (
-                <div className="mt-2.5 ml-0 sm:ml-8 pt-2.5 border-t border-slate-100 animate-pop">
-                    <div className="text-xs sm:text-sm text-slate-600 italic mb-2">🇻🇳 {ex.vn}</div>
+                <div className="mt-2 ml-0 sm:ml-7 pt-2 border-t border-[#e6e3da] animate-pop">
+                    <div className="text-xs sm:text-sm text-[#475569] mb-1.5">{ex.vn}</div>
                     {!ex.isCorrect && (
-                        <div className="text-xs sm:text-sm text-red-600 bg-red-50 p-3 rounded-lg border border-red-100 mt-2">
+                        <div className="text-xs sm:text-sm text-[#7f1d1d] bg-[#fee2e2]/70 px-3 py-2 rounded-[7px] border border-[#fca5a5] mt-1.5">
                             <strong>Giải thích:</strong> {ex.exp}
                         </div>
                     )}
@@ -298,52 +312,52 @@ const StructureExample = ({ ex }) => {
 const StructureRow = ({ struct, activeToken, setActiveToken }) => {
     const selectedTokenObj = struct.tokens.find(t => t.id === activeToken);
     return (
-    <div className="bg-white p-3.5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm mb-5 relative z-10">
-        <div className="bg-slate-50/50 rounded-xl py-3 sm:py-4 px-2.5 sm:px-3 border border-slate-100 mb-5 sm:mb-6">
-            <div className="flex flex-wrap justify-center items-center gap-1.5 sm:gap-3">
+    <div className="bg-[#fdfcfa] p-4 sm:p-5 rounded-[10px] border border-[#e6e3da] shadow-[0_1px_2px_rgba(15,23,42,0.05)] mb-4 relative z-10">
+        <div className="bg-[#f0eee8]/70 rounded-[8px] py-3 px-2.5 sm:px-3 border border-[#e6e3da] mb-4">
+            <div className="flex flex-wrap justify-center items-center gap-1.5 sm:gap-2.5">
             {struct.tokens.map((token, i) => (
                 <Fragment key={token.id}>
                     <div className={`relative flex flex-col items-center ${activeToken === token.id ? 'z-30' : 'z-10'}`}>
 
                         <button
                             onClick={() => setActiveToken(activeToken === token.id ? null : token.id)}
-                            className={`flex flex-col items-center justify-center min-w-[58px] sm:min-w-[76px] py-1.5 px-2 sm:px-3 rounded-xl border-2 transition-all duration-200 ${activeToken === token.id
-                                    ? 'border-blue-400 ring-2 ring-blue-100 bg-white shadow-sm scale-105'
+                            className={`flex flex-col items-center justify-center min-w-[58px] sm:min-w-[74px] py-1.5 px-2.5 rounded-[7px] border transition-colors ${activeToken === token.id
+                                    ? 'border-[#2563eb] bg-[#eff6ff] text-[#2563eb]'
                                     : token.isHighlight
-                                        ? 'bg-blue-50 border-blue-200 text-blue-600 hover:bg-blue-100'
-                                        : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
+                                        ? 'bg-[#eff6ff] border-[#bfdbfe] text-[#2563eb] hover:border-[#2563eb]'
+                                        : 'bg-[#fdfcfa] border-[#d4d0c5] text-[#0f172a] hover:bg-[#f0eee8]'
                                 }`}
                         >
-                            <span className={`font-bold text-sm sm:text-lg ${activeToken === token.id ? 'text-slate-800' : ''}`}>{token.code}</span>
-                            <span className={`text-[10px] sm:text-[11px] mt-0.5 whitespace-nowrap ${activeToken === token.id ? 'text-slate-500' : ''}`}>{token.label}</span>
+                            <span className="font-bold text-sm sm:text-base">{token.code}</span>
+                            <span className="text-[10px] sm:text-[11px] mt-0.5 whitespace-nowrap text-[#475569]">{token.label}</span>
                         </button>
 
                         {/* Popup trên màn hình sm trở lên */}
                         {activeToken === token.id && (
-                            <div className="hidden sm:block absolute top-full left-1/2 -translate-x-1/2 mt-3 w-64 z-[100] pointer-events-none">
-                                <div className="bg-slate-800 text-white p-4 rounded-xl shadow-xl animate-pop text-center flex flex-col items-center relative pointer-events-auto">
-                                    <div className="absolute -top-[8px] left-1/2 -translate-x-1/2 w-0 h-0 border-l-[8px] border-r-[8px] border-b-[8px] border-l-transparent border-r-transparent border-b-slate-800"></div>
-                                    <div className="font-bold text-blue-300 text-sm mb-1">{token.type}</div>
-                                    <p className="text-sm leading-snug text-slate-200">{token.desc}</p>
+                            <div className="hidden sm:block absolute top-full left-1/2 -translate-x-1/2 mt-2.5 w-64 z-[100] pointer-events-none">
+                                <div className="bg-[#0f172a] text-white p-3.5 rounded-[9px] shadow-xl animate-pop text-center flex flex-col items-center relative pointer-events-auto">
+                                    <div className="absolute -top-[7px] left-1/2 -translate-x-1/2 w-0 h-0 border-l-[7px] border-r-[7px] border-b-[7px] border-l-transparent border-r-transparent border-b-[#0f172a]"></div>
+                                    <div className="font-semibold text-blue-300 text-xs mb-1">{token.type}</div>
+                                    <p className="text-xs sm:text-[13px] leading-snug text-slate-200">{token.desc}</p>
                                 </div>
                             </div>
                         )}
                     </div>
-                    {i < struct.tokens.length - 1 && <span className="text-slate-300 font-bold text-base sm:text-xl">+</span>}
+                    {i < struct.tokens.length - 1 && <span className="text-[#94a3b8] font-semibold text-base">+</span>}
                 </Fragment>
             ))}
             </div>
             {/* Hộp giải thích trên màn hình điện thoại (không bị tràn viền) */}
             {selectedTokenObj && (
-                <div className="sm:hidden mt-3 bg-slate-800 text-white p-3 rounded-xl shadow-md animate-pop text-center">
-                    <div className="font-bold text-blue-300 text-xs mb-1">{selectedTokenObj.label} ({selectedTokenObj.code}) — {selectedTokenObj.type}</div>
+                <div className="sm:hidden mt-3 bg-[#0f172a] text-white p-3 rounded-[8px] animate-pop text-center">
+                    <div className="font-semibold text-blue-300 text-xs mb-1">{selectedTokenObj.label} ({selectedTokenObj.code}) — {selectedTokenObj.type}</div>
                     <p className="text-xs leading-relaxed text-slate-200">{selectedTokenObj.desc}</p>
                 </div>
             )}
         </div>
         <div>
-            <div className="text-[10px] sm:text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-2 sm:mb-3">Ví dụ phân tích:</div>
-            <div className="space-y-2 sm:space-y-3">
+            <div className="text-[11px] font-bold text-[#64748b] uppercase tracking-wider mb-2">Ví dụ phân tích</div>
+            <div>
                 {struct.examples.map(ex => (
                     <StructureExample key={ex.id} ex={ex} />
                 ))}
@@ -423,17 +437,16 @@ const InlinePronounInput = ({ expected, vietnamese }) => {
 // --- THÊM MỚI: COMPONENT SO SÁNH ĐÚNG/SAI ---
 const WrongRightPair = ({ wrong, right, note }) => {
     return (
-        <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden mb-4 transition-all hover:shadow-md">
-            <div className="p-3 sm:p-4 bg-red-50/50 border-b border-red-100 flex items-start gap-3">
-                <div className="mt-0.5 text-red-500 bg-white rounded-full shadow-sm"><XCircle size={20} /></div>
-                <div className="text-slate-600 line-through decoration-red-400/50">{wrong}</div>
+        <div className="bg-[#fdfcfa] rounded-[10px] border border-[#e6e3da] shadow-[0_1px_2px_rgba(15,23,42,0.05)] overflow-hidden mb-3">
+            <div className="p-3 sm:p-3.5 bg-[#fee2e2]/60 border-b border-[#fca5a5]/70 flex items-start gap-2.5">
+                <div className="mt-0.5 text-[#b91c1c] shrink-0"><XCircle size={18} /></div>
+                <div className="text-[#7f1d1d] line-through decoration-[#b91c1c]/50 text-sm sm:text-[15px]">{wrong}</div>
             </div>
-            <div className="p-3 sm:p-4 bg-emerald-50/50 flex items-start gap-3 relative overflow-hidden">
-                <div className="absolute top-0 left-0 w-1 h-full bg-emerald-400"></div>
-                <div className="mt-0.5 text-emerald-600 bg-white rounded-full shadow-sm"><CheckCircle2 size={20} /></div>
+            <div className="p-3 sm:p-3.5 bg-[#dcfce7]/50 flex items-start gap-2.5 border-l-[3px] border-l-[#15803d]">
+                <div className="mt-0.5 text-[#15803d] shrink-0"><CheckCircle2 size={18} /></div>
                 <div>
-                    <div className="text-slate-800 font-medium" dangerouslySetInnerHTML={{ __html: right }}></div>
-                    {note && <div className="text-sm text-emerald-700 mt-1.5 bg-emerald-100/50 inline-block px-2 py-0.5 rounded">{note}</div>}
+                    <div className="text-[#0f172a] font-medium text-sm sm:text-[15px]" dangerouslySetInnerHTML={{ __html: right }}></div>
+                    {note && <div className="text-xs text-[#14532d] mt-1 bg-[#dcfce7] border border-[#86efac] inline-block px-2 py-0.5 rounded-[5px]">{note}</div>}
                 </div>
             </div>
         </div>

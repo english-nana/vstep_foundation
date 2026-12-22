@@ -168,12 +168,12 @@ var SectionTheoryDaiTu = function SectionTheoryDaiTu() {
     className: "py-4 px-4 sm:px-5 space-y-2"
   }, /*#__PURE__*/React.createElement("div", {
     className: "text-slate-400 font-bold mb-2 text-[10px] sm:text-xs uppercase tracking-widest"
-  }, "Thay th\u1EBF cho \xFD t\u01B0\u1EDFng / tr\u1EEBu t\u01B0\u1EE3ng s\u1ED1 nhi\u1EC1u:"), /*#__PURE__*/React.createElement(ClickableSentence, {
-    en: "These ideas are interesting. \u2192 <strong class='text-indigo-600'>They</strong> are interesting.",
-    vn: "Nh\u1EEFng \xFD t\u01B0\u1EDFng n\xE0y th\u1EADt th\xFA v\u1ECB. \u2192 Ch\xFAng th\u1EADt th\xFA v\u1ECB."
+  }, "Thay th\u1EBF cho \xFD t\u01B0\u1EDFng / s\u1EF1 vi\u1EC7c s\u1ED1 nhi\u1EC1u:"), /*#__PURE__*/React.createElement(ClickableSentence, {
+    en: "These ideas are great. \u2192 <strong class='text-indigo-600'>They</strong>'re great.",
+    vn: "Nh\u1EEFng \xFD t\u01B0\u1EDFng n\xE0y r\u1EA5t hay. \u2192 Ch\xFAng r\u1EA5t hay."
   }), /*#__PURE__*/React.createElement(ClickableSentence, {
-    en: "Let's discuss <strong class='text-indigo-600'>them</strong> later.",
-    vn: "H\xE3y th\u1EA3o lu\u1EADn v\u1EC1 ch\xFAng sau."
+    en: "Let's talk about <strong class='text-indigo-600'>them</strong> later.",
+    vn: "T\u1EE5i m\xECnh n\xF3i v\u1EC1 ch\xFAng sau nh\xE9."
   }))))), /*#__PURE__*/React.createElement("div", {
     className: "bg-white rounded-2xl border border-slate-200 shadow-sm relative flex group hover:border-emerald-300 transition-colors overflow-hidden"
   }, /*#__PURE__*/React.createElement("div", {
@@ -193,18 +193,18 @@ var SectionTheoryDaiTu = function SectionTheoryDaiTu() {
   }, /*#__PURE__*/React.createElement("div", {
     className: "py-4 px-4 sm:px-5"
   }, /*#__PURE__*/React.createElement(ClickableSentence, {
-    en: "I bought a phone, and <strong class='text-emerald-600'>it</strong> is very expensive.",
-    vn: "T\xF4i \u0111\xE3 mua m\u1ED9t chi\u1EBFc \u0111i\u1EC7n tho\u1EA1i, v\xE0 n\xF3 r\u1EA5t \u0111\u1EAFt."
+    en: "I bought a new phone, and <strong class='text-emerald-600'>it</strong> was really expensive.",
+    vn: "T\xF4i m\u1EDBi mua m\u1ED9t chi\u1EBFc \u0111i\u1EC7n tho\u1EA1i, v\xE0 n\xF3 r\u1EA5t \u0111\u1EAFt."
   })), /*#__PURE__*/React.createElement("div", {
     className: "py-4 px-4 sm:px-5"
   }, /*#__PURE__*/React.createElement(ClickableSentence, {
-    en: "The information is useful \u2192 <strong class='text-emerald-600'>It</strong> is useful.",
-    vn: "Th\xF4ng tin th\xEC h\u1EEFu \xEDch \u2192 N\xF3 th\xEC h\u1EEFu \xEDch."
+    en: "This tip is useful \u2192 <strong class='text-emerald-600'>It</strong>'s really useful.",
+    vn: "M\u1EB9o n\xE0y r\u1EA5t h\u1EEFu \xEDch \u2192 N\xF3 r\u1EA5t h\u1EEFu \xEDch."
   })), /*#__PURE__*/React.createElement("div", {
     className: "py-4 px-4 sm:px-5"
   }, /*#__PURE__*/React.createElement(ClickableSentence, {
-    en: "Swimming is fun \u2192 <strong class='text-emerald-600'>It</strong> is fun.",
-    vn: "B\u01A1i l\u1ED9i th\xEC vui \u2192 N\xF3 th\xEC vui."
+    en: "Swimming is fun \u2192 <strong class='text-emerald-600'>It</strong>'s fun.",
+    vn: "B\u01A1i l\u1ED9i r\u1EA5t vui \u2192 N\xF3 r\u1EA5t vui."
   })), /*#__PURE__*/React.createElement("div", {
     className: "py-4 px-4 sm:px-5"
   }, /*#__PURE__*/React.createElement(ClickableSentence, {
@@ -224,12 +224,12 @@ var DAITU_Q1 = [{
   correct: "us"
 }, {
   id: 3,
-  text: "Mary and John are my friends. I often play with _____.",
+  text: "Mary and John are my friends. I often hang out with _____.",
   options: ["they", "them"],
   correct: "them"
 }, {
   id: 4,
-  text: "_____ is a beautiful dog.",
+  text: "_____ is a really cute dog.",
   options: ["It", "Its"],
   correct: "It"
 }, {

@@ -315,8 +315,8 @@ var CDT_STRUCTURES = [{
   }],
   examples: [{
     id: 1,
-    html: "<span class='text-red-600 font-bold'>Many young people</span> use <span class='text-red-600 font-bold'>social media</span> every day.",
-    vn: "Nhiều người trẻ sử dụng mạng xã hội mỗi ngày.",
+    html: "<span class='text-red-600 font-bold'>A lot of young people</span> watch <span class='text-red-600 font-bold'>short videos</span> every day.",
+    vn: "Rất nhiều bạn trẻ xem video ngắn mỗi ngày.",
     isCorrect: true,
     exp: ""
   }, {
@@ -333,10 +333,10 @@ var CDT_STRUCTURES = [{
     exp: "Sai trật tự từ trong Cụm danh từ. Tính từ 'interesting' phải đứng TRƯỚC danh từ 'book' (và đổi 'a' thành 'an'). Sửa thành: She is reading an interesting book."
   }, {
     id: 4,
-    html: "<span class='text-red-600 font-bold'>A good students</span> always finishes homework on time.",
-    vn: "Một học sinh giỏi luôn hoàn thành bài tập đúng giờ.",
+    html: "<span class='text-red-600 font-bold'>A good students</span> always finishes their homework on time.",
+    vn: "Một học sinh giỏi luôn làm xong bài tập đúng giờ.",
     isCorrect: false,
-    exp: "Sai vì mạo từ 'A' (một) không thể đi kèm với danh từ số nhiều 'students'. Sửa thành: 'A good student' (số ít) hoặc bỏ 'A': 'Good students always finish...'."
+    exp: "Sai vì mạo từ 'A' (một) không thể đi kèm với danh từ số nhiều 'students'. Sửa thành: 'A good student' (số ít) hoặc bỏ 'A': 'Good students always finish their homework...'."
   }]
 }, {
   tokens: [{
@@ -363,28 +363,28 @@ var CDT_STRUCTURES = [{
   }],
   examples: [{
     id: 5,
-    html: "<span class='text-red-600 font-bold'>The weather this week</span> is very hot.",
-    vn: "Thời tiết tuần này rất nóng.",
+    html: "<span class='text-red-600 font-bold'>The weather today</span> is really nice.",
+    vn: "Thời tiết hôm nay thật đẹp.",
     isCorrect: true,
     exp: ""
   }, {
     id: 6,
-    html: "<span class='text-red-600 font-bold'>The public transport in this city</span> is quite convenient.",
-    vn: "Phương tiện giao thông công cộng ở thành phố này khá tiện lợi.",
+    html: "<span class='text-red-600 font-bold'>The bus near my house</span> is very cheap.",
+    vn: "Tuyến xe buýt gần nhà tôi rất rẻ.",
     isCorrect: true,
     exp: ""
   }, {
     id: 7,
-    html: "<span class='text-red-600 font-bold'>These information</span> is very useful for my work.",
-    vn: "Những thông tin này rất hữu ích cho công việc của tôi.",
+    html: "<span class='text-red-600 font-bold'>These information</span> is really helpful for my job.",
+    vn: "Thông tin này rất hữu ích cho công việc của tôi.",
     isCorrect: false,
-    exp: "Sai vì 'information' là danh từ không đếm được, không thể đi với từ chỉ định số nhiều 'These'. Sửa thành: This information is very useful..."
+    exp: "Sai vì 'information' là danh từ không đếm được, không thể đi với từ chỉ định số nhiều 'These'. Sửa thành: This information is really helpful..."
   }, {
     id: 8,
-    html: "<span class='text-red-600 font-bold'>Many traffic</span> in the morning is stressful.",
-    vn: "Nhiều xe cộ vào buổi sáng thật căng thẳng.",
+    html: "<span class='text-red-600 font-bold'>Many traffic</span> in the morning is awful.",
+    vn: "Giao thông buổi sáng rất tệ.",
     isCorrect: false,
-    exp: "Sai vì 'traffic' (giao thông/xe cộ) là danh từ không đếm được nên không đi với 'Many'. Phải sửa thành: Heavy traffic (giao thông đông đúc) hoặc A lot of traffic..."
+    exp: "Sai vì 'traffic' (giao thông/xe cộ) là danh từ không đếm được nên không đi với 'Many'. Phải sửa thành: Morning traffic is awful hoặc A lot of traffic..."
   }]
 }, {
   tokens: [{
@@ -424,22 +424,22 @@ var CDT_STRUCTURES = [{
     exp: ""
   }, {
     id: 10,
-    html: "<span class='text-red-600 font-bold'>My close friend</span> sent <span class='text-red-600 font-bold'>my family</span> <span class='text-red-600 font-bold'>a nice gift</span>.",
-    vn: "Người bạn thân của tôi đã gửi cho gia đình tôi một món quà đẹp.",
+    html: "<span class='text-red-600 font-bold'>My best friend</span> sent <span class='text-red-600 font-bold'>my family</span> <span class='text-red-600 font-bold'>a nice gift</span>.",
+    vn: "Bạn thân của tôi đã gửi cho gia đình tôi một món quà đẹp.",
     isCorrect: true,
     exp: ""
   }, {
     id: 11,
-    html: "My friend gave me <span class='text-red-600 font-bold'>an useful advice</span>.",
+    html: "My friend gave me <span class='text-red-600 font-bold'>a useful advice</span>.",
     vn: "Bạn tôi đã cho tôi một lời khuyên hữu ích.",
     isCorrect: false,
     exp: "Sai vì 'advice' là danh từ không đếm được nên không dùng với mạo từ 'a/an'. Sửa thành: My friend gave me some useful advice."
   }, {
     id: 12,
-    html: "The shop sent <span class='text-red-600 font-bold'>our</span> <span class='text-red-600 font-bold'>the wrong product</span>.",
-    vn: "Cửa hàng đã gửi nhầm sản phẩm cho chúng tôi.",
+    html: "The shop sent <span class='text-red-600 font-bold'>our</span> <span class='text-red-600 font-bold'>the wrong order</span>.",
+    vn: "Cửa hàng đã gửi nhầm đơn hàng cho chúng tôi.",
     isCorrect: false,
-    exp: "Sai vì 'our' là Tính từ sở hữu, bắt buộc phải có Danh từ theo sau (ví dụ: our family) để tạo thành Cụm danh từ, không thể đứng một mình làm Tân ngữ. Sửa thành: The shop sent our family (hoặc us) the wrong product."
+    exp: "Sai vì 'our' là Tính từ sở hữu, bắt buộc phải có Danh từ theo sau (ví dụ: our family) để tạo thành Cụm danh từ, không thể đứng một mình làm Tân ngữ. Sửa thành: The shop sent our family (hoặc us) the wrong order."
   }]
 }];
 var CDT_EX_A_QUESTIONS = [{
@@ -460,8 +460,8 @@ var CDT_EX_A_QUESTIONS = [{
   ans: ["his new car"]
 }, {
   id: 5,
-  vn: "những học sinh của lớp học này",
-  ans: ["the students of this class", "these students of this class", "this class's students"]
+  vn: "những học sinh trong lớp học này",
+  ans: ["the students in this class", "the students of this class", "these students in this class", "this class's students"]
 }];
 var CDT_PARAGRAPH_B = "Yesterday, my best friend visited me. He brought a large pizza. We watched an interesting movie. After that, we drank some hot coffee. The weather was perfect.";
 var CDT_EX_B_QUESTIONS = [{
@@ -992,14 +992,14 @@ var LessonCumDanhTu = function LessonCumDanhTu() {
   }, "The:"), " \"c\xE1i/ng\u01B0\u1EDDi \u0111\xF3\" (d\xF9ng khi \u0111\xE3 x\xE1c \u0111\u1ECBnh r\xF5, nh\u1EAFc l\u1EA1i l\u1EA7n 2)."))), /*#__PURE__*/React.createElement("div", {
     className: "p-4 bg-amber-50 border border-amber-200 rounded-xl text-slate-800 leading-relaxed text-sm sm:text-base"
   }, /*#__PURE__*/React.createElement("strong", null, "V\xED d\u1EE5: "), /*#__PURE__*/React.createElement("br", null), /*#__PURE__*/React.createElement(ClickableSentence, {
-    en: "Yesterday, I saw <span class='highlight-text'>a cat</span> and <span class='highlight-text'>an owl</span> in the garden.",
-    vn: "H\xF4m qua, t\xF4i \u0111\xE3 th\u1EA5y m\u1ED9t con m\xE8o v\xE0 m\u1ED9t con c\xFA trong v\u01B0\u1EDDn."
+    en: "Yesterday, I went to <span class='highlight-text'>a caf\xE9</span> and bought <span class='highlight-text'>an iced coffee</span>.",
+    vn: "H\xF4m qua t\xF4i gh\xE9 m\u1ED9t qu\xE1n c\xE0 ph\xEA v\xE0 mua m\u1ED9t ly c\xE0 ph\xEA \u0111\xE1."
   }), /*#__PURE__*/React.createElement(ClickableSentence, {
-    en: "<span class='highlight-text'>The cat</span> was sleeping under <span class='highlight-text'>a tree</span>, while <span class='highlight-text'>the owl</span> was sitting on <span class='highlight-text'>the roof</span>.",
-    vn: "Con m\xE8o \u0111ang ng\u1EE7 d\u01B0\u1EDBi m\u1ED9t c\xE1i c\xE2y, trong khi con c\xFA \u0111ang \u0111\u1EADu tr\xEAn m\xE1i nh\xE0."
+    en: "<span class='highlight-text'>The caf\xE9</span> was near <span class='highlight-text'>a park</span>, and <span class='highlight-text'>the coffee</span> was really good.",
+    vn: "Qu\xE1n c\xE0 ph\xEA \u0111\xF3 \u1EDF g\u1EA7n m\u1ED9t c\xF4ng vi\xEAn, v\xE0 c\xE0 ph\xEA r\u1EA5t ngon."
   }), /*#__PURE__*/React.createElement(ClickableSentence, {
-    en: "Later, <span class='highlight-text'>the cat</span> chased <span class='highlight-text'>a mouse</span>, but <span class='highlight-text'>the mouse</span> escaped quickly.",
-    vn: "Sau \u0111\xF3, con m\xE8o \u0111u\u1ED5i theo m\u1ED9t con chu\u1ED9t, nh\u01B0ng con chu\u1ED9t \u0111\xE3 tr\u1ED1n tho\xE1t nhanh ch\xF3ng."
+    en: "I met <span class='highlight-text'>a friend</span> there, and we chatted for <span class='highlight-text'>an hour</span>.",
+    vn: "T\xF4i g\u1EB7p m\u1ED9t ng\u01B0\u1EDDi b\u1EA1n \u1EDF \u0111\xF3 v\xE0 t\u1EE5i t\xF4i n\xF3i chuy\u1EC7n su\u1ED1t m\u1ED9t ti\u1EBFng."
   }))), theoryTab === 'luongtu' && /*#__PURE__*/React.createElement("div", {
     className: "animate-pop"
   }, /*#__PURE__*/React.createElement("h3", {
@@ -1277,8 +1277,8 @@ var LessonCumDanhTu = function LessonCumDanhTu() {
     en: "<span class='highlight-text'>That building</span> over there is a hospital.",
     vn: "T\xF2a nh\xE0 \u0111\u1EB1ng kia l\xE0 m\u1ED9t b\u1EC7nh vi\u1EC7n."
   }), /*#__PURE__*/React.createElement(ClickableItem, {
-    en: "I like <span class='highlight-text'>these shoes</span>, but I don't like <span class='highlight-text'>those shoes</span>.",
-    vn: "T\xF4i th\xEDch \u0111\xF4i gi\xE0y n\xE0y, nh\u01B0ng t\xF4i kh\xF4ng th\xEDch \u0111\xF4i gi\xE0y \u0111\u1EB1ng kia."
+    en: "I like <span class='highlight-text'>these shoes</span>, but I don't like <span class='highlight-text'>those ones</span>.",
+    vn: "T\xF4i th\xEDch \u0111\xF4i gi\xE0y n\xE0y, nh\u01B0ng kh\xF4ng th\xEDch \u0111\xF4i kia."
   })))), theoryTab === 'sohuu' && /*#__PURE__*/React.createElement("div", {
     className: "animate-pop"
   }, /*#__PURE__*/React.createElement("h3", {
@@ -1286,17 +1286,17 @@ var LessonCumDanhTu = function LessonCumDanhTu() {
   }, "T\xEDnh t\u1EEB s\u1EDF h\u1EEFu + Danh t\u1EEB"), /*#__PURE__*/React.createElement(PossessiveMemoryCards, null), /*#__PURE__*/React.createElement("div", {
     className: "p-4 bg-amber-50 border border-amber-200 rounded-xl text-slate-800 leading-relaxed text-sm sm:text-base mt-2"
   }, /*#__PURE__*/React.createElement("strong", null, "V\xED d\u1EE5: "), /*#__PURE__*/React.createElement("br", null), /*#__PURE__*/React.createElement(ClickableSentence, {
-    en: "Today, <span class='highlight-text'>our class</span> had a group project.",
-    vn: "H\xF4m nay, l\u1EDBp c\u1EE7a ch\xFAng t\xF4i c\xF3 m\u1ED9t d\u1EF1 \xE1n nh\xF3m."
+    en: "Today, <span class='highlight-text'>our class</span> worked on a small group project.",
+    vn: "H\xF4m nay l\u1EDBp ch\xFAng t\xF4i l\xE0m m\u1ED9t d\u1EF1 \xE1n nh\xF3m nh\u1ECF."
   }), /*#__PURE__*/React.createElement(ClickableSentence, {
-    en: "<span class='highlight-text'>My group</span> worked on environmental protection, while <span class='highlight-text'>their group</span> talked about technology.",
-    vn: "Nh\xF3m c\u1EE7a t\xF4i l\xE0m v\u1EC1 b\u1EA3o v\u1EC7 m\xF4i tr\u01B0\u1EDDng, trong khi nh\xF3m c\u1EE7a h\u1ECD n\xF3i v\u1EC1 c\xF4ng ngh\u1EC7."
+    en: "<span class='highlight-text'>My group</span> talked about food, and <span class='highlight-text'>their group</span> talked about travel.",
+    vn: "Nh\xF3m t\xF4i n\xF3i v\u1EC1 \u0111\u1ED3 \u0103n, c\xF2n nh\xF3m h\u1ECD n\xF3i v\u1EC1 du l\u1ECBch."
   }), /*#__PURE__*/React.createElement(ClickableSentence, {
-    en: "One boy forgot <span class='highlight-text'>his notebook</span>, so he borrowed <span class='highlight-text'>my pen</span>.",
-    vn: "M\u1ED9t c\u1EADu b\xE9 \u0111\u1EC3 qu\xEAn v\u1EDF, n\xEAn c\u1EADu \u1EA5y m\u01B0\u1EE3n b\xFAt c\u1EE7a t\xF4i."
+    en: "A classmate forgot <span class='highlight-text'>his notebook</span>, so he borrowed <span class='highlight-text'>my pen</span>.",
+    vn: "M\u1ED9t b\u1EA1n c\xF9ng l\u1EDBp qu\xEAn v\u1EDF n\xEAn m\u01B0\u1EE3n b\xFAt c\u1EE7a t\xF4i."
   }), /*#__PURE__*/React.createElement(ClickableSentence, {
-    en: "A cat even came in and played with <span class='highlight-text'>its tail</span>.",
-    vn: "M\u1ED9t con m\xE8o th\u1EADm ch\xED \u0111\xE3 b\u01B0\u1EDBc v\xE0o v\xE0 ch\u01A1i \u0111\xF9a v\u1EDBi c\xE1i \u0111u\xF4i c\u1EE7a n\xF3."
+    en: "I love my dog, and <span class='highlight-text'>its tail</span> never stops moving.",
+    vn: "T\xF4i r\u1EA5t th\xEDch ch\xFA ch\xF3 c\u1EE7a m\xECnh, c\xE1i \u0111u\xF4i c\u1EE7a n\xF3 l\xFAc n\xE0o c\u0169ng v\u1EABy."
   }))), theoryTab === 'phuctap' && /*#__PURE__*/React.createElement("div", {
     className: "animate-pop"
   }, /*#__PURE__*/React.createElement("h3", {
@@ -1349,8 +1349,8 @@ var LessonCumDanhTu = function LessonCumDanhTu() {
     vn: "1 chai n\u01B0\u1EDBc"
   }), /*#__PURE__*/React.createElement(ClickableItem, {
     textClass: "text-blue-700",
-    en: "the importance of education",
-    vn: "t\u1EA7m quan tr\u1ECDng c\u1EE7a gi\xE1o d\u1EE5c"
+    en: "a piece of cake",
+    vn: "m\u1ED9t mi\u1EBFng b\xE1nh"
   }))), /*#__PURE__*/React.createElement("div", {
     className: "border border-slate-200 p-4 rounded-xl shadow-sm bg-slate-50 hover:bg-white transition-colors"
   }, /*#__PURE__*/React.createElement("h4", {
@@ -1362,7 +1362,7 @@ var LessonCumDanhTu = function LessonCumDanhTu() {
   }, /*#__PURE__*/React.createElement(ClickableItem, {
     textClass: "text-blue-700",
     en: "busy street",
-    vn: "\u0111\u01B0\u1EDDng ph\u1ED1 b\u1EADn r\u1ED9n"
+    vn: "\u0111\u01B0\u1EDDng ph\u1ED1 \u0111\xF4ng \u0111\xFAc"
   }), /*#__PURE__*/React.createElement(ClickableItem, {
     textClass: "text-blue-700",
     en: "close friend",

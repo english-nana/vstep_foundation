@@ -1196,7 +1196,7 @@ const LessonTuNoi = () => {
     };
 
     return (
-        <div className="rounded-[12px] bg-[#f6f5f1] border border-[#e6e3da] p-4 sm:p-6 lg:p-7 space-y-8 sm:space-y-10 animate-pop w-full text-[#0f172a]">
+        <div className="space-y-7 sm:space-y-8 animate-pop w-full text-[#0f172a]">
             {/* HEADER */}
             <header className="rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-5 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.05)]">
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">

@@ -224,7 +224,7 @@ const CAU_PHUC_ITEM_SYNONYMS = {
         [/^i\s+am\s+not\s+sure\s+yet\b/g, "i am still not sure"],
         [/\bif\s+i\b/g, "whether i"],
         [/\bi\s+will\s+be\s+able\s+to\b/g, "i can"],
-        [/\b(attend|come\s+to|go\s+to)\b/g, "join"],
+        [/\b(attend|come\s+to|go\s+to|join)\b/g, "come to"],
         [/\bthis\s+weekend\s+or\s+not\b/g, "this weekend"]
     ],
     "cp-20": [
@@ -239,7 +239,7 @@ const CAU_PHUC_ITEM_SYNONYMS = {
         [/^that\s+depends\s+on\b/g, "it depends on"],
         [/\bdepends\s+on\s+if\b/g, "depends on whether"],
         [/\bneed\s+to\s+work\b/g, "have to work"],
-        [/\b(at\s+my\s+company|at\s+the\s+office|at\s+work)\b/g, "at the company"],
+        [/\b(at\s+my\s+company|at\s+the\s+office|at\s+the\s+company|at\s+work)\b/g, ""],
         [/\bthis\s+saturday\s+or\s+not\b/g, "this saturday"]
     ],
     "cp-22": [
@@ -248,8 +248,8 @@ const CAU_PHUC_ITEM_SYNONYMS = {
         [/\bif\s+i\s+should\b/g, "whether i should"],
         [/\blook\s+for\s+a\s+new\s+job\b/g, "find a new job"],
         [/\bkeep\s+working\b/g, "continue working"],
-        [/\b(in|for)\s+my\s+(old|current)\s+company\b/g, "at my old company"],
-        [/\bat\s+my\s+current\s+company\b/g, "at my old company"]
+        [/\b(in|for)\s+my\s+(old|current)\s+company\b/g, "at my current company"],
+        [/\bat\s+my\s+old\s+company\b/g, "at my current company"]
     ],
     "cp-23": [
         [/^i\s+want\s+to\s+know\b/g, "i would like to know"],
@@ -421,8 +421,8 @@ const CAU_PHUC_CORE_PATTERNS = [
         badgeClass: "bg-rose-500/20 text-rose-300 border-rose-400/30",
         formula: ["Although / Even though + S1 + V1,", "S2 + V2 (Không có 'but'!)"],
         usage: "Thể hiện tư duy 2 mặt sắc sảo ('Mặc dù công việc bận nhưng...', 'Mình rất thích quán đó dù giá hơi cao...').",
-        exampleEn: "<strong class='text-rose-300'>Although</strong> my current job is quite busy and stressful, I still try to exercise three times a week.",
-        exampleVn: "Mặc dù công việc hiện tại khá bận và áp lực, mình vẫn cố gắng tập thể dục ba lần một tuần."
+        exampleEn: "<strong class='text-rose-300'>Although</strong> my job is pretty busy and stressful, I still try to exercise three times a week.",
+        exampleVn: "Mặc dù công việc khá bận và áp lực, mình vẫn cố gắng tập thể dục ba lần một tuần."
     },
     {
         id: "whether_clause",
@@ -431,8 +431,8 @@ const CAU_PHUC_CORE_PATTERNS = [
         badgeClass: "bg-violet-500/20 text-violet-300 border-violet-400/30",
         formula: ["I wonder / I'm not sure / It depends on", "whether / if", "S + V (+ or not)"],
         usage: "Diễn tả sự phân vân, chưa chắc chắn hoặc hỏi lịch sự mang nghĩa 'liệu ... (có ... hay không)'. Lưu ý: Sau giới từ (như 'depends on / thinking about') chỉ dùng 'whether'.",
-        exampleEn: "I am still not sure <strong class='text-violet-300'>whether</strong> I can join your birthday party this weekend.",
-        exampleVn: "Mình vẫn chưa chắc liệu cuối tuần này mình có thể tham gia bữa tiệc sinh nhật của bạn được hay không."
+        exampleEn: "I am still not sure <strong class='text-violet-300'>whether</strong> I can come to your birthday party this weekend.",
+        exampleVn: "Mình vẫn chưa chắc liệu cuối tuần này mình có thể đến bữa tiệc sinh nhật của bạn được hay không."
     },
     {
         id: "indirect_question",
@@ -912,22 +912,23 @@ const CAU_PHUC_SPEAKING_ITEMS = [
         categoryLabel: "Giao tiếp • Daily Conversation",
         focus: "I am still not sure whether / if + S + V",
         isTrap: false,
-        vn: "Mình vẫn chưa chắc liệu cuối tuần này mình có thể tham gia bữa tiệc sinh nhật của bạn được hay không.",
-        en: "I am still not sure whether I can join your birthday party this weekend.",
+        vn: "Mình vẫn chưa chắc liệu cuối tuần này mình có thể đến bữa tiệc sinh nhật của bạn được hay không.",
+        en: "I am still not sure whether I can come to your birthday party this weekend.",
         accepted: [
-            "I am still not sure if I can join your birthday party this weekend.",
-            "I am still not sure whether I can join your birthday party this weekend or not.",
-            "I am still not sure whether I can come to your birthday party this weekend.",
+            "I am still not sure if I can come to your birthday party this weekend.",
+            "I am still not sure whether I can come to your birthday party this weekend or not.",
+            "I am still not sure whether I can go to your birthday party this weekend.",
+            "I am still not sure whether I can join your birthday party this weekend.",
             "I am still not sure whether I can attend your birthday party this weekend."
         ],
-        frame: "I am still not sure + whether / if + I can join + your birthday party + this weekend",
+        frame: "I am still not sure + whether / if + I can come to + your birthday party + this weekend",
         hints: [
             "I am still not sure: mình vẫn chưa chắc",
             "whether / if: liệu (... hay không)",
-            "join / come to / attend your birthday party: tham gia bữa tiệc sinh nhật của bạn",
+            "come to / go to your birthday party: đến bữa tiệc sinh nhật của bạn",
             "this weekend: cuối tuần này"
         ],
-        breakdown: "[Mệnh đề chính: I am still not sure] + [Mệnh đề Whether: whether I can join your birthday party this weekend]",
+        breakdown: "[Mệnh đề chính: I am still not sure] + [Mệnh đề Whether: whether I can come to your birthday party this weekend]",
         note: "Khi dịch chữ 'liệu ... hay không' sau các cụm 'not sure / don't know / wonder', ta dùng 'whether' hoặc 'if' + S + V (tuyệt đối không dùng 'that')."
     },
     {
@@ -960,22 +961,21 @@ const CAU_PHUC_SPEAKING_ITEMS = [
         categoryLabel: "Speaking • Weekend Plans",
         focus: "Sau giới từ (depends on) dùng whether",
         isTrap: true,
-        vn: "Điều đó còn tùy thuộc vào việc liệu thứ Bảy tuần này mình có phải làm thêm giờ ở công ty hay không.",
-        en: "It depends on whether I have to work overtime at the company this Saturday.",
+        vn: "Điều đó còn tùy thuộc vào việc thứ Bảy tuần này mình có phải làm thêm giờ hay không.",
+        en: "It depends on whether I have to work overtime this Saturday.",
         accepted: [
-            "It depends on whether I have to work overtime at my company this Saturday.",
-            "It depends on whether I have to work overtime at work this Saturday.",
             "It depends on whether I have to work overtime at the office this Saturday.",
-            "It depends on whether I have to work overtime at the company this Saturday or not."
+            "It depends on whether I have to work overtime at work this Saturday.",
+            "It depends on whether I have to work overtime at my company this Saturday.",
+            "It depends on whether I have to work overtime this Saturday or not."
         ],
-        frame: "It depends on + whether + I have to work overtime + at the company + this Saturday",
+        frame: "It depends on + whether + I have to work overtime + this Saturday",
         hints: [
             "It depends on whether: điều đó còn tùy thuộc vào việc liệu...",
             "have to work overtime: phải làm thêm giờ (tăng ca)",
-            "at the company / at work: ở công ty",
             "this Saturday: thứ Bảy tuần này"
         ],
-        breakdown: "[Mệnh đề chính: It depends on] + [Mệnh đề Whether: whether I have to work overtime at the company this Saturday]",
+        breakdown: "[Mệnh đề chính: It depends on] + [Mệnh đề Whether: whether I have to work overtime this Saturday]",
         note: "Lưu ý ngữ pháp quan trọng: Đứng ngay sau giới từ ('depends on / thinking about / worry about'), chuẩn ngữ pháp ưu tiên dùng 'whether' thay vì 'if'."
     },
     {
@@ -984,22 +984,23 @@ const CAU_PHUC_SPEAKING_ITEMS = [
         categoryLabel: "Speaking • Career Decisions",
         focus: "Phân vân 2 lựa chọn whether ... or ...",
         isTrap: false,
-        vn: "Hiện tại mình đang phân vân liệu mình nên tìm một công việc mới hay tiếp tục làm việc ở công ty cũ.",
-        en: "I am currently wondering whether I should find a new job or continue working at my old company.",
+        vn: "Hiện tại mình đang phân vân liệu mình nên tìm việc mới hay tiếp tục làm ở công ty hiện tại.",
+        en: "I am currently wondering whether I should find a new job or continue working at my current company.",
         accepted: [
-            "I am currently wondering whether I should look for a new job or continue working at my old company.",
-            "I am currently thinking about whether I should find a new job or continue working at my old company.",
-            "I am currently wondering if I should find a new job or continue working at my old company.",
-            "I am currently wondering whether I should find a new job or keep working at my old company."
+            "I am currently wondering whether I should look for a new job or continue working at my current company.",
+            "I am currently thinking about whether I should find a new job or continue working at my current company.",
+            "I am currently wondering if I should find a new job or continue working at my current company.",
+            "I am currently wondering whether I should find a new job or keep working at my current company.",
+            "I am currently wondering whether I should find a new job or stay at my current company."
         ],
-        frame: "I am currently wondering + whether + I should find a new job + or + continue working at my old company",
+        frame: "I am currently wondering + whether + I should find a new job + or + continue working at my current company",
         hints: [
             "be currently wondering / thinking about: hiện đang phân vân / suy nghĩ",
             "whether ... or ...: liệu ... hay ...",
-            "find / look for a new job: tìm một công việc mới",
-            "continue / keep working at my old company: tiếp tục làm việc ở công ty cũ"
+            "find / look for a new job: tìm việc mới",
+            "continue working at my current company: tiếp tục làm ở công ty hiện tại"
         ],
-        breakdown: "[Mệnh đề chính: I am currently wondering] + [Mệnh đề Whether... or...: whether I should find a new job or continue working at my old company]",
+        breakdown: "[Mệnh đề chính: I am currently wondering] + [Mệnh đề Whether... or...: whether I should find a new job or continue working at my current company]",
         note: "Khi có 2 phương án lựa chọn ('liệu nên làm A hay B'), cặp 'whether S + should + V1 or V2' giúp câu nói mạch lạc và rõ ý hơn hẳn."
     },
     {
@@ -1243,7 +1244,7 @@ const CauPhucCoreRuleSection = () => (
                     </div>
                     <div className="rounded-xl bg-white border border-slate-200 p-3 text-xs sm:text-sm text-slate-800 leading-relaxed">
                         <span className="font-bold text-slate-500">Ví dụ: </span>
-                        I am still not sure <strong className="text-violet-700 font-extrabold">whether I can join your party this weekend</strong>.
+                        I am still not sure <strong className="text-violet-700 font-extrabold">whether I can come to your party this weekend</strong>.
                     </div>
                 </div>
 

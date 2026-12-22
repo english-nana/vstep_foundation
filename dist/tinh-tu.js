@@ -242,13 +242,13 @@ var TT_STRUCTURES = [{
   examples: [{
     id: 4,
     html: "<span class='text-orange-600 font-bold'>A polite person</span> always says thank you.",
-    vn: "Một người lịch sự luôn nói cảm ơn.",
+    vn: "Người lịch sự luôn nói cảm ơn.",
     isCorrect: true,
     exp: ""
   }, {
     id: 5,
-    html: "<span class='text-orange-600 font-bold'>Unstable Internet connection</span> causes technical issues.",
-    vn: "Kết nối Internet không ổn định gây ra các vấn đề kỹ thuật.",
+    html: "<span class='text-orange-600 font-bold'>A slow connection</span> causes many problems.",
+    vn: "Kết nối mạng chậm gây ra nhiều vấn đề.",
     isCorrect: true,
     exp: ""
   }, {
@@ -283,14 +283,14 @@ var TT_STRUCTURES = [{
   }],
   examples: [{
     id: 7,
-    html: "I prefer <span class='text-orange-600 font-bold'>a traditional dish</span>.",
-    vn: "Tôi thích một món ăn truyền thống hơn.",
+    html: "I love <span class='text-orange-600 font-bold'>traditional food</span>.",
+    vn: "Tôi thích đồ ăn truyền thống.",
     isCorrect: true,
     exp: ""
   }, {
     id: 8,
-    html: "We need <span class='text-orange-600 font-bold'>a better environment</span> to work.",
-    vn: "Chúng ta cần một môi trường tốt hơn để làm việc.",
+    html: "We need <span class='text-orange-600 font-bold'>a better place</span> to work.",
+    vn: "Chúng ta cần một chỗ làm việc tốt hơn.",
     isCorrect: true,
     exp: ""
   }, {
@@ -330,10 +330,10 @@ var TT_PHRASE_DB = [{
 }, {
   id: 4,
   adj: "best",
-  noun: "street foods",
-  en: "the best street foods",
-  acceptedEn: ["the best street foods", "the most delicious street foods"],
-  vn: "những món ăn đường phố ngon nhất",
+  noun: "street food",
+  en: "the best street food",
+  acceptedEn: ["the best street food", "the most delicious street food"],
+  vn: "món ăn đường phố ngon nhất",
   adjVn: "ngon nhất",
   prefix: "the"
 }, {
@@ -394,12 +394,12 @@ var TT_PHRASE_DB = [{
   prefix: "the"
 }, {
   id: 12,
-  adj: "tuition",
-  noun: "fee",
-  en: "the tuition fee",
-  vn: "học phí",
-  adjVn: "thuộc về học phí",
-  prefix: "the"
+  adj: "low",
+  noun: "price",
+  en: "a low price",
+  vn: "một mức giá thấp",
+  adjVn: "thấp",
+  prefix: "a"
 }, {
   id: 13,
   adj: "native",
@@ -474,35 +474,35 @@ var TT_PHRASE_DB = [{
   prefix: "a"
 }, {
   id: 22,
-  adj: "unpleasant",
+  adj: "bad",
   noun: "smell",
-  en: "an unpleasant smell",
+  en: "a bad smell",
   vn: "một mùi khó chịu",
-  adjVn: "khó chịu",
-  prefix: "an"
+  adjVn: "khó chịu / tệ",
+  prefix: "a"
 }, {
   id: 24,
   adj: "weak",
-  noun: "Wi-Fi connection",
-  en: "weak Wi-Fi connection",
-  vn: "kết nối Wi-Fi yếu",
+  noun: "Wi-Fi",
+  en: "weak Wi-Fi",
+  vn: "Wi-Fi yếu",
   adjVn: "yếu",
   prefix: ""
 }, {
   id: 25,
-  adj: "convenience",
+  adj: "small",
   noun: "store",
-  en: "a convenience store",
-  vn: "một cửa hàng tiện lợi",
-  adjVn: "tiện lợi",
+  en: "a small store",
+  vn: "một cửa hàng nhỏ",
+  adjVn: "nhỏ",
   prefix: "a"
 }, {
   id: 26,
-  adj: "communication",
+  adj: "good",
   noun: "skills",
-  en: "communication skills",
-  vn: "kỹ năng giao tiếp",
-  adjVn: "giao tiếp",
+  en: "good skills",
+  vn: "những kỹ năng tốt",
+  adjVn: "tốt",
   prefix: ""
 }, {
   id: 27,
@@ -514,26 +514,26 @@ var TT_PHRASE_DB = [{
   prefix: ""
 }, {
   id: 28,
-  adj: "technical",
-  noun: "issues",
-  en: "technical issues",
-  acceptedEn: ["technical issues", "technical problems"],
-  vn: "các vấn đề kỹ thuật",
-  adjVn: "kỹ thuật",
+  adj: "small",
+  noun: "problems",
+  en: "small problems",
+  acceptedEn: ["small problems", "minor problems"],
+  vn: "những vấn đề nhỏ",
+  adjVn: "nhỏ",
   prefix: ""
 }, {
   id: 29,
-  adj: "unstable",
-  noun: "Internet connection",
-  en: "unstable Internet connection",
-  vn: "kết nối Internet không ổn định",
-  adjVn: "không ổn định",
+  adj: "slow",
+  noun: "Internet",
+  en: "slow Internet",
+  vn: "mạng Internet chậm",
+  adjVn: "chậm",
   prefix: ""
 }, {
   id: 30,
   adj: "poor",
-  noun: "audio quality",
-  en: "poor audio quality",
+  noun: "sound quality",
+  en: "poor sound quality",
   vn: "chất lượng âm thanh kém",
   adjVn: "kém",
   prefix: ""
@@ -548,19 +548,19 @@ var TT_PHRASE_DB = [{
 }, {
   id: 32,
   adj: "better",
-  noun: "environment",
-  en: "a better environment",
-  vn: "một môi trường tốt hơn",
+  noun: "place",
+  en: "a better place",
+  vn: "một nơi tốt hơn",
   adjVn: "tốt hơn",
   prefix: "a"
 }, {
   id: 33,
-  adj: "essential",
-  noun: "soft-skills",
-  en: "essential soft-skills",
-  acceptedEn: ["essential soft-skills", "necessary soft-skills", "important soft-skills"],
-  vn: "các kỹ năng mềm thiết yếu",
-  adjVn: "thiết yếu",
+  adj: "important",
+  noun: "skills",
+  en: "important skills",
+  acceptedEn: ["important skills", "useful skills"],
+  vn: "các kỹ năng quan trọng",
+  adjVn: "quan trọng",
   prefix: ""
 }, {
   id: 34,
@@ -588,20 +588,20 @@ var TT_PHRASE_DB = [{
   prefix: ""
 }, {
   id: 37,
-  adj: "urgent",
-  noun: "situations",
-  en: "urgent situations",
-  vn: "các tình huống khẩn cấp",
-  adjVn: "khẩn cấp",
+  adj: "busy",
+  noun: "days",
+  en: "busy days",
+  vn: "những ngày bận rộn",
+  adjVn: "bận rộn",
   prefix: ""
 }, {
   id: 38,
-  adj: "considerable",
-  noun: "disadvantages",
-  en: "considerable disadvantages",
-  acceptedEn: ["considerable disadvantages", "significant disadvantages"],
-  vn: "những bất lợi đáng kể",
-  adjVn: "đáng kể",
+  adj: "big",
+  noun: "problems",
+  en: "big problems",
+  acceptedEn: ["big problems", "major problems"],
+  vn: "những vấn đề lớn",
+  adjVn: "lớn",
   prefix: ""
 }];
 var TT_EX1_DATA = TT_PHRASE_DB.slice(0, 12);

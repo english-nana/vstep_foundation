@@ -89,9 +89,9 @@ const SectionTheoryDaiTu = () => {
                     <ClickableSentence en="I can't find <strong class='text-indigo-600'>them</strong>." vn="Tôi không thể tìm thấy chúng." />
                     </div>
                     <div className="py-4 px-4 sm:px-5 space-y-2">
-                    <div className="text-slate-400 font-bold mb-2 text-[10px] sm:text-xs uppercase tracking-widest">Thay thế cho ý tưởng / trừu tượng số nhiều:</div>
-                    <ClickableSentence en="These ideas are interesting. &rarr; <strong class='text-indigo-600'>They</strong> are interesting." vn="Những ý tưởng này thật thú vị. &rarr; Chúng thật thú vị." />
-                    <ClickableSentence en="Let's discuss <strong class='text-indigo-600'>them</strong> later." vn="Hãy thảo luận về chúng sau." />
+                    <div className="text-slate-400 font-bold mb-2 text-[10px] sm:text-xs uppercase tracking-widest">Thay thế cho ý tưởng / sự việc số nhiều:</div>
+                    <ClickableSentence en="These ideas are great. &rarr; <strong class='text-indigo-600'>They</strong>'re great." vn="Những ý tưởng này rất hay. &rarr; Chúng rất hay." />
+                    <ClickableSentence en="Let's talk about <strong class='text-indigo-600'>them</strong> later." vn="Tụi mình nói về chúng sau nhé." />
                     </div>
                 </div>
                 </div>
@@ -104,9 +104,9 @@ const SectionTheoryDaiTu = () => {
                 <p className="text-slate-700 mb-4 text-sm sm:text-base">Thay thế cho <strong className="bg-amber-100 text-amber-900 px-1.5 py-0.5 rounded">tất cả</strong> các <span className="text-emerald-600 font-semibold border-b border-emerald-300 border-dashed pb-0.5">danh từ đếm được số ít</span>, ngoại trừ danh từ chỉ người. Nó cũng dùng để thay thế cho Danh động từ (V-ing).</p>
                 
                 <div className="border border-slate-100 rounded-xl mt-3 flex flex-col divide-y divide-slate-100 bg-slate-50/30">
-                    <div className="py-4 px-4 sm:px-5"><ClickableSentence en="I bought a phone, and <strong class='text-emerald-600'>it</strong> is very expensive." vn="Tôi đã mua một chiếc điện thoại, và nó rất đắt." /></div>
-                    <div className="py-4 px-4 sm:px-5"><ClickableSentence en="The information is useful &rarr; <strong class='text-emerald-600'>It</strong> is useful." vn="Thông tin thì hữu ích &rarr; Nó thì hữu ích." /></div>
-                    <div className="py-4 px-4 sm:px-5"><ClickableSentence en="Swimming is fun &rarr; <strong class='text-emerald-600'>It</strong> is fun." vn="Bơi lội thì vui &rarr; Nó thì vui." /></div>
+                    <div className="py-4 px-4 sm:px-5"><ClickableSentence en="I bought a new phone, and <strong class='text-emerald-600'>it</strong> was really expensive." vn="Tôi mới mua một chiếc điện thoại, và nó rất đắt." /></div>
+                    <div className="py-4 px-4 sm:px-5"><ClickableSentence en="This tip is useful &rarr; <strong class='text-emerald-600'>It</strong>'s really useful." vn="Mẹo này rất hữu ích &rarr; Nó rất hữu ích." /></div>
+                    <div className="py-4 px-4 sm:px-5"><ClickableSentence en="Swimming is fun &rarr; <strong class='text-emerald-600'>It</strong>'s fun." vn="Bơi lội rất vui &rarr; Nó rất vui." /></div>
                     <div className="py-4 px-4 sm:px-5"><ClickableSentence en="Learning English takes time &rarr; <strong class='text-emerald-600'>It</strong> takes time." vn="Việc học tiếng Anh cần thời gian &rarr; Nó cần thời gian." /></div>
                 </div>
                 </div>
@@ -120,8 +120,8 @@ const SectionTheoryDaiTu = () => {
 const DAITU_Q1 = [
     { id: 1, text: "_____ want to buy a new car.", options: ["I", "Me"], correct: "I" },
     { id: 2, text: "The teacher asked _____ to answer the question.", options: ["we", "us"], correct: "us" },
-    { id: 3, text: "Mary and John are my friends. I often play with _____.", options: ["they", "them"], correct: "them" },
-    { id: 4, text: "_____ is a beautiful dog.", options: ["It", "Its"], correct: "It" },
+    { id: 3, text: "Mary and John are my friends. I often hang out with _____.", options: ["they", "them"], correct: "them" },
+    { id: 4, text: "_____ is a really cute dog.", options: ["It", "Its"], correct: "It" },
     { id: 5, text: "Please give _____ that book.", options: ["she", "her"], correct: "her" },
 ];
 

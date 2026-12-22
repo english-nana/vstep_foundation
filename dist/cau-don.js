@@ -184,7 +184,7 @@ var CAU_DON_PATTERNS = [{
   badgeClass: "bg-amber-500/20 text-amber-300 border-amber-400/30",
   formula: ["S", "+", "am / is / are / was / were", "+", "Adj / Cụm DT"],
   desc: "Miêu tả đặc điểm quê hương, thời tiết, món ăn, giá cả, dịch vụ hoặc cảm xúc của người nói.",
-  example: "My hometown is a very peaceful coastal city in central Vietnam."
+  example: "My hometown is a quiet city by the sea in central Vietnam."
 }, {
   num: "Mẫu 3",
   title: "Câu giới thiệu \"Có...\" (There + be)",
@@ -198,7 +198,7 @@ var CAU_DON_PATTERNS = [{
   badgeClass: "bg-purple-500/20 text-purple-300 border-purple-400/30",
   formula: ["S (chịu tác động)", "+", "tobe / Modal + be", "+", "V3/ed", "+", "(...)"],
   desc: "Dùng khi chủ ngữ (chuyến bay, thiết bị, căn phòng, quy định...) nhận tác động thay vì tự thực hiện hành động.",
-  example: "The old equipment in the gym should be checked more regularly."
+  example: "The old machines in the gym should be checked more often."
 }];
 
 // --- 3. DỮ LIỆU 26 CÂU ĐƠN THỰC TẾ (SPEAKING & VSTEP WRITING TASK 1) ---
@@ -233,11 +233,11 @@ var CAU_DON_PRACTICE_ITEMS = [
   category: "speaking",
   categoryLabel: "Speaking • My Hometown",
   focus: "To be + cặp Tính từ",
-  vn: "Người dân ở quê mình cực kỳ thân thiện và hiếu khách.",
-  en: "People in my hometown are extremely friendly and hospitable.",
-  accepted: ["The people in my hometown are extremely friendly and hospitable.", "People in my hometown are very friendly and hospitable.", "The people in my hometown are very friendly and hospitable.", "People in my hometown are really friendly and hospitable.", "Local people in my hometown are extremely friendly and hospitable.", "The local people in my hometown are extremely friendly and hospitable.", "People in my hometown are extremely friendly and welcoming."],
+  vn: "Người dân ở quê mình rất thân thiện và mến khách.",
+  en: "People in my hometown are very friendly and welcoming.",
+  accepted: ["The people in my hometown are extremely friendly and hospitable.", "People in my hometown are very friendly and hospitable.", "The people in my hometown are very friendly and hospitable.", "People in my hometown are really friendly and hospitable.", "Local people in my hometown are extremely friendly and hospitable.", "The local people in my hometown are extremely friendly and hospitable.", "People in my hometown are extremely friendly and welcoming.", "The people in my hometown are very friendly and welcoming.", "People in my hometown are really friendly and welcoming.", "People in my hometown are extremely friendly and hospitable."],
   frame: "People in my hometown + are + extremely/very + Adj1 and Adj2",
-  hints: ["people in my hometown: người dân ở quê mình", "extremely / very: cực kỳ / rất", "friendly and hospitable: thân thiện và hiếu khách"],
+  hints: ["people in my hometown: người dân ở quê mình", "very / really: rất", "friendly and welcoming: thân thiện và mến khách"],
   breakdown: "[S: People in my hometown] + [V: are] + [Bổ ngữ: extremely friendly and hospitable]",
   note: "'People' là danh từ số nhiều nên đi với động từ tobe là 'are' (không dùng 'is')."
 }, {
@@ -269,12 +269,12 @@ var CAU_DON_PRACTICE_ITEMS = [
   category: "speaking",
   categoryLabel: "Speaking • Eating Out",
   focus: "DT không đếm được + Tính từ",
-  vn: "Đồ ăn đường phố ở thành phố của mình rất đa dạng và hợp túi tiền.",
-  en: "Street food in my city is very diverse and affordable.",
-  accepted: ["The street food in my city is very diverse and affordable.", "Street food in my city is really diverse and affordable.", "The street food in my city is really diverse and affordable.", "Street food in my city is very varied and affordable.", "The street food in my city is very varied and affordable.", "Street food in my city is very diverse and budget-friendly.", "The street food in my city is very diverse and budget-friendly.", "Street food in my city is very diverse and cheap.", "The street food in my city is very diverse and cheap.", "Street food in my city is very diverse and reasonably priced.", "The street food in my city is very diverse and reasonably priced."],
+  vn: "Đồ ăn đường phố ở thành phố mình rất đa dạng và rẻ.",
+  en: "Street food in my city is very varied and cheap.",
+  accepted: ["The street food in my city is very diverse and affordable.", "Street food in my city is really diverse and affordable.", "The street food in my city is really diverse and affordable.", "Street food in my city is very varied and affordable.", "The street food in my city is very varied and affordable.", "Street food in my city is very diverse and budget-friendly.", "The street food in my city is very diverse and budget-friendly.", "Street food in my city is very diverse and cheap.", "The street food in my city is very varied and cheap.", "Street food in my city is really varied and cheap.", "Street food in my city is very diverse and affordable.", "The street food in my city is very diverse and cheap.", "Street food in my city is very diverse and reasonably priced.", "The street food in my city is very diverse and reasonably priced."],
   frame: "Street food in my city + is + very + Adj1 and Adj2",
-  hints: ["street food in my city: đồ ăn đường phố ở thành phố của mình", "diverse (adj): đa dạng", "affordable (adj): hợp túi tiền / giá phải chăng"],
-  breakdown: "[S: Street food in my city] + [V: is] + [Bổ ngữ: very diverse and affordable]",
+  hints: ["street food in my city: đồ ăn đường phố ở thành phố của mình", "varied / diverse (adj): đa dạng", "cheap / affordable (adj): rẻ / giá phải chăng"],
+  breakdown: "[S: Street food in my city] + [V: is] + [Bổ ngữ: very varied and cheap]",
   note: "Chủ ngữ chính là 'Street food' (danh từ không đếm được) nên động từ tobe chia số ít là 'is'."
 }, {
   id: "cd-07",
@@ -331,12 +331,12 @@ var CAU_DON_PRACTICE_ITEMS = [
   category: "informal_email",
   categoryLabel: "Email thân mật • VSTEP",
   focus: "Mở đầu thư + Giới từ for",
-  vn: "Cảm ơn bạn rất nhiều vì bức thư dễ thương tuần trước.",
-  en: "Thank you very much for your lovely letter last week.",
-  accepted: ["Thank you very much for your lovely email last week.", "Thank you so much for your lovely letter last week.", "Thank you so much for your lovely email last week.", "Thank you very much for your nice letter last week.", "Thank you very much for your nice email last week.", "Thank you very much for your sweet letter last week.", "Many thanks for your lovely letter last week.", "Many thanks for your lovely email last week."],
+  vn: "Cảm ơn bạn rất nhiều vì email dễ thương tuần trước.",
+  en: "Thank you very much for your nice email last week.",
+  accepted: ["Thank you very much for your lovely letter last week.", "Thank you very much for your lovely email last week.", "Thank you so much for your lovely letter last week.", "Thank you so much for your lovely email last week.", "Thank you very much for your nice letter last week.", "Thank you very much for your nice email last week.", "Thank you very much for your sweet letter last week.", "Many thanks for your lovely letter last week.", "Many thanks for your lovely email last week."],
   frame: "Thank you very much + for + Cụm danh từ + Thời gian",
   hints: ["Thank you very much for...: Cảm ơn bạn rất nhiều vì...", "your lovely letter / email: bức thư dễ thương của bạn", "last week: tuần trước"],
-  breakdown: "[Cụm cảm ơn: Thank you very much] + [Giới từ + Cụm DT: for your lovely letter] + [Thời gian: last week]",
+  breakdown: "[Cụm cảm ơn: Thank you very much] + [Giới từ + Cụm DT: for your nice email] + [Thời gian: last week]",
   note: "Câu mở đầu kinh điển cho VSTEP Writing Task 1 (thư thân mật): sau 'Thank you for' luôn là một Cụm danh từ hoặc V-ing."
 }, {
   id: "cd-12",

@@ -369,7 +369,7 @@ const MDQH_CRITICAL_NOTES = [
         title: "Phân biệt 'which / that + V' và 'where + S + V' khi nói về Nơi chốn",
         desc: "Sau 'where' bắt buộc là Chủ ngữ + Động từ (ai làm gì ở nơi đó). Nếu theo sau là Động từ (nơi đó có/mang lại cái gì), hãy dùng 'which / that' (hoặc 'with + Cụm DT').",
         wrong: "I want to study at a university where has a high ranking.",
-        right: "I want to study at a university that has a high ranking. (hoặc: with a high ranking)"
+        right: "I want to study at a university that has a high ranking. (hoặc đơn giản: a top university)"
     },
     {
         num: "Lưu ý 03",
@@ -383,7 +383,7 @@ const MDQH_CRITICAL_NOTES = [
         title: "Mở rộng cho cả mệnh đề trước: Dùng ', which + V (số ít)' — Không dùng ', that'",
         desc: "Để nối thêm ý nhận xét '..., điều này giúp/khiến...', ta đặt dấu phẩy rồi dùng 'which' + động từ chia số ít (helps, makes, affects). Tuyệt đối không dùng ', that'.",
         wrong: "I sleep early every night, that help me stay focused.",
-        right: "I sleep early every night, which helps me stay focused."
+        right: "I go to bed early every night, which helps me stay focused."
     }
 ];
 
@@ -396,7 +396,7 @@ const MDQH_CORE_PATTERNS = [
         formula: ["people / a person / a friend", "who / that", "V (chia theo N trước)"],
         usage: "Bổ sung đặc điểm, hành động hoặc tính cách cho danh từ chỉ người đứng ngay trước (Có thể thay 'who has + N' bằng 'with + N').",
         phraseEx: "<strong class='text-sky-300'>people who like pets</strong> (những người thích thú cưng) • <strong class='text-sky-300'>people who live far away</strong> (những người sống ở xa)",
-        sentenceEx: "<strong class='text-sky-300'>People who like pets</strong> are usually very patient and caring towards others."
+        sentenceEx: "<strong class='text-sky-300'>People who like pets</strong> are usually very patient and kind."
     },
     {
         id: "which_that",
@@ -416,7 +416,7 @@ const MDQH_CORE_PATTERNS = [
         formula: ["a cafe / a city / the place", "where", "S + V (Không có 'there')"],
         usage: "Mô tả hoạt động diễn ra bên trong nơi chốn đó — dùng cực nhiều khi nói về Hometown, Favorite Place, School, Accommodation.",
         phraseEx: "<strong class='text-amber-300'>a quiet coffee shop where I can focus on studying</strong> (một quán cà phê yên tĩnh nơi mình có thể tập trung học)",
-        sentenceEx: "Near my school, there is <strong class='text-amber-300'>a small coffee shop where students usually come</strong> to study in groups."
+        sentenceEx: "Near my school, there is <strong class='text-amber-300'>a small coffee shop where students usually go</strong> to study in groups."
     },
     {
         id: "when",
@@ -426,7 +426,7 @@ const MDQH_CORE_PATTERNS = [
         formula: ["the time / the day / the moment", "when", "S + V"],
         usage: "Nhấn mạnh mốc thời gian hoặc khoảnh khắc đáng nhớ khi một sự việc diễn ra (rất hay dùng trong Speaking Part 1 & Part 2).",
         phraseEx: "<strong class='text-purple-300'>the moment when I received my exam results</strong> (khoảnh khắc khi mình nhận được kết quả thi)",
-        sentenceEx: "Early morning is <strong class='text-purple-300'>the time of day when I feel</strong> most alert and productive."
+        sentenceEx: "Early morning is <strong class='text-purple-300'>the time of day when I feel</strong> most awake and focused."
     },
     {
         id: "why",
@@ -436,7 +436,7 @@ const MDQH_CORE_PATTERNS = [
         formula: ["The main reason / One reason", "why", "S + V"],
         usage: "Đóng khung lý do trang trọng và mạch lạc hơn nhiều so với chỉ dùng 'because' đơn thuần khi mở đầu câu trả lời Speaking.",
         phraseEx: "<strong class='text-rose-300'>one reason why many young people prefer working remotely</strong> (một lý do tại sao nhiều người trẻ thích làm việc từ xa)",
-        sentenceEx: "<strong class='text-rose-300'>The biggest reason why I like cooking at home</strong> is that I can control the quality of ingredients."
+        sentenceEx: "<strong class='text-rose-300'>The biggest reason why I like cooking at home</strong> is that I can choose fresh ingredients."
     },
     {
         id: "comma_which",
@@ -446,7 +446,7 @@ const MDQH_CORE_PATTERNS = [
         formula: ["Mệnh đề hoàn chỉnh (S + V)", ", which", "helps / makes / affects..."],
         usage: "Bổ sung nhận xét hoặc kết quả cho TOÀN BỘ sự việc ở mệnh đề đứng trước (dịch là: '..., điều này giúp / khiến...').",
         phraseEx: "<strong class='text-cyan-300'>, which helps us save a lot of money</strong> (..., điều này giúp bọn mình tiết kiệm rất nhiều tiền)",
-        sentenceEx: "I am currently sharing an apartment with a university friend<strong class='text-cyan-300'>, which helps us</strong> save a lot of money on rent."
+        sentenceEx: "I'm sharing an apartment with a university friend<strong class='text-cyan-300'>, which helps us</strong> save a lot of money on rent."
     }
 ];
 
@@ -1492,7 +1492,7 @@ const MdqhCoreRuleSection = () => (
                     <div className="rounded-xl bg-white border border-slate-200 p-3 text-xs sm:text-sm text-slate-800 space-y-1">
                         <div>
                             <span className="font-bold text-slate-500">Ví dụ: </span>
-                            I always try to get enough sleep every night<strong className="text-cyan-700 font-extrabold">, which helps me</strong> stay alert the next day.
+                            I always try to get enough sleep every night<strong className="text-cyan-700 font-extrabold">, which helps me</strong> stay awake and focused the next day.
                         </div>
                         <div className="text-xs text-slate-500 italic">
                             🇻🇳 Mình luôn cố gắng ngủ đủ giấc mỗi đêm, <strong>điều này giúp mình</strong> tỉnh táo vào ngày hôm sau.

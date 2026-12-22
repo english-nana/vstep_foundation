@@ -914,8 +914,8 @@ function SectionRegularVerbs() {
     usages: [{
       desc: "Nói về một hành động lặp đi lặp lại nhiều lần (Thói quen)",
       pos: [{
-        en: "I usually <strong class='text-blue-600'>work</strong> overtime on Fridays.",
-        vn: "Tôi thường xuyên làm thêm giờ vào các ngày thứ Sáu."
+        en: "I usually <strong class='text-blue-600'>walk</strong> to the park on Fridays.",
+        vn: "Tôi thường đi bộ ra công viên vào thứ Sáu."
       }, {
         en: "We <strong class='text-blue-600'>take</strong> the bus to work every morning.",
         vn: "Chúng tôi bắt xe buýt đi làm mỗi sáng."
@@ -930,8 +930,8 @@ function SectionRegularVerbs() {
     }, {
       desc: "Nói về một sự thật hiển nhiên (thông tin cá nhân, sự việc luôn đúng)",
       pos: [{
-        en: "I <strong class='text-blue-600'>come</strong> from Ca Mau province.",
-        vn: "Tôi đến từ tỉnh Cà Mau."
+        en: "I <strong class='text-blue-600'>come</strong> from Ca Mau.",
+        vn: "Tôi đến từ Cà Mau."
       }, {
         en: "My brother <strong class='text-blue-600'>works</strong> in a bank.",
         vn: "Anh trai tôi làm việc ở ngân hàng."
@@ -958,18 +958,18 @@ function SectionRegularVerbs() {
     usages: [{
       desc: "Kể lại một sự kiện đã xảy ra và đã kết thúc trong quá khứ",
       pos: [{
-        en: "I <strong class='text-blue-600'>graduated</strong> from university in 2020.",
-        vn: "Tôi đã tốt nghiệp đại học vào năm 2020."
+        en: "I <strong class='text-blue-600'>finished</strong> university in 2020.",
+        vn: "Tôi học xong đại học năm 2020."
       }, {
-        en: "We <strong class='text-blue-600'>signed</strong> the contract yesterday.",
-        vn: "Chúng tôi đã ký hợp đồng vào ngày hôm qua."
+        en: "We <strong class='text-blue-600'>went</strong> to the beach yesterday.",
+        vn: "Hôm qua chúng tôi đi biển."
       }],
       neg: [{
-        en: "I <strong class='text-blue-600'>didn't attend</strong> the meeting this morning.",
-        vn: "Sáng nay tôi đã không tham dự cuộc họp."
+        en: "I <strong class='text-blue-600'>didn't go</strong> to the meeting this morning.",
+        vn: "Sáng nay tôi không đi họp."
       }, {
         en: "She <strong class='text-blue-600'>didn't pass</strong> the driving test.",
-        vn: "Cô ấy đã không vượt qua bài thi bằng lái xe."
+        vn: "Cô ấy không đỗ bài thi bằng lái xe."
       }]
     }]
   }), /*#__PURE__*/React.createElement(TenseBlock, {
@@ -986,34 +986,34 @@ function SectionRegularVerbs() {
     usages: [{
       desc: "Nói về một kế hoạch, dự đoán trong tương lai (không chắc chắn)",
       pos: [{
-        en: "I think AI <strong class='text-blue-600'>will replace</strong> many jobs.",
-        vn: "Tôi nghĩ trí tuệ nhân tạo sẽ thay thế nhiều công việc."
+        en: "I think it <strong class='text-blue-600'>will rain</strong> tomorrow.",
+        vn: "Tôi nghĩ ngày mai trời sẽ mưa."
       }, {
-        en: "The population <strong class='text-blue-600'>will increase</strong> next year.",
-        vn: "Dân số sẽ tăng vào năm tới."
+        en: "The trip <strong class='text-blue-600'>will be</strong> fun next week.",
+        vn: "Chuyến đi tuần tới sẽ rất vui."
       }],
       neg: [{
-        en: "They <strong class='text-blue-600'>won't finish</strong> the project on time.",
-        vn: "Họ sẽ không hoàn thành dự án đúng hạn."
+        en: "They <strong class='text-blue-600'>won't finish</strong> the game on time.",
+        vn: "Họ sẽ không chơi xong trận đúng giờ."
       }, {
-        en: "House prices <strong class='text-blue-600'>won't drop</strong> soon.",
-        vn: "Giá nhà sẽ không giảm sớm đâu."
+        en: "I <strong class='text-blue-600'>won't be</strong> late tomorrow.",
+        vn: "Ngày mai tôi sẽ không đến muộn đâu."
       }]
     }, {
       desc: "Nói về một quyết định ngay tại thời điểm nói",
       pos: [{
-        en: "I <strong class='text-blue-600'>will transfer</strong> the money to your account.",
-        vn: "Tôi sẽ chuyển tiền vào tài khoản của bạn."
+        en: "I<strong class='text-blue-600'>'ll send</strong> you the money tonight.",
+        vn: "Tối nay tôi sẽ gửi tiền cho bạn."
       }, {
-        en: "It's too loud, I <strong class='text-blue-600'>will close</strong> the door.",
-        vn: "Ồn quá, tôi sẽ đóng cửa lại."
+        en: "It's too loud. I<strong class='text-blue-600'>'ll close</strong> the door.",
+        vn: "Ồn quá. Tôi sẽ đóng cửa lại."
       }],
       neg: [{
-        en: "I am busy, I <strong class='text-blue-600'>won't join</strong> the party.",
-        vn: "Tôi bận rồi, tôi sẽ không tham gia bữa tiệc."
+        en: "I'm busy, so I <strong class='text-blue-600'>won't go</strong> to the party.",
+        vn: "Tôi bận rồi nên sẽ không đi tiệc đâu."
       }, {
-        en: "I <strong class='text-blue-600'>won't buy</strong> this shirt, it's too expensive.",
-        vn: "Tôi sẽ không mua chiếc áo này, nó đắt quá."
+        en: "I <strong class='text-blue-600'>won't buy</strong> this shirt because it's too expensive.",
+        vn: "Tôi sẽ không mua chiếc áo này vì đắt quá."
       }]
     }]
   }), /*#__PURE__*/React.createElement(TenseBlock, {
@@ -1033,8 +1033,8 @@ function SectionRegularVerbs() {
         en: "I <strong class='text-blue-600'>am preparing</strong> for the VSTEP exam.",
         vn: "Tôi đang chuẩn bị cho kỳ thi VSTEP."
       }, {
-        en: "The manager <strong class='text-blue-600'>is talking</strong> to a client.",
-        vn: "Quản lý đang nói chuyện với một khách hàng."
+        en: "My dad <strong class='text-blue-600'>is talking</strong> to a friend.",
+        vn: "Bố tôi đang nói chuyện với một người bạn."
       }],
       neg: [{
         en: "I <strong class='text-blue-600'>am not working</strong> right now.",
@@ -1053,17 +1053,17 @@ function SectionRegularVerbs() {
         vn: "Dạo này cô ấy đang học tiếng Trung."
       }],
       neg: [{
-        en: "I <strong class='text-blue-600'>am not sleeping</strong> well recently.",
-        vn: "Gần đây tôi ngủ không được ngon giấc."
+        en: "I <strong class='text-blue-600'>am not sleeping</strong> well these days.",
+        vn: "Dạo này tôi ngủ không ngon."
       }, {
-        en: "The company <strong class='text-blue-600'>isn't doing</strong> well this year.",
-        vn: "Năm nay công ty làm ăn không được tốt lắm."
+        en: "The weather <strong class='text-blue-600'>isn't getting</strong> better today.",
+        vn: "Hôm nay thời tiết vẫn chưa khá hơn."
       }]
     }, {
       desc: "Một kế hoạch chắc chắn sẽ xảy ra trong tương lai gần (đã chốt lịch)",
       pos: [{
-        en: "I <strong class='text-blue-600'>am meeting</strong> the doctor tomorrow.",
-        vn: "Tôi có lịch hẹn gặp bác sĩ vào ngày mai."
+        en: "I<strong class='text-blue-600'>'m seeing</strong> the doctor tomorrow.",
+        vn: "Ngày mai tôi có lịch đi khám bác sĩ."
       }, {
         en: "We <strong class='text-blue-600'>are flying</strong> to Hanoi next Monday.",
         vn: "Chúng tôi sẽ bay ra Hà Nội vào thứ Hai tới."
@@ -1072,8 +1072,8 @@ function SectionRegularVerbs() {
         en: "I <strong class='text-blue-600'>am not working</strong> this weekend.",
         vn: "Cuối tuần này tôi không làm việc."
       }, {
-        en: "She <strong class='text-blue-600'>isn't coming</strong> to the event tonight.",
-        vn: "Tối nay cô ấy sẽ không đến sự kiện."
+        en: "She <strong class='text-blue-600'>isn't coming</strong> to the party tonight.",
+        vn: "Tối nay cô ấy sẽ không đến bữa tiệc."
       }]
     }]
   }), /*#__PURE__*/React.createElement(TenseBlock, {
@@ -1109,15 +1109,15 @@ function SectionRegularVerbs() {
         en: "I <strong class='text-blue-600'>have worked</strong> here for 5 years.",
         vn: "Tôi đã làm việc ở đây được 5 năm rồi."
       }, {
-        en: "She <strong class='text-blue-600'>has lived</strong> in HCMC since 2015.",
-        vn: "Cô ấy đã sống ở TP.HCM từ năm 2015."
+        en: "She <strong class='text-blue-600'>has lived</strong> in Ho Chi Minh City since 2015.",
+        vn: "Cô ấy sống ở TP.HCM từ năm 2015."
       }],
       neg: [{
         en: "We <strong class='text-blue-600'>haven't seen</strong> each other for a long time.",
         vn: "Đã lâu rồi chúng tôi chưa gặp nhau."
       }, {
-        en: "I <strong class='text-blue-600'>haven't received</strong> any emails since yesterday.",
-        vn: "Từ hôm qua đến giờ tôi chưa nhận được email nào."
+        en: "I <strong class='text-blue-600'>haven't gotten</strong> any messages since yesterday.",
+        vn: "Từ hôm qua đến giờ tôi chưa nhận được tin nhắn nào."
       }]
     }]
   }), /*#__PURE__*/React.createElement(VerbTranslationExercise, {
@@ -1307,18 +1307,18 @@ function SectionToBeVerbs() {
     usages: [{
       desc: "Nói về một sự thật hiển nhiên, tình trạng hiện tại",
       pos: [{
-        en: "I <strong class='text-emerald-600'>am</strong> a freelance designer.",
-        vn: "Tôi là một nhà thiết kế tự do."
+        en: "I <strong class='text-emerald-600'>am</strong> an English student.",
+        vn: "Tôi là học viên tiếng Anh."
       }, {
-        en: "This policy <strong class='text-emerald-600'>is</strong> very important.",
-        vn: "Chính sách này rất quan trọng."
+        en: "This class <strong class='text-emerald-600'>is</strong> very fun.",
+        vn: "Lớp học này rất vui."
       }],
       neg: [{
-        en: "These products <strong class='text-emerald-600'>aren't</strong> expensive.",
-        vn: "Những sản phẩm này không đắt."
+        en: "These shoes <strong class='text-emerald-600'>aren't</strong> expensive.",
+        vn: "Đôi giày này không đắt."
       }, {
-        en: "I <strong class='text-emerald-600'>am not</strong> satisfied with the service.",
-        vn: "Tôi không hài lòng với dịch vụ."
+        en: "I<strong class='text-emerald-600'>'m not</strong> happy with the food.",
+        vn: "Tôi không hài lòng với đồ ăn."
       }]
     }]
   }), /*#__PURE__*/React.createElement(TenseBlock, {
@@ -1335,15 +1335,15 @@ function SectionToBeVerbs() {
     usages: [{
       desc: "Nói về một sự thật đã từng đúng trong quá khứ",
       pos: [{
-        en: "The meeting <strong class='text-emerald-600'>was</strong> successful.",
-        vn: "Cuộc họp đã diễn ra thành công."
+        en: "The trip <strong class='text-emerald-600'>was</strong> really fun.",
+        vn: "Chuyến đi đã rất vui."
       }, {
         en: "They <strong class='text-emerald-600'>were</strong> my university classmates.",
         vn: "Họ từng là bạn học đại học của tôi."
       }],
       neg: [{
-        en: "The customer service <strong class='text-emerald-600'>wasn't</strong> good.",
-        vn: "Dịch vụ chăm sóc khách hàng đã không được tốt."
+        en: "The service <strong class='text-emerald-600'>wasn't</strong> very good.",
+        vn: "Dịch vụ không được tốt lắm."
       }, {
         en: "We <strong class='text-emerald-600'>weren't</strong> at the office yesterday.",
         vn: "Hôm qua chúng tôi không có ở văn phòng."
@@ -1366,14 +1366,14 @@ function SectionToBeVerbs() {
         en: "The weather <strong class='text-emerald-600'>will be</strong> better tomorrow.",
         vn: "Ngày mai thời tiết sẽ tốt hơn."
       }, {
-        en: "This project <strong class='text-emerald-600'>will be</strong> a great success.",
-        vn: "Dự án này sẽ là một thành công lớn."
+        en: "Tomorrow <strong class='text-emerald-600'>will be</strong> a great day.",
+        vn: "Ngày mai sẽ là một ngày tuyệt vời."
       }],
       neg: [{
         en: "The traffic <strong class='text-emerald-600'>won't be</strong> heavy at noon.",
         vn: "Giao thông sẽ không bị kẹt xe vào buổi trưa đâu."
       }, {
-        en: "I <strong class='text-emerald-600'>won't be</strong> available next week.",
+        en: "I <strong class='text-emerald-600'>won't be</strong> free next week.",
         vn: "Tuần sau tôi sẽ không rảnh."
       }]
     }]
@@ -1446,10 +1446,10 @@ function SectionToBeVerbs() {
       verbOptions: ["be + terrible", "be + terribly", "make + terrible"],
       tense: "Quá khứ đơn",
       tenseOptions: ["Hiện tại đơn", "Quá khứ đơn", "Tương lai đơn"],
-      conjugatedHint: "The weather + was + very terrible",
+      conjugatedHint: "The weather + was + terrible",
       tenseReason: "Trạng thái đã qua ở quá khứ ('last weekend' → S số ít + was + adj)",
-      en: "The weather was very terrible last weekend.",
-      accepted: ["The weather was terrible last weekend.", "Last weekend the weather was very terrible.", "Last weekend the weather was terrible.", "The weather was really terrible last weekend."],
+      en: "The weather was terrible last weekend.",
+      accepted: ["The weather was very bad last weekend.", "Last weekend the weather was terrible.", "The weather was really terrible last weekend."],
       exp: "Dấu hiệu 'last weekend' (cuối tuần trước) → dùng Quá khứ đơn. 'The weather' là chủ ngữ số ít nên đi với 'was'."
     }, {
       vn: "Hôm qua chúng tôi không có mặt ở văn phòng.",
@@ -1583,15 +1583,15 @@ function SectionComparison() {
       correct: "go",
       exp: "Thói quen lặp lại mỗi sáng (hiện tại đơn), ta chỉ dùng động từ thường 'go'. Tuyệt đối không dùng 'am go' (Lỗi oan gia ngõ hẹp)."
     }, {
-      text: "She ________ extremely intelligent.",
+      text: "She ________ very smart.",
       options: ["is", "has", "does"],
       correct: "is",
-      exp: "'intelligent' (thông minh) là Tính từ, do đó vị trí này cần động từ tobe 'is'."
+      exp: "'smart' (thông minh) là Tính từ, do đó vị trí này cần động từ tobe 'is'."
     }, {
-      text: "They ________ very hard on this project.",
+      text: "They ________ very hard on this project right now.",
       options: ["are working", "are work", "work"],
       correct: "are working",
-      exp: "Hành động đang diễn ra (tiếp diễn), động từ biến đổi thành Ving, nên ghép được với tobe: tobe + Ving (are working)."
+      exp: "Có 'right now' (ngay lúc này) → hành động đang diễn ra (tiếp diễn), nên dùng tobe + Ving (are working)."
     }, {
       text: "We ________ not fully aware of the consequences.",
       options: ["are", "do", "have"],
@@ -1627,11 +1627,11 @@ function SectionModalVerbs() {
       text: "Vo"
     })),
     ex: [{
-      en: "I <strong class='text-amber-600'>can communicate</strong> in basic English.",
-      vn: "Tôi có thể giao tiếp tiếng Anh cơ bản."
+      en: "I <strong class='text-amber-600'>can speak</strong> basic English.",
+      vn: "Tôi có thể nói tiếng Anh cơ bản."
     }, {
-      en: "You <strong class='text-amber-600'>cannot pay</strong> by cash here.",
-      vn: "Bạn không thể thanh toán bằng tiền mặt ở đây."
+      en: "You <strong class='text-amber-600'>can't pay</strong> in cash here.",
+      vn: "Bạn không thể trả bằng tiền mặt ở đây."
     }]
   }, {
     name: "should",
@@ -1644,8 +1644,8 @@ function SectionModalVerbs() {
       text: "Vo"
     })),
     ex: [{
-      en: "You <strong class='text-amber-600'>should double-check</strong> the document.",
-      vn: "Bạn nên kiểm tra lại tài liệu một lần nữa."
+      en: "You <strong class='text-amber-600'>should check</strong> your bag again.",
+      vn: "Bạn nên kiểm tra lại túi của mình."
     }, {
       en: "We <strong class='text-amber-600'>shouldn't waste</strong> time on this.",
       vn: "Chúng ta không nên lãng phí thời gian vào việc này."
@@ -1659,11 +1659,11 @@ function SectionModalVerbs() {
     })),
     neg: null,
     ex: [{
-      en: "All employees <strong class='text-amber-600'>must wear</strong> uniforms.",
-      vn: "Tất cả nhân viên bắt buộc phải mặc đồng phục."
+      en: "Students <strong class='text-amber-600'>must wear</strong> uniforms at school.",
+      vn: "Học sinh phải mặc đồng phục ở trường."
     }, {
-      en: "I <strong class='text-amber-600'>have to submit</strong> the report today.",
-      vn: "Tôi phải nộp báo cáo vào ngày hôm nay."
+      en: "I <strong class='text-amber-600'>have to finish</strong> this job today.",
+      vn: "Tôi phải làm xong việc này hôm nay."
     }]
   }, {
     name: "will - won't",
@@ -1676,11 +1676,11 @@ function SectionModalVerbs() {
       text: "Vo"
     })),
     ex: [{
-      en: "The company <strong class='text-amber-600'>will launch</strong> a new product.",
-      vn: "Công ty sẽ ra mắt một sản phẩm mới."
+      en: "They <strong class='text-amber-600'>will open</strong> a new shop next month.",
+      vn: "Họ sẽ mở một cửa hàng mới tháng tới."
     }, {
       en: "I <strong class='text-amber-600'>won't give up</strong> easily.",
-      vn: "Tôi sẽ không bỏ cuộc một cách dễ dàng."
+      vn: "Tôi sẽ không bỏ cuộc dễ dàng đâu."
     }]
   }, {
     name: "may - might",
@@ -1693,8 +1693,8 @@ function SectionModalVerbs() {
       text: "Vo"
     })),
     ex: [{
-      en: "It <strong class='text-amber-600'>might rain</strong> heavily this afternoon.",
-      vn: "Chiều nay trời có khả năng sẽ mưa to."
+      en: "It <strong class='text-amber-600'>might rain</strong> a lot this afternoon.",
+      vn: "Chiều nay trời có thể mưa nhiều."
     }, {
       en: "We <strong class='text-amber-600'>may need</strong> more time to finish.",
       vn: "Chúng tôi có thể cần thêm thời gian để hoàn thành."
@@ -1708,11 +1708,11 @@ function SectionModalVerbs() {
     })),
     neg: null,
     ex: [{
-      en: "You <strong class='text-amber-600'>don't have to pay</strong> immediately.",
-      vn: "Bạn không cần phải thanh toán ngay lập tức."
+      en: "You <strong class='text-amber-600'>don't have to pay</strong> right now.",
+      vn: "Bạn không cần phải trả tiền ngay bây giờ."
     }, {
       en: "She <strong class='text-amber-600'>doesn't have to work</strong> on weekends.",
-      vn: "Cô ấy không cần phải làm việc vào dịp cuối tuần."
+      vn: "Cô ấy không cần phải làm việc vào cuối tuần."
     }]
   }];
   return /*#__PURE__*/React.createElement("section", {
@@ -1781,15 +1781,15 @@ function SectionModalVerbs() {
       correct: "must",
       exp: "Đây là quy định bắt buộc trên máy bay (hành khách PHẢI thắt dây an toàn)."
     }, {
-      text: "Take an umbrella. It ________ rain heavily this afternoon.",
+      text: "Take an umbrella. It ________ rain a lot this afternoon.",
       options: ["should", "might", "must"],
       correct: "might",
       exp: "Chỉ một dự đoán, khả năng có thể xảy ra (có khả năng mưa, không chắc chắn 100%)."
     }, {
-      text: "I ________ communicate in basic English confidently.",
+      text: "I ________ speak basic English.",
       options: ["can", "must", "should"],
       correct: "can",
-      exp: "Thể hiện năng lực của bản thân (tôi CÓ THỂ giao tiếp)."
+      exp: "Thể hiện năng lực của bản thân (tôi CÓ THỂ nói tiếng Anh)."
     }, {
       text: "Tomorrow is Sunday, so I ________ wake up early.",
       options: ["don't have to", "mustn't", "shouldn't"],
@@ -1812,22 +1812,22 @@ function SectionModalVerbs() {
     title: "B\xE0i t\u1EADp: C\u1EA5u tr\xFAc theo sau Modal",
     desc: "Nh\u1EDB l\u1EA1i quy t\u1EAFc b\u1EA5t di b\u1EA5t d\u1ECBch c\u1EE7a Modal Verb (7 c\xE2u).",
     questions: [{
-      text: "She can ________ three languages fluently.",
+      text: "She can ________ three languages.",
       options: ["speaks", "speak", "to speak"],
       correct: "speak",
       exp: "Sau Modal Verb luôn cộng với Động từ nguyên mẫu (Vo), không thêm s/es."
     }, {
-      text: "We shouldn't ________ time on this minor issue.",
+      text: "We shouldn't ________ time on this small problem.",
       options: ["waste", "wasting", "to waste"],
       correct: "waste",
       exp: "Sau Modal Verb (kể cả thể phủ định) luôn cộng với Động từ nguyên mẫu (Vo)."
     }, {
-      text: "He will ________ the financial report tomorrow.",
+      text: "He will ________ his homework tomorrow.",
       options: ["finish", "finishes", "finished"],
       correct: "finish",
       exp: "Will + Vo. Luôn giữ nguyên động từ."
     }, {
-      text: "They must ________ the new company rules strictly.",
+      text: "They must ________ the school rules.",
       options: ["following", "to follow", "follow"],
       correct: "follow",
       exp: "Must + Vo. Cấm dùng 'to V'."
@@ -1875,15 +1875,15 @@ function SectionPassiveVoice() {
     tense: "Can (Modal)",
     tobe: "can be",
     ex: {
-      en: "English <strong class='text-purple-600'>can be learned</strong> easily.",
-      vn: "Tiếng Anh có thể được học một cách dễ dàng."
+      en: "This phone <strong class='text-purple-600'>can be used</strong> easily.",
+      vn: "Chiếc điện thoại này rất dễ dùng."
     }
   }, {
     tense: "Should (Modal)",
     tobe: "should be",
     ex: {
-      en: "The work <strong class='text-purple-600'>should be finished</strong> today.",
-      vn: "Công việc nên được hoàn thành hôm nay."
+      en: "The room <strong class='text-purple-600'>should be cleaned</strong> today.",
+      vn: "Căn phòng nên được dọn dẹp hôm nay."
     }
   }];
   return /*#__PURE__*/React.createElement("section", {
@@ -1913,8 +1913,8 @@ function SectionPassiveVoice() {
   }, /*#__PURE__*/React.createElement("p", {
     className: "font-mono mb-2 whitespace-nowrap"
   }, "S + V + O"), /*#__PURE__*/React.createElement(ClickableSentence, {
-    en: "The cat <strong class='text-blue-600'>ate</strong> the fish.",
-    vn: "Con m\xE8o \u0111\xE3 \u0103n con c\xE1."
+    en: "My dad <strong class='text-blue-600'>baked</strong> a cake.",
+    vn: "B\u1ED1 t\xF4i \u0111\xE3 n\u01B0\u1EDBng m\u1ED9t c\xE1i b\xE1nh."
   }))), /*#__PURE__*/React.createElement("div", {
     className: "bg-purple-50 p-6 rounded-2xl border border-purple-200 shadow-sm relative overflow-hidden"
   }, /*#__PURE__*/React.createElement("div", {
@@ -1936,8 +1936,8 @@ function SectionPassiveVoice() {
     color: "purple",
     align: "center"
   })), /*#__PURE__*/React.createElement(ClickableSentence, {
-    en: "The fish <strong class='text-purple-600'>was eaten</strong> by the cat.",
-    vn: "Con c\xE1 \u0111\xE3 b\u1ECB \u0103n b\u1EDFi con m\xE8o."
+    en: "The cake <strong class='text-purple-600'>was baked</strong> by my dad.",
+    vn: "C\xE1i b\xE1nh \u0111\u01B0\u1EE3c b\u1ED1 t\xF4i n\u01B0\u1EDBng."
   })))), /*#__PURE__*/React.createElement("div", {
     className: "bg-white border-2 border-purple-100 rounded-3xl p-5 sm:p-8 shadow-md overflow-hidden relative"
   }, /*#__PURE__*/React.createElement("div", {
@@ -1996,15 +1996,15 @@ function SectionPassiveVoice() {
     title: "B\xE0i t\u1EADp: Nh\u1EADn di\u1EC7n B\u1ECB \u0111\u1ED9ng",
     desc: "H\xE3y x\xE1c \u0111\u1ECBnh xem c\xE2u mang \xFD ngh\u0129a Ch\u1EE7 \u0111\u1ED9ng hay B\u1ECB \u0111\u1ED9ng (7 c\xE2u).",
     questions: [{
-      text: "The report ________ by the manager yesterday.",
-      options: ["reviewed", "was reviewed"],
-      correct: "was reviewed",
-      exp: "Báo cáo không tự 'review' (nhận xét) được, nó BỊ nhận xét bởi quản lý."
+      text: "The room ________ by my mom yesterday.",
+      options: ["cleaned", "was cleaned"],
+      correct: "was cleaned",
+      exp: "Căn phòng không tự dọn được, nó ĐƯỢC dọn bởi mẹ (Bị động)."
     }, {
-      text: "The company ________ a new product next month.",
-      options: ["will launch", "will be launched"],
-      correct: "will launch",
-      exp: "Công ty CHỦ ĐỘNG tung ra sản phẩm mới, không phải bị tung ra."
+      text: "My brother ________ a new shop next month.",
+      options: ["will open", "will be opened"],
+      correct: "will open",
+      exp: "Anh trai CHỦ ĐỘNG mở cửa hàng mới."
     }, {
       text: "My car ________ every week.",
       options: ["washes", "is washed"],
@@ -2052,14 +2052,14 @@ function SectionPassiveVoice() {
       correct: "sent",
       exp: "'Sent' là V3 (bất quy tắc) của động từ 'send'."
     }, {
-      text: "This machine can be ________ easily.",
-      options: ["operate", "operated", "operating"],
-      correct: "operated",
+      text: "This phone can be ________ easily.",
+      options: ["use", "used", "using"],
+      correct: "used",
       exp: "Câu bị động với Modal Verb (can be + V3/ed)."
     }, {
-      text: "Mistakes should be ________ immediately.",
-      options: ["correct", "correcting", "corrected"],
-      correct: "corrected",
+      text: "Mistakes should be ________ right away.",
+      options: ["fix", "fixing", "fixed"],
+      correct: "fixed",
       exp: "Bị động với Should (should be + V3/ed)."
     }, {
       text: "The budget proposal must be ________ by the board of directors.",

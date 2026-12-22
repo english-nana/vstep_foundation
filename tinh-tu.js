@@ -168,8 +168,8 @@ const TT_STRUCTURES = [
             { id: 'tt_o2', label: 'Tân ngữ', code: 'O', isHighlight: false, type: 'Danh từ / Đại từ / Cụm DT', desc: 'Đối tượng chịu tác động.' }
         ],
         examples: [
-            { id: 4, html: "<span class='text-orange-600 font-bold'>A polite person</span> always says thank you.", vn: "Một người lịch sự luôn nói cảm ơn.", isCorrect: true, exp: "" },
-            { id: 5, html: "<span class='text-orange-600 font-bold'>Unstable Internet connection</span> causes technical issues.", vn: "Kết nối Internet không ổn định gây ra các vấn đề kỹ thuật.", isCorrect: true, exp: "" },
+            { id: 4, html: "<span class='text-orange-600 font-bold'>A polite person</span> always says thank you.", vn: "Người lịch sự luôn nói cảm ơn.", isCorrect: true, exp: "" },
+            { id: 5, html: "<span class='text-orange-600 font-bold'>A slow connection</span> causes many problems.", vn: "Kết nối mạng chậm gây ra nhiều vấn đề.", isCorrect: true, exp: "" },
             { id: 6, html: "He bought a <span class='text-orange-600 font-bold'>car expensive</span>.", vn: "Anh ấy đã mua một chiếc xe đắt tiền.", isCorrect: false, exp: "Sai vị trí. Trong cụm danh từ tiếng Anh, TÍNH TỪ phải đứng TRƯỚC danh từ chính. Sửa thành: He bought an expensive car." }
         ]
     },
@@ -180,8 +180,8 @@ const TT_STRUCTURES = [
             { id: 'tt_o3', label: 'Tân ngữ', code: 'O', isHighlight: true, type: 'CỤM DANH TỪ', desc: 'Bao gồm: (Mạo từ) + TÍNH TỪ + Danh từ.' }
         ],
         examples: [
-            { id: 7, html: "I prefer <span class='text-orange-600 font-bold'>a traditional dish</span>.", vn: "Tôi thích một món ăn truyền thống hơn.", isCorrect: true, exp: "" },
-            { id: 8, html: "We need <span class='text-orange-600 font-bold'>a better environment</span> to work.", vn: "Chúng ta cần một môi trường tốt hơn để làm việc.", isCorrect: true, exp: "" },
+            { id: 7, html: "I love <span class='text-orange-600 font-bold'>traditional food</span>.", vn: "Tôi thích đồ ăn truyền thống.", isCorrect: true, exp: "" },
+            { id: 8, html: "We need <span class='text-orange-600 font-bold'>a better place</span> to work.", vn: "Chúng ta cần một chỗ làm việc tốt hơn.", isCorrect: true, exp: "" },
             { id: 9, html: "She bought a <span class='text-orange-600 font-bold'>clothes comfortable</span>.", vn: "Cô ấy đã mua quần áo thoải mái.", isCorrect: false, exp: "Sai vị trí tính từ và sai mạo từ (clothes là số nhiều không dùng a). Sửa thành: She bought comfortable clothes." }
         ]
     }
@@ -192,7 +192,7 @@ const TT_PHRASE_DB = [
     { id: 1, adj: "long", noun: "time", en: "a long time", vn: "một thời gian dài", adjVn: "dài", prefix: "a" },
     { id: 2, adj: "traditional", noun: "dish", en: "a traditional dish", vn: "một món ăn truyền thống", adjVn: "truyền thống", prefix: "a" },
     { id: 3, adj: "unique", noun: "flavor", en: "a unique flavor", vn: "một hương vị độc đáo", adjVn: "độc đáo", prefix: "a" },
-    { id: 4, adj: "best", noun: "street foods", en: "the best street foods", acceptedEn: ["the best street foods", "the most delicious street foods"], vn: "những món ăn đường phố ngon nhất", adjVn: "ngon nhất", prefix: "the" },
+    { id: 4, adj: "best", noun: "street food", en: "the best street food", acceptedEn: ["the best street food", "the most delicious street food"], vn: "món ăn đường phố ngon nhất", adjVn: "ngon nhất", prefix: "the" },
     { id: 5, adj: "huge", noun: "lake", en: "a huge lake", vn: "một cái hồ khổng lồ", adjVn: "khổng lồ", prefix: "a" },
     { id: 6, adj: "fresh", noun: "air", en: "fresh air", vn: "không khí trong lành", adjVn: "trong lành", prefix: "" },
     { id: 7, adj: "light", noun: "clothes", en: "light clothes", vn: "quần áo mỏng nhẹ", adjVn: "mỏng nhẹ", prefix: "" },
@@ -200,7 +200,7 @@ const TT_PHRASE_DB = [
     { id: 9, adj: "hot", noun: "weather", en: "hot weather", vn: "thời tiết nóng bức", adjVn: "nóng bức", prefix: "" },
     { id: 10, adj: "humid", noun: "weather", en: "humid weather", vn: "thời tiết ẩm ướt", adjVn: "ẩm ướt", prefix: "" },
     { id: 11, adj: "exact", noun: "address", en: "the exact address", vn: "địa chỉ chính xác", adjVn: "chính xác", prefix: "the" },
-    { id: 12, adj: "tuition", noun: "fee", en: "the tuition fee", vn: "học phí", adjVn: "thuộc về học phí", prefix: "the" }, 
+    { id: 12, adj: "low", noun: "price", en: "a low price", vn: "một mức giá thấp", adjVn: "thấp", prefix: "a" },
     { id: 13, adj: "native", noun: "teachers", en: "native teachers", vn: "giáo viên bản xứ", adjVn: "bản xứ", prefix: "" },
     { id: 14, adj: "short", noun: "English course", en: "a short English course", vn: "một khóa học tiếng Anh ngắn hạn", adjVn: "ngắn (hạn)", prefix: "a" },
     { id: 15, adj: "friendly", noun: "person", en: "a friendly person", vn: "một người thân thiện", adjVn: "thân thiện", prefix: "a" },
@@ -210,22 +210,22 @@ const TT_PHRASE_DB = [
     { id: 19, adj: "clean", noun: "environment", en: "a clean environment", vn: "một môi trường sạch sẽ", adjVn: "sạch sẽ", prefix: "a" },
     { id: 20, adj: "professional", noun: "environment", en: "a professional environment", vn: "một môi trường chuyên nghiệp", adjVn: "chuyên nghiệp", prefix: "a" },
     { id: 21, adj: "strong", noun: "smell", en: "a strong smell", vn: "một mùi nồng nặc", adjVn: "nồng nặc", prefix: "a" },
-    { id: 22, adj: "unpleasant", noun: "smell", en: "an unpleasant smell", vn: "một mùi khó chịu", adjVn: "khó chịu", prefix: "an" },
-    { id: 24, adj: "weak", noun: "Wi-Fi connection", en: "weak Wi-Fi connection", vn: "kết nối Wi-Fi yếu", adjVn: "yếu", prefix: "" },
-    { id: 25, adj: "convenience", noun: "store", en: "a convenience store", vn: "một cửa hàng tiện lợi", adjVn: "tiện lợi", prefix: "a" },
-    { id: 26, adj: "communication", noun: "skills", en: "communication skills", vn: "kỹ năng giao tiếp", adjVn: "giao tiếp", prefix: "" },
+    { id: 22, adj: "bad", noun: "smell", en: "a bad smell", vn: "một mùi khó chịu", adjVn: "khó chịu / tệ", prefix: "a" },
+    { id: 24, adj: "weak", noun: "Wi-Fi", en: "weak Wi-Fi", vn: "Wi-Fi yếu", adjVn: "yếu", prefix: "" },
+    { id: 25, adj: "small", noun: "store", en: "a small store", vn: "một cửa hàng nhỏ", adjVn: "nhỏ", prefix: "a" },
+    { id: 26, adj: "good", noun: "skills", en: "good skills", vn: "những kỹ năng tốt", adjVn: "tốt", prefix: "" },
     { id: 27, adj: "social", noun: "skills", en: "social skills", vn: "kỹ năng xã hội", adjVn: "xã hội", prefix: "" },
-    { id: 28, adj: "technical", noun: "issues", en: "technical issues", acceptedEn: ["technical issues", "technical problems"], vn: "các vấn đề kỹ thuật", adjVn: "kỹ thuật", prefix: "" },
-    { id: 29, adj: "unstable", noun: "Internet connection", en: "unstable Internet connection", vn: "kết nối Internet không ổn định", adjVn: "không ổn định", prefix: "" },
-    { id: 30, adj: "poor", noun: "audio quality", en: "poor audio quality", vn: "chất lượng âm thanh kém", adjVn: "kém", prefix: "" },
+    { id: 28, adj: "small", noun: "problems", en: "small problems", acceptedEn: ["small problems", "minor problems"], vn: "những vấn đề nhỏ", adjVn: "nhỏ", prefix: "" },
+    { id: 29, adj: "slow", noun: "Internet", en: "slow Internet", vn: "mạng Internet chậm", adjVn: "chậm", prefix: "" },
+    { id: 30, adj: "poor", noun: "sound quality", en: "poor sound quality", vn: "chất lượng âm thanh kém", adjVn: "kém", prefix: "" },
     { id: 31, adj: "traditional", noun: "classrooms", en: "traditional classrooms", vn: "các lớp học truyền thống", adjVn: "truyền thống", prefix: "" },
-    { id: 32, adj: "better", noun: "environment", en: "a better environment", vn: "một môi trường tốt hơn", adjVn: "tốt hơn", prefix: "a" },
-    { id: 33, adj: "essential", noun: "soft-skills", en: "essential soft-skills", acceptedEn: ["essential soft-skills", "necessary soft-skills", "important soft-skills"], vn: "các kỹ năng mềm thiết yếu", adjVn: "thiết yếu", prefix: "" },
+    { id: 32, adj: "better", noun: "place", en: "a better place", vn: "một nơi tốt hơn", adjVn: "tốt hơn", prefix: "a" },
+    { id: 33, adj: "important", noun: "skills", en: "important skills", acceptedEn: ["important skills", "useful skills"], vn: "các kỹ năng quan trọng", adjVn: "quan trọng", prefix: "" },
     { id: 34, adj: "musical", noun: "instrument", en: "a musical instrument", vn: "một nhạc cụ", adjVn: "âm nhạc", prefix: "a" },
     { id: 35, adj: "mental", noun: "health", en: "mental health", vn: "sức khỏe tinh thần", adjVn: "tinh thần", prefix: "" },
     { id: 36, adj: "daily", noun: "stress", en: "daily stress", vn: "căng thẳng hàng ngày", adjVn: "hàng ngày", prefix: "" },
-    { id: 37, adj: "urgent", noun: "situations", en: "urgent situations", vn: "các tình huống khẩn cấp", adjVn: "khẩn cấp", prefix: "" },
-    { id: 38, adj: "considerable", noun: "disadvantages", en: "considerable disadvantages", acceptedEn: ["considerable disadvantages", "significant disadvantages"], vn: "những bất lợi đáng kể", adjVn: "đáng kể", prefix: "" }
+    { id: 37, adj: "busy", noun: "days", en: "busy days", vn: "những ngày bận rộn", adjVn: "bận rộn", prefix: "" },
+    { id: 38, adj: "big", noun: "problems", en: "big problems", acceptedEn: ["big problems", "major problems"], vn: "những vấn đề lớn", adjVn: "lớn", prefix: "" }
 ];
 
 const TT_EX1_DATA = TT_PHRASE_DB.slice(0, 12);

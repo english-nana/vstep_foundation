@@ -5,34 +5,257 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lấy Lại Gốc Tiếng Anh</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/react@18/umd/react.production.min.js" defer></script>
     <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" defer></script>
     <script src="https://cdn.tailwindcss.com" defer></script>
 
     <style>
+        /* Design tokens synced with Class Manager */
+        :root {
+            --bg: #f6f5f1;
+            --surface: #fdfcfa;
+            --surface-alt: #f0eee8;
+            --border: #e6e3da;
+            --border-strong: #d4d0c5;
+            --text: #0f172a;
+            --text-muted: #475569;
+            --text-soft: #64748b;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --primary-soft: #eff6ff;
+            --ok: #15803d;
+            --ok-bg: #dcfce7;
+            --ok-border: #86efac;
+            --warn: #b45309;
+            --warn-bg: #fef3c7;
+            --warn-border: #fcd34d;
+            --danger: #b91c1c;
+            --danger-bg: #fee2e2;
+            --danger-border: #fca5a5;
+            --radius: 10px;
+            --radius-sm: 7px;
+            --shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+            --shadow-lg: 0 10px 28px rgba(15, 23, 42, 0.12);
+        }
+
+        html, body {
+            overflow-x: clip;
+            -webkit-text-size-adjust: 100%;
+        }
+
         body {
-            animation: fadeInPage 0.3s ease-in forwards;
-            background-color: #f8fafc;
-            color: #0f172a;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.5;
+            animation: fadeInPage 0.25s ease-in forwards;
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: "Lexend", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        button, a {
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* ==============================================================
+           Class Manager Unified Theme Layer for All 12 Lessons
+           (uses .app-shell specificity to override Tailwind CDN defaults
+           without rewriting 12,000+ lines of lesson logic)
+           ============================================================== */
+        .app-shell {
+            width: 100%;
+            max-width: 1060px;
+            margin: 0 auto;
+        }
+
+        .app-shell [id] {
+            scroll-margin-top: 80px;
+        }
+
+        /* Surfaces & warm borders */
+        .app-shell .bg-white {
+            background-color: var(--surface);
+        }
+
+        .app-shell .bg-slate-50,
+        .app-shell .bg-slate-100,
+        .app-shell .bg-\[\#f0f4f8\] {
+            background-color: var(--surface-alt);
+        }
+
+        .app-shell .bg-slate-50\/50,
+        .app-shell .bg-slate-50\/60,
+        .app-shell .bg-slate-50\/70,
+        .app-shell .bg-slate-50\/80,
+        .app-shell .bg-slate-50\/90 {
+            background-color: rgba(240, 238, 232, 0.65);
+        }
+
+        .app-shell .border-slate-100,
+        .app-shell .border-slate-200,
+        .app-shell .border-slate-200\/80 {
+            border-color: var(--border);
+        }
+
+        .app-shell .border-slate-300 {
+            border-color: var(--border-strong);
+        }
+
+        /* Ink hierarchy (leaves light text inside dark .bg-slate-900/.bg-slate-800 blocks untouched) */
+        .app-shell .text-slate-950,
+        .app-shell .text-slate-900,
+        .app-shell .text-slate-800 {
+            color: var(--text);
+        }
+
+        .app-shell .text-slate-700,
+        .app-shell .text-slate-600 {
+            color: var(--text-muted);
+        }
+
+        .app-shell .text-slate-500 {
+            color: var(--text-soft);
+        }
+
+        /* Accent harmonization */
+        .app-shell .bg-blue-600 {
+            background-color: var(--primary);
+        }
+
+        .app-shell .hover\:bg-blue-700:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .app-shell .bg-blue-50 {
+            background-color: var(--primary-soft);
+        }
+
+        .app-shell .bg-slate-900 {
+            background-color: #0f172a;
+        }
+
+        .app-shell .bg-slate-800 {
+            background-color: #1e293b;
+        }
+
+        /* Consistent radii & calm hairline elevation */
+        .app-shell .rounded-3xl,
+        .app-shell .rounded-2xl {
+            border-radius: var(--radius);
+        }
+
+        .app-shell .rounded-xl {
+            border-radius: var(--radius-sm);
+        }
+
+        .app-shell .shadow-sm,
+        .app-shell .shadow-md,
+        .app-shell .shadow-lg,
+        .app-shell .shadow-xl,
+        .app-shell .shadow-2xl {
+            box-shadow: var(--shadow);
+        }
+
+        /* Keep tooltip popups clearly elevated above content */
+        .app-shell .z-\[100\] > div {
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Unified Hero Card for the 7 legacy lessons */
+        .app-shell > div > div.border-l-4:first-child {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px 24px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow);
+        }
+
+        /* Unified flat ivory Hero Card for the 4 gradient sentence lessons */
+        .app-shell .bg-gradient-to-br {
+            background-color: var(--surface);
+            background-image: none;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        /* Calm, uniform H1 sizing */
+        .app-shell h1 {
+            font-size: clamp(1.45rem, 2.2vw, 1.875rem);
+            letter-spacing: -0.02em;
+            line-height: 1.25;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        /* Neat square-rounded step badges on legacy section headings */
+        .app-shell h2 > span.rounded-full.bg-slate-900,
+        .app-shell h2 > span.rounded-full.bg-slate-800,
+        .app-shell h2 > span.rounded-full.bg-black {
+            border-radius: var(--radius-sm);
+            background-color: #0f172a;
+            box-shadow: none;
+            font-size: 0.85rem;
+            font-weight: 700;
+            width: 30px;
+            height: 30px;
+        }
+
+        /* Tighten vertical rhythm so pages scan more easily */
+        .app-shell section.mb-12,
+        .app-shell section.mb-14,
+        .app-shell section.mb-16 {
+            margin-bottom: 32px;
+        }
+
+        /* Remove distracting ambient blobs and flashing hint pills */
+        .app-shell .blur-3xl {
+            display: none;
+        }
+
+        .app-shell .animate-pulse {
+            animation: none;
+        }
+
+        /* Re-apply light text color on dark containers where .text-slate-900 won't apply */
+        .app-shell .bg-slate-900 .text-white,
+        .app-shell .bg-slate-800 .text-white {
+            color: #ffffff;
+        }
+
+        .app-shell .bg-slate-900 .bg-slate-800 {
+            background-color: #1e293b;
+            border-color: #334155;
+        }
+
+        /* Make form inputs clean and readable */
+        .app-shell input[type="text"],
+        .app-shell textarea,
+        .app-shell select {
+            font-family: inherit;
+        }
+
+        /* Subtle responsive hero padding */
+        @media (max-width: 640px) {
+            .app-shell > div > div.border-l-4:first-child {
+                padding: 16px;
+                margin-bottom: 20px;
+            }
         }
 
         @keyframes fadeInPage {
-            from {
-                opacity: 0;
-            }
-
-            to {
-                opacity: 1;
-            }
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
 
         .glass-panel {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border: 1px solid #e2e8f0;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
         }
 
         .flip-card {
@@ -68,20 +291,19 @@
         }
 
         ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
+            background: #d4d0c5;
             border-radius: 4px;
         }
 
         ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
+            background: #a8a295;
         }
 
         @keyframes pop {
             0% {
-                transform: scale(0.98);
+                transform: scale(0.99);
                 opacity: 0;
             }
-
             100% {
                 transform: scale(1);
                 opacity: 1;
@@ -89,42 +311,26 @@
         }
 
         .animate-pop {
-            animation: pop 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation: pop 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
         @keyframes shake {
-
-            0%,
-            100% {
-                transform: translateX(0);
-            }
-
-            10%,
-            30%,
-            50%,
-            70%,
-            90% {
-                transform: translateX(-4px);
-            }
-
-            20%,
-            40%,
-            60%,
-            80% {
-                transform: translateX(4px);
-            }
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-4px); }
+            20%, 40%, 60%, 80% { transform: translateX(4px); }
         }
 
         .animate-shake {
-            animation: shake 0.5s cubic-bezier(.36, .07, .19, .97) both;
+            animation: shake 0.45s cubic-bezier(.36, .07, .19, .97) both;
         }
 
         .highlight-text {
-            background-color: #fef08a;
-            padding: 0 4px;
-            border-radius: 4px;
+            background-color: var(--warn-bg);
+            border: 1px solid var(--warn-border);
+            padding: 0 5px;
+            border-radius: 5px;
             font-weight: 600;
-            color: #b45309;
+            color: var(--warn);
         }
 
         .hide-scrollbar::-webkit-scrollbar {
@@ -137,9 +343,7 @@
         }
 
         @keyframes slideRight {
-            100% {
-                transform: translateX(200%);
-            }
+            100% { transform: translateX(200%); }
         }
     </style>
 

@@ -121,14 +121,14 @@ const GT_CATEGORIES = [
             </div>
         ),
         tips: [
-            { t: "in", d: "không gian bao quanh (in a room, in the workplace)" },
+            { t: "in", d: "không gian bao quanh (in a room, in an office)" },
             { t: "on", d: "trên bề mặt (on the table)" },
             { t: "at", d: "điểm nhỏ (at school, at home)" },
             { t: "near / close to", d: "gần nơi nào đó (near the park)" }
         ],
         examples: [
-            { en: "Many people work <span class='highlight-prep'>in</span> <span class='highlight-noun'>the workplace</span>.", vn: "Nhiều người làm việc tại nơi làm việc." },
-            { en: "Students learn <span class='highlight-prep'>at</span> <span class='highlight-noun'>school</span>.", vn: "Học sinh học tại trường." },
+            { en: "Many people work <span class='highlight-prep'>in</span> <span class='highlight-noun'>an office</span>.", vn: "Nhiều người làm việc trong văn phòng." },
+            { en: "Students study <span class='highlight-prep'>at</span> <span class='highlight-noun'>school</span>.", vn: "Học sinh học tại trường." },
             { en: "The book is <span class='highlight-prep'>on</span> <span class='highlight-noun'>the table</span>.", vn: "Quyển sách ở trên bàn." },
             { en: "The hospital is <span class='highlight-prep'>close to</span> <span class='highlight-noun'>my house</span>.", vn: "Bệnh viện ở gần nhà tôi." },
             { en: "Please wait <span class='highlight-prep'>outside</span> <span class='highlight-noun'>the office</span>.", vn: "Vui lòng đợi bên ngoài văn phòng." },
@@ -149,10 +149,10 @@ const GT_CATEGORIES = [
             { t: "before / after", d: "trước / sau (after dinner)" }
         ],
         examples: [
-            { en: "We lived there <span class='highlight-prep'>in</span> <span class='highlight-noun'>the past</span>.", vn: "Chúng tôi đã sống ở đó trong quá quá khứ." },
+            { en: "We lived there <span class='highlight-prep'>in</span> <span class='highlight-noun'>2018</span>.", vn: "Chúng tôi sống ở đó năm 2018." },
             { en: "We will meet <span class='highlight-prep'>on</span> <span class='highlight-noun'>Monday</span>.", vn: "Chúng ta sẽ gặp nhau vào thứ Hai." },
             { en: "The class starts <span class='highlight-prep'>at</span> <span class='highlight-noun'>8 AM</span>.", vn: "Lớp học bắt đầu lúc 8 giờ sáng." },
-            { en: "They have waited <span class='highlight-prep'>for</span> <span class='highlight-noun'>a long time</span>.", vn: "Họ đã chờ đợi trong một thời gian dài." },
+            { en: "They've been waiting <span class='highlight-prep'>for</span> <span class='highlight-noun'>a long time</span>.", vn: "Họ đã chờ đợi khá lâu rồi." },
             { en: "He has worked here <span class='highlight-prep'>since</span> <span class='highlight-noun'>2020</span>.", vn: "Anh ấy đã làm việc ở đây từ năm 2020." },
             { en: "Please turn off your phone <span class='highlight-prep'>during</span> <span class='highlight-noun'>the exam</span>.", vn: "Vui lòng tắt điện thoại trong suốt bài thi." },
             { en: "The store will be closed <span class='highlight-prep'>until</span> <span class='highlight-noun'>tomorrow</span>.", vn: "Cửa hàng sẽ đóng cửa cho đến ngày mai." }
@@ -166,8 +166,8 @@ const GT_CATEGORIES = [
             { t: "through N", d: "thông qua cái gì đó" }
         ],
         examples: [
-            { en: "Workers communicate <span class='highlight-prep'>through</span> <span class='highlight-noun'>emails</span>.", vn: "Nhân viên giao tiếp thông qua email." },
-            { en: "We learn <span class='highlight-prep'>by</span> <span class='highlight-noun'>observing these items</span>.", vn: "Chúng ta học bằng cách quan sát những món đồ này." },
+            { en: "We stay in touch <span class='highlight-prep'>through</span> <span class='highlight-noun'>messages</span>.", vn: "Chúng tôi giữ liên lạc qua tin nhắn." },
+            { en: "We learn English <span class='highlight-prep'>by</span> <span class='highlight-noun'>practicing every day</span>.", vn: "Chúng ta học tiếng Anh bằng cách luyện tập mỗi ngày." },
             { en: "You can find it <span class='highlight-prep'>on</span> <span class='highlight-noun'>the Internet</span>.", vn: "Bạn có thể tìm thấy nó trên mạng Internet." }
         ]
     },
@@ -179,7 +179,7 @@ const GT_CATEGORIES = [
         ],
         examples: [
             { en: "They study <span class='highlight-prep'>with</span> <span class='highlight-noun'>friends and family</span>.", vn: "Họ học cùng với bạn bè và gia đình." },
-            { en: "Students should interact <span class='highlight-prep'>with</span> <span class='highlight-noun'>their peers</span>.", vn: "Học sinh nên tương tác với bạn đồng trang lứa." },
+            { en: "Students should talk <span class='highlight-prep'>with</span> <span class='highlight-noun'>their classmates</span>.", vn: "Học sinh nên trò chuyện cùng các bạn cùng lớp." },
             { en: "She is arguing <span class='highlight-prep'>with</span> <span class='highlight-noun'>her brother</span>.", vn: "Cô ấy đang cãi nhau với anh trai." }
         ]
     },
@@ -191,9 +191,9 @@ const GT_CATEGORIES = [
             { t: "rather than", d: "hơn là / thay vì" }
         ],
         examples: [
-            { en: "<span class='highlight-prep'>Instead of</span> <span class='highlight-noun'>focusing on their work</span>, they play games.", vn: "Thay vì tập trung vào công việc, họ lại chơi game." },
+            { en: "<span class='highlight-prep'>Instead of</span> <span class='highlight-noun'>studying</span>, they played games.", vn: "Thay vì học bài, họ lại chơi game." },
             { en: "We drank tea <span class='highlight-prep'>instead of</span> <span class='highlight-noun'>coffee</span>.", vn: "Chúng tôi đã uống trà thay vì cà phê." },
-            { en: "We should take action <span class='highlight-prep'>rather than</span> <span class='highlight-noun'>complaining</span>.", vn: "Chúng ta nên hành động hơn là phàn nàn." }
+            { en: "We should help <span class='highlight-prep'>rather than</span> <span class='highlight-noun'>complain</span>.", vn: "Chúng ta nên giúp đỡ thay vì phàn nàn." }
         ]
     }
 ];
@@ -367,7 +367,7 @@ const GT_PHRASE_GROUPS = [
             { vn: "ở nhà", en: "at home" },
             { vn: "ở nơi làm việc", en: "at work", acceptedAnswers: ["at work", "in the workplace"] },
             { vn: "tại trường học", en: "at school" },
-            { vn: "trong các tòa nhà kính", en: "in glass buildings" },
+            { vn: "trong các thành phố lớn", en: "in big cities" },
             { vn: "trong lớp học", en: "in class", acceptedAnswers: ["in class", "in the classroom"] },
             { vn: "bên ngoài văn phòng", en: "outside the office" },
             { vn: "bên trong văn phòng", en: "inside the office", acceptedAnswers: ["inside the office", "in the office"] },
@@ -387,12 +387,12 @@ const GT_PHRASE_GROUPS = [
     {
         title: "🎯 Nhóm Nguyên Nhân & Cách Thức",
         items: [
-            { vn: "bởi vì ánh nắng mặt trời gắt", en: "because of strong sunlight" },
-            { vn: "thông qua email", en: "through emails" },
-            { vn: "thông qua các cuộc họp trực tuyến", en: "through online meetings" },
+            { vn: "vì trời mưa", en: "because of the rain" },
+            { vn: "qua email", en: "through emails" },
+            { vn: "qua các cuộc họp online", en: "through online meetings" },
             { vn: "trên mạng Internet", en: "on the Internet" },
-            { vn: "bằng cách nhìn những vật thể này", en: "by seeing these objects" },
-            { vn: "bằng cách quan sát những món đồ này", en: "by observing these items" }
+            { vn: "bằng cách xem video", en: "by watching videos" },
+            { vn: "bằng cách luyện tập mỗi ngày", en: "by practicing every day" }
         ]
     },
     {
@@ -401,10 +401,10 @@ const GT_PHRASE_GROUPS = [
             { vn: "với nhau", en: "with each other" },
             { vn: "với bạn bè và gia đình", en: "with friends and family" },
             { vn: "với giáo viên", en: "with teachers" },
-            { vn: "với bạn đồng trang lứa", en: "with their peers" },
+            { vn: "với bạn cùng lớp", en: "with classmates", acceptedAnswers: ["with classmates", "with their classmates", "with their peers"] },
             { vn: "với những người khác", en: "with others", acceptedAnswers: ["with others", "with other people"] },
-            { vn: "thay vì tập trung vào công việc của họ", en: "instead of focusing on their work", acceptedAnswers: ["instead of focusing on their work", "rather than focusing on their work"] },
-            { vn: "hơn là phàn nàn", en: "rather than complaining", acceptedAnswers: ["rather than complaining", "instead of complaining"] }
+            { vn: "thay vì học bài", en: "instead of studying", acceptedAnswers: ["instead of studying", "rather than studying"] },
+            { vn: "thay vì phàn nàn", en: "instead of complaining", acceptedAnswers: ["instead of complaining", "rather than complaining"] }
         ]
     }
 ];
@@ -446,36 +446,36 @@ const SectionPracticePhrases = () => (
 const GT_WRITING_SENTENCES = [
     {
         id: 1,
-        subject: "Many students can study",
+        subject: "Many students study",
         options: [
             { id: 'opt1_1', text: "at school", isCorrect: true, type: "Nơi chốn" },
             { id: 'opt1_2', text: "because of school", isCorrect: false },
             { id: 'opt1_3', text: "in home", isCorrect: false }
         ],
-        correctFull: "Many students can study <strong class='text-blue-600'>at school</strong>.",
-        vn: "Nhiều học sinh có thể học tại trường."
+        correctFull: "Many students study <strong class='text-blue-600'>at school</strong>.",
+        vn: "Nhiều học sinh học tại trường."
     },
     {
         id: 2,
-        subject: "Workers communicate",
+        subject: "We stay in touch",
         options: [
             { id: 'opt2_1', text: "by emails", isCorrect: false },
-            { id: 'opt2_2', text: "through online meetings", isCorrect: true, type: "Cách thức" },
+            { id: 'opt2_2', text: "through messages", isCorrect: true, type: "Cách thức" },
             { id: 'opt2_3', text: "in the Internet", isCorrect: false }
         ],
-        correctFull: "Workers communicate <strong class='text-blue-600'>through online meetings</strong>.",
-        vn: "Nhân viên giao tiếp thông qua các cuộc họp trực tuyến."
+        correctFull: "We stay in touch <strong class='text-blue-600'>through messages</strong>.",
+        vn: "Chúng tôi giữ liên lạc qua tin nhắn."
     },
     {
         id: 3,
         subject: "Many people work",
         options: [
-            { id: 'opt3_1', text: "at home nowadays", isCorrect: true, type: "Nơi chốn + Thời gian" },
+            { id: 'opt3_1', text: "from home these days", isCorrect: true, type: "Nơi chốn + Thời gian" },
             { id: 'opt3_2', text: "on the office", isCorrect: false },
             { id: 'opt3_3', text: "with the workplace", isCorrect: false }
         ],
-        correctFull: "Many people work <strong class='text-blue-600'>at home nowadays</strong>.",
-        vn: "Nhiều người làm việc tại nhà ngày nay."
+        correctFull: "Many people work <strong class='text-blue-600'>from home these days</strong>.",
+        vn: "Dạo này nhiều người làm việc từ nhà."
     },
     {
         id: 4,
@@ -514,12 +514,12 @@ const GT_WRITING_SENTENCES = [
         id: 7,
         subject: "They walked slowly",
         options: [
-            { id: 'opt7_1', text: "near the river", isCorrect: true, type: "Nơi chốn" },
+            { id: 'opt7_1', text: "along the river", isCorrect: true, type: "Nơi chốn" },
             { id: 'opt7_2', text: "in the river", isCorrect: false },
             { id: 'opt7_3', text: "on the river", isCorrect: false }
         ],
-        correctFull: "They walked slowly <strong class='text-blue-600'>near the river</strong>.",
-        vn: "Họ đi bộ chầm chậm gần con sông."
+        correctFull: "They walked slowly <strong class='text-blue-600'>along the river</strong>.",
+        vn: "Họ đi bộ chậm rãi dọc bờ sông."
     },
     {
         id: 8,
@@ -534,14 +534,14 @@ const GT_WRITING_SENTENCES = [
     },
     {
         id: 9,
-        subject: "I prefer reading books",
+        subject: "I like reading books",
         options: [
             { id: 'opt9_1', text: "instead of watching TV", isCorrect: true, type: "Thay thế" },
             { id: 'opt9_2', text: "by watching TV", isCorrect: false },
             { id: 'opt9_3', text: "with watching TV", isCorrect: false }
         ],
-        correctFull: "I prefer reading books <strong class='text-blue-600'>instead of watching TV</strong>.",
-        vn: "Tôi thích đọc sách hơn thay vì xem TV."
+        correctFull: "I like reading books <strong class='text-blue-600'>instead of watching TV</strong>.",
+        vn: "Tôi thích đọc sách thay vì xem TV."
     },
     {
         id: 10,
@@ -556,14 +556,14 @@ const GT_WRITING_SENTENCES = [
     },
     {
         id: 11,
-        subject: "We should take action",
+        subject: "We should help",
         options: [
-            { id: 'opt11_1', text: "rather than complaining", isCorrect: true, type: "Tương phản" },
+            { id: 'opt11_1', text: "instead of complaining", isCorrect: true, type: "Tương phản" },
             { id: 'opt11_2', text: "by complaining", isCorrect: false },
             { id: 'opt11_3', text: "with complaining", isCorrect: false }
         ],
-        correctFull: "We should take action <strong class='text-blue-600'>rather than complaining</strong>.",
-        vn: "Chúng ta nên hành động hơn là phàn nàn."
+        correctFull: "We should help <strong class='text-blue-600'>instead of complaining</strong>.",
+        vn: "Chúng ta nên giúp đỡ thay vì phàn nàn."
     }
 ];
 

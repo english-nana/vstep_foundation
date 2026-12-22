@@ -1208,7 +1208,7 @@ var LessonTuNoi = function LessonTuNoi() {
     });
   };
   return /*#__PURE__*/React.createElement("div", {
-    className: "rounded-[12px] bg-[#f6f5f1] border border-[#e6e3da] p-4 sm:p-6 lg:p-7 space-y-8 sm:space-y-10 animate-pop w-full text-[#0f172a]"
+    className: "space-y-7 sm:space-y-8 animate-pop w-full text-[#0f172a]"
   }, /*#__PURE__*/React.createElement("header", {
     className: "rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-5 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.05)]"
   }, /*#__PURE__*/React.createElement("div", {

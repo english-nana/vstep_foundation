@@ -102,32 +102,32 @@ const AdvClickableSentence = ({ en, vn }) => {
 // --- COMPONENT TRẠNG TỪ LÀ GÌ (CÁC LOẠI TRẠNG TỪ) ---
 const ADV_TYPES = [
     { id: 1, name: "Thời gian", en: "Time", icon: "🕒", desc: "Trả lời câu hỏi Khi nào? (When?)", examples: [
-        {en: "I will call you <b>later tonight</b>.", vn: "Tôi sẽ gọi bạn vào tối nay."}, 
-        {en: "She arrived <b>yesterday morning</b>.", vn: "Cô ấy đã đến vào sáng hôm qua."}, 
+        {en: "I'll call you <b>later tonight</b>.", vn: "Tối nay tôi sẽ gọi cho bạn."}, 
+        {en: "She got here <b>yesterday morning</b>.", vn: "Cô ấy đến đây sáng hôm qua."}, 
         {en: "We are studying English <b>right now</b>.", vn: "Chúng tôi đang học tiếng Anh ngay bây giờ."}, 
         {en: "The movie will start <b>very soon</b>.", vn: "Bộ phim sẽ bắt đầu rất sớm thôi."}
     ]},
     { id: 2, name: "Nơi chốn", en: "Place", icon: "📍", desc: "Trả lời câu hỏi Ở đâu? (Where?)", examples: [
         {en: "They are waiting <b>outside the shop</b>.", vn: "Họ đang đợi bên ngoài cửa hàng."}, 
-        {en: "I looked for my keys <b>everywhere in the house</b>.", vn: "Tôi đã tìm chìa khóa khắp nơi trong nhà."}, 
-        {en: "Please leave the package <b>right here</b>.", vn: "Vui lòng để gói hàng ngay tại đây."}, 
-        {en: "He has lived <b>over there</b> for years.", vn: "Anh ấy đã sống ở đằng kia nhiều năm."}
+        {en: "I looked for my keys <b>all over the house</b>.", vn: "Tôi đã tìm chìa khóa khắp nhà."}, 
+        {en: "Please leave the box <b>right here</b>.", vn: "Bạn để cái hộp ngay đây nhé."}, 
+        {en: "He has lived <b>here</b> for years.", vn: "Anh ấy đã sống ở đây nhiều năm."}
     ]},
     { id: 3, name: "Cách thức", en: "Manner", icon: "🏃‍♂️", desc: "Trả lời câu hỏi Như thế nào? (How?)", examples: [
-        {en: "She handled the situation <b>beautifully</b>.", vn: "Cô ấy xử lý tình huống một cách tuyệt vời."}, 
-        {en: "Please drive <b>carefully</b> in the rain.", vn: "Vui lòng lái xe cẩn thận dưới trời mưa."}, 
-        {en: "He reacted <b>quickly</b> to catch the ball.", vn: "Anh ấy phản ứng nhanh chóng để bắt bóng."}, 
+        {en: "She finished the test <b>easily</b>.", vn: "Cô ấy làm xong bài kiểm tra rất dễ dàng."}, 
+        {en: "Please drive <b>carefully</b> in the rain.", vn: "Lái xe cẩn thận khi trời mưa nhé."}, 
+        {en: "He ran <b>quickly</b> to catch the bus.", vn: "Anh ấy chạy nhanh để kịp xe buýt."}, 
         {en: "They speak English very <b>well</b>.", vn: "Họ nói tiếng Anh rất giỏi."}
     ]},
     { id: 4, name: "Tần suất", en: "Frequency", icon: "🔄", desc: "Trả lời câu hỏi Bao lâu một lần? (How often?)", examples: [
-        {en: "I <b>always</b> check my emails first.", vn: "Tôi luôn luôn kiểm tra email đầu tiên."}, 
+        {en: "I <b>always</b> brush my teeth before bed.", vn: "Tôi luôn đánh răng trước khi ngủ."}, 
         {en: "She <b>never</b> drinks coffee at night.", vn: "Cô ấy không bao giờ uống cà phê vào buổi tối."}, 
         {en: "We <b>often</b> go out on weekends.", vn: "Chúng tôi thường đi chơi vào cuối tuần."}, 
         {en: "He is <b>usually</b> tired after work.", vn: "Anh ấy thường mệt mỏi sau giờ làm."}
     ]},
     { id: 5, name: "Mức độ", en: "Degree", icon: "🌡️", desc: "Trả lời câu hỏi Mức độ nào? (To what extent?)", examples: [
         {en: "This lesson is <b>very</b> important.", vn: "Bài học này rất quan trọng."}, 
-        {en: "I was <b>extremely</b> nervous.", vn: "Tôi đã cực kỳ lo lắng."}, 
+        {en: "I was <b>really</b> nervous.", vn: "Tôi đã rất lo lắng."}, 
         {en: "I <b>completely</b> forgot about it.", vn: "Tôi hoàn toàn quên mất nó."}, 
         {en: "It's <b>quite</b> cold outside today.", vn: "Hôm nay ngoài trời khá lạnh."}
     ]},
@@ -252,22 +252,22 @@ const ADV_EX2_QUESTIONS = [
     { 
         id: 2, 
         vn: "Cô ấy là một người <span class='text-amber-500 font-bold'>cẩn thận</span>, vậy nên cô ấy luôn lái xe <span class='text-amber-500 font-bold'>cẩn thận</span>.", 
-        en: ["She is a careful person, so she always drives carefully.", "She is a careful person so she always drives carefully.", "She is a careful person, therefore she always drives carefully."] 
+        en: ["She is a careful person, so she always drives carefully.", "She is a careful person so she always drives carefully."] 
     },
     { 
         id: 3, 
-        vn: "Cô ấy là một cô gái <span class='text-amber-500 font-bold'>nhẹ nhàng</span>, nên cô ấy luôn nói chuyện một cách <span class='text-amber-500 font-bold'>nhẹ nhàng</span>.", 
-        en: ["She is a gentle girl, so she always speaks gently.", "She is a gentle girl so she always speaks gently."] 
+        vn: "Cô ấy là một người <span class='text-amber-500 font-bold'>nhẹ nhàng</span>, nên cô ấy luôn nói chuyện <span class='text-amber-500 font-bold'>nhẹ nhàng</span>.", 
+        en: ["She is a gentle person, so she always speaks gently.", "She is a gentle person so she always speaks gently.", "She is a gentle girl, so she always speaks gently.", "She is a gentle girl so she always speaks gently."] 
     },
     { 
         id: 4, 
         vn: "Tôi là một người <span class='text-amber-500 font-bold'>kiên nhẫn</span>, nên tôi luôn đối xử với học sinh một cách <span class='text-amber-500 font-bold'>kiên nhẫn</span>.", 
-        en: ["I am a patient person, so I always treat students patiently.", "I am a patient person so I always treat students patiently.", "I am a patient person, therefore I always treat students patiently.", "I am a patient person, so I always treat my students patiently.", "I am a patient person so I always treat my students patiently.", "I am a patient person, therefore I always treat my students patiently."] 
+        en: ["I am a patient person, so I always treat students patiently.", "I am a patient person so I always treat students patiently.", "I am a patient person, so I always treat my students patiently.", "I am a patient person so I always treat my students patiently."] 
     },
     { 
         id: 5, 
-        vn: "Em trai tôi học rất <span class='text-amber-500 font-bold'>giỏi</span> vì nó là một học sinh <span class='text-amber-500 font-bold'>giỏi</span>.", 
-        en: ["My brother studies very well because he is a good student.", "My brother learns very well because he is a good student.", "My younger brother studies very well because he is a good student.", "My brother studies very well, because he is a good student.", "My brother learns very well, because he is a good student.", "My younger brother studies very well, because he is a good student."] 
+        vn: "Em trai tôi nói tiếng Anh rất <span class='text-amber-500 font-bold'>giỏi</span> vì nó là một học sinh <span class='text-amber-500 font-bold'>giỏi</span>.", 
+        en: ["My brother speaks English very well because he is a good student.", "My younger brother speaks English very well because he is a good student.", "My brother speaks English very well, because he is a good student.", "My younger brother speaks English very well, because he is a good student."] 
     }
 ];
 
@@ -545,11 +545,11 @@ const ADV_STRUCTURES = [
             { id: 'adv_adv1', label: 'Trạng từ', code: 'ADV', isHighlight: true, type: 'Trạng từ', desc: 'Đứng SAU động từ, bổ nghĩa cho hành động đó.' }
         ],
         examples: [
-            { id: 1, baseHtml: "The bird flies in the sky.", html: "The bird flies <span class='text-amber-800 font-bold'>quickly</span> in the sky.", vn: "Con chim bay một cách nhanh chóng trên bầu trời.", isCorrect: true, exp: "" },
-            { id: 2, baseHtml: "The boy smiled at me.", html: "The boy smiled <span class='text-amber-800 font-bold'>happily</span> at me.", vn: "Cậu bé mỉm cười một cách hạnh phúc với tôi.", isCorrect: true, exp: "" },
-            { id: 3, baseHtml: "She arrived for the meeting.", html: "She arrived <span class='text-amber-800 font-bold'>late</span> for the meeting.", vn: "Cô ấy đã đến muộn trong cuộc họp.", isCorrect: true, exp: "" },
+            { id: 1, baseHtml: "She speaks in class.", html: "She speaks <span class='text-amber-800 font-bold'>slowly</span> in class.", vn: "Cô ấy nói chậm trong lớp.", isCorrect: true, exp: "" },
+            { id: 2, baseHtml: "He smiled at me.", html: "He smiled <span class='text-amber-800 font-bold'>warmly</span> at me.", vn: "Anh ấy mỉm cười thân thiện với tôi.", isCorrect: true, exp: "" },
+            { id: 3, baseHtml: "She came to the meeting.", html: "She came <span class='text-amber-800 font-bold'>late</span> to the meeting.", vn: "Cô ấy đến họp muộn.", isCorrect: true, exp: "" },
             { id: 4, baseHtml: "The team works every day.", html: "The team works <span class='text-amber-800 font-bold'>hard</span> every day.", vn: "Nhóm làm việc chăm chỉ mỗi ngày.", isCorrect: true, exp: "" },
-            { id: 5, baseHtml: "He runs to win the race.", html: "He runs <span class='text-amber-800 font-bold'>fastly</span> to win the race.", vn: "Anh ấy chạy nhanh để giành chiến thắng.", isCorrect: false, exp: "Sai vì 'fast' vừa là tính từ vừa là trạng từ, không có từ 'fastly'. Sửa thành: He runs fast to win the race." }
+            { id: 5, baseHtml: "He runs to catch the bus.", html: "He runs <span class='text-amber-800 font-bold'>fastly</span> to catch the bus.", vn: "Anh ấy chạy nhanh để kịp xe buýt.", isCorrect: false, exp: "Sai vì 'fast' vừa là tính từ vừa là trạng từ, không có từ 'fastly'. Sửa thành: He runs fast to catch the bus." }
         ]
     },
     {
@@ -560,11 +560,11 @@ const ADV_STRUCTURES = [
             { id: 'adv_adv2', label: 'Trạng từ', code: 'ADV', isHighlight: true, type: 'Trạng từ', desc: 'Đứng SAU tân ngữ, bổ nghĩa cho động từ chính.' }
         ],
         examples: [
-            { id: 6, baseHtml: "She reads the book before sleeping.", html: "She reads the book <span class='text-amber-800 font-bold'>carefully</span> before sleeping.", vn: "Cô ấy đọc sách cẩn thận trước khi ngủ.", isCorrect: true, exp: "" },
-            { id: 7, baseHtml: "He answered the questions.", html: "He answered the questions <span class='text-amber-800 font-bold'>perfectly</span>.", vn: "Anh ấy đã trả lời các câu hỏi một cách hoàn hảo.", isCorrect: true, exp: "" },
-            { id: 8, baseHtml: "We finished the task.", html: "We finished the task <span class='text-amber-800 font-bold'>successfully</span>.", vn: "Chúng tôi đã hoàn thành nhiệm vụ thành công.", isCorrect: true, exp: "" },
-            { id: 9, baseHtml: "They played the match.", html: "They played the match very <span class='text-amber-800 font-bold'>well</span>.", vn: "Họ đã chơi trận đấu rất xuất sắc.", isCorrect: true, exp: "" },
-            { id: 10, baseHtml: "I learned the new lesson.", html: "I learned <span class='text-amber-800 font-bold'>quickly</span> the new lesson.", vn: "Tôi đã học bài mới một cách nhanh chóng.", isCorrect: false, exp: "Sai vị trí. Trạng từ chỉ cách thức không được đứng giữa Động từ và Tân ngữ. Sửa thành: I learned the new lesson quickly." }
+            { id: 6, baseHtml: "She reads books before bed.", html: "She reads books <span class='text-amber-800 font-bold'>quietly</span> before bed.", vn: "Cô ấy đọc sách yên tĩnh trước khi đi ngủ.", isCorrect: true, exp: "" },
+            { id: 7, baseHtml: "He answered the questions.", html: "He answered the questions <span class='text-amber-800 font-bold'>clearly</span>.", vn: "Anh ấy đã trả lời các câu hỏi rõ ràng.", isCorrect: true, exp: "" },
+            { id: 8, baseHtml: "We finished the job.", html: "We finished the job <span class='text-amber-800 font-bold'>quickly</span>.", vn: "Chúng tôi làm xong việc rất nhanh.", isCorrect: true, exp: "" },
+            { id: 9, baseHtml: "They played the game.", html: "They played the game very <span class='text-amber-800 font-bold'>well</span>.", vn: "Họ chơi trận đấu rất hay.", isCorrect: true, exp: "" },
+            { id: 10, baseHtml: "I learned the new lesson.", html: "I learned <span class='text-amber-800 font-bold'>quickly</span> the new lesson.", vn: "Tôi học bài mới rất nhanh.", isCorrect: false, exp: "Sai vị trí. Trạng từ chỉ cách thức không được đứng giữa Động từ và Tân ngữ. Sửa thành: I learned the new lesson quickly." }
         ]
     },
     {
@@ -575,11 +575,11 @@ const ADV_STRUCTURES = [
             { id: 'adv_adj3', label: 'Tính từ', code: 'ADJ', isHighlight: false, type: 'Tính từ', desc: 'Miêu tả tính chất của chủ ngữ.' }
         ],
         examples: [
-            { id: 11, baseHtml: "The exam is difficult.", html: "The exam is <span class='text-amber-800 font-bold'>extremely</span> difficult.", vn: "Bài kiểm tra cực kỳ khó.", isCorrect: true, exp: "" },
-            { id: 12, baseHtml: "The view here is beautiful.", html: "The view here is <span class='text-amber-800 font-bold'>very</span> beautiful.", vn: "Phong cảnh ở đây rất đẹp.", isCorrect: true, exp: "" },
-            { id: 13, baseHtml: "I am tired today.", html: "I am <span class='text-amber-800 font-bold'>completely</span> tired today.", vn: "Hôm nay tôi hoàn toàn mệt mỏi.", isCorrect: true, exp: "" },
-            { id: 14, baseHtml: "The movie was interesting.", html: "The movie was <span class='text-amber-800 font-bold'>quite</span> interesting.", vn: "Bộ phim khá là thú vị.", isCorrect: true, exp: "" },
-            { id: 15, baseHtml: "The event was successful.", html: "The event was successful <span class='text-amber-800 font-bold'>highly</span>.", vn: "Sự kiện cực kỳ thành công.", isCorrect: false, exp: "Sai vị trí. Trạng từ chỉ mức độ phải đứng TRƯỚC tính từ mà nó bổ nghĩa. Sửa thành: The event was highly successful." }
+            { id: 11, baseHtml: "The test is hard.", html: "The test is <span class='text-amber-800 font-bold'>really</span> hard.", vn: "Bài kiểm tra thật sự khó.", isCorrect: true, exp: "" },
+            { id: 12, baseHtml: "The view here is nice.", html: "The view here is <span class='text-amber-800 font-bold'>very</span> nice.", vn: "Cảnh ở đây rất đẹp.", isCorrect: true, exp: "" },
+            { id: 13, baseHtml: "I am tired today.", html: "I am <span class='text-amber-800 font-bold'>really</span> tired today.", vn: "Hôm nay tôi rất mệt.", isCorrect: true, exp: "" },
+            { id: 14, baseHtml: "The movie was interesting.", html: "The movie was <span class='text-amber-800 font-bold'>quite</span> interesting.", vn: "Bộ phim khá thú vị.", isCorrect: true, exp: "" },
+            { id: 15, baseHtml: "The movie was exciting.", html: "The movie was exciting <span class='text-amber-800 font-bold'>very</span>.", vn: "Bộ phim rất hào hứng.", isCorrect: false, exp: "Sai vị trí. Trạng từ chỉ mức độ phải đứng TRƯỚC tính từ mà nó bổ nghĩa. Sửa thành: The movie was very exciting." }
         ]
     }
 ];

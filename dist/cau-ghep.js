@@ -166,17 +166,17 @@ var CAU_GHEP_ITEM_SYNONYMS = {
   "cg-06": [[/\bpretty\b/g, "quite"], [/\baffordable\b/g, "reasonable"], [/\b(the\s+)?public\s+transportation\b/g, "public transport"], [/\bthe\s+public\s+transport\b/g, "public transport"], [/\breally\s+convenient\b/g, "very convenient"]],
   "cg-07": [[/\breally\s+(like|enjoy)\b/g, "really love"], [/\blove\s+to\s+cook\b/g, "love cooking"], [/\boften\b/g, "usually"]],
   "cg-08": [[/\b(stay\s+alert|keep\s+awake)\b/g, "stay awake"], [/\b(more\s+focused|concentrate\s+better)\b/g, "focused"], [/\bhave\s+a\s+cup\b/g, "drink a cup"]],
-  "cg-09": [[/\b(little\s+restaurant|small\s+eatery)\b/g, "small restaurant"], [/\bis\s+located\s+in\b/g, "is in"], [/\band\s+the\s+food\b/g, "but the food"], [/\b(really|very)\s+(delicious|tasty)\b/g, "extremely $2"], [/\btasty\b/g, "delicious"], [/\baffordable\b/g, "cheap"]],
-  "cg-10": [[/\bi\s+(really\s+love|really\s+like|am\s+a\s+big\s+fan\s+of)\b/g, "i am really into"], [/\bkorean\s+spicy\s+food\b/g, "spicy korean food"]],
+  "cg-09": [[/\b(little\s+restaurant|small\s+eatery)\b/g, "small restaurant"], [/\bis\s+located\s+in\b/g, "is in"], [/\band\s+the\s+food\b/g, "but the food"], [/\b(extremely|very)\s+(good|delicious|tasty)\b/g, "really good"], [/\b(delicious|tasty)\b/g, "good"], [/\baffordable\b/g, "cheap"]],
+  "cg-10": [[/\bi\s+(am\s+really\s+into|really\s+like|am\s+a\s+big\s+fan\s+of)\b/g, "i really love"], [/\bkorean\s+spicy\s+food\b/g, "spicy korean food"], [/\b(my\s+stomach\s+is\s+(not\s+very\s+good|quite\s+weak|weak))\b/g, "i have a sensitive stomach"]],
   "cg-11": [[/\boften\b/g, "usually"], [/\b(light|gentle)\s+music\b/g, "soft music"], [/\bto\s+unwind\b/g, "to relax"], [/\bor\s+chat\b/g, "or i chat"], [/\btalk\s+(with|to)\b/g, "chat with"]],
   "cg-12": [[/\bcomplete\b/g, "finish"], [/\bhomework\b/g, "assignment"], [/\ba\s+little\s+tired\b/g, "a bit tired"]],
   "cg-13": [[/\bpretty\b/g, "quite"], [/\bdemanding\b/g, "challenging"], [/\bcollege\s+major\b/g, "university major"], [/\bprofessors\b/g, "lecturers"], [/\bhelpful\s+to\b/g, "supportive of"]],
   "cg-14": [[/\b((very|really)\s+)?(essential|necessary|important)\b/g, "very important"], [/\bfuture\s+job\b/g, "future career"]],
   "cg-15": [[/^at\s+weekends\b/g, "on weekends"], [/\boften\b/g, "usually"], [/\ba\s+cafe\b/g, "a coffee shop"], [/\bmy\s+best\s+friends?\b/g, "my close friends"], [/\bor\s+just\s+stay\b/g, "or i just stay"], [/\bstay\s+home\b/g, "stay at home"], [/\bhome\s+and\s+read\b/g, "home to read"]],
-  "cg-16": [[/\bat\s+the\s+park\b/g, "in the park"], [/\brelieve\s+stress\b/g, "reduce stress"], [/\band\s+it\s+helps\b/g, "and this habit helps"]],
+  "cg-16": [[/\bat\s+the\s+park\b/g, "in the park"], [/\b(helps\s+me\s+(reduce|relieve)\s+stress(\s+very\s+effectively|\s+effectively)?|helps\s+me\s+relax\s+a\s+lot)\b/g, "really helps me relax"], [/\band\s+this\s+habit\s+(really\s+)?helps\b/g, "and it really helps"], [/\band\s+it\s+helps\s+me\s+relax\b/g, "and it really helps me relax"]],
   "cg-17": [[/\bi\s+would\s+really\s+like\s+to\b/g, "i really want to"], [/\blearn\s+how\s+to\s+play\b/g, "learn to play"], [/\bplay\s+guitar\b/g, "play the guitar"], [/\bspare\s+time\b/g, "free time"], [/\bat\s+the\s+moment\b/g, "right now"]],
   "cg-18": [[/\bcolleagues\b/g, "coworkers"], [/\b(easygoing|friendly)\b/g, "sociable"], [/\b(and|so)\s+the\s+work(ing)?\b/g, "so the working"], [/\benvironment\b/g, "atmosphere"], [/\bfun\s+and\s+comfortable\b/g, "cheerful and comfortable"]],
-  "cg-19": [[/^the\s+traffic\b/g, "traffic"], [/\bat\s+rush\s+hour\b/g, "during rush hour"], [/\b(really|very)\s+(crowded|congested|heavy)\b/g, "extremely $2"], [/\b(congested|heavy)\b/g, "crowded"], [/\boften\b/g, "usually"], [/\btake\s+(the|a)\s+bus\s+to\s+school\b/g, "go to school by bus"]],
+  "cg-19": [[/^the\s+traffic\b/g, "traffic"], [/\bat\s+rush\s+hour\b/g, "during rush hour"], [/\b(extremely|very)\s+(heavy|bad|congested)\b/g, "really heavy"], [/\b(congested|bad)\b/g, "heavy"], [/\boften\b/g, "usually"], [/\bgo\s+to\s+school\s+by\s+bus\b/g, "take the bus to school"]],
   "cg-20": [[/\b(very\s+beautiful|stunning|breathtaking|gorgeous)\b/g, "beautiful"], [/\bhas\s+beautiful\s+scenery\b/g, "has beautiful natural scenery"]],
   "cg-21": [[/\b(traveling\s+on\s+my\s+own|solo\s+travel|independent\s+travel)\b/g, "traveling independently"], [/\btakes\s+more\b/g, "requires more"], [/\bbrings\s+me\b/g, "gives me"], [/\bmore\s+freedom\b/g, "freedom"]],
   "cg-22": [[/\ba\s+lot\s+faster\b/g, "much faster"], [/\b(surfing|browsing|scrolling\s+on|using)\b/g, "scrolling through"], [/\b(pretty|very)\s+time\s+consuming\b/g, "quite time consuming"]],
@@ -249,9 +249,9 @@ var CAU_GHEP_CONNECTORS = [{
   connectorToken: ", and",
   formulaRight: "S2 + V2",
   desc: "Nêu thông tin chính ở vế đầu, rồi bồi thêm một đặc điểm hoặc lợi ích liên quan ở vế sau để câu trả lời đầy đặn hơn.",
-  exampleLeft: "Da Lat has beautiful natural scenery",
+  exampleLeft: "Da Lat has nice views",
   exampleConnector: ", and ",
-  exampleRight: "the weather there is cool all year round."
+  exampleRight: "the weather is cool all year."
 }, {
   word: "but",
   meaning: "nhưng (tương phản, 2 mặt)",
@@ -424,12 +424,12 @@ var CAU_GHEP_SPEAKING_ITEMS = [
   categoryLabel: "Speaking • Eating Out",
   focus: "Bẫy dấu phẩy → Thêm từ nối",
   isCommaTrap: true,
-  vn: "Quán ăn nhỏ đó nằm trong một con hẻm yên tĩnh, đồ ăn ở đó lại cực kỳ ngon và rẻ.",
-  en: "That small restaurant is in a quiet alley, but the food there is extremely delicious and cheap.",
-  accepted: ["That small restaurant is located in a quiet alley, but the food there is extremely delicious and cheap.", "That small restaurant is in a quiet alley, and the food there is extremely delicious and cheap.", "That small restaurant is located in a quiet alley, and the food there is extremely delicious and cheap.", "That little restaurant is in a quiet alley, but the food there is extremely delicious and cheap.", "That small eatery is in a quiet alley, but the food there is extremely delicious and cheap.", "That small restaurant is in a quiet alley, but the food there is really tasty and affordable.", "That small restaurant is in a quiet alley, but the food there is extremely tasty and cheap.", "That small restaurant is in a quiet alley, but the food there is very delicious and cheap."],
+  vn: "Quán ăn nhỏ đó nằm trong một con hẻm yên tĩnh, đồ ăn ở đó lại rất ngon và rẻ.",
+  en: "That small restaurant is in a quiet alley, but the food there is really good and cheap.",
+  accepted: ["That small restaurant is located in a quiet alley, but the food there is really good and cheap.", "That small restaurant is in a quiet alley, and the food there is really good and cheap.", "That small restaurant is in a quiet alley, but the food there is really delicious and cheap.", "That small restaurant is in a quiet alley, and the food there is really delicious and cheap.", "That little restaurant is in a quiet alley, but the food there is really good and cheap.", "That small restaurant is in a quiet alley, but the food there is really tasty and affordable.", "That small restaurant is in a quiet alley, but the food there is very tasty and cheap.", "That small restaurant is in a quiet alley, but the food there is very good and cheap."],
   frame: "That small restaurant + is in + Cụm DT, but / and + the food there + is + Adj",
-  hints: ["that small restaurant: quán ăn nhỏ đó", "in a quiet alley: trong một con hẻm yên tĩnh", "but / and: nhưng / và (ĐỪNG nối trơ bằng dấu phẩy!)", "extremely delicious / tasty and cheap: cực kỳ ngon và rẻ"],
-  breakdown: "[Câu đơn 1: That small restaurant is in a quiet alley] + [, but] + [Câu đơn 2: the food there is extremely delicious and cheap]",
+  hints: ["that small restaurant: quán ăn nhỏ đó", "in a quiet alley: trong một con hẻm yên tĩnh", "but / and: nhưng / và (ĐỪNG nối trơ bằng dấu phẩy!)", "really good / delicious and cheap: rất ngon và rẻ"],
+  breakdown: "[Câu đơn 1: That small restaurant is in a quiet alley] + [, but] + [Câu đơn 2: the food there is really good and cheap]",
   note: "Câu tiếng Việt dùng từ 'lại' để đối lập ngầm mà không có chữ 'nhưng'; khi sang tiếng Anh bạn phải chủ động thêm ', but' (hoặc ', and') giữa 2 mệnh đề."
 }, {
   id: "cg-10",
@@ -437,12 +437,12 @@ var CAU_GHEP_SPEAKING_ITEMS = [
   categoryLabel: "Speaking • Food Preferences",
   focus: "Nối bằng , but",
   isCommaTrap: false,
-  vn: "Mình rất mê đồ ăn cay Hàn Quốc, nhưng dạ dày của mình không tốt lắm.",
-  en: "I am really into spicy Korean food, but my stomach is not very good.",
-  accepted: ["I really love spicy Korean food, but my stomach is not very good.", "I really like spicy Korean food, but my stomach is not very good.", "I am a big fan of spicy Korean food, but my stomach is not very good.", "I am really into Korean spicy food, but my stomach is not very good.", "I really love Korean spicy food, but my stomach is not very good.", "I am really into spicy Korean food, but I have a sensitive stomach.", "I really love spicy Korean food, but my stomach is quite weak."],
-  frame: "I + am really into / really love + Cụm DT, but + my stomach + is not very good",
-  hints: ["be really into / really love: rất mê, rất thích", "spicy Korean food: đồ ăn cay Hàn Quốc", "but: nhưng", "my stomach: dạ dày của mình", "not very good: không tốt lắm"],
-  breakdown: "[Câu đơn 1: I am really into spicy Korean food] + [, but] + [Câu đơn 2: my stomach is not very good]",
+  vn: "Mình rất thích đồ ăn cay Hàn Quốc, nhưng bụng mình khá yếu.",
+  en: "I really love spicy Korean food, but I have a sensitive stomach.",
+  accepted: ["I am really into spicy Korean food, but I have a sensitive stomach.", "I really like spicy Korean food, but I have a sensitive stomach.", "I am a big fan of spicy Korean food, but I have a sensitive stomach.", "I really love spicy Korean food, but my stomach is weak.", "I really love spicy Korean food, but my stomach is not very good.", "I am really into spicy Korean food, but my stomach is not very good."],
+  frame: "I + really love / am really into + Cụm DT, but + I + have a sensitive stomach",
+  hints: ["really love / be really into: rất thích / rất mê", "spicy Korean food: đồ ăn cay Hàn Quốc", "but: nhưng", "have a sensitive stomach: có dạ dày nhạy cảm / bụng yếu"],
+  breakdown: "[Câu đơn 1: I really love spicy Korean food] + [, but] + [Câu đơn 2: I have a sensitive stomach]",
   note: "Cụm 'be really into + Danh từ / V-ing' là cách diễn đạt sở thích rất tự nhiên, giúp ghi điểm từ vựng giao tiếp trong Speaking."
 }, {
   id: "cg-11",
@@ -517,12 +517,12 @@ var CAU_GHEP_SPEAKING_ITEMS = [
   categoryLabel: "Speaking • Sports & Health",
   focus: "Nối bằng , and",
   isCommaTrap: false,
-  vn: "Mình chạy bộ ở công viên ba lần một tuần, và thói quen này giúp mình giảm căng thẳng rất hiệu quả.",
-  en: "I go jogging in the park three times a week, and this habit helps me reduce stress very effectively.",
-  accepted: ["I jog in the park three times a week, and this habit helps me reduce stress very effectively.", "I go jogging in the park three times a week, and this habit helps me relieve stress very effectively.", "I go for a jog in the park three times a week, and this habit helps me reduce stress very effectively.", "I go jogging at the park three times a week, and this habit helps me reduce stress very effectively.", "I go jogging in the park three times a week, and this habit helps me relieve stress effectively.", "I go jogging in the park three times a week, and it helps me reduce stress very effectively."],
-  frame: "I + go jogging + ..., and + this habit + helps me + Vo + Adv",
-  hints: ["go jogging: chạy bộ", "three times a week: ba lần một tuần", "this habit: thói quen này", "reduce / relieve stress: giảm căng thẳng", "very effectively: rất hiệu quả"],
-  breakdown: "[Câu đơn 1: I go jogging in the park three times a week] + [, and] + [Câu đơn 2: this habit helps me reduce stress very effectively]",
+  vn: "Mình chạy bộ ở công viên ba lần một tuần, và điều đó giúp mình thư giãn rất nhiều.",
+  en: "I go jogging in the park three times a week, and it really helps me relax.",
+  accepted: ["I jog in the park three times a week, and it really helps me relax.", "I go for a jog in the park three times a week, and it really helps me relax.", "I go jogging in the park three times a week, and it helps me relax a lot.", "I go jogging in the park three times a week, and it helps me reduce stress.", "I go jogging in the park three times a week, and this habit helps me reduce stress very effectively.", "I jog in the park three times a week, and this habit helps me reduce stress very effectively."],
+  frame: "I + go jogging + ..., and + it + really helps me + relax",
+  hints: ["go jogging: chạy bộ", "three times a week: ba lần một tuần", "it really helps me relax: điều đó giúp mình thư giãn rất nhiều"],
+  breakdown: "[Câu đơn 1: I go jogging in the park three times a week] + [, and] + [Câu đơn 2: it really helps me relax]",
   note: "Mẹo Speaking cực hay: Nêu hoạt động ở vế 1, rồi nối bằng ', and this habit helps me...' để nói tiếp lợi ích ở vế 2!"
 }, {
   id: "cg-17",
@@ -558,12 +558,12 @@ var CAU_GHEP_SPEAKING_ITEMS = [
   categoryLabel: "Speaking • Transport",
   focus: "Nối bằng , so",
   isCommaTrap: false,
-  vn: "Giao thông vào giờ cao điểm cực kỳ đông đúc, nên mình thường đi học bằng xe buýt.",
-  en: "Traffic during rush hour is extremely crowded, so I usually go to school by bus.",
-  accepted: ["The traffic during rush hour is extremely crowded, so I usually go to school by bus.", "Traffic during rush hour is extremely congested, so I usually go to school by bus.", "The traffic during rush hour is extremely heavy, so I usually go to school by bus.", "Traffic during rush hour is extremely heavy, so I usually go to school by bus.", "Traffic during rush hour is extremely crowded, so I usually take the bus to school.", "Traffic during rush hour is extremely heavy, so I usually take the bus to school.", "Traffic during rush hour is extremely congested, so I usually take the bus to school.", "Traffic at rush hour is extremely crowded, so I usually go to school by bus."],
-  frame: "Traffic during rush hour + is + Adv + Adj, so + I + usually + V ...",
-  hints: ["traffic during rush hour: giao thông vào giờ cao điểm", "extremely crowded / heavy / congested: cực kỳ đông đúc, kẹt cứng", "so: nên", "go to school by bus / take the bus to school: đi học bằng xe buýt"],
-  breakdown: "[Câu đơn 1: Traffic during rush hour is extremely crowded] + [, so] + [Câu đơn 2: I usually go to school by bus]",
+  vn: "Giao thông giờ cao điểm rất đông xe, nên mình thường đi xe buýt đi học.",
+  en: "Traffic during rush hour is really heavy, so I usually take the bus to school.",
+  accepted: ["The traffic during rush hour is really heavy, so I usually take the bus to school.", "Traffic during rush hour is very heavy, so I usually take the bus to school.", "Traffic during rush hour is really heavy, so I usually go to school by bus.", "The traffic during rush hour is very heavy, so I usually go to school by bus.", "Traffic during rush hour is really bad, so I usually take the bus to school.", "Traffic during rush hour is extremely heavy, so I usually take the bus to school.", "Traffic during rush hour is extremely heavy, so I usually go to school by bus."],
+  frame: "Traffic during rush hour + is + really heavy/bad, so + I + usually + V ...",
+  hints: ["traffic during rush hour: giao thông giờ cao điểm", "heavy / bad (KHÔNG dùng 'crowded' cho traffic!)", "so: nên", "take the bus to school / go to school by bus: đi học bằng xe buýt"],
+  breakdown: "[Câu đơn 1: Traffic during rush hour is really heavy] + [, so] + [Câu đơn 2: I usually take the bus to school]",
   note: "'Traffic' là danh từ không đếm được nên đi với 'is'; bạn có thể dùng 'go to school by bus' hoặc 'take the bus to school' đều rất tự nhiên."
 }, {
   id: "cg-20",
@@ -700,7 +700,7 @@ var CauGhepCoreRuleSection = function CauGhepCoreRuleSection() {
     className: "text-slate-800 line-through decoration-rose-500/80 decoration-2"
   }, "My hometown is quite small", /*#__PURE__*/React.createElement("strong", {
     className: "text-rose-600 font-black px-0.5"
-  }, ","), " the pace of life here is very peaceful."))), /*#__PURE__*/React.createElement("div", {
+  }, ","), " life here is very peaceful."))), /*#__PURE__*/React.createElement("div", {
     className: "rounded-2xl border-2 border-emerald-200 bg-emerald-50/50 p-4 sm:p-5 flex flex-col justify-between space-y-4"
   }, /*#__PURE__*/React.createElement("div", {
     className: "space-y-3"
@@ -726,7 +726,7 @@ var CauGhepCoreRuleSection = function CauGhepCoreRuleSection() {
     className: "text-slate-900 font-medium"
   }, "My hometown is quite small", /*#__PURE__*/React.createElement("strong", {
     className: "text-emerald-700 font-black bg-emerald-100 px-1.5 py-0.5 rounded mx-0.5"
-  }, ", but"), " the pace of life here is very peaceful.")))), /*#__PURE__*/React.createElement("div", {
+  }, ", but"), " life here is very peaceful.")))), /*#__PURE__*/React.createElement("div", {
     className: "rounded-xl border border-amber-200 bg-amber-50/80 px-4 py-3.5 flex items-start gap-3"
   }, /*#__PURE__*/React.createElement(AlertTriangle, {
     size: 19,

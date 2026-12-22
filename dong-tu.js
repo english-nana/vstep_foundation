@@ -685,8 +685,8 @@ const FormatVerb = ({ text }) => {
                     { type: 'phuding', parts: ["S", "+", "don't - doesn't", "+", "Vo"] }
                     ]}
                     usages={[
-                    { desc: "Nói về một hành động lặp đi lặp lại nhiều lần (Thói quen)", pos: [ { en: "I usually <strong class='text-blue-600'>work</strong> overtime on Fridays.", vn: "Tôi thường xuyên làm thêm giờ vào các ngày thứ Sáu." }, { en: "We <strong class='text-blue-600'>take</strong> the bus to work every morning.", vn: "Chúng tôi bắt xe buýt đi làm mỗi sáng." } ], neg: [ { en: "I <strong class='text-blue-600'>don't like</strong> crowded places.", vn: "Tôi không thích những nơi đông người." }, { en: "She <strong class='text-blue-600'>doesn't have</strong> much free time.", vn: "Cô ấy không có nhiều thời gian rảnh." } ] },
-                    { desc: "Nói về một sự thật hiển nhiên (thông tin cá nhân, sự việc luôn đúng)", pos: [ { en: "I <strong class='text-blue-600'>come</strong> from Ca Mau province.", vn: "Tôi đến từ tỉnh Cà Mau." }, { en: "My brother <strong class='text-blue-600'>works</strong> in a bank.", vn: "Anh trai tôi làm việc ở ngân hàng." } ], neg: [ { en: "I <strong class='text-blue-600'>don't drink</strong> coffee in the evening.", vn: "Tôi không uống cà phê vào buổi tối." }, { en: "My family <strong class='text-blue-600'>doesn't watch</strong> TV during dinner.", vn: "Gia đình tôi không xem TV trong lúc ăn tối." } ] }
+                    { desc: "Nói về một hành động lặp đi lặp lại nhiều lần (Thói quen)", pos: [ { en: "I usually <strong class='text-blue-600'>walk</strong> to the park on Fridays.", vn: "Tôi thường đi bộ ra công viên vào thứ Sáu." }, { en: "We <strong class='text-blue-600'>take</strong> the bus to work every morning.", vn: "Chúng tôi bắt xe buýt đi làm mỗi sáng." } ], neg: [ { en: "I <strong class='text-blue-600'>don't like</strong> crowded places.", vn: "Tôi không thích những nơi đông người." }, { en: "She <strong class='text-blue-600'>doesn't have</strong> much free time.", vn: "Cô ấy không có nhiều thời gian rảnh." } ] },
+                    { desc: "Nói về một sự thật hiển nhiên (thông tin cá nhân, sự việc luôn đúng)", pos: [ { en: "I <strong class='text-blue-600'>come</strong> from Ca Mau.", vn: "Tôi đến từ Cà Mau." }, { en: "My brother <strong class='text-blue-600'>works</strong> in a bank.", vn: "Anh trai tôi làm việc ở ngân hàng." } ], neg: [ { en: "I <strong class='text-blue-600'>don't drink</strong> coffee in the evening.", vn: "Tôi không uống cà phê vào buổi tối." }, { en: "My family <strong class='text-blue-600'>doesn't watch</strong> TV during dinner.", vn: "Gia đình tôi không xem TV trong lúc ăn tối." } ] }
                     ]}
                 />
 
@@ -697,7 +697,7 @@ const FormatVerb = ({ text }) => {
                     { type: 'phuding', parts: ["S", "+", "didn't", "+", "Vo"] }
                     ]}
                     usages={[
-                    { desc: "Kể lại một sự kiện đã xảy ra và đã kết thúc trong quá khứ", pos: [ { en: "I <strong class='text-blue-600'>graduated</strong> from university in 2020.", vn: "Tôi đã tốt nghiệp đại học vào năm 2020." }, { en: "We <strong class='text-blue-600'>signed</strong> the contract yesterday.", vn: "Chúng tôi đã ký hợp đồng vào ngày hôm qua." } ], neg: [ { en: "I <strong class='text-blue-600'>didn't attend</strong> the meeting this morning.", vn: "Sáng nay tôi đã không tham dự cuộc họp." }, { en: "She <strong class='text-blue-600'>didn't pass</strong> the driving test.", vn: "Cô ấy đã không vượt qua bài thi bằng lái xe." } ] }
+                    { desc: "Kể lại một sự kiện đã xảy ra và đã kết thúc trong quá khứ", pos: [ { en: "I <strong class='text-blue-600'>finished</strong> university in 2020.", vn: "Tôi học xong đại học năm 2020." }, { en: "We <strong class='text-blue-600'>went</strong> to the beach yesterday.", vn: "Hôm qua chúng tôi đi biển." } ], neg: [ { en: "I <strong class='text-blue-600'>didn't go</strong> to the meeting this morning.", vn: "Sáng nay tôi không đi họp." }, { en: "She <strong class='text-blue-600'>didn't pass</strong> the driving test.", vn: "Cô ấy không đỗ bài thi bằng lái xe." } ] }
                     ]}
                 />
 
@@ -708,8 +708,8 @@ const FormatVerb = ({ text }) => {
                     { type: 'phuding', parts: ["S", "+", "won't", "+", "Vo"] }
                     ]}
                     usages={[
-                    { desc: "Nói về một kế hoạch, dự đoán trong tương lai (không chắc chắn)", pos: [ { en: "I think AI <strong class='text-blue-600'>will replace</strong> many jobs.", vn: "Tôi nghĩ trí tuệ nhân tạo sẽ thay thế nhiều công việc." }, { en: "The population <strong class='text-blue-600'>will increase</strong> next year.", vn: "Dân số sẽ tăng vào năm tới." } ], neg: [ { en: "They <strong class='text-blue-600'>won't finish</strong> the project on time.", vn: "Họ sẽ không hoàn thành dự án đúng hạn." }, { en: "House prices <strong class='text-blue-600'>won't drop</strong> soon.", vn: "Giá nhà sẽ không giảm sớm đâu." } ] },
-                    { desc: "Nói về một quyết định ngay tại thời điểm nói", pos: [ { en: "I <strong class='text-blue-600'>will transfer</strong> the money to your account.", vn: "Tôi sẽ chuyển tiền vào tài khoản của bạn." }, { en: "It's too loud, I <strong class='text-blue-600'>will close</strong> the door.", vn: "Ồn quá, tôi sẽ đóng cửa lại." } ], neg: [ { en: "I am busy, I <strong class='text-blue-600'>won't join</strong> the party.", vn: "Tôi bận rồi, tôi sẽ không tham gia bữa tiệc." }, { en: "I <strong class='text-blue-600'>won't buy</strong> this shirt, it's too expensive.", vn: "Tôi sẽ không mua chiếc áo này, nó đắt quá." } ] }
+                    { desc: "Nói về một kế hoạch, dự đoán trong tương lai (không chắc chắn)", pos: [ { en: "I think it <strong class='text-blue-600'>will rain</strong> tomorrow.", vn: "Tôi nghĩ ngày mai trời sẽ mưa." }, { en: "The trip <strong class='text-blue-600'>will be</strong> fun next week.", vn: "Chuyến đi tuần tới sẽ rất vui." } ], neg: [ { en: "They <strong class='text-blue-600'>won't finish</strong> the game on time.", vn: "Họ sẽ không chơi xong trận đúng giờ." }, { en: "I <strong class='text-blue-600'>won't be</strong> late tomorrow.", vn: "Ngày mai tôi sẽ không đến muộn đâu." } ] },
+                    { desc: "Nói về một quyết định ngay tại thời điểm nói", pos: [ { en: "I<strong class='text-blue-600'>'ll send</strong> you the money tonight.", vn: "Tối nay tôi sẽ gửi tiền cho bạn." }, { en: "It's too loud. I<strong class='text-blue-600'>'ll close</strong> the door.", vn: "Ồn quá. Tôi sẽ đóng cửa lại." } ], neg: [ { en: "I'm busy, so I <strong class='text-blue-600'>won't go</strong> to the party.", vn: "Tôi bận rồi nên sẽ không đi tiệc đâu." }, { en: "I <strong class='text-blue-600'>won't buy</strong> this shirt because it's too expensive.", vn: "Tôi sẽ không mua chiếc áo này vì đắt quá." } ] }
                     ]}
                 />
 
@@ -720,9 +720,9 @@ const FormatVerb = ({ text }) => {
                     { type: 'phuding', parts: ["S", "+", "am not - isn't - aren't", "+", "Ving"] }
                     ]}
                     usages={[
-                    { desc: "Diễn đạt hành động đang xảy ra ngay tại thời điểm nói", pos: [ { en: "I <strong class='text-blue-600'>am preparing</strong> for the VSTEP exam.", vn: "Tôi đang chuẩn bị cho kỳ thi VSTEP." }, { en: "The manager <strong class='text-blue-600'>is talking</strong> to a client.", vn: "Quản lý đang nói chuyện với một khách hàng." } ], neg: [ { en: "I <strong class='text-blue-600'>am not working</strong> right now.", vn: "Bây giờ tôi đang không làm việc." }, { en: "They <strong class='text-blue-600'>aren't listening</strong> to the teacher.", vn: "Họ đang không lắng nghe giáo viên." } ] },
-                    { desc: "Diễn đạt hành động đang xảy ra xung quanh thời điểm nói (dạo này)", pos: [ { en: "We <strong class='text-blue-600'>are looking</strong> for a new apartment.", vn: "Dạo này chúng tôi đang tìm một căn hộ mới." }, { en: "She <strong class='text-blue-600'>is learning</strong> Chinese these days.", vn: "Dạo này cô ấy đang học tiếng Trung." } ], neg: [ { en: "I <strong class='text-blue-600'>am not sleeping</strong> well recently.", vn: "Gần đây tôi ngủ không được ngon giấc." }, { en: "The company <strong class='text-blue-600'>isn't doing</strong> well this year.", vn: "Năm nay công ty làm ăn không được tốt lắm." } ] },
-                    { desc: "Một kế hoạch chắc chắn sẽ xảy ra trong tương lai gần (đã chốt lịch)", pos: [ { en: "I <strong class='text-blue-600'>am meeting</strong> the doctor tomorrow.", vn: "Tôi có lịch hẹn gặp bác sĩ vào ngày mai." }, { en: "We <strong class='text-blue-600'>are flying</strong> to Hanoi next Monday.", vn: "Chúng tôi sẽ bay ra Hà Nội vào thứ Hai tới." } ], neg: [ { en: "I <strong class='text-blue-600'>am not working</strong> this weekend.", vn: "Cuối tuần này tôi không làm việc." }, { en: "She <strong class='text-blue-600'>isn't coming</strong> to the event tonight.", vn: "Tối nay cô ấy sẽ không đến sự kiện." } ] }
+                    { desc: "Diễn đạt hành động đang xảy ra ngay tại thời điểm nói", pos: [ { en: "I <strong class='text-blue-600'>am preparing</strong> for the VSTEP exam.", vn: "Tôi đang chuẩn bị cho kỳ thi VSTEP." }, { en: "My dad <strong class='text-blue-600'>is talking</strong> to a friend.", vn: "Bố tôi đang nói chuyện với một người bạn." } ], neg: [ { en: "I <strong class='text-blue-600'>am not working</strong> right now.", vn: "Bây giờ tôi đang không làm việc." }, { en: "They <strong class='text-blue-600'>aren't listening</strong> to the teacher.", vn: "Họ đang không lắng nghe giáo viên." } ] },
+                    { desc: "Diễn đạt hành động đang xảy ra xung quanh thời điểm nói (dạo này)", pos: [ { en: "We <strong class='text-blue-600'>are looking</strong> for a new apartment.", vn: "Dạo này chúng tôi đang tìm một căn hộ mới." }, { en: "She <strong class='text-blue-600'>is learning</strong> Chinese these days.", vn: "Dạo này cô ấy đang học tiếng Trung." } ], neg: [ { en: "I <strong class='text-blue-600'>am not sleeping</strong> well these days.", vn: "Dạo này tôi ngủ không ngon." }, { en: "The weather <strong class='text-blue-600'>isn't getting</strong> better today.", vn: "Hôm nay thời tiết vẫn chưa khá hơn." } ] },
+                    { desc: "Một kế hoạch chắc chắn sẽ xảy ra trong tương lai gần (đã chốt lịch)", pos: [ { en: "I<strong class='text-blue-600'>'m seeing</strong> the doctor tomorrow.", vn: "Ngày mai tôi có lịch đi khám bác sĩ." }, { en: "We <strong class='text-blue-600'>are flying</strong> to Hanoi next Monday.", vn: "Chúng tôi sẽ bay ra Hà Nội vào thứ Hai tới." } ], neg: [ { en: "I <strong class='text-blue-600'>am not working</strong> this weekend.", vn: "Cuối tuần này tôi không làm việc." }, { en: "She <strong class='text-blue-600'>isn't coming</strong> to the party tonight.", vn: "Tối nay cô ấy sẽ không đến bữa tiệc." } ] }
                     ]}
                 />
 
@@ -734,7 +734,7 @@ const FormatVerb = ({ text }) => {
                     ]}
                     usages={[
                     { desc: "Nói về một trải nghiệm cá nhân (tính đến hiện tại)", pos: [ { en: "I <strong class='text-blue-600'>have visited</strong> Dalat three times.", vn: "Tôi đã đi Đà Lạt 3 lần rồi." }, { en: "We <strong class='text-blue-600'>have eaten</strong> at that restaurant.", vn: "Chúng tôi đã từng ăn ở nhà hàng đó." } ], neg: [ { en: "I <strong class='text-blue-600'>haven't tried</strong> sushi before.", vn: "Tôi chưa từng ăn thử sushi trước đây." }, { en: "He <strong class='text-blue-600'>hasn't traveled</strong> abroad.", vn: "Anh ấy chưa từng đi du lịch nước ngoài." } ] },
-                    { desc: "Sự việc bắt đầu từ quá khứ và vẫn còn kéo dài đến hiện tại", pos: [ { en: "I <strong class='text-blue-600'>have worked</strong> here for 5 years.", vn: "Tôi đã làm việc ở đây được 5 năm rồi." }, { en: "She <strong class='text-blue-600'>has lived</strong> in HCMC since 2015.", vn: "Cô ấy đã sống ở TP.HCM từ năm 2015." } ], neg: [ { en: "We <strong class='text-blue-600'>haven't seen</strong> each other for a long time.", vn: "Đã lâu rồi chúng tôi chưa gặp nhau." }, { en: "I <strong class='text-blue-600'>haven't received</strong> any emails since yesterday.", vn: "Từ hôm qua đến giờ tôi chưa nhận được email nào." } ] }
+                    { desc: "Sự việc bắt đầu từ quá khứ và vẫn còn kéo dài đến hiện tại", pos: [ { en: "I <strong class='text-blue-600'>have worked</strong> here for 5 years.", vn: "Tôi đã làm việc ở đây được 5 năm rồi." }, { en: "She <strong class='text-blue-600'>has lived</strong> in Ho Chi Minh City since 2015.", vn: "Cô ấy sống ở TP.HCM từ năm 2015." } ], neg: [ { en: "We <strong class='text-blue-600'>haven't seen</strong> each other for a long time.", vn: "Đã lâu rồi chúng tôi chưa gặp nhau." }, { en: "I <strong class='text-blue-600'>haven't gotten</strong> any messages since yesterday.", vn: "Từ hôm qua đến giờ tôi chưa nhận được tin nhắn nào." } ] }
                     ]}
                 />
 
@@ -932,17 +932,17 @@ const FormatVerb = ({ text }) => {
                 <TenseBlock 
                     color="emerald" title="Hiện tại đơn" tenseType="present"
                     forms={[ { type: 'khangding', parts: ["S", "+", "am - is - are", "+", "..."] }, { type: 'phuding', parts: ["S", "+", "am not - isn't - aren't", "+", "..."] } ]}
-                    usages={[ { desc: "Nói về một sự thật hiển nhiên, tình trạng hiện tại", pos: [ { en: "I <strong class='text-emerald-600'>am</strong> a freelance designer.", vn: "Tôi là một nhà thiết kế tự do." }, { en: "This policy <strong class='text-emerald-600'>is</strong> very important.", vn: "Chính sách này rất quan trọng." } ], neg: [ { en: "These products <strong class='text-emerald-600'>aren't</strong> expensive.", vn: "Những sản phẩm này không đắt." }, { en: "I <strong class='text-emerald-600'>am not</strong> satisfied with the service.", vn: "Tôi không hài lòng với dịch vụ." } ] } ]}
+                    usages={[ { desc: "Nói về một sự thật hiển nhiên, tình trạng hiện tại", pos: [ { en: "I <strong class='text-emerald-600'>am</strong> an English student.", vn: "Tôi là học viên tiếng Anh." }, { en: "This class <strong class='text-emerald-600'>is</strong> very fun.", vn: "Lớp học này rất vui." } ], neg: [ { en: "These shoes <strong class='text-emerald-600'>aren't</strong> expensive.", vn: "Đôi giày này không đắt." }, { en: "I<strong class='text-emerald-600'>'m not</strong> happy with the food.", vn: "Tôi không hài lòng với đồ ăn." } ] } ]}
                 />
                 <TenseBlock 
                     color="emerald" title="Quá khứ đơn" tenseType="past"
                     forms={[ { type: 'khangding', parts: ["S", "+", "was - were", "+", "..."] }, { type: 'phuding', parts: ["S", "+", "wasn't - weren't", "+", "..."] } ]}
-                    usages={[ { desc: "Nói về một sự thật đã từng đúng trong quá khứ", pos: [ { en: "The meeting <strong class='text-emerald-600'>was</strong> successful.", vn: "Cuộc họp đã diễn ra thành công." }, { en: "They <strong class='text-emerald-600'>were</strong> my university classmates.", vn: "Họ từng là bạn học đại học của tôi." } ], neg: [ { en: "The customer service <strong class='text-emerald-600'>wasn't</strong> good.", vn: "Dịch vụ chăm sóc khách hàng đã không được tốt." }, { en: "We <strong class='text-emerald-600'>weren't</strong> at the office yesterday.", vn: "Hôm qua chúng tôi không có ở văn phòng." } ] } ]}
+                    usages={[ { desc: "Nói về một sự thật đã từng đúng trong quá khứ", pos: [ { en: "The trip <strong class='text-emerald-600'>was</strong> really fun.", vn: "Chuyến đi đã rất vui." }, { en: "They <strong class='text-emerald-600'>were</strong> my university classmates.", vn: "Họ từng là bạn học đại học của tôi." } ], neg: [ { en: "The service <strong class='text-emerald-600'>wasn't</strong> very good.", vn: "Dịch vụ không được tốt lắm." }, { en: "We <strong class='text-emerald-600'>weren't</strong> at the office yesterday.", vn: "Hôm qua chúng tôi không có ở văn phòng." } ] } ]}
                 />
                 <TenseBlock 
                     color="emerald" title="Tương lai đơn" tenseType="future"
                     forms={[ { type: 'khangding', parts: ["S", "+", "will be", "+", "..."] }, { type: 'phuding', parts: ["S", "+", "won't be", "+", "..."] } ]}
-                    usages={[ { desc: "Nói về một dự đoán trạng thái trong tương lai", pos: [ { en: "The weather <strong class='text-emerald-600'>will be</strong> better tomorrow.", vn: "Ngày mai thời tiết sẽ tốt hơn." }, { en: "This project <strong class='text-emerald-600'>will be</strong> a great success.", vn: "Dự án này sẽ là một thành công lớn." } ], neg: [ { en: "The traffic <strong class='text-emerald-600'>won't be</strong> heavy at noon.", vn: "Giao thông sẽ không bị kẹt xe vào buổi trưa đâu." }, { en: "I <strong class='text-emerald-600'>won't be</strong> available next week.", vn: "Tuần sau tôi sẽ không rảnh." } ] } ]}
+                    usages={[ { desc: "Nói về một dự đoán trạng thái trong tương lai", pos: [ { en: "The weather <strong class='text-emerald-600'>will be</strong> better tomorrow.", vn: "Ngày mai thời tiết sẽ tốt hơn." }, { en: "Tomorrow <strong class='text-emerald-600'>will be</strong> a great day.", vn: "Ngày mai sẽ là một ngày tuyệt vời." } ], neg: [ { en: "The traffic <strong class='text-emerald-600'>won't be</strong> heavy at noon.", vn: "Giao thông sẽ không bị kẹt xe vào buổi trưa đâu." }, { en: "I <strong class='text-emerald-600'>won't be</strong> free next week.", vn: "Tuần sau tôi sẽ không rảnh." } ] } ]}
                 />
 
                 <VerbTranslationExercise
@@ -1033,12 +1033,11 @@ const FormatVerb = ({ text }) => {
                             verbOptions: ["be + terrible", "be + terribly", "make + terrible"],
                             tense: "Quá khứ đơn",
                             tenseOptions: ["Hiện tại đơn", "Quá khứ đơn", "Tương lai đơn"],
-                            conjugatedHint: "The weather + was + very terrible",
+                            conjugatedHint: "The weather + was + terrible",
                             tenseReason: "Trạng thái đã qua ở quá khứ ('last weekend' → S số ít + was + adj)",
-                            en: "The weather was very terrible last weekend.",
+                            en: "The weather was terrible last weekend.",
                             accepted: [
-                                "The weather was terrible last weekend.",
-                                "Last weekend the weather was very terrible.",
+                                "The weather was very bad last weekend.",
                                 "Last weekend the weather was terrible.",
                                 "The weather was really terrible last weekend."
                             ],
@@ -1138,8 +1137,8 @@ const FormatVerb = ({ text }) => {
                     color="rose" num="2" title="Bài tập: Điền từ cốt lõi" desc="Cân nhắc phía sau là Hành động (V), Tính từ (Adj) hay Danh từ (Noun) để quyết định dùng Động từ thường hay tobe (7 câu)."
                     questions={[
                     { text: "I ________ to the gym every morning.", options: ["am go", "go", "am going"], correct: "go", exp: "Thói quen lặp lại mỗi sáng (hiện tại đơn), ta chỉ dùng động từ thường 'go'. Tuyệt đối không dùng 'am go' (Lỗi oan gia ngõ hẹp)." },
-                    { text: "She ________ extremely intelligent.", options: ["is", "has", "does"], correct: "is", exp: "'intelligent' (thông minh) là Tính từ, do đó vị trí này cần động từ tobe 'is'." },
-                    { text: "They ________ very hard on this project.", options: ["are working", "are work", "work"], correct: "are working", exp: "Hành động đang diễn ra (tiếp diễn), động từ biến đổi thành Ving, nên ghép được với tobe: tobe + Ving (are working)." },
+                    { text: "She ________ very smart.", options: ["is", "has", "does"], correct: "is", exp: "'smart' (thông minh) là Tính từ, do đó vị trí này cần động từ tobe 'is'." },
+                    { text: "They ________ very hard on this project right now.", options: ["are working", "are work", "work"], correct: "are working", exp: "Có 'right now' (ngay lúc này) → hành động đang diễn ra (tiếp diễn), nên dùng tobe + Ving (are working)." },
                     { text: "We ________ not fully aware of the consequences.", options: ["are", "do", "have"], correct: "are", exp: "'aware of' là cụm Tính từ mang nghĩa 'nhận thức được'. Trước tính từ phải dùng động từ tobe." },
                     { text: "The company ________ to expand its market share.", options: ["wants", "is want", "want"], correct: "wants", exp: "Động từ chỉ mong muốn (want) là động từ thường. Chia số ít theo chủ ngữ công ty thành 'wants'. (is want là sai)." },
                     { text: "This evidence ________ crucial for the investigation.", options: ["is", "does", "has"], correct: "is", exp: "'crucial' (trọng yếu/vô cùng quan trọng) là Tính từ, vị trí này cần động từ tobe (is)." },
@@ -1152,12 +1151,12 @@ const FormatVerb = ({ text }) => {
 
         function SectionModalVerbs() {
             const modals = [
-                { name: "can - cannot", meaning: "Có thể", desc: "Diễn tả khả năng của chủ ngữ (ai đó có thể làm gì).", pos: <Fragment>S + can + <FormatVerb text="Vo" /></Fragment>, neg: <Fragment>S + cannot + <FormatVerb text="Vo" /></Fragment>, ex: [ { en: "I <strong class='text-amber-600'>can communicate</strong> in basic English.", vn: "Tôi có thể giao tiếp tiếng Anh cơ bản." }, { en: "You <strong class='text-amber-600'>cannot pay</strong> by cash here.", vn: "Bạn không thể thanh toán bằng tiền mặt ở đây." } ] },
-                { name: "should", meaning: "Nên", desc: "Đưa ra một lời khuyên chân thành cho ai đó.", pos: <Fragment>S + should + <FormatVerb text="Vo" /></Fragment>, neg: <Fragment>S + shouldn't + <FormatVerb text="Vo" /></Fragment>, ex: [ { en: "You <strong class='text-amber-600'>should double-check</strong> the document.", vn: "Bạn nên kiểm tra lại tài liệu một lần nữa." }, { en: "We <strong class='text-amber-600'>shouldn't waste</strong> time on this.", vn: "Chúng ta không nên lãng phí thời gian vào việc này." } ] },
-                { name: "must - have to", meaning: "Phải", desc: "Must: Bắt buộc từ bản thân. Have to: Luật lệ, quy định.", pos: <Fragment>S + must - have to + <FormatVerb text="Vo" /></Fragment>, neg: null, ex: [ { en: "All employees <strong class='text-amber-600'>must wear</strong> uniforms.", vn: "Tất cả nhân viên bắt buộc phải mặc đồng phục." }, { en: "I <strong class='text-amber-600'>have to submit</strong> the report today.", vn: "Tôi phải nộp báo cáo vào ngày hôm nay." } ] },
-                { name: "will - won't", meaning: "Sẽ", desc: "Diễn tả một ý định, quyết định hoặc dự đoán.", pos: <Fragment>S + will + <FormatVerb text="Vo" /></Fragment>, neg: <Fragment>S + won't + <FormatVerb text="Vo" /></Fragment>, ex: [ { en: "The company <strong class='text-amber-600'>will launch</strong> a new product.", vn: "Công ty sẽ ra mắt một sản phẩm mới." }, { en: "I <strong class='text-amber-600'>won't give up</strong> easily.", vn: "Tôi sẽ không bỏ cuộc một cách dễ dàng." } ] },
-                { name: "may - might", meaning: "Có khả năng", desc: "Khả năng xảy ra một việc gì đó (mức độ chắc chắn thấp).", pos: <Fragment>S + may - might + <FormatVerb text="Vo" /></Fragment>, neg: <Fragment>S + may - might not + <FormatVerb text="Vo" /></Fragment>, ex: [ { en: "It <strong class='text-amber-600'>might rain</strong> heavily this afternoon.", vn: "Chiều nay trời có khả năng sẽ mưa to." }, { en: "We <strong class='text-amber-600'>may need</strong> more time to finish.", vn: "Chúng tôi có thể cần thêm thời gian để hoàn thành." } ] },
-                { name: "don't - doesn't have to", meaning: "Không cần phải", desc: "Diễn tả sự không cần thiết (bạn không làm việc này cũng không sao).", pos: <Fragment>S + don't - doesn't have to + <FormatVerb text="Vo" /></Fragment>, neg: null, ex: [ { en: "You <strong class='text-amber-600'>don't have to pay</strong> immediately.", vn: "Bạn không cần phải thanh toán ngay lập tức." }, { en: "She <strong class='text-amber-600'>doesn't have to work</strong> on weekends.", vn: "Cô ấy không cần phải làm việc vào dịp cuối tuần." } ] }
+                { name: "can - cannot", meaning: "Có thể", desc: "Diễn tả khả năng của chủ ngữ (ai đó có thể làm gì).", pos: <Fragment>S + can + <FormatVerb text="Vo" /></Fragment>, neg: <Fragment>S + cannot + <FormatVerb text="Vo" /></Fragment>, ex: [ { en: "I <strong class='text-amber-600'>can speak</strong> basic English.", vn: "Tôi có thể nói tiếng Anh cơ bản." }, { en: "You <strong class='text-amber-600'>can't pay</strong> in cash here.", vn: "Bạn không thể trả bằng tiền mặt ở đây." } ] },
+                { name: "should", meaning: "Nên", desc: "Đưa ra một lời khuyên chân thành cho ai đó.", pos: <Fragment>S + should + <FormatVerb text="Vo" /></Fragment>, neg: <Fragment>S + shouldn't + <FormatVerb text="Vo" /></Fragment>, ex: [ { en: "You <strong class='text-amber-600'>should check</strong> your bag again.", vn: "Bạn nên kiểm tra lại túi của mình." }, { en: "We <strong class='text-amber-600'>shouldn't waste</strong> time on this.", vn: "Chúng ta không nên lãng phí thời gian vào việc này." } ] },
+                { name: "must - have to", meaning: "Phải", desc: "Must: Bắt buộc từ bản thân. Have to: Luật lệ, quy định.", pos: <Fragment>S + must - have to + <FormatVerb text="Vo" /></Fragment>, neg: null, ex: [ { en: "Students <strong class='text-amber-600'>must wear</strong> uniforms at school.", vn: "Học sinh phải mặc đồng phục ở trường." }, { en: "I <strong class='text-amber-600'>have to finish</strong> this job today.", vn: "Tôi phải làm xong việc này hôm nay." } ] },
+                { name: "will - won't", meaning: "Sẽ", desc: "Diễn tả một ý định, quyết định hoặc dự đoán.", pos: <Fragment>S + will + <FormatVerb text="Vo" /></Fragment>, neg: <Fragment>S + won't + <FormatVerb text="Vo" /></Fragment>, ex: [ { en: "They <strong class='text-amber-600'>will open</strong> a new shop next month.", vn: "Họ sẽ mở một cửa hàng mới tháng tới." }, { en: "I <strong class='text-amber-600'>won't give up</strong> easily.", vn: "Tôi sẽ không bỏ cuộc dễ dàng đâu." } ] },
+                { name: "may - might", meaning: "Có khả năng", desc: "Khả năng xảy ra một việc gì đó (mức độ chắc chắn thấp).", pos: <Fragment>S + may - might + <FormatVerb text="Vo" /></Fragment>, neg: <Fragment>S + may - might not + <FormatVerb text="Vo" /></Fragment>, ex: [ { en: "It <strong class='text-amber-600'>might rain</strong> a lot this afternoon.", vn: "Chiều nay trời có thể mưa nhiều." }, { en: "We <strong class='text-amber-600'>may need</strong> more time to finish.", vn: "Chúng tôi có thể cần thêm thời gian để hoàn thành." } ] },
+                { name: "don't - doesn't have to", meaning: "Không cần phải", desc: "Diễn tả sự không cần thiết (bạn không làm việc này cũng không sao).", pos: <Fragment>S + don't - doesn't have to + <FormatVerb text="Vo" /></Fragment>, neg: null, ex: [ { en: "You <strong class='text-amber-600'>don't have to pay</strong> right now.", vn: "Bạn không cần phải trả tiền ngay bây giờ." }, { en: "She <strong class='text-amber-600'>doesn't have to work</strong> on weekends.", vn: "Cô ấy không cần phải làm việc vào cuối tuần." } ] }
             ];
 
             return (
@@ -1206,8 +1205,8 @@ const FormatVerb = ({ text }) => {
                     questions={[
                     { text: "You look really tired. You ________ go to bed early.", options: ["can", "should", "will"], correct: "should", exp: "Đưa ra lời khuyên (bạn trông mệt mỏi, bạn NÊN đi ngủ sớm)." },
                     { text: "All passengers ________ wear seatbelts during takeoff.", options: ["must", "can", "may"], correct: "must", exp: "Đây là quy định bắt buộc trên máy bay (hành khách PHẢI thắt dây an toàn)." },
-                    { text: "Take an umbrella. It ________ rain heavily this afternoon.", options: ["should", "might", "must"], correct: "might", exp: "Chỉ một dự đoán, khả năng có thể xảy ra (có khả năng mưa, không chắc chắn 100%)." },
-                    { text: "I ________ communicate in basic English confidently.", options: ["can", "must", "should"], correct: "can", exp: "Thể hiện năng lực của bản thân (tôi CÓ THỂ giao tiếp)." },
+                    { text: "Take an umbrella. It ________ rain a lot this afternoon.", options: ["should", "might", "must"], correct: "might", exp: "Chỉ một dự đoán, khả năng có thể xảy ra (có khả năng mưa, không chắc chắn 100%)." },
+                    { text: "I ________ speak basic English.", options: ["can", "must", "should"], correct: "can", exp: "Thể hiện năng lực của bản thân (tôi CÓ THỂ nói tiếng Anh)." },
                     { text: "Tomorrow is Sunday, so I ________ wake up early.", options: ["don't have to", "mustn't", "shouldn't"], correct: "don't have to", exp: "Chủ nhật thì 'không cần thiết phải' dậy sớm. Dùng 'don't have to'." },
                     { text: "Applicants ________ submit their CVs before the deadline to be considered.", options: ["must", "may", "can"], correct: "must", exp: "Trong ngữ cảnh công việc/tuyển dụng, đây là luật lệ bắt buộc (PHẢI nộp trước hạn)." },
                     { text: "The economic situation ________ improve in the next quarter, but it remains uncertain.", options: ["may", "must", "should"], correct: "may", exp: "Vế sau 'remains uncertain' (vẫn chưa chắc chắn) chứng tỏ đây chỉ là khả năng thấp (may - có khả năng)." }
@@ -1216,10 +1215,10 @@ const FormatVerb = ({ text }) => {
                 <MiniQuiz 
                     color="amber" num="2" title="Bài tập: Cấu trúc theo sau Modal" desc="Nhớ lại quy tắc bất di bất dịch của Modal Verb (7 câu)."
                     questions={[
-                    { text: "She can ________ three languages fluently.", options: ["speaks", "speak", "to speak"], correct: "speak", exp: "Sau Modal Verb luôn cộng với Động từ nguyên mẫu (Vo), không thêm s/es." },
-                    { text: "We shouldn't ________ time on this minor issue.", options: ["waste", "wasting", "to waste"], correct: "waste", exp: "Sau Modal Verb (kể cả thể phủ định) luôn cộng với Động từ nguyên mẫu (Vo)." },
-                    { text: "He will ________ the financial report tomorrow.", options: ["finish", "finishes", "finished"], correct: "finish", exp: "Will + Vo. Luôn giữ nguyên động từ." },
-                    { text: "They must ________ the new company rules strictly.", options: ["following", "to follow", "follow"], correct: "follow", exp: "Must + Vo. Cấm dùng 'to V'." },
+                    { text: "She can ________ three languages.", options: ["speaks", "speak", "to speak"], correct: "speak", exp: "Sau Modal Verb luôn cộng với Động từ nguyên mẫu (Vo), không thêm s/es." },
+                    { text: "We shouldn't ________ time on this small problem.", options: ["waste", "wasting", "to waste"], correct: "waste", exp: "Sau Modal Verb (kể cả thể phủ định) luôn cộng với Động từ nguyên mẫu (Vo)." },
+                    { text: "He will ________ his homework tomorrow.", options: ["finish", "finishes", "finished"], correct: "finish", exp: "Will + Vo. Luôn giữ nguyên động từ." },
+                    { text: "They must ________ the school rules.", options: ["following", "to follow", "follow"], correct: "follow", exp: "Must + Vo. Cấm dùng 'to V'." },
                     { text: "You don't have to ________ early if you don't want to.", options: ["arrive", "arrived", "arriving"], correct: "arrive", exp: "have to + Vo. (Arrive giữ nguyên)." },
                     { text: "The government should ________ stricter environmental regulations.", options: ["implement", "implements", "implemented"], correct: "implement", exp: "Should + Vo. Không chia theo chủ ngữ số ít." },
                     { text: "Companies must not ________ customer data without explicit consent.", options: ["exploits", "exploit", "exploiting"], correct: "exploit", exp: "Must not + Vo. Hành động khai thác dữ liệu phải giữ nguyên nguyên mẫu." }
@@ -1234,8 +1233,8 @@ const FormatVerb = ({ text }) => {
                 { tense: "Hiện tại đơn", tobe: "am - is - are", ex: { en: "The room <strong class='text-purple-600'>is cleaned</strong> every day.", vn: "Căn phòng được dọn dẹp mỗi ngày." } },
                 { tense: "Quá khứ đơn", tobe: "was - were", ex: { en: "The house <strong class='text-purple-600'>was built</strong> in 1990.", vn: "Ngôi nhà được xây năm 1990." } },
                 { tense: "Tương lai đơn", tobe: "will be", ex: { en: "The letter <strong class='text-purple-600'>will be sent</strong> tomorrow.", vn: "Bức thư sẽ được gửi vào ngày mai." } },
-                { tense: "Can (Modal)", tobe: "can be", ex: { en: "English <strong class='text-purple-600'>can be learned</strong> easily.", vn: "Tiếng Anh có thể được học một cách dễ dàng." } },
-                { tense: "Should (Modal)", tobe: "should be", ex: { en: "The work <strong class='text-purple-600'>should be finished</strong> today.", vn: "Công việc nên được hoàn thành hôm nay." } },
+                { tense: "Can (Modal)", tobe: "can be", ex: { en: "This phone <strong class='text-purple-600'>can be used</strong> easily.", vn: "Chiếc điện thoại này rất dễ dùng." } },
+                { tense: "Should (Modal)", tobe: "should be", ex: { en: "The room <strong class='text-purple-600'>should be cleaned</strong> today.", vn: "Căn phòng nên được dọn dẹp hôm nay." } },
             ];
 
             return (
@@ -1256,7 +1255,7 @@ const FormatVerb = ({ text }) => {
                     <p className="text-slate-600 text-sm mb-4">Chủ ngữ là người hay vật <strong>tự tạo ra</strong> hành động.</p>
                     <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 text-center overflow-x-auto hide-scrollbar">
                         <p className="font-mono mb-2 whitespace-nowrap">S + V + O</p>
-                        <ClickableSentence en="The cat <strong class='text-blue-600'>ate</strong> the fish." vn="Con mèo đã ăn con cá." />
+                        <ClickableSentence en="My dad <strong class='text-blue-600'>baked</strong> a cake." vn="Bố tôi đã nướng một cái bánh." />
                     </div>
                     </div>
 
@@ -1270,7 +1269,7 @@ const FormatVerb = ({ text }) => {
                         <div className="mb-2 w-full flex justify-center">
                         <FormulaBox parts={["S", "+", "tobe", "+", "V3/ed"]} color="purple" align="center" />
                         </div>
-                        <ClickableSentence en="The fish <strong class='text-purple-600'>was eaten</strong> by the cat." vn="Con cá đã bị ăn bởi con mèo." />
+                        <ClickableSentence en="The cake <strong class='text-purple-600'>was baked</strong> by my dad." vn="Cái bánh được bố tôi nướng." />
                     </div>
                     </div>
                 </div>
@@ -1318,8 +1317,8 @@ const FormatVerb = ({ text }) => {
                 <MiniQuiz 
                     color="purple" num="1" title="Bài tập: Nhận diện Bị động" desc="Hãy xác định xem câu mang ý nghĩa Chủ động hay Bị động (7 câu)."
                     questions={[
-                    { text: "The report ________ by the manager yesterday.", options: ["reviewed", "was reviewed"], correct: "was reviewed", exp: "Báo cáo không tự 'review' (nhận xét) được, nó BỊ nhận xét bởi quản lý." },
-                    { text: "The company ________ a new product next month.", options: ["will launch", "will be launched"], correct: "will launch", exp: "Công ty CHỦ ĐỘNG tung ra sản phẩm mới, không phải bị tung ra." },
+                    { text: "The room ________ by my mom yesterday.", options: ["cleaned", "was cleaned"], correct: "was cleaned", exp: "Căn phòng không tự dọn được, nó ĐƯỢC dọn bởi mẹ (Bị động)." },
+                    { text: "My brother ________ a new shop next month.", options: ["will open", "will be opened"], correct: "will open", exp: "Anh trai CHỦ ĐỘNG mở cửa hàng mới." },
                     { text: "My car ________ every week.", options: ["washes", "is washed"], correct: "is washed", exp: "Xe hơi BỊ/ĐƯỢC rửa (bởi con người), không tự rửa." },
                     { text: "They ________ the house in 1990.", options: ["built", "were built"], correct: "built", exp: "Chủ ngữ 'Họ' là người tự thực hiện hành động xây dựng (Chủ động)." },
                     { text: "English ________ all over the world.", options: ["speaks", "is spoken"], correct: "is spoken", exp: "Tiếng Anh ĐƯỢC nói trên toàn thế giới." },
@@ -1333,8 +1332,8 @@ const FormatVerb = ({ text }) => {
                     { text: "Trong câu bị động, động từ luôn ở dạng: tobe + ________", options: ["Vo", "Ving", "V3/ed"], correct: "V3/ed", exp: "Quy tắc vàng của bị động là động từ chính luôn ở Cột 3 hoặc thêm -ed." },
                     { text: "The room is ________ every day.", options: ["clean", "cleaned", "cleaning"], correct: "cleaned", exp: "Dựa vào công thức 'tobe + V3/ed', ta chọn 'cleaned'." },
                     { text: "The letter will be ________ tomorrow.", options: ["send", "sending", "sent"], correct: "sent", exp: "'Sent' là V3 (bất quy tắc) của động từ 'send'." },
-                    { text: "This machine can be ________ easily.", options: ["operate", "operated", "operating"], correct: "operated", exp: "Câu bị động với Modal Verb (can be + V3/ed)." },
-                    { text: "Mistakes should be ________ immediately.", options: ["correct", "correcting", "corrected"], correct: "corrected", exp: "Bị động với Should (should be + V3/ed)." },
+                    { text: "This phone can be ________ easily.", options: ["use", "used", "using"], correct: "used", exp: "Câu bị động với Modal Verb (can be + V3/ed)." },
+                    { text: "Mistakes should be ________ right away.", options: ["fix", "fixing", "fixed"], correct: "fixed", exp: "Bị động với Should (should be + V3/ed)." },
                     { text: "The budget proposal must be ________ by the board of directors.", options: ["approve", "approved", "approving"], correct: "approved", exp: "Must be + V3/ed (đề xuất ngân sách phải ĐƯỢC phê duyệt)." },
                     { text: "The ancient artifacts were carefully ________ by the archaeologists.", options: ["preserve", "preserved", "preserving"], correct: "preserved", exp: "tobe ở quá khứ (were) + trạng từ + V3/ed (được bảo tồn cẩn thận)." }
                     ]}

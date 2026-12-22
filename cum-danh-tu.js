@@ -277,10 +277,10 @@ const CDT_STRUCTURES = [
             { id: 'ct_o1', label: 'Tân ngữ', code: 'O', isHighlight: true, type: 'Danh từ / Đại từ / CỤM DANH TỪ', desc: 'Đối tượng chịu tác động. Cụm danh từ giúp miêu tả kỹ tân ngữ.' }
         ],
         examples: [
-            { id: 1, html: "<span class='text-red-600 font-bold'>Many young people</span> use <span class='text-red-600 font-bold'>social media</span> every day.", vn: "Nhiều người trẻ sử dụng mạng xã hội mỗi ngày.", isCorrect: true, exp: "" },
+            { id: 1, html: "<span class='text-red-600 font-bold'>A lot of young people</span> watch <span class='text-red-600 font-bold'>short videos</span> every day.", vn: "Rất nhiều bạn trẻ xem video ngắn mỗi ngày.", isCorrect: true, exp: "" },
             { id: 2, html: "<span class='text-red-600 font-bold'>My older brother</span> just bought <span class='text-red-600 font-bold'>a new laptop</span>.", vn: "Anh trai tôi vừa mua một chiếc máy tính xách tay mới.", isCorrect: true, exp: "" },
             { id: 3, html: "She is reading <span class='text-red-600 font-bold'>a book interesting</span>.", vn: "Cô ấy đang đọc một cuốn sách thú vị.", isCorrect: false, exp: "Sai trật tự từ trong Cụm danh từ. Tính từ 'interesting' phải đứng TRƯỚC danh từ 'book' (và đổi 'a' thành 'an'). Sửa thành: She is reading an interesting book." },
-            { id: 4, html: "<span class='text-red-600 font-bold'>A good students</span> always finishes homework on time.", vn: "Một học sinh giỏi luôn hoàn thành bài tập đúng giờ.", isCorrect: false, exp: "Sai vì mạo từ 'A' (một) không thể đi kèm với danh từ số nhiều 'students'. Sửa thành: 'A good student' (số ít) hoặc bỏ 'A': 'Good students always finish...'." }
+            { id: 4, html: "<span class='text-red-600 font-bold'>A good students</span> always finishes their homework on time.", vn: "Một học sinh giỏi luôn làm xong bài tập đúng giờ.", isCorrect: false, exp: "Sai vì mạo từ 'A' (một) không thể đi kèm với danh từ số nhiều 'students'. Sửa thành: 'A good student' (số ít) hoặc bỏ 'A': 'Good students always finish their homework...'." }
         ]
     },
     {
@@ -290,10 +290,10 @@ const CDT_STRUCTURES = [
             { id: 'ct_adj2', label: 'Tính từ', code: 'Adj', isHighlight: false, type: 'Tính từ', desc: 'Từ miêu tả tính chất của chủ ngữ.' }
         ],
         examples: [
-            { id: 5, html: "<span class='text-red-600 font-bold'>The weather this week</span> is very hot.", vn: "Thời tiết tuần này rất nóng.", isCorrect: true, exp: "" },
-            { id: 6, html: "<span class='text-red-600 font-bold'>The public transport in this city</span> is quite convenient.", vn: "Phương tiện giao thông công cộng ở thành phố này khá tiện lợi.", isCorrect: true, exp: "" },
-            { id: 7, html: "<span class='text-red-600 font-bold'>These information</span> is very useful for my work.", vn: "Những thông tin này rất hữu ích cho công việc của tôi.", isCorrect: false, exp: "Sai vì 'information' là danh từ không đếm được, không thể đi với từ chỉ định số nhiều 'These'. Sửa thành: This information is very useful..." },
-            { id: 8, html: "<span class='text-red-600 font-bold'>Many traffic</span> in the morning is stressful.", vn: "Nhiều xe cộ vào buổi sáng thật căng thẳng.", isCorrect: false, exp: "Sai vì 'traffic' (giao thông/xe cộ) là danh từ không đếm được nên không đi với 'Many'. Phải sửa thành: Heavy traffic (giao thông đông đúc) hoặc A lot of traffic..." }
+            { id: 5, html: "<span class='text-red-600 font-bold'>The weather today</span> is really nice.", vn: "Thời tiết hôm nay thật đẹp.", isCorrect: true, exp: "" },
+            { id: 6, html: "<span class='text-red-600 font-bold'>The bus near my house</span> is very cheap.", vn: "Tuyến xe buýt gần nhà tôi rất rẻ.", isCorrect: true, exp: "" },
+            { id: 7, html: "<span class='text-red-600 font-bold'>These information</span> is really helpful for my job.", vn: "Thông tin này rất hữu ích cho công việc của tôi.", isCorrect: false, exp: "Sai vì 'information' là danh từ không đếm được, không thể đi với từ chỉ định số nhiều 'These'. Sửa thành: This information is really helpful..." },
+            { id: 8, html: "<span class='text-red-600 font-bold'>Many traffic</span> in the morning is awful.", vn: "Giao thông buổi sáng rất tệ.", isCorrect: false, exp: "Sai vì 'traffic' (giao thông/xe cộ) là danh từ không đếm được nên không đi với 'Many'. Phải sửa thành: Morning traffic is awful hoặc A lot of traffic..." }
         ]
     },
     {
@@ -305,9 +305,9 @@ const CDT_STRUCTURES = [
         ],
         examples: [
             { id: 9, html: "<span class='text-red-600 font-bold'>Our English teacher</span> gave <span class='text-red-600 font-bold'>the whole class</span> <span class='text-red-600 font-bold'>some useful tips</span>.", vn: "Giáo viên tiếng Anh của chúng tôi đã cho cả lớp một vài mẹo hữu ích.", isCorrect: true, exp: "" },
-            { id: 10, html: "<span class='text-red-600 font-bold'>My close friend</span> sent <span class='text-red-600 font-bold'>my family</span> <span class='text-red-600 font-bold'>a nice gift</span>.", vn: "Người bạn thân của tôi đã gửi cho gia đình tôi một món quà đẹp.", isCorrect: true, exp: "" },
-            { id: 11, html: "My friend gave me <span class='text-red-600 font-bold'>an useful advice</span>.", vn: "Bạn tôi đã cho tôi một lời khuyên hữu ích.", isCorrect: false, exp: "Sai vì 'advice' là danh từ không đếm được nên không dùng với mạo từ 'a/an'. Sửa thành: My friend gave me some useful advice." },
-            { id: 12, html: "The shop sent <span class='text-red-600 font-bold'>our</span> <span class='text-red-600 font-bold'>the wrong product</span>.", vn: "Cửa hàng đã gửi nhầm sản phẩm cho chúng tôi.", isCorrect: false, exp: "Sai vì 'our' là Tính từ sở hữu, bắt buộc phải có Danh từ theo sau (ví dụ: our family) để tạo thành Cụm danh từ, không thể đứng một mình làm Tân ngữ. Sửa thành: The shop sent our family (hoặc us) the wrong product." }
+            { id: 10, html: "<span class='text-red-600 font-bold'>My best friend</span> sent <span class='text-red-600 font-bold'>my family</span> <span class='text-red-600 font-bold'>a nice gift</span>.", vn: "Bạn thân của tôi đã gửi cho gia đình tôi một món quà đẹp.", isCorrect: true, exp: "" },
+            { id: 11, html: "My friend gave me <span class='text-red-600 font-bold'>a useful advice</span>.", vn: "Bạn tôi đã cho tôi một lời khuyên hữu ích.", isCorrect: false, exp: "Sai vì 'advice' là danh từ không đếm được nên không dùng với mạo từ 'a/an'. Sửa thành: My friend gave me some useful advice." },
+            { id: 12, html: "The shop sent <span class='text-red-600 font-bold'>our</span> <span class='text-red-600 font-bold'>the wrong order</span>.", vn: "Cửa hàng đã gửi nhầm đơn hàng cho chúng tôi.", isCorrect: false, exp: "Sai vì 'our' là Tính từ sở hữu, bắt buộc phải có Danh từ theo sau (ví dụ: our family) để tạo thành Cụm danh từ, không thể đứng một mình làm Tân ngữ. Sửa thành: The shop sent our family (hoặc us) the wrong order." }
         ]
     }
 ];
@@ -317,7 +317,7 @@ const CDT_EX_A_QUESTIONS = [
     { id: 2, vn: "một tách cà phê nóng", ans: ["a cup of hot coffee", "a hot cup of coffee"] },
     { id: 3, vn: "nhiều thông tin quan trọng", ans: ["a lot of important information", "much important information", "lots of important information"] },
     { id: 4, vn: "chiếc xe hơi mới của anh ấy", ans: ["his new car"] },
-    { id: 5, vn: "những học sinh của lớp học này", ans: ["the students of this class", "these students of this class", "this class's students"] }
+    { id: 5, vn: "những học sinh trong lớp học này", ans: ["the students in this class", "the students of this class", "these students in this class", "this class's students"] }
 ];
 
 const CDT_PARAGRAPH_B = "Yesterday, my best friend visited me. He brought a large pizza. We watched an interesting movie. After that, we drank some hot coffee. The weather was perfect.";
@@ -617,9 +617,9 @@ const LessonCumDanhTu = () => {
                                 </div>
                                 <div className="p-4 bg-amber-50 border border-amber-200 rounded-xl text-slate-800 leading-relaxed text-sm sm:text-base">
                                     <strong>Ví dụ: </strong><br/>
-                                    <ClickableSentence en="Yesterday, I saw <span class='highlight-text'>a cat</span> and <span class='highlight-text'>an owl</span> in the garden." vn="Hôm qua, tôi đã thấy một con mèo và một con cú trong vườn." />
-                                    <ClickableSentence en="<span class='highlight-text'>The cat</span> was sleeping under <span class='highlight-text'>a tree</span>, while <span class='highlight-text'>the owl</span> was sitting on <span class='highlight-text'>the roof</span>." vn="Con mèo đang ngủ dưới một cái cây, trong khi con cú đang đậu trên mái nhà." />
-                                    <ClickableSentence en="Later, <span class='highlight-text'>the cat</span> chased <span class='highlight-text'>a mouse</span>, but <span class='highlight-text'>the mouse</span> escaped quickly." vn="Sau đó, con mèo đuổi theo một con chuột, nhưng con chuột đã trốn thoát nhanh chóng." />
+                                    <ClickableSentence en="Yesterday, I went to <span class='highlight-text'>a café</span> and bought <span class='highlight-text'>an iced coffee</span>." vn="Hôm qua tôi ghé một quán cà phê và mua một ly cà phê đá." />
+                                    <ClickableSentence en="<span class='highlight-text'>The café</span> was near <span class='highlight-text'>a park</span>, and <span class='highlight-text'>the coffee</span> was really good." vn="Quán cà phê đó ở gần một công viên, và cà phê rất ngon." />
+                                    <ClickableSentence en="I met <span class='highlight-text'>a friend</span> there, and we chatted for <span class='highlight-text'>an hour</span>." vn="Tôi gặp một người bạn ở đó và tụi tôi nói chuyện suốt một tiếng." />
                                 </div>
                             </div>
                         )}
@@ -830,7 +830,7 @@ const LessonCumDanhTu = () => {
                                     <ul className="list-disc pl-5 text-sm sm:text-base text-slate-700 space-y-2 mt-2">
                                         <ClickableItem en="<span class='highlight-text'>This book</span> is very interesting." vn="Quyển sách này (ở ngay đây) rất thú vị." />
                                         <ClickableItem en="<span class='highlight-text'>That building</span> over there is a hospital." vn="Tòa nhà đằng kia là một bệnh viện." />
-                                        <ClickableItem en="I like <span class='highlight-text'>these shoes</span>, but I don't like <span class='highlight-text'>those shoes</span>." vn="Tôi thích đôi giày này, nhưng tôi không thích đôi giày đằng kia." />
+                                        <ClickableItem en="I like <span class='highlight-text'>these shoes</span>, but I don't like <span class='highlight-text'>those ones</span>." vn="Tôi thích đôi giày này, nhưng không thích đôi kia." />
                                     </ul>
                                 </div>
                             </div>
@@ -844,10 +844,10 @@ const LessonCumDanhTu = () => {
 
                                 <div className="p-4 bg-amber-50 border border-amber-200 rounded-xl text-slate-800 leading-relaxed text-sm sm:text-base mt-2">
                                     <strong>Ví dụ: </strong><br/>
-                                    <ClickableSentence en="Today, <span class='highlight-text'>our class</span> had a group project." vn="Hôm nay, lớp của chúng tôi có một dự án nhóm." />
-                                    <ClickableSentence en="<span class='highlight-text'>My group</span> worked on environmental protection, while <span class='highlight-text'>their group</span> talked about technology." vn="Nhóm của tôi làm về bảo vệ môi trường, trong khi nhóm của họ nói về công nghệ." />
-                                    <ClickableSentence en="One boy forgot <span class='highlight-text'>his notebook</span>, so he borrowed <span class='highlight-text'>my pen</span>." vn="Một cậu bé để quên vở, nên cậu ấy mượn bút của tôi." />
-                                    <ClickableSentence en="A cat even came in and played with <span class='highlight-text'>its tail</span>." vn="Một con mèo thậm chí đã bước vào và chơi đùa với cái đuôi của nó." />
+                                    <ClickableSentence en="Today, <span class='highlight-text'>our class</span> worked on a small group project." vn="Hôm nay lớp chúng tôi làm một dự án nhóm nhỏ." />
+                                    <ClickableSentence en="<span class='highlight-text'>My group</span> talked about food, and <span class='highlight-text'>their group</span> talked about travel." vn="Nhóm tôi nói về đồ ăn, còn nhóm họ nói về du lịch." />
+                                    <ClickableSentence en="A classmate forgot <span class='highlight-text'>his notebook</span>, so he borrowed <span class='highlight-text'>my pen</span>." vn="Một bạn cùng lớp quên vở nên mượn bút của tôi." />
+                                    <ClickableSentence en="I love my dog, and <span class='highlight-text'>its tail</span> never stops moving." vn="Tôi rất thích chú chó của mình, cái đuôi của nó lúc nào cũng vẫy." />
                                 </div>
                             </div>
                         )}
@@ -876,14 +876,14 @@ const LessonCumDanhTu = () => {
                                         <p className="text-slate-600 mb-3 text-xs italic">Chỉ định lượng hoặc mối quan hệ.</p>
                                         <ul className="list-disc pl-5">
                                             <ClickableItem textClass="text-blue-700" en="a bottle of water" vn="1 chai nước" />
-                                            <ClickableItem textClass="text-blue-700" en="the importance of education" vn="tầm quan trọng của giáo dục" />
+                                            <ClickableItem textClass="text-blue-700" en="a piece of cake" vn="một miếng bánh" />
                                         </ul>
                                     </div>
                                     <div className="border border-slate-200 p-4 rounded-xl shadow-sm bg-slate-50 hover:bg-white transition-colors">
                                         <h4 className="font-bold text-slate-800 mb-2">4. Tính từ + Danh từ (Adj + N)</h4>
                                         <p className="text-slate-600 mb-3 text-xs italic">Tính từ miêu tả đặc điểm danh từ.</p>
                                         <ul className="list-disc pl-5">
-                                            <ClickableItem textClass="text-blue-700" en="busy street" vn="đường phố bận rộn" />
+                                            <ClickableItem textClass="text-blue-700" en="busy street" vn="đường phố đông đúc" />
                                             <ClickableItem textClass="text-blue-700" en="close friend" vn="bạn thân" />
                                         </ul>
                                     </div>
