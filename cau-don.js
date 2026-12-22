@@ -1,7 +1,7 @@
 // ==========================================
 // BÀI HỌC: CÂU ĐƠN (SIMPLE SENTENCES)
 // Thiết kế gọn theo phong cách Quản lý lớp học:
-// 1. Bảng tóm tắt 8 loại từ | 2. 4 mẫu câu đơn | 3. 26 câu luyện viết (gợi ý vừa phải)
+// 1. Bảng tóm tắt 8 loại từ | 2. 4 mẫu câu đơn | 3. 20 câu luyện viết (gợi ý vừa phải)
 // ==========================================
 
 const cauDonExpandContractions = (text) => String(text || "")
@@ -180,9 +180,9 @@ const CAU_DON_PATTERNS = [
     }
 ];
 
-// --- 3. 26 CÂU LUYỆN VIẾT (GỢI Ý VỪA PHẢI — CHỈ ĐƯA TỪ KHÓ, KHÔNG CHO SẴN KHUNG CÂU) ---
+// --- 3. 20 CÂU LUYỆN VIẾT (GỢI Ý VỪA PHẢI — CHỈ ĐƯA TỪ KHÓ, KHÔNG CHO SẴN KHUNG CÂU) ---
 const CAU_DON_PRACTICE_ITEMS = [
-    // Speaking (10)
+    // Speaking (8)
     {
         id: "cd-01",
         category: "speaking",
@@ -214,28 +214,6 @@ const CAU_DON_PRACTICE_ITEMS = [
         ],
         hints: ["famous for: nổi tiếng về", "seafood (n): hải sản"],
         note: "beaches đếm được số nhiều (-es), còn seafood không đếm được."
-    },
-    {
-        id: "cd-03",
-        category: "speaking",
-        categoryLabel: "Speaking",
-        vn: "Người dân ở quê mình rất thân thiện và mến khách.",
-        en: "People in my hometown are very friendly and welcoming.",
-        accepted: [
-            "The people in my hometown are very friendly and welcoming.",
-            "People in my hometown are really friendly and welcoming.",
-            "Local people in my hometown are very friendly and welcoming.",
-            "People in my hometown are extremely friendly and welcoming.",
-            "People in my hometown are very friendly and hospitable.",
-            "The people in my hometown are very friendly and hospitable.",
-            "People in my hometown are really friendly and hospitable.",
-            "People in my hometown are extremely friendly and hospitable.",
-            "The people in my hometown are extremely friendly and hospitable.",
-            "Local people in my hometown are extremely friendly and hospitable.",
-            "The local people in my hometown are extremely friendly and hospitable."
-        ],
-        hints: ["welcoming (adj): mến khách"],
-        note: "People là số nhiều nên đi với tobe are."
     },
     {
         id: "cd-04",
@@ -354,29 +332,8 @@ const CAU_DON_PRACTICE_ITEMS = [
         hints: ["delay (v): hoãn", "because of (+ N): vì"],
         note: "Câu bị động quá khứ (was delayed) + cụm giới từ because of bad weather."
     },
-    {
-        id: "cd-10",
-        category: "speaking",
-        categoryLabel: "Speaking",
-        vn: "Mình dự định đi du lịch Đà Nẵng cùng nhóm bạn thân vào tháng tới.",
-        en: "I plan to travel to Da Nang with my close friends next month.",
-        accepted: [
-            "I am planning to travel to Da Nang with my close friends next month.",
-            "I am going to travel to Da Nang with my close friends next month.",
-            "I plan to visit Da Nang with my close friends next month.",
-            "I am planning to visit Da Nang with my close friends next month.",
-            "I am going to visit Da Nang with my close friends next month.",
-            "Next month, I plan to travel to Da Nang with my close friends.",
-            "Next month, I am planning to travel to Da Nang with my close friends.",
-            "Next month, I am going to travel to Da Nang with my close friends.",
-            "I intend to travel to Da Nang with my close friends next month.",
-            "I plan to travel to Da Nang with my best friends next month."
-        ],
-        hints: ["plan to: dự định"],
-        note: "travel to + địa điểm; còn visit đi thẳng với địa điểm (không có to)."
-    },
 
-    // Email thân mật (8)
+    // Email thân mật (6)
     {
         id: "cd-11",
         category: "informal_email",
@@ -419,24 +376,6 @@ const CAU_DON_PRACTICE_ITEMS = [
         note: "Sau giới từ for dùng V-ing (replying), và reply đi với giới từ to."
     },
     {
-        id: "cd-13",
-        category: "informal_email",
-        categoryLabel: "Email thân mật",
-        vn: "Thời tiết ở Đà Nẵng vào mùa thu thường rất mát mẻ và dễ chịu.",
-        en: "The weather in Da Nang in autumn is usually very cool and pleasant.",
-        accepted: [
-            "The weather in Da Nang is usually very cool and pleasant in autumn.",
-            "In autumn, the weather in Da Nang is usually very cool and pleasant.",
-            "The weather in Da Nang in the autumn is usually very cool and pleasant.",
-            "The weather in Da Nang in fall is usually very cool and pleasant.",
-            "The weather in Da Nang is usually very cool and pleasant in the fall.",
-            "The weather in Da Nang in autumn is usually very cool and comfortable.",
-            "The weather in Da Nang is usually very cool and comfortable in autumn."
-        ],
-        hints: ["autumn / fall: mùa thu", "pleasant (adj): dễ chịu"],
-        note: "Trạng từ tần suất usually đứng sau tobe is."
-    },
-    {
         id: "cd-14",
         category: "informal_email",
         categoryLabel: "Email thân mật",
@@ -469,23 +408,6 @@ const CAU_DON_PRACTICE_ITEMS = [
         note: "attractions là số nhiều nên dùng There are."
     },
     {
-        id: "cd-16",
-        category: "informal_email",
-        categoryLabel: "Email thân mật",
-        vn: "Chúng ta có thể thưởng thức nhiều món ăn truyền thống ngon miệng ở chợ đêm.",
-        en: "We can enjoy many delicious traditional dishes at the night market.",
-        accepted: [
-            "We can enjoy many delicious traditional dishes in the night market.",
-            "We can enjoy a lot of delicious traditional dishes at the night market.",
-            "We can try many delicious traditional dishes at the night market.",
-            "We can enjoy many tasty traditional dishes at the night market.",
-            "We can enjoy a lot of tasty traditional dishes at the night market.",
-            "We can enjoy many delicious traditional foods at the night market."
-        ],
-        hints: ["traditional (adj): truyền thống", "dish (n): món ăn"],
-        note: "Tính từ cảm nhận (delicious) đứng trước tính từ loại (traditional)."
-    },
-    {
         id: "cd-17",
         category: "informal_email",
         categoryLabel: "Email thân mật",
@@ -515,7 +437,7 @@ const CAU_DON_PRACTICE_ITEMS = [
         note: "to ở đây là giới từ nên động từ theo sau thêm -ing (hearing)."
     },
 
-    // Email trang trọng (8)
+    // Email trang trọng (6)
     {
         id: "cd-19",
         category: "formal_email",
@@ -531,21 +453,6 @@ const CAU_DON_PRACTICE_ITEMS = [
         ],
         hints: ["ask for: hỏi xin", "communication course: khóa học giao tiếp"],
         note: "information là danh từ không đếm được nên không có -s."
-    },
-    {
-        id: "cd-20",
-        category: "formal_email",
-        categoryLabel: "Email trang trọng",
-        vn: "Tôi muốn đăng ký một lớp học buổi tối cho người mới bắt đầu vào tháng tới.",
-        en: "I would like to register for an evening class for beginners next month.",
-        accepted: [
-            "I would like to sign up for an evening class for beginners next month.",
-            "I would like to enroll in an evening class for beginners next month.",
-            "Next month, I would like to register for an evening class for beginners.",
-            "I want to register for an evening class for beginners next month."
-        ],
-        hints: ["register for: đăng ký", "beginner (n): người mới bắt đầu"],
-        note: "Dùng mạo từ an trước evening."
     },
     {
         id: "cd-21",
@@ -600,23 +507,6 @@ const CAU_DON_PRACTICE_ITEMS = [
         note: "Từ chuyển ý Moreover, đứng đầu câu cần dấu phẩy."
     },
     {
-        id: "cd-24",
-        category: "formal_email",
-        categoryLabel: "Email trang trọng",
-        vn: "Tuy nhiên, nhân viên lễ tân tại khách sạn lại rất lịch sự và nhiệt tình hỗ trợ.",
-        en: "However, the receptionists at the hotel were very polite and helpful.",
-        accepted: [
-            "However, the reception staff at the hotel were very polite and helpful.",
-            "However, the front desk staff at the hotel were very polite and helpful.",
-            "However, the receptionist at the hotel was very polite and helpful.",
-            "However, the receptionists at the hotel were very polite and supportive.",
-            "However, the receptionists at the hotel were very polite and enthusiastic.",
-            "However, the reception staff at the hotel were very polite and supportive."
-        ],
-        hints: ["receptionist (n): nhân viên lễ tân", "polite (adj): lịch sự"],
-        note: "However, đứng đầu câu luôn kèm dấu phẩy."
-    },
-    {
         id: "cd-25",
         category: "formal_email",
         categoryLabel: "Email trang trọng",
@@ -651,13 +541,6 @@ const CAU_DON_PRACTICE_ITEMS = [
     }
 ];
 
-const CAU_DON_FILTER_TABS = [
-    { id: "all", label: "Tất cả (26)" },
-    { id: "speaking", label: "Speaking (10)" },
-    { id: "informal_email", label: "Email thân mật (8)" },
-    { id: "formal_email", label: "Email trang trọng (8)" }
-];
-
 // --- TIÊU ĐỀ SECTION GỌN ---
 const CauDonHeading = ({ step, title, subtitle }) => (
     <div className="mb-4 flex items-start gap-3">
@@ -672,17 +555,11 @@ const CauDonHeading = ({ step, title, subtitle }) => (
 );
 
 // --- PHẦN 3: THẺ BÀI TẬP ---
-const CauDonPracticeCard = ({ item, index, resetTick, onSolvedChange }) => {
+const CauDonPracticeCard = ({ item, index }) => {
     const [answer, setAnswer] = useState("");
     const [status, setStatus] = useState("idle"); // idle | empty | wrong | correct
     const [showHint, setShowHint] = useState(false);
     const textareaRef = useRef(null);
-
-    useEffect(() => {
-        setAnswer("");
-        setStatus("idle");
-        setShowHint(false);
-    }, [resetTick]);
 
     useEffect(() => {
         const el = textareaRef.current;
@@ -699,16 +576,10 @@ const CauDonPracticeCard = ({ item, index, resetTick, onSolvedChange }) => {
             setStatus("empty");
             return;
         }
-        if (cauDonIsMatch(answer, item)) {
-            if (status !== "correct") onSolvedChange(item.id, true);
-            setStatus("correct");
-        } else {
-            setStatus("wrong");
-        }
+        setStatus(cauDonIsMatch(answer, item) ? "correct" : "wrong");
     };
 
     const handleReset = () => {
-        if (status === "correct") onSolvedChange(item.id, false);
         setAnswer("");
         setStatus("idle");
     };
@@ -826,24 +697,6 @@ const CauDonPracticeCard = ({ item, index, resetTick, onSolvedChange }) => {
 
 // --- COMPONENT CHÍNH ---
 const LessonCauDon = () => {
-    const [activeFilter, setActiveFilter] = useState("all");
-    const [resetTick, setResetTick] = useState(0);
-    const [solvedMap, setSolvedMap] = useState({});
-
-    const handleSolvedChange = (id, isSolved) => {
-        setSolvedMap((prev) => ({ ...prev, [id]: isSolved }));
-    };
-
-    const handleResetAll = () => {
-        setResetTick((t) => t + 1);
-        setSolvedMap({});
-    };
-
-    const solvedCount = Object.values(solvedMap).filter(Boolean).length;
-    const filteredItems = activeFilter === "all"
-        ? CAU_DON_PRACTICE_ITEMS
-        : CAU_DON_PRACTICE_ITEMS.filter((item) => item.category === activeFilter);
-
     return (
         <div className="space-y-8 animate-pop w-full text-[#0f172a]">
             {/* HEADER GỌN */}
@@ -860,7 +713,7 @@ const LessonCauDon = () => {
                     Câu Đơn (Simple Sentences)
                 </h1>
                 <p className="mt-1.5 text-sm text-[#475569]">
-                    Ôn gọn 8 loại từ, 4 mẫu câu cơ bản và luyện viết 26 câu thực tế.
+                    Ôn gọn 8 loại từ, 4 mẫu câu cơ bản và luyện viết 20 câu thực tế.
                 </p>
             </header>
 
@@ -931,62 +784,18 @@ const LessonCauDon = () => {
                 </div>
             </section>
 
-            {/* PHẦN 3: LUYỆN VIẾT 26 CÂU */}
+            {/* PHẦN 3: LUYỆN VIẾT 20 CÂU */}
             <section>
                 <CauDonHeading
                     step="03"
-                    title="Luyện viết câu đơn (26 câu)"
+                    title="Luyện viết câu đơn (20 câu)"
                     subtitle="Tự dịch trước; chỉ bấm Gợi ý khi quên từ vựng khó."
                 />
 
-                <div className="rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] shadow-[0_1px_2px_rgba(15,23,42,0.05)] overflow-hidden">
-                    <div className="p-3.5 border-b border-[#e6e3da] bg-[#f0eee8]/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                        <div className="flex flex-wrap gap-1.5">
-                            {CAU_DON_FILTER_TABS.map((tab) => (
-                                <button
-                                    key={tab.id}
-                                    type="button"
-                                    onClick={() => setActiveFilter(tab.id)}
-                                    className={`px-3 py-1.5 rounded-[7px] border text-xs font-semibold transition-colors ${
-                                        activeFilter === tab.id
-                                            ? "bg-[#0f172a] text-white border-[#0f172a]"
-                                            : "bg-[#fdfcfa] text-[#475569] border-[#d4d0c5] hover:bg-[#f0eee8]"
-                                    }`}
-                                >
-                                    {tab.label}
-                                </button>
-                            ))}
-                        </div>
-
-                        <div className="flex items-center gap-2 shrink-0">
-                            <span className="text-xs font-semibold text-[#15803d] bg-[#dcfce7] border border-[#86efac] rounded-[7px] px-2.5 py-1.5">
-                                {solvedCount}/{CAU_DON_PRACTICE_ITEMS.length} đúng
-                            </span>
-                            <button
-                                type="button"
-                                onClick={handleResetAll}
-                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[7px] border border-[#d4d0c5] bg-[#fdfcfa] text-[#0f172a] hover:bg-[#f0eee8] text-xs font-medium transition-colors"
-                            >
-                                <IconRefresh size={13} />
-                                Làm lại
-                            </button>
-                        </div>
-                    </div>
-
-                    <div className="p-4 grid grid-cols-1 lg:grid-cols-2 gap-3 bg-[#f6f5f1]/60">
-                        {filteredItems.map((item) => {
-                            const globalIndex = CAU_DON_PRACTICE_ITEMS.findIndex((x) => x.id === item.id);
-                            return (
-                                <CauDonPracticeCard
-                                    key={item.id}
-                                    item={item}
-                                    index={globalIndex}
-                                    resetTick={resetTick}
-                                    onSolvedChange={handleSolvedChange}
-                                />
-                            );
-                        })}
-                    </div>
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                    {CAU_DON_PRACTICE_ITEMS.map((item, idx) => (
+                        <CauDonPracticeCard key={item.id} item={item} index={idx} />
+                    ))}
                 </div>
             </section>
         </div>

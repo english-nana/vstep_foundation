@@ -1,11 +1,5 @@
 "use strict";
 
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
@@ -19,7 +13,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
 // ==========================================
 // BÀI HỌC: CÂU ĐƠN (SIMPLE SENTENCES)
 // Thiết kế gọn theo phong cách Quản lý lớp học:
-// 1. Bảng tóm tắt 8 loại từ | 2. 4 mẫu câu đơn | 3. 26 câu luyện viết (gợi ý vừa phải)
+// 1. Bảng tóm tắt 8 loại từ | 2. 4 mẫu câu đơn | 3. 20 câu luyện viết (gợi ý vừa phải)
 // ==========================================
 
 var cauDonExpandContractions = function cauDonExpandContractions(text) {
@@ -123,9 +117,9 @@ var CAU_DON_PATTERNS = [{
   example: "The old machines in the gym should be checked more often."
 }];
 
-// --- 3. 26 CÂU LUYỆN VIẾT (GỢI Ý VỪA PHẢI — CHỈ ĐƯA TỪ KHÓ, KHÔNG CHO SẴN KHUNG CÂU) ---
+// --- 3. 20 CÂU LUYỆN VIẾT (GỢI Ý VỪA PHẢI — CHỈ ĐƯA TỪ KHÓ, KHÔNG CHO SẴN KHUNG CÂU) ---
 var CAU_DON_PRACTICE_ITEMS = [
-// Speaking (10)
+// Speaking (8)
 {
   id: "cd-01",
   category: "speaking",
@@ -144,15 +138,6 @@ var CAU_DON_PRACTICE_ITEMS = [
   accepted: ["My hometown is famous for a lot of beautiful beaches and fresh seafood.", "My hometown is famous for lots of beautiful beaches and fresh seafood.", "My hometown is famous for its beautiful beaches and fresh seafood.", "My hometown is famous for beautiful beaches and fresh seafood.", "My hometown is well-known for many beautiful beaches and fresh seafood.", "My hometown is well known for many beautiful beaches and fresh seafood."],
   hints: ["famous for: nổi tiếng về", "seafood (n): hải sản"],
   note: "beaches đếm được số nhiều (-es), còn seafood không đếm được."
-}, {
-  id: "cd-03",
-  category: "speaking",
-  categoryLabel: "Speaking",
-  vn: "Người dân ở quê mình rất thân thiện và mến khách.",
-  en: "People in my hometown are very friendly and welcoming.",
-  accepted: ["The people in my hometown are very friendly and welcoming.", "People in my hometown are really friendly and welcoming.", "Local people in my hometown are very friendly and welcoming.", "People in my hometown are extremely friendly and welcoming.", "People in my hometown are very friendly and hospitable.", "The people in my hometown are very friendly and hospitable.", "People in my hometown are really friendly and hospitable.", "People in my hometown are extremely friendly and hospitable.", "The people in my hometown are extremely friendly and hospitable.", "Local people in my hometown are extremely friendly and hospitable.", "The local people in my hometown are extremely friendly and hospitable."],
-  hints: ["welcoming (adj): mến khách"],
-  note: "People là số nhiều nên đi với tobe are."
 }, {
   id: "cd-04",
   category: "speaking",
@@ -207,17 +192,8 @@ var CAU_DON_PRACTICE_ITEMS = [
   accepted: ["Our flight was delayed for two hours because of the bad weather.", "Our flight was delayed by two hours because of bad weather.", "Our flight was delayed by two hours because of the bad weather.", "Our flight was delayed two hours because of bad weather.", "Our flight was delayed two hours because of the bad weather.", "Our flight was delayed for two hours due to bad weather.", "Our flight was delayed for two hours due to the bad weather.", "Because of bad weather, our flight was delayed for two hours.", "Because of the bad weather, our flight was delayed for two hours."],
   hints: ["delay (v): hoãn", "because of (+ N): vì"],
   note: "Câu bị động quá khứ (was delayed) + cụm giới từ because of bad weather."
-}, {
-  id: "cd-10",
-  category: "speaking",
-  categoryLabel: "Speaking",
-  vn: "Mình dự định đi du lịch Đà Nẵng cùng nhóm bạn thân vào tháng tới.",
-  en: "I plan to travel to Da Nang with my close friends next month.",
-  accepted: ["I am planning to travel to Da Nang with my close friends next month.", "I am going to travel to Da Nang with my close friends next month.", "I plan to visit Da Nang with my close friends next month.", "I am planning to visit Da Nang with my close friends next month.", "I am going to visit Da Nang with my close friends next month.", "Next month, I plan to travel to Da Nang with my close friends.", "Next month, I am planning to travel to Da Nang with my close friends.", "Next month, I am going to travel to Da Nang with my close friends.", "I intend to travel to Da Nang with my close friends next month.", "I plan to travel to Da Nang with my best friends next month."],
-  hints: ["plan to: dự định"],
-  note: "travel to + địa điểm; còn visit đi thẳng với địa điểm (không có to)."
 },
-// Email thân mật (8)
+// Email thân mật (6)
 {
   id: "cd-11",
   category: "informal_email",
@@ -237,15 +213,6 @@ var CAU_DON_PRACTICE_ITEMS = [
   hints: ["reply to (v): trả lời"],
   note: "Sau giới từ for dùng V-ing (replying), và reply đi với giới từ to."
 }, {
-  id: "cd-13",
-  category: "informal_email",
-  categoryLabel: "Email thân mật",
-  vn: "Thời tiết ở Đà Nẵng vào mùa thu thường rất mát mẻ và dễ chịu.",
-  en: "The weather in Da Nang in autumn is usually very cool and pleasant.",
-  accepted: ["The weather in Da Nang is usually very cool and pleasant in autumn.", "In autumn, the weather in Da Nang is usually very cool and pleasant.", "The weather in Da Nang in the autumn is usually very cool and pleasant.", "The weather in Da Nang in fall is usually very cool and pleasant.", "The weather in Da Nang is usually very cool and pleasant in the fall.", "The weather in Da Nang in autumn is usually very cool and comfortable.", "The weather in Da Nang is usually very cool and comfortable in autumn."],
-  hints: ["autumn / fall: mùa thu", "pleasant (adj): dễ chịu"],
-  note: "Trạng từ tần suất usually đứng sau tobe is."
-}, {
   id: "cd-14",
   category: "informal_email",
   categoryLabel: "Email thân mật",
@@ -263,15 +230,6 @@ var CAU_DON_PRACTICE_ITEMS = [
   accepted: ["There are a lot of famous tourist attractions near the city center.", "There are lots of famous tourist attractions near the city center.", "There are many famous tourist spots near the city center.", "There are a lot of famous tourist spots near the city center.", "There are many famous tourist attractions near the downtown area."],
   hints: ["tourist attraction (n): địa điểm du lịch"],
   note: "attractions là số nhiều nên dùng There are."
-}, {
-  id: "cd-16",
-  category: "informal_email",
-  categoryLabel: "Email thân mật",
-  vn: "Chúng ta có thể thưởng thức nhiều món ăn truyền thống ngon miệng ở chợ đêm.",
-  en: "We can enjoy many delicious traditional dishes at the night market.",
-  accepted: ["We can enjoy many delicious traditional dishes in the night market.", "We can enjoy a lot of delicious traditional dishes at the night market.", "We can try many delicious traditional dishes at the night market.", "We can enjoy many tasty traditional dishes at the night market.", "We can enjoy a lot of tasty traditional dishes at the night market.", "We can enjoy many delicious traditional foods at the night market."],
-  hints: ["traditional (adj): truyền thống", "dish (n): món ăn"],
-  note: "Tính từ cảm nhận (delicious) đứng trước tính từ loại (traditional)."
 }, {
   id: "cd-17",
   category: "informal_email",
@@ -291,7 +249,7 @@ var CAU_DON_PRACTICE_ITEMS = [
   hints: ["look forward to + V-ing: mong chờ"],
   note: "to ở đây là giới từ nên động từ theo sau thêm -ing (hearing)."
 },
-// Email trang trọng (8)
+// Email trang trọng (6)
 {
   id: "cd-19",
   category: "formal_email",
@@ -301,15 +259,6 @@ var CAU_DON_PRACTICE_ITEMS = [
   accepted: ["I am writing to ask for some information about the English communication course.", "I am writing this email to ask for information about the English communication course.", "I am writing this email to get some information about the English communication course.", "I am writing this email to inquire about the English communication course.", "I am writing to inquire about the English communication course."],
   hints: ["ask for: hỏi xin", "communication course: khóa học giao tiếp"],
   note: "information là danh từ không đếm được nên không có -s."
-}, {
-  id: "cd-20",
-  category: "formal_email",
-  categoryLabel: "Email trang trọng",
-  vn: "Tôi muốn đăng ký một lớp học buổi tối cho người mới bắt đầu vào tháng tới.",
-  en: "I would like to register for an evening class for beginners next month.",
-  accepted: ["I would like to sign up for an evening class for beginners next month.", "I would like to enroll in an evening class for beginners next month.", "Next month, I would like to register for an evening class for beginners.", "I want to register for an evening class for beginners next month."],
-  hints: ["register for: đăng ký", "beginner (n): người mới bắt đầu"],
-  note: "Dùng mạo từ an trước evening."
 }, {
   id: "cd-21",
   category: "formal_email",
@@ -338,15 +287,6 @@ var CAU_DON_PRACTICE_ITEMS = [
   hints: ["air conditioner (n): máy điều hòa", "properly (adv): tốt / đúng cách"],
   note: "Từ chuyển ý Moreover, đứng đầu câu cần dấu phẩy."
 }, {
-  id: "cd-24",
-  category: "formal_email",
-  categoryLabel: "Email trang trọng",
-  vn: "Tuy nhiên, nhân viên lễ tân tại khách sạn lại rất lịch sự và nhiệt tình hỗ trợ.",
-  en: "However, the receptionists at the hotel were very polite and helpful.",
-  accepted: ["However, the reception staff at the hotel were very polite and helpful.", "However, the front desk staff at the hotel were very polite and helpful.", "However, the receptionist at the hotel was very polite and helpful.", "However, the receptionists at the hotel were very polite and supportive.", "However, the receptionists at the hotel were very polite and enthusiastic.", "However, the reception staff at the hotel were very polite and supportive."],
-  hints: ["receptionist (n): nhân viên lễ tân", "polite (adj): lịch sự"],
-  note: "However, đứng đầu câu luôn kèm dấu phẩy."
-}, {
   id: "cd-25",
   category: "formal_email",
   categoryLabel: "Email trang trọng",
@@ -364,19 +304,6 @@ var CAU_DON_PRACTICE_ITEMS = [
   accepted: ["Unfortunately, I cannot attend tomorrow's workshop because of an urgent meeting.", "Unfortunately, I cannot attend the seminar tomorrow because of an urgent meeting.", "Unfortunately, I cannot join the workshop tomorrow because of an urgent meeting.", "Unfortunately, I cannot attend the workshop tomorrow due to an urgent meeting.", "Regrettably, I cannot attend the workshop tomorrow because of an urgent meeting."],
   hints: ["attend (v): tham dự", "urgent (adj): khẩn cấp"],
   note: "attend đi trực tiếp với tân ngữ (attend the workshop)."
-}];
-var CAU_DON_FILTER_TABS = [{
-  id: "all",
-  label: "Tất cả (26)"
-}, {
-  id: "speaking",
-  label: "Speaking (10)"
-}, {
-  id: "informal_email",
-  label: "Email thân mật (8)"
-}, {
-  id: "formal_email",
-  label: "Email trang trọng (8)"
 }];
 
 // --- TIÊU ĐỀ SECTION GỌN ---
@@ -398,9 +325,7 @@ var CauDonHeading = function CauDonHeading(_ref) {
 // --- PHẦN 3: THẺ BÀI TẬP ---
 var CauDonPracticeCard = function CauDonPracticeCard(_ref2) {
   var item = _ref2.item,
-    index = _ref2.index,
-    resetTick = _ref2.resetTick,
-    onSolvedChange = _ref2.onSolvedChange;
+    index = _ref2.index;
   var _useState = useState(""),
     _useState2 = _slicedToArray(_useState, 2),
     answer = _useState2[0],
@@ -415,11 +340,6 @@ var CauDonPracticeCard = function CauDonPracticeCard(_ref2) {
     setShowHint = _useState6[1];
   var textareaRef = useRef(null);
   useEffect(function () {
-    setAnswer("");
-    setStatus("idle");
-    setShowHint(false);
-  }, [resetTick]);
-  useEffect(function () {
     var el = textareaRef.current;
     if (!el) return;
     el.style.height = "auto";
@@ -432,15 +352,9 @@ var CauDonPracticeCard = function CauDonPracticeCard(_ref2) {
       setStatus("empty");
       return;
     }
-    if (cauDonIsMatch(answer, item)) {
-      if (status !== "correct") onSolvedChange(item.id, true);
-      setStatus("correct");
-    } else {
-      setStatus("wrong");
-    }
+    setStatus(cauDonIsMatch(answer, item) ? "correct" : "wrong");
   };
   var handleReset = function handleReset() {
-    if (status === "correct") onSolvedChange(item.id, false);
     setAnswer("");
     setStatus("idle");
   };
@@ -517,33 +431,6 @@ var CauDonPracticeCard = function CauDonPracticeCard(_ref2) {
 
 // --- COMPONENT CHÍNH ---
 var LessonCauDon = function LessonCauDon() {
-  var _useState7 = useState("all"),
-    _useState8 = _slicedToArray(_useState7, 2),
-    activeFilter = _useState8[0],
-    setActiveFilter = _useState8[1];
-  var _useState9 = useState(0),
-    _useState0 = _slicedToArray(_useState9, 2),
-    resetTick = _useState0[0],
-    setResetTick = _useState0[1];
-  var _useState1 = useState({}),
-    _useState10 = _slicedToArray(_useState1, 2),
-    solvedMap = _useState10[0],
-    setSolvedMap = _useState10[1];
-  var handleSolvedChange = function handleSolvedChange(id, isSolved) {
-    setSolvedMap(function (prev) {
-      return _objectSpread(_objectSpread({}, prev), {}, _defineProperty({}, id, isSolved));
-    });
-  };
-  var handleResetAll = function handleResetAll() {
-    setResetTick(function (t) {
-      return t + 1;
-    });
-    setSolvedMap({});
-  };
-  var solvedCount = Object.values(solvedMap).filter(Boolean).length;
-  var filteredItems = activeFilter === "all" ? CAU_DON_PRACTICE_ITEMS : CAU_DON_PRACTICE_ITEMS.filter(function (item) {
-    return item.category === activeFilter;
-  });
   return /*#__PURE__*/React.createElement("div", {
     className: "space-y-8 animate-pop w-full text-[#0f172a]"
   }, /*#__PURE__*/React.createElement("header", {
@@ -558,7 +445,7 @@ var LessonCauDon = function LessonCauDon() {
     className: "text-2xl sm:text-3xl font-extrabold text-[#0f172a] tracking-tight leading-tight"
   }, "C\xE2u \u0110\u01A1n (Simple Sentences)"), /*#__PURE__*/React.createElement("p", {
     className: "mt-1.5 text-sm text-[#475569]"
-  }, "\xD4n g\u1ECDn 8 lo\u1EA1i t\u1EEB, 4 m\u1EABu c\xE2u c\u01A1 b\u1EA3n v\xE0 luy\u1EC7n vi\u1EBFt 26 c\xE2u th\u1EF1c t\u1EBF.")), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement(CauDonHeading, {
+  }, "\xD4n g\u1ECDn 8 lo\u1EA1i t\u1EEB, 4 m\u1EABu c\xE2u c\u01A1 b\u1EA3n v\xE0 luy\u1EC7n vi\u1EBFt 20 c\xE2u th\u1EF1c t\u1EBF.")), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement(CauDonHeading, {
     step: "01",
     title: "T\xF3m t\u1EAFt 8 lo\u1EA1i t\u1EEB",
     subtitle: "C\xE1c th\xE0nh ph\u1EA7n gh\xE9p th\xE0nh m\u1ED9t c\xE2u \u0111\u01A1n ho\xE0n ch\u1EC9nh."
@@ -620,45 +507,15 @@ var LessonCauDon = function LessonCauDon() {
     }, pat.example));
   }))), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement(CauDonHeading, {
     step: "03",
-    title: "Luy\u1EC7n vi\u1EBFt c\xE2u \u0111\u01A1n (26 c\xE2u)",
+    title: "Luy\u1EC7n vi\u1EBFt c\xE2u \u0111\u01A1n (20 c\xE2u)",
     subtitle: "T\u1EF1 d\u1ECBch tr\u01B0\u1EDBc; ch\u1EC9 b\u1EA5m G\u1EE3i \xFD khi qu\xEAn t\u1EEB v\u1EF1ng kh\xF3."
   }), /*#__PURE__*/React.createElement("div", {
-    className: "rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] shadow-[0_1px_2px_rgba(15,23,42,0.05)] overflow-hidden"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "p-3.5 border-b border-[#e6e3da] bg-[#f0eee8]/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-wrap gap-1.5"
-  }, CAU_DON_FILTER_TABS.map(function (tab) {
-    return /*#__PURE__*/React.createElement("button", {
-      key: tab.id,
-      type: "button",
-      onClick: function onClick() {
-        return setActiveFilter(tab.id);
-      },
-      className: "px-3 py-1.5 rounded-[7px] border text-xs font-semibold transition-colors ".concat(activeFilter === tab.id ? "bg-[#0f172a] text-white border-[#0f172a]" : "bg-[#fdfcfa] text-[#475569] border-[#d4d0c5] hover:bg-[#f0eee8]")
-    }, tab.label);
-  })), /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center gap-2 shrink-0"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "text-xs font-semibold text-[#15803d] bg-[#dcfce7] border border-[#86efac] rounded-[7px] px-2.5 py-1.5"
-  }, solvedCount, "/", CAU_DON_PRACTICE_ITEMS.length, " \u0111\xFAng"), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    onClick: handleResetAll,
-    className: "inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[7px] border border-[#d4d0c5] bg-[#fdfcfa] text-[#0f172a] hover:bg-[#f0eee8] text-xs font-medium transition-colors"
-  }, /*#__PURE__*/React.createElement(IconRefresh, {
-    size: 13
-  }), "L\xE0m l\u1EA1i"))), /*#__PURE__*/React.createElement("div", {
-    className: "p-4 grid grid-cols-1 lg:grid-cols-2 gap-3 bg-[#f6f5f1]/60"
-  }, filteredItems.map(function (item) {
-    var globalIndex = CAU_DON_PRACTICE_ITEMS.findIndex(function (x) {
-      return x.id === item.id;
-    });
+    className: "grid grid-cols-1 lg:grid-cols-2 gap-3"
+  }, CAU_DON_PRACTICE_ITEMS.map(function (item, idx) {
     return /*#__PURE__*/React.createElement(CauDonPracticeCard, {
       key: item.id,
       item: item,
-      index: globalIndex,
-      resetTick: resetTick,
-      onSolvedChange: handleSolvedChange
+      index: idx
     });
-  })))));
+  }))));
 };
