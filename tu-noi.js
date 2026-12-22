@@ -328,10 +328,13 @@ const TU_NOI_LINKERS = [
         use: "Thêm một ý hoặc một lợi ích cùng chiều.",
         speaking: ["Also", "Plus", "Besides"],
         writing: ["Moreover", "In addition", "Furthermore"],
-        examples: [
-            { en: "Walking keeps you healthy. **Also**, it helps you save money.", vn: "Đi bộ giúp khỏe người. Ngoài ra còn tiết kiệm tiền." },
-            { en: "My neighborhood is safe. **Besides**, there is a supermarket near my house.", vn: "Khu mình ở an toàn. Hơn nữa, gần nhà có siêu thị." },
-            { en: "Working from home saves time. **In addition**, you can have a flexible schedule.", vn: "Làm việc ở nhà tiết kiệm thời gian. Thêm vào đó, lịch làm linh hoạt hơn." }
+        speakingExamples: [
+            { en: "Walking keeps you healthy. **Also**, it saves money.", vn: "Đi bộ giúp khỏe người. Ngoài ra còn tiết kiệm tiền." },
+            { en: "My room is clean. **Plus**, it is very quiet.", vn: "Phòng mình sạch sẽ. Thêm nữa, nó rất yên tĩnh." }
+        ],
+        writingExamples: [
+            { en: "Working from home saves time. **In addition**, the schedule is flexible.", vn: "Làm việc ở nhà tiết kiệm thời gian. Thêm vào đó, lịch làm việc linh hoạt." },
+            { en: "Public buses are cheap. **Moreover**, they help reduce traffic.", vn: "Xe buýt công cộng rẻ. Hơn nữa, chúng giúp giảm kẹt xe." }
         ]
     },
     {
@@ -341,10 +344,13 @@ const TU_NOI_LINKERS = [
         use: "Câu sau là kết quả của câu trước.",
         speaking: ["So", "That's why"],
         writing: ["Therefore", "As a result", "Consequently"],
-        examples: [
-            { en: "More people buy things online now. **As a result**, many shops offer delivery.", vn: "Giờ nhiều người mua đồ online hơn. Kết quả là nhiều cửa hàng có giao tận nơi." },
-            { en: "I practice speaking every day. **Therefore**, I feel more confident now.", vn: "Mình luyện nói mỗi ngày. Vì vậy giờ mình tự tin hơn." },
-            { en: "Food prices went up this year. **Consequently**, many students cook at home.", vn: "Giá đồ ăn năm nay tăng. Do đó, nhiều sinh viên tự nấu ở nhà." }
+        speakingExamples: [
+            { en: "I live near my school, **so** I usually walk there.", vn: "Mình sống gần trường nên thường đi bộ tới lớp." },
+            { en: "I love coffee. **That's why** I drink a cup every morning.", vn: "Mình thích cà phê. Đó là lý do sáng nào mình cũng uống một ly." }
+        ],
+        writingExamples: [
+            { en: "More people shop online now. **As a result**, many shops offer delivery.", vn: "Giờ nhiều người mua online hơn. Kết quả là nhiều cửa hàng có giao hàng." },
+            { en: "He practiced English every day. **Therefore**, his speaking improved fast.", vn: "Anh ấy luyện tiếng Anh mỗi ngày. Vì vậy kỹ năng nói tiến bộ nhanh." }
         ]
     },
     {
@@ -354,10 +360,13 @@ const TU_NOI_LINKERS = [
         use: "Đưa ra ý ngược lại hoặc mặt khác.",
         speaking: ["But", "Actually", "Still"],
         writing: ["However", "On the other hand", "In contrast"],
-        examples: [
-            { en: "My job is quite busy. **However**, I really like my coworkers.", vn: "Công việc của mình khá bận. Tuy nhiên, mình rất thích đồng nghiệp." },
-            { en: "Living with friends is cheaper. **On the other hand**, you have less private space.", vn: "Ở cùng bạn thì rẻ hơn. Mặt khác, bạn ít không gian riêng hơn." },
-            { en: "My dad wakes up very early. **In contrast**, I like sleeping late.", vn: "Bố mình dậy rất sớm. Trái lại, mình thích ngủ nướng." }
+        speakingExamples: [
+            { en: "My job is busy, **but** I really like my team.", vn: "Công việc mình bận, nhưng mình rất thích đồng nghiệp." },
+            { en: "It looks expensive. **Actually**, the price is pretty cheap.", vn: "Trông nó có vẻ đắt. Thật ra giá khá rẻ đấy." }
+        ],
+        writingExamples: [
+            { en: "City life is convenient. **However**, the rent is very high.", vn: "Sống ở thành phố tiện lợi. Tuy nhiên, tiền thuê nhà rất cao." },
+            { en: "Living with friends is cheaper. **On the other hand**, you have less private space.", vn: "Ở cùng bạn thì rẻ hơn. Mặt khác, bạn ít không gian riêng hơn." }
         ]
     },
     {
@@ -367,10 +376,13 @@ const TU_NOI_LINKERS = [
         use: "Sắp xếp ý theo thứ tự bước 1, 2, 3.",
         speaking: ["First of all", "Then", "After that", "Finally"],
         writing: ["Firstly", "To begin with", "Secondly", "Finally"],
-        examples: [
-            { en: "**First of all**, good sleep helps me feel fresh every morning.", vn: "Đầu tiên, ngủ ngon giúp mình thấy tỉnh táo mỗi sáng." },
-            { en: "**Then**, I write a short list of things to do for the day.", vn: "Sau đó, mình viết một danh sách ngắn các việc cần làm." },
-            { en: "**Finally**, I put my phone away before I go to bed.", vn: "Cuối cùng, mình cất điện thoại trước khi đi ngủ." }
+        speakingExamples: [
+            { en: "**First of all**, I wash my face and drink a glass of water.", vn: "Đầu tiên, mình rửa mặt và uống một ly nước." },
+            { en: "**After that**, I make breakfast and get ready for work.", vn: "Sau đó, mình làm bữa sáng và chuẩn bị đi làm." }
+        ],
+        writingExamples: [
+            { en: "**Firstly**, students should make a clear study plan.", vn: "Thứ nhất, học sinh nên lập kế hoạch học tập rõ ràng." },
+            { en: "**Finally**, they need to practice speaking every day.", vn: "Cuối cùng, các bạn cần luyện nói mỗi ngày." }
         ]
     },
     {
@@ -380,9 +392,13 @@ const TU_NOI_LINKERS = [
         use: "Cho ví dụ cụ thể để ý rõ ràng hơn.",
         speaking: ["For example", "Like", "Such as"],
         writing: ["For example", "For instance"],
-        examples: [
-            { en: "I enjoy simple hobbies. **For example**, I like reading and cooking on Sundays.", vn: "Mình thích các sở thích đơn giản. Ví dụ như đọc sách và nấu ăn vào Chủ nhật." },
-            { en: "Smartphones make life much easier. **For instance**, I video call my parents every night.", vn: "Điện thoại giúp cuộc sống dễ hơn nhiều. Chẳng hạn tối nào mình cũng gọi video cho bố mẹ." }
+        speakingExamples: [
+            { en: "I like easy hobbies, **like** reading books and listening to music.", vn: "Mình thích các sở thích nhẹ nhàng như đọc sách và nghe nhạc." },
+            { en: "I eat healthy food, **such as** fruit, vegetables, and fish.", vn: "Mình ăn đồ lành mạnh, chẳng hạn như trái cây, rau và cá." }
+        ],
+        writingExamples: [
+            { en: "There are many ways to stay fit. **For example**, you can jog every morning.", vn: "Có nhiều cách để khỏe mạnh. Ví dụ, bạn có thể chạy bộ mỗi sáng." },
+            { en: "Technology makes studying easier. **For instance**, students can learn with free apps.", vn: "Công nghệ giúp việc học dễ hơn. Chẳng hạn, học sinh có thể học qua ứng dụng miễn phí." }
         ]
     },
     {
@@ -392,9 +408,13 @@ const TU_NOI_LINKERS = [
         use: "Tóm lại ý chính ở cuối câu trả lời hoặc cuối đoạn.",
         speaking: ["In conclusion", "To sum up"],
         writing: ["In conclusion"],
-        examples: [
-            { en: "**To sum up**, small daily habits are very important for learning English.", vn: "Tóm lại, thói quen nhỏ hằng ngày rất quan trọng khi học tiếng Anh." },
-            { en: "**In conclusion**, resting well helps us study and work better.", vn: "Kết luận lại, nghỉ ngơi tốt giúp chúng ta học và làm việc hiệu quả hơn." }
+        speakingExamples: [
+            { en: "**To sum up**, I really love living in my hometown.", vn: "Tóm lại, mình rất thích sống ở quê mình." },
+            { en: "**In conclusion**, daily practice is the best way to learn English.", vn: "Kết luận lại, luyện tập mỗi ngày là cách tốt nhất để học tiếng Anh." }
+        ],
+        writingExamples: [
+            { en: "**In conclusion**, good sleep helps us study and work better.", vn: "Kết luận lại, ngủ ngon giúp chúng ta học và làm việc tốt hơn." },
+            { en: "**In conclusion**, online learning brings many benefits to students.", vn: "Kết luận lại, học trực tuyến mang lại nhiều lợi ích cho học sinh." }
         ]
     }
 ];
@@ -904,16 +924,16 @@ const TuNoiLinkersSection = ({ showAllVn }) => {
                 </div>
 
                 <div className="p-5">
-                    <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4 pb-4 mb-4 border-b border-[#e6e3da]">
-                        <div>
-                            <h3 className="text-lg font-bold text-[#0f172a]">{current.title}</h3>
-                            <p className="text-xs text-[#64748b] mt-0.5">{current.en}</p>
-                            <p className="text-sm text-[#475569] mt-1.5">{current.use}</p>
-                        </div>
+                    <div className="pb-4 mb-4 border-b border-[#e6e3da]">
+                        <h3 className="text-lg font-bold text-[#0f172a]">{current.title}</h3>
+                        <p className="text-xs text-[#64748b] mt-0.5">{current.en}</p>
+                        <p className="text-sm text-[#475569] mt-1.5">{current.use}</p>
+                    </div>
 
-                        <div className="grid sm:grid-cols-2 gap-2.5 lg:min-w-[400px]">
-                            <div className="rounded-[8px] bg-[#eff6ff] border border-[#dbeafe] p-3">
-                                <div className="text-[11px] font-bold uppercase tracking-wider text-[#2563eb] mb-1.5">
+                    <div className="grid md:grid-cols-2 gap-4">
+                        <div className="rounded-[8px] bg-[#eff6ff]/70 border border-[#dbeafe] p-4 flex flex-col gap-3">
+                            <div>
+                                <div className="text-[11px] font-bold uppercase tracking-wider text-[#2563eb] mb-2">
                                     Khi nói (Speaking)
                                 </div>
                                 <div className="flex flex-wrap gap-1.5">
@@ -924,8 +944,16 @@ const TuNoiLinkersSection = ({ showAllVn }) => {
                                     ))}
                                 </div>
                             </div>
-                            <div className="rounded-[8px] bg-[#f0eee8]/80 border border-[#e6e3da] p-3">
-                                <div className="text-[11px] font-bold uppercase tracking-wider text-[#475569] mb-1.5">
+                            <div className="space-y-2">
+                                {current.speakingExamples.map((ex, idx) => (
+                                    <TuNoiExampleRow key={idx} en={ex.en} vn={ex.vn} />
+                                ))}
+                            </div>
+                        </div>
+
+                        <div className="rounded-[8px] bg-[#f0eee8]/70 border border-[#e6e3da] p-4 flex flex-col gap-3">
+                            <div>
+                                <div className="text-[11px] font-bold uppercase tracking-wider text-[#475569] mb-2">
                                     Khi viết (Writing)
                                 </div>
                                 <div className="flex flex-wrap gap-1.5">
@@ -936,13 +964,12 @@ const TuNoiLinkersSection = ({ showAllVn }) => {
                                     ))}
                                 </div>
                             </div>
+                            <div className="space-y-2">
+                                {current.writingExamples.map((ex, idx) => (
+                                    <TuNoiExampleRow key={idx} en={ex.en} vn={ex.vn} />
+                                ))}
+                            </div>
                         </div>
-                    </div>
-
-                    <div className="space-y-2">
-                        {current.examples.map((ex, idx) => (
-                            <TuNoiExampleRow key={idx} en={ex.en} vn={ex.vn} forceShow={showAllVn} />
-                        ))}
                     </div>
                 </div>
             </div>
