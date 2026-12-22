@@ -1,6 +1,6 @@
 // ==========================================
 // BÀI HỌC: CÂU PHỨC (COMPLEX SENTENCES)
-// Tổng hợp ngắn gọn cách hình thành câu phức + 4 lưu ý sống còn + 6 mẫu câu cốt lõi (bao gồm Whether & Câu hỏi gián tiếp) + 30 câu giao tiếp & Speaking
+// Tổng hợp ngắn gọn cách hình thành câu phức + 4 lưu ý thường gặp + 6 mẫu câu chính (bao gồm Whether & Câu hỏi gián tiếp) + 30 câu giao tiếp & Speaking
 // ==========================================
 
 // ==========================================
@@ -583,7 +583,7 @@ const CAU_PHUC_SPEAKING_ITEMS = [
             "work for a multinational company: làm việc cho một công ty đa quốc gia"
         ],
         breakdown: "[Mệnh đề chính: I am trying to improve my English communication skills] + [Mệnh đề phụ: because I want to work for a multinational company]",
-        note: "Câu này là câu trả lời mẫu cực kỳ ăn điểm cho chủ đề Work / Study & Learning English trong IELTS / VSTEP Speaking Part 1."
+        note: "Câu mẫu dễ dùng cho chủ đề Work / Study & Learning English trong IELTS / VSTEP Speaking Part 1."
     },
     {
         id: "cp-06",
@@ -730,7 +730,7 @@ const CAU_PHUC_SPEAKING_ITEMS = [
             "a professional photography course: một khóa học nhiếp ảnh chuyên nghiệp"
         ],
         breakdown: "[Mệnh đề thời gian (Hiện tại đơn): As soon as I save enough money] + [,] + [Mệnh đề chính (Tương lai): I will sign up for a professional photography course]",
-        note: "Quy tắc vàng: Dù hành động xảy ra trong tương lai, động từ ngay sau 'As soon as / When / Before / After' luôn chia ở Hiện tại đơn ('save'), còn 'will' đặt ở mệnh đề chính."
+        note: "Lưu ý: Dù hành động xảy ra trong tương lai, động từ ngay sau 'As soon as / When / Before / After' luôn chia ở Hiện tại đơn ('save'), còn 'will' đặt ở mệnh đề chính."
     },
     {
         id: "cp-12",
@@ -902,7 +902,7 @@ const CAU_PHUC_SPEAKING_ITEMS = [
             "more peaceful and less expensive / cheaper: yên bình và đỡ tốn kém hơn"
         ],
         breakdown: "[Mệnh đề phụ đối chiếu: While big cities offer many good job opportunities] + [,] + [Mệnh đề chính: life in the countryside is more peaceful and less expensive]",
-        note: "Mở đầu bằng 'While S1 + V1, S2 + V2' là công thức vàng trong IELTS / VSTEP Speaking Part 3 khi giám khảo yêu cầu bạn so sánh 2 mặt (thành thị vs nông thôn, làm việc nhóm vs độc lập...)."
+        note: "Mở đầu bằng 'While S1 + V1, S2 + V2' rất tiện dùng trong IELTS / VSTEP Speaking Part 3 khi so sánh 2 mặt (thành thị và nông thôn, làm việc nhóm và độc lập...)."
     },
 
     // --- NHÓM 4: CẤU TRÚC WHETHER / IF MANG NGHĨA "LIỆU ..." (6 CÂU) ---
@@ -1165,7 +1165,7 @@ const CAU_PHUC_SPEAKING_ITEMS = [
             "receive (received) my first monthly salary: nhận được tháng lương đầu tiên"
         ],
         breakdown: "[Mệnh đề chính: I still remember] + [Câu hỏi gián tiếp: how excited and proud I felt] + [Mệnh đề thời gian: when I received my first monthly salary]",
-        note: "Khung 'I still remember how + Adj + I felt when...' là cấu trúc vàng giúp bạn kể lại cảm xúc cực kỳ tự nhiên và ăn điểm ngữ pháp trong IELTS / VSTEP Speaking Part 2."
+        note: "Mẫu 'I still remember how + Adj + I felt when...' giúp kể lại cảm xúc tự nhiên trong IELTS / VSTEP Speaking Part 2."
     },
     {
         id: "cp-30",
@@ -1188,7 +1188,7 @@ const CAU_PHUC_SPEAKING_ITEMS = [
             "so (that) I can pick you up: để mình có thể ra đón bạn"
         ],
         breakdown: "[Mệnh đề chính: Please let me know] + [Câu hỏi gián tiếp: what time you arrive at the airport tomorrow] + [Mệnh đề mục đích: so that I can pick you up]",
-        note: "Câu này kết hợp mượt mà câu hỏi gián tiếp ('what time you arrive...') với mệnh đề chỉ mục đích ('so that I can pick you up') — rất thông dụng trong giao tiếp đời thường."
+        note: "Câu này kết hợp câu hỏi gián tiếp ('what time you arrive...') với mệnh đề chỉ mục đích ('so that I can pick you up') — rất thông dụng trong giao tiếp hằng ngày."
     }
 ];
 
@@ -1206,10 +1206,10 @@ const CauPhucCoreRuleSection = () => (
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-slate-100">
                 <div>
                     <div className="text-xs font-extrabold uppercase tracking-wider text-violet-600">
-                        Phần 1 • Bản chất &amp; Quy tắc cốt lõi
+                        Phần 1 • Cách dùng chính
                     </div>
                     <h2 className="mt-1 text-xl sm:text-2xl font-extrabold text-slate-950">
-                        Cách Hình Thành Câu Phức &amp; 4 Lưu Ý Sống Còn Khi Dịch Câu
+                        Cách Hình Thành Câu Phức &amp; 4 Lỗi Thường Gặp Khi Dịch Câu
                     </h2>
                 </div>
                 <div className="text-xs sm:text-sm text-slate-500 font-medium">
@@ -1281,7 +1281,7 @@ const CauPhucCoreRuleSection = () => (
                 </div>
             </div>
 
-            {/* 4 Lưu ý sống còn (Bẫy dịch Việt - Anh) */}
+            {/* 4 lỗi thường gặp (dịch Việt - Anh) */}
             <div>
                 <div className="text-xs font-extrabold uppercase tracking-wider text-rose-600 mb-3 flex items-center gap-1.5">
                     <AlertTriangle size={15} />
@@ -1344,7 +1344,7 @@ const CauPhucPatternsSection = () => (
                     </h2>
                 </div>
                 <div className="rounded-xl bg-violet-400/15 border border-violet-400/30 px-3.5 py-2 text-xs sm:text-sm text-violet-200 font-medium">
-                    <strong>Mẹo Speaking:</strong> Nắm vững 6 khung câu này (đặc biệt là <strong>whether/if</strong> và <strong>câu hỏi gián tiếp</strong>) giúp bạn giao tiếp tự nhiên như người bản xứ.
+                    <strong>Lưu ý:</strong> Quen dùng 6 mẫu câu này (nhất là <strong>whether/if</strong> và <strong>câu hỏi gián tiếp</strong>) giúp câu nói rõ ràng và tự nhiên hơn.
                 </div>
             </div>
 
@@ -1699,7 +1699,7 @@ const LessonCauPhuc = () => {
                         Câu Phức (Complex Sentences)
                     </h1>
                     <p className="mt-3 text-sm sm:text-lg text-slate-600 leading-relaxed">
-                        Nắm gọn cách kết hợp <strong>Mệnh đề chính + Mệnh đề phụ</strong>, làm chủ cấu trúc <strong>whether / if (&ldquo;liệu...&rdquo;)</strong> cùng <strong>câu hỏi gián tiếp (Wh- + S + V)</strong>, tránh 4 lỗi dịch kinh điển và thực hành <strong>30 câu giao tiếp &amp; Speaking</strong> tự nhiên nhất.
+                        Cách kết hợp <strong>Mệnh đề chính + Mệnh đề phụ</strong>, dùng <strong>whether / if (&ldquo;liệu...&rdquo;)</strong> và <strong>câu hỏi gián tiếp (Wh- + S + V)</strong>, tránh 4 lỗi thường gặp và luyện <strong>30 câu giao tiếp &amp; Speaking</strong>.
                     </p>
                     <div className="mt-5 flex flex-wrap gap-2.5">
                         <button
@@ -1707,7 +1707,7 @@ const LessonCauPhuc = () => {
                             onClick={() => scrollToId("cau-phuc-core-rule")}
                             className="px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:border-violet-300 hover:text-violet-700 text-xs sm:text-sm font-bold shadow-sm transition-colors"
                         >
-                            1. Cách hình thành &amp; 4 Lưu ý sống còn
+                            1. Cách hình thành &amp; 4 Lỗi thường gặp
                         </button>
                         <button
                             type="button"

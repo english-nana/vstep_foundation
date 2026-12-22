@@ -19,7 +19,7 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 // ==========================================
 // BÀI HỌC: CÂU PHỨC (COMPLEX SENTENCES)
-// Tổng hợp ngắn gọn cách hình thành câu phức + 4 lưu ý sống còn + 6 mẫu câu cốt lõi (bao gồm Whether & Câu hỏi gián tiếp) + 30 câu giao tiếp & Speaking
+// Tổng hợp ngắn gọn cách hình thành câu phức + 4 lưu ý thường gặp + 6 mẫu câu chính (bao gồm Whether & Câu hỏi gián tiếp) + 30 câu giao tiếp & Speaking
 // ==========================================
 
 // ==========================================
@@ -293,7 +293,7 @@ var CAU_PHUC_SPEAKING_ITEMS = [
   frame: "I am trying to improve + Cụm DT + because + I want to work for + a multinational company",
   hints: ["try to improve: cố gắng cải thiện", "English communication skills: kỹ năng giao tiếp tiếng Anh", "work for a multinational company: làm việc cho một công ty đa quốc gia"],
   breakdown: "[Mệnh đề chính: I am trying to improve my English communication skills] + [Mệnh đề phụ: because I want to work for a multinational company]",
-  note: "Câu này là câu trả lời mẫu cực kỳ ăn điểm cho chủ đề Work / Study & Learning English trong IELTS / VSTEP Speaking Part 1."
+  note: "Câu mẫu dễ dùng cho chủ đề Work / Study & Learning English trong IELTS / VSTEP Speaking Part 1."
 }, {
   id: "cp-06",
   category: "reason_opinion",
@@ -373,7 +373,7 @@ var CAU_PHUC_SPEAKING_ITEMS = [
   frame: "As soon as + I save enough money (Hiện tại đơn), I + will sign up for + a professional photography course",
   hints: ["As soon as / Once: ngay khi (KHÔNG dùng 'will' ở vế này!)", "save enough money: tiết kiệm đủ tiền", "sign up for / register for: đăng ký", "a professional photography course: một khóa học nhiếp ảnh chuyên nghiệp"],
   breakdown: "[Mệnh đề thời gian (Hiện tại đơn): As soon as I save enough money] + [,] + [Mệnh đề chính (Tương lai): I will sign up for a professional photography course]",
-  note: "Quy tắc vàng: Dù hành động xảy ra trong tương lai, động từ ngay sau 'As soon as / When / Before / After' luôn chia ở Hiện tại đơn ('save'), còn 'will' đặt ở mệnh đề chính."
+  note: "Lưu ý: Dù hành động xảy ra trong tương lai, động từ ngay sau 'As soon as / When / Before / After' luôn chia ở Hiện tại đơn ('save'), còn 'will' đặt ở mệnh đề chính."
 }, {
   id: "cp-12",
   category: "time_habit",
@@ -466,7 +466,7 @@ var CAU_PHUC_SPEAKING_ITEMS = [
   frame: "While + big cities offer many good job opportunities, life in the countryside + is more peaceful and less expensive",
   hints: ["While / Whereas: trong khi (dùng để so sánh đối lập 2 vế)", "offer / provide many good job opportunities: mang lại nhiều cơ hội việc làm tốt", "life in the countryside: cuộc sống ở nông thôn", "more peaceful and less expensive / cheaper: yên bình và đỡ tốn kém hơn"],
   breakdown: "[Mệnh đề phụ đối chiếu: While big cities offer many good job opportunities] + [,] + [Mệnh đề chính: life in the countryside is more peaceful and less expensive]",
-  note: "Mở đầu bằng 'While S1 + V1, S2 + V2' là công thức vàng trong IELTS / VSTEP Speaking Part 3 khi giám khảo yêu cầu bạn so sánh 2 mặt (thành thị vs nông thôn, làm việc nhóm vs độc lập...)."
+  note: "Mở đầu bằng 'While S1 + V1, S2 + V2' rất tiện dùng trong IELTS / VSTEP Speaking Part 3 khi so sánh 2 mặt (thành thị và nông thôn, làm việc nhóm và độc lập...)."
 },
 // --- NHÓM 4: CẤU TRÚC WHETHER / IF MANG NGHĨA "LIỆU ..." (6 CÂU) ---
 {
@@ -613,7 +613,7 @@ var CAU_PHUC_SPEAKING_ITEMS = [
   frame: "I still remember + how excited and proud + I felt + when + I received my first monthly salary",
   hints: ["I still remember: mình vẫn nhớ", "how excited and proud I felt: mình đã cảm thấy hào hứng và tự hào như thế nào (how + Adj + S + V)", "receive (received) my first monthly salary: nhận được tháng lương đầu tiên"],
   breakdown: "[Mệnh đề chính: I still remember] + [Câu hỏi gián tiếp: how excited and proud I felt] + [Mệnh đề thời gian: when I received my first monthly salary]",
-  note: "Khung 'I still remember how + Adj + I felt when...' là cấu trúc vàng giúp bạn kể lại cảm xúc cực kỳ tự nhiên và ăn điểm ngữ pháp trong IELTS / VSTEP Speaking Part 2."
+  note: "Mẫu 'I still remember how + Adj + I felt when...' giúp kể lại cảm xúc tự nhiên trong IELTS / VSTEP Speaking Part 2."
 }, {
   id: "cp-30",
   category: "indirect_question",
@@ -626,7 +626,7 @@ var CAU_PHUC_SPEAKING_ITEMS = [
   frame: "Please let me know + what time + you arrive at the airport tomorrow + so that + I can pick you up",
   hints: ["Please let me know: hãy báo cho mình biết", "what time you arrive at the airport: mấy giờ bạn đến sân bay (giữ trật tự S + V)", "so (that) I can pick you up: để mình có thể ra đón bạn"],
   breakdown: "[Mệnh đề chính: Please let me know] + [Câu hỏi gián tiếp: what time you arrive at the airport tomorrow] + [Mệnh đề mục đích: so that I can pick you up]",
-  note: "Câu này kết hợp mượt mà câu hỏi gián tiếp ('what time you arrive...') với mệnh đề chỉ mục đích ('so that I can pick you up') — rất thông dụng trong giao tiếp đời thường."
+  note: "Câu này kết hợp câu hỏi gián tiếp ('what time you arrive...') với mệnh đề chỉ mục đích ('so that I can pick you up') — rất thông dụng trong giao tiếp hằng ngày."
 }];
 var CAU_PHUC_ITEMS = CAU_PHUC_SPEAKING_ITEMS;
 
@@ -645,9 +645,9 @@ var CauPhucCoreRuleSection = function CauPhucCoreRuleSection() {
     className: "flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-slate-100"
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
     className: "text-xs font-extrabold uppercase tracking-wider text-violet-600"
-  }, "Ph\u1EA7n 1 \u2022 B\u1EA3n ch\u1EA5t & Quy t\u1EAFc c\u1ED1t l\xF5i"), /*#__PURE__*/React.createElement("h2", {
+  }, "Ph\u1EA7n 1 \u2022 C\xE1ch d\xF9ng ch\xEDnh"), /*#__PURE__*/React.createElement("h2", {
     className: "mt-1 text-xl sm:text-2xl font-extrabold text-slate-950"
-  }, "C\xE1ch H\xECnh Th\xE0nh C\xE2u Ph\u1EE9c & 4 L\u01B0u \xDD S\u1ED1ng C\xF2n Khi D\u1ECBch C\xE2u")), /*#__PURE__*/React.createElement("div", {
+  }, "C\xE1ch H\xECnh Th\xE0nh C\xE2u Ph\u1EE9c & 4 L\u1ED7i Th\u01B0\u1EDDng G\u1EB7p Khi D\u1ECBch C\xE2u")), /*#__PURE__*/React.createElement("div", {
     className: "text-xs sm:text-sm text-slate-500 font-medium"
   }, "1 M\u1EC7nh \u0111\u1EC1 ch\xEDnh (\u0111\u1ED9c l\u1EADp) + 1 M\u1EC7nh \u0111\u1EC1 ph\u1EE5 (b\u1EAFt \u0111\u1EA7u b\u1EB1ng t\u1EEB n\u1ED1i ph\u1EE5 thu\u1ED9c / whether / Wh-)")), /*#__PURE__*/React.createElement("div", {
     className: "grid grid-cols-1 lg:grid-cols-2 gap-4"
@@ -752,7 +752,7 @@ var CauPhucPatternsSection = function CauPhucPatternsSection() {
     className: "mt-1 text-xl sm:text-2xl font-extrabold"
   }, "6 M\u1EABu C\xE2u Ph\u1EE9c T\u1EF1 Nhi\xEAn \u0110\u01B0\u1EE3c D\xF9ng Nhi\u1EC1u Nh\u1EA5t")), /*#__PURE__*/React.createElement("div", {
     className: "rounded-xl bg-violet-400/15 border border-violet-400/30 px-3.5 py-2 text-xs sm:text-sm text-violet-200 font-medium"
-  }, /*#__PURE__*/React.createElement("strong", null, "M\u1EB9o Speaking:"), " N\u1EAFm v\u1EEFng 6 khung c\xE2u n\xE0y (\u0111\u1EB7c bi\u1EC7t l\xE0 ", /*#__PURE__*/React.createElement("strong", null, "whether/if"), " v\xE0 ", /*#__PURE__*/React.createElement("strong", null, "c\xE2u h\u1ECFi gi\xE1n ti\u1EBFp"), ") gi\xFAp b\u1EA1n giao ti\u1EBFp t\u1EF1 nhi\xEAn nh\u01B0 ng\u01B0\u1EDDi b\u1EA3n x\u1EE9.")), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("strong", null, "L\u01B0u \xFD:"), " Quen d\xF9ng 6 m\u1EABu c\xE2u n\xE0y (nh\u1EA5t l\xE0 ", /*#__PURE__*/React.createElement("strong", null, "whether/if"), " v\xE0 ", /*#__PURE__*/React.createElement("strong", null, "c\xE2u h\u1ECFi gi\xE1n ti\u1EBFp"), ") gi\xFAp c\xE2u n\xF3i r\xF5 r\xE0ng v\xE0 t\u1EF1 nhi\xEAn h\u01A1n.")), /*#__PURE__*/React.createElement("div", {
     className: "grid grid-cols-1 md:grid-cols-2 gap-4 mt-5"
   }, CAU_PHUC_CORE_PATTERNS.map(function (pat) {
     return /*#__PURE__*/React.createElement("div", {
@@ -1030,7 +1030,7 @@ var LessonCauPhuc = function LessonCauPhuc() {
     className: "mt-3.5 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950 leading-tight"
   }, "C\xE2u Ph\u1EE9c (Complex Sentences)"), /*#__PURE__*/React.createElement("p", {
     className: "mt-3 text-sm sm:text-lg text-slate-600 leading-relaxed"
-  }, "N\u1EAFm g\u1ECDn c\xE1ch k\u1EBFt h\u1EE3p ", /*#__PURE__*/React.createElement("strong", null, "M\u1EC7nh \u0111\u1EC1 ch\xEDnh + M\u1EC7nh \u0111\u1EC1 ph\u1EE5"), ", l\xE0m ch\u1EE7 c\u1EA5u tr\xFAc ", /*#__PURE__*/React.createElement("strong", null, "whether / if (\u201Cli\u1EC7u...\u201D)"), " c\xF9ng ", /*#__PURE__*/React.createElement("strong", null, "c\xE2u h\u1ECFi gi\xE1n ti\u1EBFp (Wh- + S + V)"), ", tr\xE1nh 4 l\u1ED7i d\u1ECBch kinh \u0111i\u1EC3n v\xE0 th\u1EF1c h\xE0nh ", /*#__PURE__*/React.createElement("strong", null, "30 c\xE2u giao ti\u1EBFp & Speaking"), " t\u1EF1 nhi\xEAn nh\u1EA5t."), /*#__PURE__*/React.createElement("div", {
+  }, "C\xE1ch k\u1EBFt h\u1EE3p ", /*#__PURE__*/React.createElement("strong", null, "M\u1EC7nh \u0111\u1EC1 ch\xEDnh + M\u1EC7nh \u0111\u1EC1 ph\u1EE5"), ", d\xF9ng ", /*#__PURE__*/React.createElement("strong", null, "whether / if (\u201Cli\u1EC7u...\u201D)"), " v\xE0 ", /*#__PURE__*/React.createElement("strong", null, "c\xE2u h\u1ECFi gi\xE1n ti\u1EBFp (Wh- + S + V)"), ", tr\xE1nh 4 l\u1ED7i th\u01B0\u1EDDng g\u1EB7p v\xE0 luy\u1EC7n ", /*#__PURE__*/React.createElement("strong", null, "30 c\xE2u giao ti\u1EBFp & Speaking"), "."), /*#__PURE__*/React.createElement("div", {
     className: "mt-5 flex flex-wrap gap-2.5"
   }, /*#__PURE__*/React.createElement("button", {
     type: "button",
@@ -1038,7 +1038,7 @@ var LessonCauPhuc = function LessonCauPhuc() {
       return scrollToId("cau-phuc-core-rule");
     },
     className: "px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:border-violet-300 hover:text-violet-700 text-xs sm:text-sm font-bold shadow-sm transition-colors"
-  }, "1. C\xE1ch h\xECnh th\xE0nh & 4 L\u01B0u \xFD s\u1ED1ng c\xF2n"), /*#__PURE__*/React.createElement("button", {
+  }, "1. C\xE1ch h\xECnh th\xE0nh & 4 L\u1ED7i th\u01B0\u1EDDng g\u1EB7p"), /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: function onClick() {
       return scrollToId("cau-phuc-patterns");

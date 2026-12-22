@@ -1098,12 +1098,12 @@ const FormatVerb = ({ text }) => {
                     <AlertTriangle className="absolute -bottom-4 -right-4 w-32 h-32 text-rose-500 opacity-10" />
                     <h3 className="text-xl font-extrabold text-rose-800 mb-4 flex items-center gap-2">
                     <ShieldAlert className="w-6 h-6" />
-                    Lưu ý Sống Còn: Oan Gia Ngõ Hẹp!
+                    Lưu ý: Không đứng cạnh nhau
                     </h3>
                     <div className="space-y-4 text-rose-900/90 text-sm sm:text-base leading-relaxed">
                     <p>
                         <strong className="bg-rose-200 px-1 rounded text-rose-800">Một câu đơn CHỈ CÓ 01 động từ chính</strong> (hoặc là Động từ thường, hoặc là Động từ tobe). 
-                        Chúng bằng mặt nhưng không bằng lòng, tuyệt đối không đứng cạnh nhau ở dạng nguyên bản!
+                        Không ghép trực tiếp tobe với động từ nguyên mẫu (trừ tiếp diễn V-ing và bị động V3/ed).
                     </p>
                     <div className="bg-white/60 p-3 rounded-lg border border-rose-200 font-mono text-sm shadow-sm inline-block">
                         ❌ <span className="line-through opacity-70">I am go to school.</span> (Sai vì có cả tobe "am" và Động từ thường "go")<br/>
@@ -1122,7 +1122,7 @@ const FormatVerb = ({ text }) => {
                 </div>
 
                 <MiniQuiz 
-                    color="rose" num="1" title="Bài tập: Bắt lỗi sai Oan gia ngõ hẹp" desc="Tìm ra câu nói chuẩn xác của người bản xứ (không mắc lỗi cơ bản nhét bừa tobe - 7 câu)."
+                    color="rose" num="1" title="Bài tập: Sửa lỗi tobe + động từ thường" desc="Tìm ra câu nói chuẩn xác của người bản xứ (không mắc lỗi cơ bản nhét bừa tobe - 7 câu)."
                     questions={[
                     { text: "Chọn câu giao tiếp ĐÚNG:", options: ["I am agree with you.", "I agree with you."], correct: "I agree with you.", exp: "'Agree' (đồng ý) là Động từ thường mang ý nghĩa hành động nhận thức. Đã có động từ thường thì tuyệt đối không được nhét thêm tobe 'am' vào trước nó." },
                     { text: "Chọn câu giao tiếp ĐÚNG:", options: ["He doesn't happy.", "He isn't happy."], correct: "He isn't happy.", exp: "'Happy' là Tính từ (vui vẻ). Đi với tính từ bắt buộc phải dùng động từ tobe, và dạng phủ định của nó là 'isn't'." },
@@ -1134,9 +1134,9 @@ const FormatVerb = ({ text }) => {
                     ]}
                 />
                 <MiniQuiz 
-                    color="rose" num="2" title="Bài tập: Điền từ cốt lõi" desc="Cân nhắc phía sau là Hành động (V), Tính từ (Adj) hay Danh từ (Noun) để quyết định dùng Động từ thường hay tobe (7 câu)."
+                    color="rose" num="2" title="Bài tập: Chọn động từ thường hay tobe" desc="Cân nhắc phía sau là Hành động (V), Tính từ (Adj) hay Danh từ (Noun) để quyết định dùng Động từ thường hay tobe (7 câu)."
                     questions={[
-                    { text: "I ________ to the gym every morning.", options: ["am go", "go", "am going"], correct: "go", exp: "Thói quen lặp lại mỗi sáng (hiện tại đơn), ta chỉ dùng động từ thường 'go'. Tuyệt đối không dùng 'am go' (Lỗi oan gia ngõ hẹp)." },
+                    { text: "I ________ to the gym every morning.", options: ["am go", "go", "am going"], correct: "go", exp: "Thói quen lặp lại mỗi sáng (hiện tại đơn), ta chỉ dùng động từ thường 'go'. Tuyệt đối không dùng 'am go' (lỗi thừa tobe)." },
                     { text: "She ________ very smart.", options: ["is", "has", "does"], correct: "is", exp: "'smart' (thông minh) là Tính từ, do đó vị trí này cần động từ tobe 'is'." },
                     { text: "They ________ very hard on this project right now.", options: ["are working", "are work", "work"], correct: "are working", exp: "Có 'right now' (ngay lúc này) → hành động đang diễn ra (tiếp diễn), nên dùng tobe + Ving (are working)." },
                     { text: "We ________ not fully aware of the consequences.", options: ["are", "do", "have"], correct: "are", exp: "'aware of' là cụm Tính từ mang nghĩa 'nhận thức được'. Trước tính từ phải dùng động từ tobe." },
@@ -1329,7 +1329,7 @@ const FormatVerb = ({ text }) => {
                 <MiniQuiz 
                     color="purple" num="2" title="Bài tập: Cấu trúc gốc Bị động" desc="Điền phần còn thiếu vào công thức Bị động (7 câu)."
                     questions={[
-                    { text: "Trong câu bị động, động từ luôn ở dạng: tobe + ________", options: ["Vo", "Ving", "V3/ed"], correct: "V3/ed", exp: "Quy tắc vàng của bị động là động từ chính luôn ở Cột 3 hoặc thêm -ed." },
+                    { text: "Trong câu bị động, động từ chính luôn ở dạng: tobe + ________", options: ["Vo", "Ving", "V3/ed"], correct: "V3/ed", exp: "Trong câu bị động, động từ chính luôn ở dạng V3/ed." },
                     { text: "The room is ________ every day.", options: ["clean", "cleaned", "cleaning"], correct: "cleaned", exp: "Dựa vào công thức 'tobe + V3/ed', ta chọn 'cleaned'." },
                     { text: "The letter will be ________ tomorrow.", options: ["send", "sending", "sent"], correct: "sent", exp: "'Sent' là V3 (bất quy tắc) của động từ 'send'." },
                     { text: "This phone can be ________ easily.", options: ["use", "used", "using"], correct: "used", exp: "Câu bị động với Modal Verb (can be + V3/ed)." },

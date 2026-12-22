@@ -1,7 +1,7 @@
 // ==========================================
 // BÀI HỌC: MỆNH ĐỀ QUAN HỆ (RELATIVE CLAUSES)
 // Tập trung vào who, which, that, where, when, why (mở rộng cho Danh từ đứng trước & mở rộng cho Cả mệnh đề bằng ", which")
-// Lộ trình thực hành 2 bước: Bước 1 — Dịch 18 Cụm từ mở rộng -> Bước 2 — Dịch 24 Câu giao tiếp & Speaking
+// Thực hành 2 bước: Bước 1 — Dịch 18 Cụm từ mở rộng -> Bước 2 — Dịch 24 Câu giao tiếp & Speaking
 // ==========================================
 
 // ==========================================
@@ -510,7 +510,7 @@ const MDQH_PHRASE_ITEMS = [
             "live far away: sống ở xa"
         ],
         breakdown: "[Danh từ chính: people] + [Mệnh đề quan hệ: who live far away]",
-        note: "Cụm 'people who live far away' có thể đóng vai trò làm Chủ ngữ hoặc Tân ngữ cực gọn trong câu hoàn chỉnh."
+        note: "Cụm 'people who live far away' có thể làm Chủ ngữ hoặc Tân ngữ trong câu hoàn chỉnh."
     },
     {
         id: "mp-03",
@@ -853,7 +853,7 @@ const MDQH_PHRASE_ITEMS = [
             "prefer / like working remotely: thích làm việc từ xa"
         ],
         breakdown: "[Danh từ lý do: one reason] + [Mệnh đề why: why many young people prefer working remotely]",
-        note: "Cụm 'One reason why S + V' là phần Chủ ngữ hoàn hảo để mở đầu câu giải thích trong IELTS / VSTEP Speaking Part 3."
+        note: "Cụm 'One reason why S + V' thường dùng làm Chủ ngữ để mở đầu câu giải thích trong IELTS / VSTEP Speaking Part 3."
     }
 ];
 
@@ -883,7 +883,7 @@ const MDQH_SENTENCE_ITEMS = [
             "caring towards others / care about others: biết quan tâm đến người khác"
         ],
         breakdown: "[Chủ ngữ mở rộng: People who like pets] + [Động từ chính: are usually] + [Bổ ngữ: very patient and caring towards others]",
-        note: "Bạn thấy không: Lấy ngay cụm 'People who like pets' ở Bước 1 đặt làm Chủ ngữ, rồi thêm 'are usually...' là thành một câu phức cực chuẩn!"
+        note: "Lấy cụm 'People who like pets' ở Bước 1 đặt làm Chủ ngữ, rồi thêm 'are usually...' là được một câu phức hoàn chỉnh."
     },
     {
         id: "ms-02",
@@ -1039,7 +1039,7 @@ const MDQH_SENTENCE_ITEMS = [
             "my perspective / view on life: góc nhìn của mình về cuộc sống"
         ],
         breakdown: "[Mệnh đề chính: Last weekend, I watched a documentary] + [Mệnh đề quan hệ: that completely changed my perspective on life]",
-        note: "Cụm 'changed my perspective on life' (thay đổi góc nhìn về cuộc sống) là collocation cực đắt giá khi kể về một cuốn sách hay bộ phim trong Speaking Part 2."
+        note: "Cụm 'changed my perspective on life' (thay đổi góc nhìn về cuộc sống) thường dùng khi kể về một cuốn sách hay bộ phim trong Speaking Part 2."
     },
     {
         id: "ms-09",
@@ -1286,7 +1286,7 @@ const MDQH_SENTENCE_ITEMS = [
             "save a lot of money on rent: tiết kiệm rất nhiều tiền thuê nhà"
         ],
         breakdown: "[Mệnh đề chính: I am currently sharing an apartment with a university friend] + [, which (thay cho cả mệnh đề trước) + helps us save a lot of money on rent]",
-        note: "Nhớ quy tắc vàng: Trước 'which' phải có dấu phẩy (,), không được thay bằng 'that', và động từ 'helps' luôn chia số ít!"
+        note: "Lưu ý: Trước 'which' phải có dấu phẩy (,), không thay bằng 'that', và động từ 'helps' luôn chia số ít."
     },
     {
         id: "ms-20",
@@ -1412,7 +1412,7 @@ const MdqhCoreRuleSection = () => (
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-slate-100">
                 <div>
                     <div className="text-xs font-extrabold uppercase tracking-wider text-teal-600">
-                        Phần 1 • Bản chất &amp; Quy tắc cốt lõi
+                        Phần 1 • Cách dùng chính
                     </div>
                     <h2 className="mt-1 text-xl sm:text-2xl font-extrabold text-slate-950">
                         2 Cách Mở Rộng Nghĩa Bằng Mệnh Đề Quan Hệ &amp; 4 Lưu Ý Quan Trọng
@@ -1423,7 +1423,7 @@ const MdqhCoreRuleSection = () => (
                 </div>
             </div>
 
-            {/* 2 Chức năng cốt lõi: Mở rộng Danh từ đứng trước vs Mở rộng Cả mệnh đề đứng trước */}
+            {/* 2 chức năng chính: Mở rộng Danh từ đứng trước vs Mở rộng Cả mệnh đề đứng trước */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 {/* Cách 1: Mở rộng nghĩa cho DANH TỪ đứng trước */}
                 <div className="rounded-2xl bg-slate-50 border border-slate-200/90 p-4 sm:p-5 flex flex-col justify-between space-y-3.5">
@@ -1501,11 +1501,11 @@ const MdqhCoreRuleSection = () => (
                 </div>
             </div>
 
-            {/* 4 Lưu ý sống còn */}
+            {/* 4 lưu ý quan trọng */}
             <div>
                 <div className="text-xs font-extrabold uppercase tracking-wider text-rose-600 mb-3 flex items-center gap-1.5">
                     <AlertTriangle size={15} />
-                    <span>4 Lưu ý sống còn khi viết cụm danh từ mở rộng &amp; câu mệnh đề quan hệ</span>
+                    <span>4 lưu ý khi viết cụm danh từ mở rộng &amp; câu mệnh đề quan hệ</span>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1560,11 +1560,11 @@ const MdqhPatternsSection = () => (
                         Phần 2 • Từ cụm từ mở rộng đến câu hoàn chỉnh
                     </div>
                     <h2 className="mt-1 text-xl sm:text-2xl font-extrabold">
-                        6 Cấu Trúc Mệnh Đề Quan Hệ Cốt Lõi Trong Giao Tiếp &amp; Speaking
+                        6 Cấu Trúc Mệnh Đề Quan Hệ Thường Dùng Trong Giao Tiếp &amp; Speaking
                     </h2>
                 </div>
                 <div className="rounded-xl bg-teal-400/15 border border-teal-400/30 px-3.5 py-2 text-xs sm:text-sm text-teal-200 font-medium">
-                    <strong>Bí quyết:</strong> Thành thạo tạo <strong>Cụm danh từ mở rộng</strong> trước, việc ghép vào <strong>Cả câu</strong> sẽ trở nên cực kỳ nhẹ nhàng!
+                    <strong>Gợi ý:</strong> Nên tập ghép <strong>Cụm danh từ mở rộng</strong> trước rồi mới đưa vào <strong>cả câu</strong>.
                 </div>
             </div>
 
@@ -1947,7 +1947,7 @@ const LessonMenhDeQuanHe = () => {
                         Mệnh Đề Quan Hệ (Relative Clauses)
                     </h1>
                     <p className="mt-3 text-sm sm:text-lg text-slate-600 leading-relaxed">
-                        Làm chủ <strong>who, which, that, where, when, why</strong> để mở rộng nghĩa cho <strong>danh từ đứng trước</strong> hoặc dùng <strong>, which</strong> để mở rộng cho <strong>cả một mệnh đề</strong>. Luyện tập theo lộ trình 2 bước thực chiến: <strong>Dịch cụm từ mở rộng</strong> trước → <strong>Dịch cả câu giao tiếp &amp; Speaking</strong> sau.
+                        Cách dùng <strong>who, which, that, where, when, why</strong> để bổ sung nghĩa cho <strong>danh từ đứng trước</strong>, hoặc dùng <strong>, which</strong> cho <strong>cả một mệnh đề</strong>. Luyện qua 2 bước: <strong>Dịch cụm từ mở rộng</strong> trước → <strong>Dịch cả câu giao tiếp &amp; Speaking</strong> sau.
                     </p>
                     <div className="mt-5 flex flex-wrap gap-2.5">
                         <button
@@ -1962,7 +1962,7 @@ const LessonMenhDeQuanHe = () => {
                             onClick={() => scrollToId("mdqh-patterns")}
                             className="px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:border-teal-300 hover:text-teal-700 text-xs sm:text-sm font-bold shadow-sm transition-colors"
                         >
-                            2. 6 Cấu trúc cốt lõi
+                            2. 6 Cấu trúc thường dùng
                         </button>
                         <button
                             type="button"
@@ -2000,7 +2000,7 @@ const LessonMenhDeQuanHe = () => {
                                 Dịch Cụm Danh Từ Mở Bằng Mệnh Đề Quan Hệ
                             </h2>
                             <p className="mt-1.5 text-sm sm:text-base text-slate-600">
-                                Luyện ghép nhanh các cụm từ cốt lõi như <em>people who like pets, a university with a high ranking, people who live far away...</em> trước khi đưa vào câu hoàn chỉnh.
+                                Luyện ghép các cụm thường dùng như <em>people who like pets, a university with a high ranking, people who live far away...</em> trước khi đưa vào câu hoàn chỉnh.
                             </p>
                         </div>
 

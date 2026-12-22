@@ -1012,7 +1012,7 @@ var LessonTrangTu = function LessonTrangTu() {
     className: "text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight"
   }, "Tr\u1EA1ng T\u1EEB (Adverbs)"), /*#__PURE__*/React.createElement("p", {
     className: "text-base sm:text-lg text-slate-500 mt-2 font-medium"
-  }, "Tr\u1EA1ng t\u1EEB gi\u1ED1ng nh\u01B0 m\u1ED9t lo\u1EA1i \"gia v\u1ECB\" c\u1EE7a c\xE2u! N\xF3 gi\xFAp \u0110\u1ED9ng t\u1EEB, T\xEDnh t\u1EEB ho\u1EB7c m\u1ED9t Tr\u1EA1ng t\u1EEB kh\xE1c th\xEAm ph\u1EA7n m\u1EB7n m\xE0, sinh \u0111\u1ED9ng v\xE0 chi ti\u1EBFt h\u01A1n r\u1EA5t nhi\u1EC1u.")), /*#__PURE__*/React.createElement("section", {
+  }, "Tr\u1EA1ng t\u1EEB b\u1ED5 sung th\xF4ng tin cho \u0111\u1ED9ng t\u1EEB, t\xEDnh t\u1EEB ho\u1EB7c m\u1ED9t tr\u1EA1ng t\u1EEB kh\xE1c \u0111\u1EC3 c\xE2u r\xF5 ngh\u0129a h\u01A1n.")), /*#__PURE__*/React.createElement("section", {
     className: "mb-12 sm:mb-16"
   }, /*#__PURE__*/React.createElement("div", {
     className: "mb-6"

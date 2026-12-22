@@ -20,7 +20,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
 // ==========================================
 // BÀI HỌC: MỆNH ĐỀ QUAN HỆ (RELATIVE CLAUSES)
 // Tập trung vào who, which, that, where, when, why (mở rộng cho Danh từ đứng trước & mở rộng cho Cả mệnh đề bằng ", which")
-// Lộ trình thực hành 2 bước: Bước 1 — Dịch 18 Cụm từ mở rộng -> Bước 2 — Dịch 24 Câu giao tiếp & Speaking
+// Thực hành 2 bước: Bước 1 — Dịch 18 Cụm từ mở rộng -> Bước 2 — Dịch 24 Câu giao tiếp & Speaking
 // ==========================================
 
 // ==========================================
@@ -282,7 +282,7 @@ var MDQH_PHRASE_ITEMS = [
   frame: "people + who / that + live far away",
   hints: ["people: những người", "who / that: người mà", "live far away: sống ở xa"],
   breakdown: "[Danh từ chính: people] + [Mệnh đề quan hệ: who live far away]",
-  note: "Cụm 'people who live far away' có thể đóng vai trò làm Chủ ngữ hoặc Tân ngữ cực gọn trong câu hoàn chỉnh."
+  note: "Cụm 'people who live far away' có thể làm Chủ ngữ hoặc Tân ngữ trong câu hoàn chỉnh."
 }, {
   id: "mp-03",
   category: "people",
@@ -478,7 +478,7 @@ var MDQH_PHRASE_ITEMS = [
   frame: "one reason + why + many young people + prefer working remotely",
   hints: ["one reason why: một lý do tại sao", "many young people: nhiều người trẻ", "prefer / like working remotely: thích làm việc từ xa"],
   breakdown: "[Danh từ lý do: one reason] + [Mệnh đề why: why many young people prefer working remotely]",
-  note: "Cụm 'One reason why S + V' là phần Chủ ngữ hoàn hảo để mở đầu câu giải thích trong IELTS / VSTEP Speaking Part 3."
+  note: "Cụm 'One reason why S + V' thường dùng làm Chủ ngữ để mở đầu câu giải thích trong IELTS / VSTEP Speaking Part 3."
 }];
 
 // ==========================================
@@ -499,7 +499,7 @@ var MDQH_SENTENCE_ITEMS = [
   frame: "People who like pets + are usually + very patient and caring towards others",
   hints: ["People who like pets: những người thích thú cưng (Cụm chủ ngữ từ Bước 1!)", "patient: kiên nhẫn", "caring towards others / care about others: biết quan tâm đến người khác"],
   breakdown: "[Chủ ngữ mở rộng: People who like pets] + [Động từ chính: are usually] + [Bổ ngữ: very patient and caring towards others]",
-  note: "Bạn thấy không: Lấy ngay cụm 'People who like pets' ở Bước 1 đặt làm Chủ ngữ, rồi thêm 'are usually...' là thành một câu phức cực chuẩn!"
+  note: "Lấy cụm 'People who like pets' ở Bước 1 đặt làm Chủ ngữ, rồi thêm 'are usually...' là được một câu phức hoàn chỉnh."
 }, {
   id: "ms-02",
   category: "people_who",
@@ -592,7 +592,7 @@ var MDQH_SENTENCE_ITEMS = [
   frame: "Last weekend, I watched + a documentary + that / which completely changed + my perspective on life",
   hints: ["a documentary: một bộ phim tài liệu", "that / which completely changed: khiến ... thay đổi hoàn toàn", "my perspective / view on life: góc nhìn của mình về cuộc sống"],
   breakdown: "[Mệnh đề chính: Last weekend, I watched a documentary] + [Mệnh đề quan hệ: that completely changed my perspective on life]",
-  note: "Cụm 'changed my perspective on life' (thay đổi góc nhìn về cuộc sống) là collocation cực đắt giá khi kể về một cuốn sách hay bộ phim trong Speaking Part 2."
+  note: "Cụm 'changed my perspective on life' (thay đổi góc nhìn về cuộc sống) thường dùng khi kể về một cuốn sách hay bộ phim trong Speaking Part 2."
 }, {
   id: "ms-09",
   category: "things_which_that",
@@ -739,7 +739,7 @@ var MDQH_SENTENCE_ITEMS = [
   frame: "I am currently sharing an apartment with a university friend, which + helps us save + a lot of money on rent",
   hints: ["share an apartment / a flat with: ở ghép căn hộ với", ", which helps us: điều này giúp bọn mình (CÓ dấu phẩy, chia 'helps' số ít!)", "save a lot of money on rent: tiết kiệm rất nhiều tiền thuê nhà"],
   breakdown: "[Mệnh đề chính: I am currently sharing an apartment with a university friend] + [, which (thay cho cả mệnh đề trước) + helps us save a lot of money on rent]",
-  note: "Nhớ quy tắc vàng: Trước 'which' phải có dấu phẩy (,), không được thay bằng 'that', và động từ 'helps' luôn chia số ít!"
+  note: "Lưu ý: Trước 'which' phải có dấu phẩy (,), không thay bằng 'that', và động từ 'helps' luôn chia số ít."
 }, {
   id: "ms-20",
   category: "whole_clause_which",
@@ -822,7 +822,7 @@ var MdqhCoreRuleSection = function MdqhCoreRuleSection() {
     className: "flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-slate-100"
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
     className: "text-xs font-extrabold uppercase tracking-wider text-teal-600"
-  }, "Ph\u1EA7n 1 \u2022 B\u1EA3n ch\u1EA5t & Quy t\u1EAFc c\u1ED1t l\xF5i"), /*#__PURE__*/React.createElement("h2", {
+  }, "Ph\u1EA7n 1 \u2022 C\xE1ch d\xF9ng ch\xEDnh"), /*#__PURE__*/React.createElement("h2", {
     className: "mt-1 text-xl sm:text-2xl font-extrabold text-slate-950"
   }, "2 C\xE1ch M\u1EDF R\u1ED9ng Ngh\u0129a B\u1EB1ng M\u1EC7nh \u0110\u1EC1 Quan H\u1EC7 & 4 L\u01B0u \xDD Quan Tr\u1ECDng")), /*#__PURE__*/React.createElement("div", {
     className: "text-xs sm:text-sm text-slate-500 font-medium"
@@ -890,7 +890,7 @@ var MdqhCoreRuleSection = function MdqhCoreRuleSection() {
     className: "text-xs font-extrabold uppercase tracking-wider text-rose-600 mb-3 flex items-center gap-1.5"
   }, /*#__PURE__*/React.createElement(AlertTriangle, {
     size: 15
-  }), /*#__PURE__*/React.createElement("span", null, "4 L\u01B0u \xFD s\u1ED1ng c\xF2n khi vi\u1EBFt c\u1EE5m danh t\u1EEB m\u1EDF r\u1ED9ng & c\xE2u m\u1EC7nh \u0111\u1EC1 quan h\u1EC7")), /*#__PURE__*/React.createElement("div", {
+  }), /*#__PURE__*/React.createElement("span", null, "4 l\u01B0u \xFD khi vi\u1EBFt c\u1EE5m danh t\u1EEB m\u1EDF r\u1ED9ng & c\xE2u m\u1EC7nh \u0111\u1EC1 quan h\u1EC7")), /*#__PURE__*/React.createElement("div", {
     className: "grid grid-cols-1 md:grid-cols-2 gap-4"
   }, MDQH_CRITICAL_NOTES.map(function (item) {
     return /*#__PURE__*/React.createElement("div", {
@@ -939,9 +939,9 @@ var MdqhPatternsSection = function MdqhPatternsSection() {
     className: "text-xs font-black uppercase tracking-wider text-teal-400"
   }, "Ph\u1EA7n 2 \u2022 T\u1EEB c\u1EE5m t\u1EEB m\u1EDF r\u1ED9ng \u0111\u1EBFn c\xE2u ho\xE0n ch\u1EC9nh"), /*#__PURE__*/React.createElement("h2", {
     className: "mt-1 text-xl sm:text-2xl font-extrabold"
-  }, "6 C\u1EA5u Tr\xFAc M\u1EC7nh \u0110\u1EC1 Quan H\u1EC7 C\u1ED1t L\xF5i Trong Giao Ti\u1EBFp & Speaking")), /*#__PURE__*/React.createElement("div", {
+  }, "6 C\u1EA5u Tr\xFAc M\u1EC7nh \u0110\u1EC1 Quan H\u1EC7 Th\u01B0\u1EDDng D\xF9ng Trong Giao Ti\u1EBFp & Speaking")), /*#__PURE__*/React.createElement("div", {
     className: "rounded-xl bg-teal-400/15 border border-teal-400/30 px-3.5 py-2 text-xs sm:text-sm text-teal-200 font-medium"
-  }, /*#__PURE__*/React.createElement("strong", null, "B\xED quy\u1EBFt:"), " Th\xE0nh th\u1EA1o t\u1EA1o ", /*#__PURE__*/React.createElement("strong", null, "C\u1EE5m danh t\u1EEB m\u1EDF r\u1ED9ng"), " tr\u01B0\u1EDBc, vi\u1EC7c gh\xE9p v\xE0o ", /*#__PURE__*/React.createElement("strong", null, "C\u1EA3 c\xE2u"), " s\u1EBD tr\u1EDF n\xEAn c\u1EF1c k\u1EF3 nh\u1EB9 nh\xE0ng!")), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("strong", null, "G\u1EE3i \xFD:"), " N\xEAn t\u1EADp gh\xE9p ", /*#__PURE__*/React.createElement("strong", null, "C\u1EE5m danh t\u1EEB m\u1EDF r\u1ED9ng"), " tr\u01B0\u1EDBc r\u1ED3i m\u1EDBi \u0111\u01B0a v\xE0o ", /*#__PURE__*/React.createElement("strong", null, "c\u1EA3 c\xE2u"), ".")), /*#__PURE__*/React.createElement("div", {
     className: "grid grid-cols-1 md:grid-cols-2 gap-4 mt-5"
   }, MDQH_CORE_PATTERNS.map(function (pat) {
     return /*#__PURE__*/React.createElement("div", {
@@ -1257,7 +1257,7 @@ var LessonMenhDeQuanHe = function LessonMenhDeQuanHe() {
     className: "mt-3.5 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950 leading-tight"
   }, "M\u1EC7nh \u0110\u1EC1 Quan H\u1EC7 (Relative Clauses)"), /*#__PURE__*/React.createElement("p", {
     className: "mt-3 text-sm sm:text-lg text-slate-600 leading-relaxed"
-  }, "L\xE0m ch\u1EE7 ", /*#__PURE__*/React.createElement("strong", null, "who, which, that, where, when, why"), " \u0111\u1EC3 m\u1EDF r\u1ED9ng ngh\u0129a cho ", /*#__PURE__*/React.createElement("strong", null, "danh t\u1EEB \u0111\u1EE9ng tr\u01B0\u1EDBc"), " ho\u1EB7c d\xF9ng ", /*#__PURE__*/React.createElement("strong", null, ", which"), " \u0111\u1EC3 m\u1EDF r\u1ED9ng cho ", /*#__PURE__*/React.createElement("strong", null, "c\u1EA3 m\u1ED9t m\u1EC7nh \u0111\u1EC1"), ". Luy\u1EC7n t\u1EADp theo l\u1ED9 tr\xECnh 2 b\u01B0\u1EDBc th\u1EF1c chi\u1EBFn: ", /*#__PURE__*/React.createElement("strong", null, "D\u1ECBch c\u1EE5m t\u1EEB m\u1EDF r\u1ED9ng"), " tr\u01B0\u1EDBc \u2192 ", /*#__PURE__*/React.createElement("strong", null, "D\u1ECBch c\u1EA3 c\xE2u giao ti\u1EBFp & Speaking"), " sau."), /*#__PURE__*/React.createElement("div", {
+  }, "C\xE1ch d\xF9ng ", /*#__PURE__*/React.createElement("strong", null, "who, which, that, where, when, why"), " \u0111\u1EC3 b\u1ED5 sung ngh\u0129a cho ", /*#__PURE__*/React.createElement("strong", null, "danh t\u1EEB \u0111\u1EE9ng tr\u01B0\u1EDBc"), ", ho\u1EB7c d\xF9ng ", /*#__PURE__*/React.createElement("strong", null, ", which"), " cho ", /*#__PURE__*/React.createElement("strong", null, "c\u1EA3 m\u1ED9t m\u1EC7nh \u0111\u1EC1"), ". Luy\u1EC7n qua 2 b\u01B0\u1EDBc: ", /*#__PURE__*/React.createElement("strong", null, "D\u1ECBch c\u1EE5m t\u1EEB m\u1EDF r\u1ED9ng"), " tr\u01B0\u1EDBc \u2192 ", /*#__PURE__*/React.createElement("strong", null, "D\u1ECBch c\u1EA3 c\xE2u giao ti\u1EBFp & Speaking"), " sau."), /*#__PURE__*/React.createElement("div", {
     className: "mt-5 flex flex-wrap gap-2.5"
   }, /*#__PURE__*/React.createElement("button", {
     type: "button",
@@ -1271,7 +1271,7 @@ var LessonMenhDeQuanHe = function LessonMenhDeQuanHe() {
       return scrollToId("mdqh-patterns");
     },
     className: "px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:border-teal-300 hover:text-teal-700 text-xs sm:text-sm font-bold shadow-sm transition-colors"
-  }, "2. 6 C\u1EA5u tr\xFAc c\u1ED1t l\xF5i"), /*#__PURE__*/React.createElement("button", {
+  }, "2. 6 C\u1EA5u tr\xFAc th\u01B0\u1EDDng d\xF9ng"), /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: function onClick() {
       return scrollToId("mdqh-phrase-practice");
@@ -1296,7 +1296,7 @@ var LessonMenhDeQuanHe = function LessonMenhDeQuanHe() {
     className: "mt-1.5 text-2xl sm:text-3xl font-extrabold text-slate-950"
   }, "D\u1ECBch C\u1EE5m Danh T\u1EEB M\u1EDF B\u1EB1ng M\u1EC7nh \u0110\u1EC1 Quan H\u1EC7"), /*#__PURE__*/React.createElement("p", {
     className: "mt-1.5 text-sm sm:text-base text-slate-600"
-  }, "Luy\u1EC7n gh\xE9p nhanh c\xE1c c\u1EE5m t\u1EEB c\u1ED1t l\xF5i nh\u01B0 ", /*#__PURE__*/React.createElement("em", null, "people who like pets, a university with a high ranking, people who live far away..."), " tr\u01B0\u1EDBc khi \u0111\u01B0a v\xE0o c\xE2u ho\xE0n ch\u1EC9nh.")), /*#__PURE__*/React.createElement("div", {
+  }, "Luy\u1EC7n gh\xE9p c\xE1c c\u1EE5m th\u01B0\u1EDDng d\xF9ng nh\u01B0 ", /*#__PURE__*/React.createElement("em", null, "people who like pets, a university with a high ranking, people who live far away..."), " tr\u01B0\u1EDBc khi \u0111\u01B0a v\xE0o c\xE2u ho\xE0n ch\u1EC9nh.")), /*#__PURE__*/React.createElement("div", {
     className: "flex flex-wrap items-center gap-2.5 shrink-0"
   }, /*#__PURE__*/React.createElement("div", {
     className: "px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm font-extrabold"

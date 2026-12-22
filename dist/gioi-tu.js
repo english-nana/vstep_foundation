@@ -47,7 +47,7 @@ var LessonGioiTu = function LessonGioiTu() {
     className: "text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight"
   }, "Gi\u1EDBi T\u1EEB (Prepositions)"), /*#__PURE__*/React.createElement("p", {
     className: "text-base sm:text-lg text-slate-500 mt-2 font-medium"
-  }, "Nh\u1EEFng \"gia v\u1ECB\" nh\u1ECF b\xE9 nh\u01B0ng c\xF3 v\xF5, gi\xFAp k\u1EBFt d\xEDnh c\xE1c m\u1EA3nh gh\xE9p t\u1EEB v\u1EF1ng th\xE0nh m\u1ED9t c\xE2u ho\xE0n ch\u1EC9nh m\u01B0\u1EE3t m\xE0.")), /*#__PURE__*/React.createElement(SectionConcept, null), /*#__PURE__*/React.createElement(SectionCategories, null), /*#__PURE__*/React.createElement(SectionPracticePhrases, null), /*#__PURE__*/React.createElement(SectionWriting, null));
+  }, "C\xE1c t\u1EEB ng\u1EAFn d\xF9ng \u0111\u1EC3 n\u1ED1i danh t\u1EEB v\u1EDBi th\u1EDDi gian, n\u01A1i ch\u1ED1n v\xE0 c\xE1c th\xE0nh ph\u1EA7n kh\xE1c trong c\xE2u.")), /*#__PURE__*/React.createElement(SectionConcept, null), /*#__PURE__*/React.createElement(SectionCategories, null), /*#__PURE__*/React.createElement(SectionPracticePhrases, null), /*#__PURE__*/React.createElement(SectionWriting, null));
 };
 
 // ------------------------------------------
@@ -82,7 +82,7 @@ var SectionConcept = function SectionConcept() {
     className: "flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-black text-white text-base sm:text-lg shrink-0 shadow-md"
   }, "1"), "Kh\xE1i Ni\u1EC7m C\u01A1 B\u1EA3n"), /*#__PURE__*/React.createElement("p", {
     className: "text-slate-600 mt-2 text-sm sm:text-lg font-medium ml-0 sm:ml-[52px]"
-  }, "Hi\u1EC3u \u0111\xFAng b\u1EA3n ch\u1EA5t c\u1EE7a C\u1EE5m gi\u1EDBi t\u1EEB ch\u1EC9 trong 1 ph\xFAt.")), /*#__PURE__*/React.createElement("div", {
+  }, "C\xE1ch d\xF9ng c\u1EE5m gi\u1EDBi t\u1EEB trong c\xE2u.")), /*#__PURE__*/React.createElement("div", {
     className: "bg-[#f0f4f8] rounded-3xl p-5 sm:p-8 flex flex-col md:flex-row gap-6 md:gap-10 items-center"
   }, /*#__PURE__*/React.createElement("div", {
     className: "flex-1 w-full max-w-sm mx-auto md:mx-0"
@@ -664,7 +664,7 @@ var SectionPracticePhrases = function SectionPracticePhrases() {
     className: "flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-black text-white text-base sm:text-lg shrink-0 shadow-md"
   }, "3"), "Th\u1EED Th\xE1ch G\xF5 C\u1EE5m T\u1EEB"), /*#__PURE__*/React.createElement("p", {
     className: "text-slate-600 mt-2 text-sm sm:text-lg font-medium ml-0 sm:ml-[52px]"
-  }, "Luy\u1EC7n t\u1EADp ghi nh\u1EDB ngay 25 c\u1EE5m gi\u1EDBi t\u1EEB \"\u0103n \u0111i\u1EC3m\" trong b\xE0i vi\u1EBFt ti\u1EBFng Anh.")), /*#__PURE__*/React.createElement("div", {
+  }, "Luy\u1EC7n ghi nh\u1EDB 25 c\u1EE5m gi\u1EDBi t\u1EEB th\u01B0\u1EDDng d\xF9ng khi vi\u1EBFt ti\u1EBFng Anh.")), /*#__PURE__*/React.createElement("div", {
     className: "bg-white rounded-3xl p-4 sm:p-8 shadow-sm border border-slate-200"
   }, /*#__PURE__*/React.createElement("div", {
     className: "flex flex-col sm:flex-row sm:items-center justify-between mb-6 gap-3"

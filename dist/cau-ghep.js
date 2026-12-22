@@ -14,7 +14,7 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
 // ==========================================
 // BÀI HỌC: CÂU GHÉP (COMPOUND SENTENCES)
 // Thiết kế gọn theo phong cách Quản lý lớp học:
-// 1. Quy tắc nối câu | 2. 4 từ nối cốt lõi | 3. 20 câu luyện viết (gợi ý vừa phải)
+// 1. Quy tắc nối câu | 2. 4 từ nối thường dùng | 3. 20 câu luyện viết (gợi ý vừa phải)
 // ==========================================
 
 var cauGhepExpandContractions = function cauGhepExpandContractions(text) {
@@ -462,7 +462,7 @@ var LessonCauGhep = function LessonCauGhep() {
     className: "text-2xl sm:text-3xl font-extrabold text-[#0f172a] tracking-tight leading-tight"
   }, "C\xE2u Gh\xE9p (Compound Sentences)"), /*#__PURE__*/React.createElement("p", {
     className: "mt-1.5 text-sm text-[#475569]"
-  }, "N\u1EAFm quy t\u1EAFc n\u1ED1i 2 c\xE2u \u0111\u01A1n, 4 t\u1EEB n\u1ED1i c\u1ED1t l\xF5i v\xE0 luy\u1EC7n vi\u1EBFt 20 c\xE2u giao ti\u1EBFp.")), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement(CauGhepHeading, {
+  }, "Quy t\u1EAFc n\u1ED1i 2 c\xE2u \u0111\u01A1n, 4 t\u1EEB n\u1ED1i th\u01B0\u1EDDng d\xF9ng v\xE0 20 c\xE2u luy\u1EC7n vi\u1EBFt.")), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement(CauGhepHeading, {
     step: "01",
     title: "Quy t\u1EAFc n\u1ED1i 2 c\xE2u \u0111\u01A1n",
     subtitle: "Kh\xF4ng n\u1ED1i tr\u01A1 b\u1EB1ng d\u1EA5u ph\u1EA9y; b\u1EAFt bu\u1ED9c c\xF3 t\u1EEB n\u1ED1i sau d\u1EA5u ph\u1EA9y."
@@ -504,7 +504,7 @@ var LessonCauGhep = function LessonCauGhep() {
     className: "font-mono text-xs text-[#0f172a]"
   }, ". However,"), ").")), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement(CauGhepHeading, {
     step: "02",
-    title: "4 t\u1EEB n\u1ED1i c\u1ED1t l\xF5i",
+    title: "4 t\u1EEB n\u1ED1i th\u01B0\u1EDDng d\xF9ng",
     subtitle: "\u0110\u1EB7t d\u1EA5u ph\u1EA9y ngay tr\u01B0\u1EDBc t\u1EEB n\u1ED1i khi hai v\u1EBF \u0111\u1EC1u c\xF3 ch\u1EE7 ng\u1EEF v\xE0 \u0111\u1ED9ng t\u1EEB ri\xEAng."
   }), /*#__PURE__*/React.createElement("div", {
     className: "grid grid-cols-1 md:grid-cols-2 gap-3"

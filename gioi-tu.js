@@ -17,7 +17,7 @@ const LessonGioiTu = () => {
             {/* HERO SECTION */}
             <div className="mb-8 sm:mb-12 border-l-4 border-indigo-600 pl-4 sm:pl-5">
                 <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">Giới Từ (Prepositions)</h1>
-                <p className="text-base sm:text-lg text-slate-500 mt-2 font-medium">Những "gia vị" nhỏ bé nhưng có võ, giúp kết dính các mảnh ghép từ vựng thành một câu hoàn chỉnh mượt mà.</p>
+                <p className="text-base sm:text-lg text-slate-500 mt-2 font-medium">Các từ ngắn dùng để nối danh từ với thời gian, nơi chốn và các thành phần khác trong câu.</p>
             </div>
 
             <SectionConcept />
@@ -56,7 +56,7 @@ const SectionConcept = () => (
                 <span className="flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-black text-white text-base sm:text-lg shrink-0 shadow-md">1</span>
                 Khái Niệm Cơ Bản
             </h2>
-            <p className="text-slate-600 mt-2 text-sm sm:text-lg font-medium ml-0 sm:ml-[52px]">Hiểu đúng bản chất của Cụm giới từ chỉ trong 1 phút.</p>
+            <p className="text-slate-600 mt-2 text-sm sm:text-lg font-medium ml-0 sm:ml-[52px]">Cách dùng cụm giới từ trong câu.</p>
         </div>
 
         <div className="bg-[#f0f4f8] rounded-3xl p-5 sm:p-8 flex flex-col md:flex-row gap-6 md:gap-10 items-center">
@@ -416,7 +416,7 @@ const SectionPracticePhrases = () => (
                 <span className="flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-black text-white text-base sm:text-lg shrink-0 shadow-md">3</span>
                 Thử Thách Gõ Cụm Từ
             </h2>
-            <p className="text-slate-600 mt-2 text-sm sm:text-lg font-medium ml-0 sm:ml-[52px]">Luyện tập ghi nhớ ngay 25 cụm giới từ "ăn điểm" trong bài viết tiếng Anh.</p>
+            <p className="text-slate-600 mt-2 text-sm sm:text-lg font-medium ml-0 sm:ml-[52px]">Luyện ghi nhớ 25 cụm giới từ thường dùng khi viết tiếng Anh.</p>
         </div>
 
         <div className="bg-white rounded-3xl p-4 sm:p-8 shadow-sm border border-slate-200">

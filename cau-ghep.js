@@ -1,7 +1,7 @@
 // ==========================================
 // BÀI HỌC: CÂU GHÉP (COMPOUND SENTENCES)
 // Thiết kế gọn theo phong cách Quản lý lớp học:
-// 1. Quy tắc nối câu | 2. 4 từ nối cốt lõi | 3. 20 câu luyện viết (gợi ý vừa phải)
+// 1. Quy tắc nối câu | 2. 4 từ nối thường dùng | 3. 20 câu luyện viết (gợi ý vừa phải)
 // ==========================================
 
 const cauGhepExpandContractions = (text) => String(text || "")
@@ -836,7 +836,7 @@ const LessonCauGhep = () => {
                     Câu Ghép (Compound Sentences)
                 </h1>
                 <p className="mt-1.5 text-sm text-[#475569]">
-                    Nắm quy tắc nối 2 câu đơn, 4 từ nối cốt lõi và luyện viết 20 câu giao tiếp.
+                    Quy tắc nối 2 câu đơn, 4 từ nối thường dùng và 20 câu luyện viết.
                 </p>
             </header>
 
@@ -896,7 +896,7 @@ const LessonCauGhep = () => {
             <section>
                 <CauGhepHeading
                     step="02"
-                    title="4 từ nối cốt lõi"
+                    title="4 từ nối thường dùng"
                     subtitle="Đặt dấu phẩy ngay trước từ nối khi hai vế đều có chủ ngữ và động từ riêng."
                 />
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">

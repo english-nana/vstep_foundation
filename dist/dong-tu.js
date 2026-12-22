@@ -1493,11 +1493,11 @@ function SectionComparison() {
     className: "text-xl font-extrabold text-rose-800 mb-4 flex items-center gap-2"
   }, /*#__PURE__*/React.createElement(ShieldAlert, {
     className: "w-6 h-6"
-  }), "L\u01B0u \xFD S\u1ED1ng C\xF2n: Oan Gia Ng\xF5 H\u1EB9p!"), /*#__PURE__*/React.createElement("div", {
+  }), "L\u01B0u \xFD: Kh\xF4ng \u0111\u1EE9ng c\u1EA1nh nhau"), /*#__PURE__*/React.createElement("div", {
     className: "space-y-4 text-rose-900/90 text-sm sm:text-base leading-relaxed"
   }, /*#__PURE__*/React.createElement("p", null, /*#__PURE__*/React.createElement("strong", {
     className: "bg-rose-200 px-1 rounded text-rose-800"
-  }, "M\u1ED9t c\xE2u \u0111\u01A1n CH\u1EC8 C\xD3 01 \u0111\u1ED9ng t\u1EEB ch\xEDnh"), " (ho\u1EB7c l\xE0 \u0110\u1ED9ng t\u1EEB th\u01B0\u1EDDng, ho\u1EB7c l\xE0 \u0110\u1ED9ng t\u1EEB tobe). Ch\xFAng b\u1EB1ng m\u1EB7t nh\u01B0ng kh\xF4ng b\u1EB1ng l\xF2ng, tuy\u1EC7t \u0111\u1ED1i kh\xF4ng \u0111\u1EE9ng c\u1EA1nh nhau \u1EDF d\u1EA1ng nguy\xEAn b\u1EA3n!"), /*#__PURE__*/React.createElement("div", {
+  }, "M\u1ED9t c\xE2u \u0111\u01A1n CH\u1EC8 C\xD3 01 \u0111\u1ED9ng t\u1EEB ch\xEDnh"), " (ho\u1EB7c l\xE0 \u0110\u1ED9ng t\u1EEB th\u01B0\u1EDDng, ho\u1EB7c l\xE0 \u0110\u1ED9ng t\u1EEB tobe). Kh\xF4ng gh\xE9p tr\u1EF1c ti\u1EBFp tobe v\u1EDBi \u0111\u1ED9ng t\u1EEB nguy\xEAn m\u1EABu (tr\u1EEB ti\u1EBFp di\u1EC5n V-ing v\xE0 b\u1ECB \u0111\u1ED9ng V3/ed)."), /*#__PURE__*/React.createElement("div", {
     className: "bg-white/60 p-3 rounded-lg border border-rose-200 font-mono text-sm shadow-sm inline-block"
   }, "\u274C ", /*#__PURE__*/React.createElement("span", {
     className: "line-through opacity-70"
@@ -1534,7 +1534,7 @@ function SectionComparison() {
   }, "* N\u1EBFu mu\u1ED1n d\xF9ng 2 \u0111\u1ED9ng t\u1EEB ch\xEDnh trong 1 c\xE2u, b\u1EA1n ph\u1EA3i t\u1EA1o ", /*#__PURE__*/React.createElement("strong", null, "C\xE2u gh\xE9p"), " (gh\xE9p 2 c\xE2u \u0111\u01A1n l\u1EA1i b\u1EB1ng c\xE1c t\u1EEB n\u1ED1i nh\u01B0 and, but, so...)."))), /*#__PURE__*/React.createElement(MiniQuiz, {
     color: "rose",
     num: "1",
-    title: "B\xE0i t\u1EADp: B\u1EAFt l\u1ED7i sai Oan gia ng\xF5 h\u1EB9p",
+    title: "B\xE0i t\u1EADp: S\u1EEDa l\u1ED7i tobe + \u0111\u1ED9ng t\u1EEB th\u01B0\u1EDDng",
     desc: "T\xECm ra c\xE2u n\xF3i chu\u1EA9n x\xE1c c\u1EE7a ng\u01B0\u1EDDi b\u1EA3n x\u1EE9 (kh\xF4ng m\u1EAFc l\u1ED7i c\u01A1 b\u1EA3n nh\xE9t b\u1EEBa tobe - 7 c\xE2u).",
     questions: [{
       text: "Chọn câu giao tiếp ĐÚNG:",
@@ -1575,13 +1575,13 @@ function SectionComparison() {
   }), /*#__PURE__*/React.createElement(MiniQuiz, {
     color: "rose",
     num: "2",
-    title: "B\xE0i t\u1EADp: \u0110i\u1EC1n t\u1EEB c\u1ED1t l\xF5i",
+    title: "B\xE0i t\u1EADp: Ch\u1ECDn \u0111\u1ED9ng t\u1EEB th\u01B0\u1EDDng hay tobe",
     desc: "C\xE2n nh\u1EAFc ph\xEDa sau l\xE0 H\xE0nh \u0111\u1ED9ng (V), T\xEDnh t\u1EEB (Adj) hay Danh t\u1EEB (Noun) \u0111\u1EC3 quy\u1EBFt \u0111\u1ECBnh d\xF9ng \u0110\u1ED9ng t\u1EEB th\u01B0\u1EDDng hay tobe (7 c\xE2u).",
     questions: [{
       text: "I ________ to the gym every morning.",
       options: ["am go", "go", "am going"],
       correct: "go",
-      exp: "Thói quen lặp lại mỗi sáng (hiện tại đơn), ta chỉ dùng động từ thường 'go'. Tuyệt đối không dùng 'am go' (Lỗi oan gia ngõ hẹp)."
+      exp: "Thói quen lặp lại mỗi sáng (hiện tại đơn), ta chỉ dùng động từ thường 'go'. Tuyệt đối không dùng 'am go' (lỗi thừa tobe)."
     }, {
       text: "She ________ very smart.",
       options: ["is", "has", "does"],
@@ -2037,10 +2037,10 @@ function SectionPassiveVoice() {
     title: "B\xE0i t\u1EADp: C\u1EA5u tr\xFAc g\u1ED1c B\u1ECB \u0111\u1ED9ng",
     desc: "\u0110i\u1EC1n ph\u1EA7n c\xF2n thi\u1EBFu v\xE0o c\xF4ng th\u1EE9c B\u1ECB \u0111\u1ED9ng (7 c\xE2u).",
     questions: [{
-      text: "Trong câu bị động, động từ luôn ở dạng: tobe + ________",
+      text: "Trong câu bị động, động từ chính luôn ở dạng: tobe + ________",
       options: ["Vo", "Ving", "V3/ed"],
       correct: "V3/ed",
-      exp: "Quy tắc vàng của bị động là động từ chính luôn ở Cột 3 hoặc thêm -ed."
+      exp: "Trong câu bị động, động từ chính luôn ở dạng V3/ed."
     }, {
       text: "The room is ________ every day.",
       options: ["clean", "cleaned", "cleaning"],

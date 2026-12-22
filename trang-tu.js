@@ -592,7 +592,7 @@ const LessonTrangTu = () => {
             {/* HERO SECTION */}
             <div className="mb-8 sm:mb-12 border-l-4 border-amber-800 pl-4 sm:pl-5">
                 <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">Trạng Từ (Adverbs)</h1>
-                <p className="text-base sm:text-lg text-slate-500 mt-2 font-medium">Trạng từ giống như một loại "gia vị" của câu! Nó giúp Động từ, Tính từ hoặc một Trạng từ khác thêm phần mặn mà, sinh động và chi tiết hơn rất nhiều.</p>
+                <p className="text-base sm:text-lg text-slate-500 mt-2 font-medium">Trạng từ bổ sung thông tin cho động từ, tính từ hoặc một trạng từ khác để câu rõ nghĩa hơn.</p>
             </div>
 
             {/* PHẦN 1: VỊ TRÍ CỦA TRẠNG TỪ (Đã hoán đổi lên đầu) */}
