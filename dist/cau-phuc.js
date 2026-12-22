@@ -1,11 +1,5 @@
 "use strict";
 
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
-function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
-function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
 function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
 function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
@@ -19,11 +13,8 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 // ==========================================
 // BÀI HỌC: CÂU PHỨC (COMPLEX SENTENCES)
-// Tổng hợp ngắn gọn cách hình thành câu phức + 4 lưu ý thường gặp + 6 mẫu câu chính (bao gồm Whether & Câu hỏi gián tiếp) + 30 câu giao tiếp & Speaking
-// ==========================================
-
-// ==========================================
-// HỆ THỐNG CHUẨN HÓA & CHẤM BÀI DỊCH CÂU PHỨC
+// Thiết kế gọn theo phong cách Quản lý lớp học:
+// 1. Cách ghép & 4 lưu ý | 2. 6 mẫu câu thường dùng | 3. 20 câu luyện viết (gợi ý vừa phải)
 // ==========================================
 
 var cauPhucExpandContractions = function cauPhucExpandContractions(text) {
@@ -37,32 +28,22 @@ var CAU_PHUC_ITEM_SYNONYMS = {
   "cp-02": [[/^(because|as)\b/g, "since"], [/\b(because|as)\s+my\b/g, "since my"], [/\bmy\s+office\b/g, "my workplace"], [/\b(pretty|very|really)\s+far\b/g, "quite far"], [/\bfrom\s+my\s+(house|home)\b/g, "from home"], [/\bmust\b/g, "have to"], [/\bwake\s+up\b/g, "get up"], [/\b(traffic\s+congestion|heavy\s+traffic)\b/g, "traffic jams"]],
   "cp-03": [[/^i\s+(believe|feel)\b/g, "i think"], [/^i\s+think\s+living\b/g, "i think that living"], [/\bsmall\s+town\b/g, "small city"], [/\b(more\s+relaxing|more\s+pleasant)\b/g, "more comfortable"], [/\b(since|as)\b/g, "because"], [/\bliving\s+costs\s+are\b/g, "the cost of living is"]],
   "cp-04": [[/\b(seldom|hardly\s+ever)\b/g, "rarely"], [/\bhave\s+fast\s+food\b/g, "eat fast food"], [/\bjunk\s+food\b/g, "fast food"], [/\b(since|as)\b/g, "because"], [/\bhas\s+too\s+much\b/g, "contains too much"], [/\b(grease|fat)\b/g, "oil"], [/\band\s+it\s+is\b/g, "and is"], [/\b(is\s+bad|is\s+unhealthy)\s+for\b/g, "is not good for"], [/\bfor\s+health\b/g, "for my health"]],
-  "cp-05": [[/\benglish\s+speaking\s+skills\b/g, "english communication skills"], [/\bcommunication\s+skills\s+in\s+english\b/g, "english communication skills"], [/\b(since|as)\b/g, "because"], [/\bwould\s+like\s+to\b/g, "want to"], [/\bwork\s+(at|in)\b/g, "work for"], [/\ban\s+international\b/g, "a multinational"], [/\bcorporation\b/g, "company"]],
-  "cp-06": [[/\b(really\s+)?(love|enjoy|like)\s+reading\b/g, "like reading"], [/\blike\s+to\s+read\b/g, "like reading"], [/\bon\s+a\s+tablet\b/g, "on my tablet"], [/\b(since|as)\b/g, "because"], [/\b(bring|take)\s+hundreds\b/g, "carry hundreds"], [/\bbooks\s+anywhere\b/g, "books with me anywhere"], [/\beverywhere\b/g, "anywhere"]],
   "cp-07": [[/^when\b/g, "whenever"], [/\bwhen\s+i\s+feel\b/g, "whenever i feel"], [/\bexhausted\b/g, "tired"], [/\boften\b/g, "usually"], [/\btake\s+a\s+walk\b/g, "go for a walk"], [/\bat\s+the\s+park\b/g, "in the park"], [/\bto\s+(relax\s+my\s+mind|relax|unwind)\b/g, "to clear my mind"]],
-  "cp-08": [[/\boften\b/g, "usually"], [/\bwhen\b/g, "while"], [/\bwhile\s+(i\s+am\s+taking\s+the\s+bus|i\s+am\s+on\s+the\s+bus|i\s+go\s+by\s+bus|taking\s+the\s+bus)\b/g, "while i take the bus"], [/\bin\s+the\s+morning\b/g, "every morning"]],
   "cp-09": [[/\ba\s+(kid|little\s+kid)\b/g, "a child"], [/\bwhen\s+i\s+was\s+(young|little)\b/g, "when i was a child"], [/\b(often\s+spent|used\s+to\s+spend)\b/g, "usually spent"], [/\b(my\s+whole|my\s+entire|the\s+entire|all\s+of\s+my)\b/g, "the whole"], [/\bsummer\s+vacation\b/g, "summer holiday"]],
-  "cp-10": [[/^before\s+(going\s+to\s+bed|going\s+to\s+sleep|i\s+go\s+to\s+sleep)\b/g, "before i go to bed"], [/\bmy\s+work\s+schedule\b/g, "my schedule"], [/\bfor\s+tomorrow\b/g, "for the next day"], [/\bsome\s+pages\b/g, "a few pages"], [/\ba\s+few\s+pages\s*$/g, "a few pages of a book"]],
   "cp-11": [[/^(once|when)\b/g, "as soon as"], [/\bi\s+have\s+saved\b/g, "i save"], [/\bi\s+am\s+going\s+to\b/g, "i will"], [/\b(register\s+for|enroll\s+in|take)\b/g, "sign up for"], [/\bphotography\s+class\b/g, "photography course"]],
   "cp-12": [[/\b(a\s+lot|far)\s+more\s+confident\b/g, "much more confident"], [/\bever\s+since\b/g, "since"], [/\bat\s+(my\s+university|college|my\s+college)\b/g, "at university"], [/\bin\s+university\b/g, "at university"]],
   "cp-13": [[/\b(good|great|fine|sunny)\b/g, "nice"], [/\bmy\s+close\s+friends\s+and\s+i\b/g, "my friends and i"], [/\bi\s+and\s+my\s+friends\b/g, "my friends and i"], [/\bgo\s+for\s+a\s+picnic\b/g, "have a picnic"], [/\bnear\s+the\s+lake\b/g, "by the lake"]],
-  "cp-14": [[/\bpractise\b/g, "practice"], [/\bpractice\s+communicating\b/g, "practice speaking"], [/\binstead\s+of\s+just\b/g, "instead of only"], [/\bstudying\s+grammar\b/g, "learning grammar"]],
   "cp-15": [[/\bsomething\s+(very|extremely)\s+urgent\b/g, "something really urgent"], [/\ban\s+urgent\s+matter\b/g, "something really urgent"], [/\bcheck\s+my\s+work\s+emails?\b/g, "check work emails"], [/\bcheck\s+work\s+email\b/g, "check work emails"], [/\bat\s+weekends\b/g, "on weekends"]],
   "cp-16": [[/^(even\s+though|though)\b/g, "although"], [/\bmy\s+job\b/g, "my current job"], [/\b(pretty|very|really)\s+busy\b/g, "quite busy"], [/\bdemanding\b/g, "stressful"], [/\b(work\s+out|do\s+exercise)\b/g, "exercise"]],
-  "cp-17": [[/^i\s+(really\s+like|really\s+love)\b/g, "i really enjoy"], [/\bworking\s+in\b/g, "working at"], [/\bsmall\s+cafe\b/g, "small coffee shop"], [/\b(although|though)\b/g, "even though"], [/\ba\s+little\b/g, "a bit"], [/\bexpensive\b/g, "pricey"]],
   "cp-18": [[/^(whereas|although)\b/g, "while"], [/\blarge\s+cities\b/g, "big cities"], [/\bprovide\b/g, "offer"], [/\ba\s+lot\s+of\b/g, "many"], [/\bcareer\s+opportunities\b/g, "job opportunities"], [/\bliving\s+in\s+the\s+countryside\b/g, "life in the countryside"], [/\b(cheaper|more\s+affordable)\b/g, "less expensive"]],
   "cp-19": [[/^i\s+do\s+not\s+know\s+yet\b/g, "i am still not sure"], [/^i\s+am\s+not\s+sure\s+yet\b/g, "i am still not sure"], [/\bif\s+i\b/g, "whether i"], [/\bi\s+will\s+be\s+able\s+to\b/g, "i can"], [/\b(attend|come\s+to|go\s+to|join)\b/g, "come to"], [/\bthis\s+weekend\s+or\s+not\b/g, "this weekend"]],
-  "cp-20": [[/^i\s+am\s+wondering\b/g, "i wonder"], [/\bif\s+you\b/g, "whether you"], [/\byou\s+can\b/g, "you could"], [/\bemail\s+me\b/g, "send me"], [/\b(the\s+documents\s+for\s+the\s+meeting|the\s+meeting\s+materials)\b/g, "the meeting documents"], [/\bby\s+friday\s+afternoon\b/g, "before friday afternoon"]],
   "cp-21": [[/^that\s+depends\s+on\b/g, "it depends on"], [/\bdepends\s+on\s+if\b/g, "depends on whether"], [/\bneed\s+to\s+work\b/g, "have to work"], [/\b(at\s+my\s+company|at\s+the\s+office|at\s+the\s+company|at\s+work)\b/g, ""], [/\bthis\s+saturday\s+or\s+not\b/g, "this saturday"]],
   "cp-22": [[/^currently\s+i\s+am\s+(wondering|thinking\s+about|considering)\b/g, "i am currently wondering"], [/^i\s+am\s+currently\s+(thinking\s+about|considering)\b/g, "i am currently wondering"], [/\bif\s+i\s+should\b/g, "whether i should"], [/\blook\s+for\s+a\s+new\s+job\b/g, "find a new job"], [/\bkeep\s+working\b/g, "continue working"], [/\b(in|for)\s+my\s+(old|current)\s+company\b/g, "at my current company"], [/\bat\s+my\s+old\s+company\b/g, "at my current company"]],
-  "cp-23": [[/^i\s+want\s+to\s+know\b/g, "i would like to know"], [/\bif\s+the\b/g, "whether the"], [/\b(hotel\s+room\s+price|room\s+rate|hotel\s+room\s+rate)\b/g, "room price"], [/\bfor\s+two\s+people\s+or\s+not\b/g, "for two people"], [/\bfor\s+two\s*$/g, "for two people"]],
   "cp-24": [[/^(can\s+you|could\s+you\s+please|can\s+you\s+please)\s+check\b/g, "could you check"], [/\bcheck\s+(whether|if)\b/g, "check for me whether"], [/\bcheck\s+for\s+me\s+if\b/g, "check for me whether"], [/\bthe\s+bookstore\b/g, "that bookstore"], [/\bon\s+sunday\s+night\b/g, "on sunday evening"], [/\bon\s+sunday\s+evening\s+or\s+not\b/g, "on sunday evening"]],
   "cp-25": [[/^that\s+depends\s+on\b/g, "it depends on"], [/\bspare\s+time\b/g, "free time"], [/\bhow\s+the\s+weather\s+is\b/g, "what the weather is like"], [/\b(at\s+the\s+weekend|on\s+weekends|at\s+weekends|this\s+weekend)\b/g, "on the weekend"]],
   "cp-26": [[/^(can\s+you|could\s+you\s+please|can\s+you\s+please)\s+tell\s+me\b/g, "could you tell me"], [/^could\s+you\s+(please\s+)?let\s+me\s+know\b/g, "could you tell me"], [/\bcourse\s+(takes|is)\b/g, "course lasts"], [/\bthe\s+course\s+fee\s+is\b/g, "the tuition fee is"], [/\bhow\s+much\s+it\s+costs\b/g, "how much the tuition fee is"]],
   "cp-27": [[/\b(drugstore|chemist\s+s|chemist)\b/g, "pharmacy"], [/\bclosest\b/g, "nearest"], [/\band\s+when\s+it\s+closes\b/g, "and what time it closes"]],
-  "cp-28": [[/^i\s+really\s+do\s+not\s+know\b/g, "i really do not understand"], [/\bmy\s+laptop\s+(runs|works|is\s+working)\b/g, "my laptop is running"], [/\b(lately|recently)\b/g, "these days"]],
-  "cp-29": [[/\bi\s+was\s+when\b/g, "i felt when"], [/\bi\s+got\s+my\b/g, "i received my"], [/\bmy\s+first\s+(salary|paycheck)\b/g, "my first monthly salary"]],
-  "cp-30": [[/^let\s+me\s+know\b/g, "please let me know"], [/^please\s+tell\s+me\b/g, "please let me know"], [/\bwhen\s+you\b/g, "what time you"], [/\byou\s+(will\s+arrive|get\s+to|reach)\b/g, "you arrive"], [/\barrive\s+the\s+airport\b/g, "arrive at the airport"], [/\bso\s+i\s+can\b/g, "so that i can"]]
+  "cp-28": [[/^i\s+really\s+do\s+not\s+know\b/g, "i really do not understand"], [/\bmy\s+laptop\s+(runs|works|is\s+working)\b/g, "my laptop is running"], [/\b(lately|recently)\b/g, "these days"]]
 };
 var cauPhucNormalizeForItem = function cauPhucNormalizeForItem(text, itemId) {
   var norm = cauPhucNormalizeSpelling(text);
@@ -92,706 +73,296 @@ var cauPhucIsMatch = function cauPhucIsMatch(userAnswer, item) {
   });
 };
 
-// Phát hiện 4 lỗi kinh điển khi học sinh dịch câu phức từ tiếng Việt sang tiếng Anh
+// Phát hiện 4 lỗi thường gặp khi dịch câu phức Việt - Anh
 var cauPhucDetectErrorType = function cauPhucDetectErrorType(rawAnswer) {
   var text = String(rawAnswer || "").trim();
   if (!text) return "none";
-
-  // 1. Lỗi dùng cả "Although / Even though / Though ... but ..."
   if (/\b(although|even\s+though|though)\b[^.?!]+,\s*but\b/i.test(text) || /\b(although|even\s+though|though)\b[^.?!]+\bbut\b/i.test(text)) {
     return "double_conjunction_although_but";
   }
-
-  // 2. Lỗi dùng cả "Because / Since / As ... so ..."
   if (/\b(because|since|as)\b[^.?!]+,\s*so\b/i.test(text) || /\b(because|since)\b[^.?!]+\bso\s+(i|you|we|they|he|she|it|my|the|people)\b/i.test(text)) {
     return "double_conjunction_because_so";
   }
-
-  // 3. Lỗi dùng "will" ngay trong mệnh đề thời gian / điều kiện (If / When / Whenever / As soon as / Before / After / Unless)
   if (/\b(if|when|whenever|as\s+soon\s+as|once|before|after|unless)\s+(i|you|we|they|he|she|it|the\s+weather|my\s+[a-z]+)\s+(will|won't|will\s+not)\b/i.test(text)) {
     return "will_in_time_or_if_clause";
   }
-
-  // 4. Lỗi đảo trợ động từ trong câu hỏi gián tiếp / mệnh đề danh từ (bao gồm cả whether/if và Wh-words)
   if (/\b(tell\s+me|let\s+me\s+know|wonder|wondering|not\s+sure|don't\s+know|do\s+not\s+know|do\s+you\s+know|understand|remember|check(\s+for\s+me)?|depends\s+on|thinking\s+about)\s+(whether|if|what(\s+time)?|where|when|why|how(\s+long|\s+much|\s+many|\s+often)?)\s+(do|does|did|is|are|was|were|can|could|will|would|should)\s+(i|you|we|they|he|she|it|this|that|the|my|your|a|an)\b/i.test(text)) {
     return "inverted_indirect_question";
   }
   return "general";
 };
 
-// ==========================================
-// DỮ LIỆU LÝ THUYẾT: 4 LƯU Ý SỐNG CÒN & 6 MẪU CÂU PHỨC CỐT LÕI
-// ==========================================
-
+// --- 1. 4 LƯU Ý THƯỜNG GẶP ---
 var CAU_PHUC_CRITICAL_NOTES = [{
-  num: "Lưu ý 01",
-  title: "Tuyệt đối KHÔNG dùng cặp 'Although ... but' hay 'Because ... so'",
-  desc: "Tiếng Việt hay nói 'Mặc dù... nhưng...' hoặc 'Bởi vì... nên...', nhưng tiếng Anh chỉ cho phép dùng 01 từ nối duy nhất để nối 2 mệnh đề.",
+  num: "01",
+  title: "Không dùng cặp Although ... but / Because ... so",
+  desc: "Tiếng Anh chỉ dùng 1 từ nối giữa hai mệnh đề (không lặp kiểu 'Mặc dù... nhưng...').",
   wrong: "Although my job is stressful, but I still enjoy it.",
   right: "Although my job is stressful, I still enjoy it."
 }, {
-  num: "Lưu ý 02",
-  title: "Quy tắc dấu phẩy theo vị trí Mệnh đề phụ",
-  desc: "Khi Mệnh đề phụ đứng ĐẦU câu → BẮT BUỘC có dấu phẩy (,) ngăn cách. Khi Mệnh đề phụ đứng SAU mệnh đề chính → KHÔNG cần dấu phẩy.",
+  num: "02",
+  title: "Dấu phẩy theo vị trí mệnh đề phụ",
+  desc: "Mệnh đề phụ đứng đầu câu thì có dấu phẩy. Đứng sau mệnh đề chính thì không cần.",
   wrong: "When I feel tired I usually listen to soft music.",
   right: "When I feel tired, I usually listen to soft music."
 }, {
-  num: "Lưu ý 03",
-  title: "KHÔNG dùng 'will' trong mệnh đề If / When / As soon as",
-  desc: "Dù nói về chuyện tương lai, mệnh đề đi ngay sau if, unless, when, as soon as, before, after luôn chia Hiện tại đơn; từ 'will' nằm ở mệnh đề chính.",
-  wrong: "As soon as I will save enough money, I will travel abroad.",
-  right: "As soon as I save enough money, I will travel abroad."
+  num: "03",
+  title: "Không dùng will sau If / When / As soon as",
+  desc: "Mệnh đề ngay sau if, unless, when, as soon as, before, after chia Hiện tại đơn; will đặt ở vế chính.",
+  wrong: "As soon as I will save enough money, I will travel.",
+  right: "As soon as I save enough money, I will travel."
 }, {
-  num: "Lưu ý 04",
-  title: "Sau 'Whether / If' & Câu hỏi gián tiếp luôn giữ trật tự S + V",
-  desc: "Khi dùng 'whether/if' (liệu...) hoặc từ để hỏi (where, what time, how long, how much, why...) nối giữa câu, tuyệt đối KHÔNG đảo trợ động từ lên trước chủ ngữ.",
+  num: "04",
+  title: "Whether / If & câu hỏi gián tiếp giữ trật tự S + V",
+  desc: "Không đảo trợ động từ lên trước chủ ngữ sau whether, if hoặc từ để hỏi (where, what time, why...).",
   wrong: "Do you know where is the nearest pharmacy?",
   right: "Do you know where the nearest pharmacy is?"
 }];
+
+// --- 2. 6 MẪU CÂU PHỨC THƯỜNG DÙNG ---
 var CAU_PHUC_CORE_PATTERNS = [{
-  id: "reason",
-  badge: "Mẫu 1 • Giải thích lý do",
-  connectors: "because / since / as",
-  badgeClass: "bg-amber-500/20 text-amber-300 border-amber-400/30",
-  formula: ["S1 + V1 (Ý chính)", "because / since", "S2 + V2 (Lý do)"],
-  usage: "Dùng liên tục trong Speaking Part 1 & 3 để tự động giải thích 'Vì sao?' cho sở thích, thói quen hoặc quan điểm cá nhân.",
-  exampleEn: "I prefer shopping online <strong class='text-amber-300'>because</strong> it helps me save a lot of time and effort.",
-  exampleVn: "Mình thích mua sắm trực tuyến hơn vì nó giúp mình tiết kiệm rất nhiều thời gian và công sức."
+  num: "01",
+  title: "Giải thích lý do",
+  formula: "S1 + V1 because / since S2 + V2",
+  desc: "Dùng khi giải thích nguyên nhân cho sở thích, thói quen hoặc quan điểm.",
+  exampleLeft: "I prefer shopping online ",
+  exampleKey: "because",
+  exampleRight: " it helps me save a lot of time."
 }, {
-  id: "time",
-  badge: "Mẫu 2 • Thời gian & Hoàn cảnh",
-  connectors: "when / whenever / while / before / as soon as",
-  badgeClass: "bg-sky-500/20 text-sky-300 border-sky-400/30",
-  formula: ["When / Whenever + S1 + V1,", "S2 + V2 (Thói quen / Hành động)"],
-  usage: "Mở đầu câu trả lời bằng hoàn cảnh thời gian ('Mỗi khi căng thẳng...', 'Khi còn nhỏ...', 'Ngay khi hoàn thành...') để câu nói có chiều sâu.",
-  exampleEn: "<strong class='text-sky-300'>Whenever</strong> I feel stressed after work, I usually go for a walk in the park to clear my mind.",
-  exampleVn: "Mỗi khi cảm thấy căng thẳng sau giờ làm, mình thường đi dạo ở công viên để đầu óc thư thái."
+  num: "02",
+  title: "Thời gian & hoàn cảnh",
+  formula: "When / Whenever / Since + S1 + V1, S2 + V2",
+  desc: "Nêu hoàn cảnh xảy ra trước, rồi nói thói quen hoặc hành động chính.",
+  exampleLeft: "",
+  exampleKey: "Whenever",
+  exampleRight: " I feel stressed after work, I go for a walk in the park."
 }, {
-  id: "condition",
-  badge: "Mẫu 3 • Điều kiện thực tế",
-  connectors: "if / unless",
-  badgeClass: "bg-emerald-500/20 text-emerald-300 border-emerald-400/30",
-  formula: ["If / Unless + S1 + V (hiện tại),", "S2 + will / can / should + Vo"],
-  usage: "Đưa ra giả định thực tế ('Nếu cuối tuần trời đẹp...', 'Trừ khi có việc gấp...') giúp mở rộng câu trả lời Speaking một cách tự nhiên.",
-  exampleEn: "<strong class='text-emerald-300'>If</strong> the weather is nice this weekend, my friends and I will have a picnic by the lake.",
-  exampleVn: "Nếu cuối tuần này thời tiết đẹp, mình và bạn bè sẽ đi dã ngoại bên bờ hồ."
+  num: "03",
+  title: "Điều kiện thực tế",
+  formula: "If / Unless + S1 + V (hiện tại), S2 + will / can / should + Vo",
+  desc: "Đưa ra giả định có thể xảy ra hoặc điều kiện trừ khi (unless = if not).",
+  exampleLeft: "",
+  exampleKey: "If",
+  exampleRight: " the weather is nice this weekend, we will have a picnic."
 }, {
-  id: "contrast",
-  badge: "Mẫu 4 • Nhượng bộ 2 chiều",
-  connectors: "although / even though / while",
-  badgeClass: "bg-rose-500/20 text-rose-300 border-rose-400/30",
-  formula: ["Although / Even though + S1 + V1,", "S2 + V2 (Không có 'but'!)"],
-  usage: "Thể hiện tư duy 2 mặt sắc sảo ('Mặc dù công việc bận nhưng...', 'Mình rất thích quán đó dù giá hơi cao...').",
-  exampleEn: "<strong class='text-rose-300'>Although</strong> my job is pretty busy and stressful, I still try to exercise three times a week.",
-  exampleVn: "Mặc dù công việc khá bận và áp lực, mình vẫn cố gắng tập thể dục ba lần một tuần."
+  num: "04",
+  title: "Nhượng bộ & đối chiếu",
+  formula: "Although / While + S1 + V1, S2 + V2",
+  desc: "Nêu hai mặt đối lập hoặc so sánh hai phía mà không thêm 'but'.",
+  exampleLeft: "",
+  exampleKey: "Although",
+  exampleRight: " my job is quite busy, I still exercise three times a week."
 }, {
-  id: "whether_clause",
-  badge: "Mẫu 5 • Cấu trúc Whether / If ('Liệu...')",
-  connectors: "whether / if + S + V (... or not)",
-  badgeClass: "bg-violet-500/20 text-violet-300 border-violet-400/30",
-  formula: ["I wonder / I'm not sure / It depends on", "whether / if", "S + V (+ or not)"],
-  usage: "Diễn tả sự phân vân, chưa chắc chắn hoặc hỏi lịch sự mang nghĩa 'liệu ... (có ... hay không)'. Lưu ý: Sau giới từ (như 'depends on / thinking about') chỉ dùng 'whether'.",
-  exampleEn: "I am still not sure <strong class='text-violet-300'>whether</strong> I can come to your birthday party this weekend.",
-  exampleVn: "Mình vẫn chưa chắc liệu cuối tuần này mình có thể đến bữa tiệc sinh nhật của bạn được hay không."
+  num: "05",
+  title: "Whether / If ('liệu...')",
+  formula: "I'm not sure / It depends on whether (+ S + V)",
+  desc: "Diễn tả sự chưa chắc chắn. Sau giới từ (depends on) ưu tiên dùng whether.",
+  exampleLeft: "I am still not sure ",
+  exampleKey: "whether",
+  exampleRight: " I can come to your party this weekend."
 }, {
-  id: "indirect_question",
-  badge: "Mẫu 6 • Câu hỏi gián tiếp (Wh- + S + V)",
-  connectors: "where / what time / how long / how much / why + S + V",
-  badgeClass: "bg-teal-500/20 text-teal-300 border-teal-400/30",
-  formula: ["Could you tell me / Do you know / I don't understand", "Từ để hỏi (Wh-)", "S + V (Không đảo ngữ!)"],
-  usage: "Dùng để hỏi thông tin lịch sự trong giao tiếp hoặc lồng câu hỏi vào câu nói ('Bạn có biết ... ở đâu không?', 'Điều đó tùy thuộc vào việc...'). Giữ nguyên trật tự S + V.",
-  exampleEn: "Excuse me, do you know <strong class='text-teal-300'>where the nearest pharmacy is</strong> and <strong class='text-teal-300'>what time it closes</strong>?",
-  exampleVn: "Xin lỗi, bạn có biết hiệu thuốc gần nhất nằm ở đâu và mấy giờ nó đóng cửa không?"
-}];
-var CAU_PHUC_FILTER_TABS = [{
-  id: "all",
-  label: "Tất cả (30 câu)"
-}, {
-  id: "reason_opinion",
-  label: "Lý do & Quan điểm (6)"
-}, {
-  id: "time_habit",
-  label: "Thời gian & Thói quen (6)"
-}, {
-  id: "condition_contrast",
-  label: "Điều kiện & Nhượng bộ (6)"
-}, {
-  id: "whether_clause",
-  label: "Whether / If - 'Liệu...' (6)"
-}, {
-  id: "indirect_question",
-  label: "Câu hỏi gián tiếp (6)"
+  num: "06",
+  title: "Câu hỏi gián tiếp",
+  formula: "Do you know / Could you tell me + Wh- + S + V?",
+  desc: "Hỏi lịch sự hoặc lồng câu hỏi vào câu nói, giữ nguyên trật tự S + V.",
+  exampleLeft: "Do you know ",
+  exampleKey: "where the nearest pharmacy is",
+  exampleRight: "?"
 }];
 
-// ==========================================
-// DỮ LIỆU 30 CÂU PHỨC GIAO TIẾP & SPEAKING CHỌN LỌC
-// ==========================================
-
+// --- 3. 20 CÂU LUYỆN VIẾT (GỢI Ý VỪA PHẢI — KHÔNG CHO SẴN KHUNG CÂU HAY TỪ NỐI) ---
 var CAU_PHUC_SPEAKING_ITEMS = [
-// --- NHÓM 1: LÝ DO & QUAN ĐIỂM TRONG GIAO TIẾP / SPEAKING (6 CÂU) ---
+// Lý do & quan điểm (4)
 {
   id: "cp-01",
-  category: "reason_opinion",
-  categoryLabel: "Speaking • Online Shopping",
-  focus: "Nối lý do bằng because / since",
-  isTrap: false,
+  categoryLabel: "Online Shopping",
   vn: "Mình thích mua sắm trực tuyến hơn vì nó giúp mình tiết kiệm rất nhiều thời gian và công sức.",
   en: "I prefer shopping online because it helps me save a lot of time and effort.",
   accepted: ["I prefer shopping online because it saves me a lot of time and effort.", "I prefer online shopping because it helps me save a lot of time and effort.", "I prefer online shopping because it saves me a lot of time and effort.", "I prefer shopping online since it helps me save a lot of time and effort.", "I prefer to shop online because it helps me save a lot of time and effort."],
-  frame: "I prefer + V-ing / N + because + it + helps me save + a lot of time and effort",
-  hints: ["prefer shopping online: thích mua sắm trực tuyến hơn", "because / since: vì", "help me save / save me: giúp mình tiết kiệm", "a lot of time and effort: rất nhiều thời gian và công sức"],
-  breakdown: "[Mệnh đề chính: I prefer shopping online] + [Mệnh đề phụ chỉ lý do: because it helps me save a lot of time and effort]",
-  note: "Khi mệnh đề 'because' đứng sau mệnh đề chính, bạn nối liền mạch mà KHÔNG cần đặt dấu phẩy trước 'because'."
+  hints: ["prefer + V-ing: thích ... hơn", "effort (n): công sức"],
+  note: "Mệnh đề because đứng sau mệnh đề chính nên không cần dấu phẩy."
 }, {
   id: "cp-02",
-  category: "reason_opinion",
-  categoryLabel: "Speaking • Daily Commute",
-  focus: "Bẫy 'Vì... nên...' (Không dùng so)",
-  isTrap: true,
+  categoryLabel: "Daily Commute",
   vn: "Vì chỗ làm khá xa nhà nên mình phải dậy sớm mỗi sáng để tránh kẹt xe.",
   en: "Since my workplace is quite far from home, I have to get up early every morning to avoid traffic jams.",
   accepted: ["Because my workplace is quite far from home, I have to get up early every morning to avoid traffic jams.", "Since my office is quite far from home, I have to get up early every morning to avoid traffic jams.", "Because my office is quite far from my house, I have to get up early every morning to avoid traffic jams.", "Since my workplace is quite far from my house, I have to get up early every morning to avoid traffic jams.", "I have to get up early every morning to avoid traffic jams because my workplace is quite far from home.", "I have to get up early every morning to avoid traffic jams since my workplace is quite far from home."],
-  frame: "Since / Because + my workplace is quite far from home, I + have to get up early + every morning + to avoid traffic jams",
-  hints: ["Since / Because: vì (Đầu câu — KHÔNG dùng thêm 'so' ở vế sau!)", "my workplace / office: chỗ làm của mình", "quite far from home: khá xa nhà", "have to get up early: phải dậy sớm", "to avoid traffic jams: để tránh kẹt xe"],
-  breakdown: "[Mệnh đề phụ đứng đầu: Since my workplace is quite far from home] + [,] + [Mệnh đề chính: I have to get up early every morning to avoid traffic jams]",
-  note: "Dùng 'Since' hoặc 'Because' ở đầu câu để nhấn mạnh lý do đã biết; nhớ đặt dấu phẩy ngăn cách 2 vế và tuyệt đối không thêm 'so' trước 'I have to'."
+  hints: ["avoid (v): tránh", "traffic jams: kẹt xe"],
+  note: "Đã dùng Since/Because đầu câu thì có dấu phẩy giữa 2 vế và không thêm 'so'."
 }, {
   id: "cp-03",
-  category: "reason_opinion",
-  categoryLabel: "Speaking • Hometown & Living",
-  focus: "Nêu quan điểm I think (that) + because",
-  isTrap: false,
+  categoryLabel: "Living",
   vn: "Mình nghĩ rằng sống ở một thành phố nhỏ thì thoải mái hơn vì chi phí sinh hoạt thấp và không khí trong lành.",
   en: "I think that living in a small city is more comfortable because the cost of living is low and the air is fresh.",
   accepted: ["I think living in a small city is more comfortable because the cost of living is low and the air is fresh.", "I think that living in a small town is more comfortable because the cost of living is low and the air is fresh.", "I think living in a small town is more comfortable because the cost of living is low and the air is fresh.", "I think that living in a small city is more relaxing because the cost of living is low and the air is fresh."],
-  frame: "I think (that) + living in a small city + is more comfortable + because + S + V",
-  hints: ["I think (that): mình nghĩ rằng", "living in a small city: việc sống ở một thành phố nhỏ (V-ing làm chủ ngữ)", "more comfortable: thoải mái hơn", "the cost of living is low: chi phí sinh hoạt thấp", "the air is fresh: không khí trong lành"],
-  breakdown: "[Mệnh đề mở đầu: I think (that)] + [Mệnh đề danh từ: living in a small city is more comfortable] + [Mệnh đề lý do: because the cost of living is low and the air is fresh]",
-  note: "Trong giao tiếp và Speaking, bạn có thể giữ hoặc lược bỏ từ 'that' sau 'I think' đều hoàn toàn đúng và tự nhiên."
+  hints: ["cost of living: chi phí sinh hoạt"],
+  note: "Có thể giữ hoặc bỏ 'that' sau I think; living in a small city là chủ ngữ số ít (is)."
 }, {
   id: "cp-04",
-  category: "reason_opinion",
-  categoryLabel: "Speaking • Food & Health",
-  focus: "Nối lý do bằng because",
-  isTrap: false,
+  categoryLabel: "Food & Health",
   vn: "Mình hiếm khi ăn đồ ăn nhanh vì nó chứa quá nhiều dầu mỡ và không tốt cho sức khỏe.",
   en: "I rarely eat fast food because it contains too much oil and is not good for my health.",
   accepted: ["I rarely eat fast food because it contains too much oil and it is not good for my health.", "I rarely eat fast food because it contains too much grease and is not good for my health.", "I rarely eat junk food because it contains too much oil and is not good for my health.", "I seldom eat fast food because it contains too much oil and is not good for my health.", "I rarely eat fast food because it has too much oil and is bad for my health."],
-  frame: "I rarely eat fast food + because + it + contains too much oil + and + is not good for my health",
-  hints: ["rarely / seldom eat fast food: hiếm khi ăn đồ ăn nhanh", "contain too much oil / grease: chứa quá nhiều dầu mỡ", "not good / bad for my health: không tốt cho sức khỏe"],
-  breakdown: "[Mệnh đề chính: I rarely eat fast food] + [Mệnh đề phụ: because it contains too much oil and is not good for my health]",
-  note: "Chủ ngữ của mệnh đề phụ là 'it' (thay cho 'fast food' - không đếm được) nên cả hai động từ 'contains' và 'is' đều chia ở ngôi thứ 3 số ít."
-}, {
-  id: "cp-05",
-  category: "reason_opinion",
-  categoryLabel: "Speaking • Learning English",
-  focus: "Nối mục tiêu & lý do với because",
-  isTrap: false,
-  vn: "Mình đang cố gắng cải thiện kỹ năng giao tiếp tiếng Anh vì mình muốn làm việc cho một công ty đa quốc gia.",
-  en: "I am trying to improve my English communication skills because I want to work for a multinational company.",
-  accepted: ["I am trying to improve my English speaking skills because I want to work for a multinational company.", "I am trying to improve my English communication skills because I would like to work for a multinational company.", "I am trying to improve my English communication skills because I want to work for an international company.", "I am trying to improve my English communication skills since I want to work for a multinational company."],
-  frame: "I am trying to improve + Cụm DT + because + I want to work for + a multinational company",
-  hints: ["try to improve: cố gắng cải thiện", "English communication skills: kỹ năng giao tiếp tiếng Anh", "work for a multinational company: làm việc cho một công ty đa quốc gia"],
-  breakdown: "[Mệnh đề chính: I am trying to improve my English communication skills] + [Mệnh đề phụ: because I want to work for a multinational company]",
-  note: "Câu mẫu dễ dùng cho chủ đề Work / Study & Learning English trong IELTS / VSTEP Speaking Part 1."
-}, {
-  id: "cp-06",
-  category: "reason_opinion",
-  categoryLabel: "Speaking • Reading Habits",
-  focus: "Giải thích tiện ích bằng because",
-  isTrap: false,
-  vn: "Mình thích đọc sách điện tử trên máy tính bảng vì mình có thể mang theo hàng trăm cuốn sách đi bất cứ đâu.",
-  en: "I like reading e-books on my tablet because I can carry hundreds of books with me anywhere.",
-  accepted: ["I like reading e-books on my tablet because I can carry hundreds of books anywhere.", "I enjoy reading e-books on my tablet because I can carry hundreds of books with me anywhere.", "I love reading e-books on my tablet because I can bring hundreds of books with me anywhere.", "I like reading e-books on my tablet because I can take hundreds of books with me anywhere."],
-  frame: "I like reading e-books on my tablet + because + I can carry + hundreds of books + (with me) anywhere",
-  hints: ["read e-books on my tablet: đọc sách điện tử trên máy tính bảng", "carry / bring / take: mang theo", "hundreds of books: hàng trăm cuốn sách", "anywhere: bất cứ đâu"],
-  breakdown: "[Mệnh đề chính: I like reading e-books on my tablet] + [Mệnh đề phụ: because I can carry hundreds of books with me anywhere]",
-  note: "Lưu ý cấu trúc số lượng ước chừng: 'hundreds of + Danh từ số nhiều' (hàng trăm cuốn sách)."
+  hints: ["rarely (adv): hiếm khi", "contain (v): chứa"],
+  note: "fast food không đếm được nên thay bằng 'it' và chia số ít (contains, is)."
 },
-// --- NHÓM 2: THỜI GIAN & THÓI QUEN THEO HOÀN CẢNH (6 CÂU) ---
+// Thời gian & thói quen (4)
 {
   id: "cp-07",
-  category: "time_habit",
-  categoryLabel: "Speaking • Stress & Relaxation",
-  focus: "Whenever / When đứng đầu + dấu phẩy",
-  isTrap: false,
+  categoryLabel: "Relaxation",
   vn: "Mỗi khi cảm thấy căng thẳng hay mệt mỏi sau giờ làm, mình thường đi dạo ở công viên để đầu óc thư thái.",
   en: "Whenever I feel stressed or tired after work, I usually go for a walk in the park to clear my mind.",
   accepted: ["When I feel stressed or tired after work, I usually go for a walk in the park to clear my mind.", "Whenever I feel stressed or tired after work, I often go for a walk in the park to clear my mind.", "Whenever I feel stressed or tired after work, I usually take a walk in the park to clear my mind.", "I usually go for a walk in the park to clear my mind whenever I feel stressed or tired after work."],
-  frame: "Whenever / When + I feel stressed or tired after work, I usually + go for a walk in the park + to clear my mind",
-  hints: ["Whenever / When: mỗi khi / khi", "feel stressed or tired after work: cảm thấy căng thẳng hay mệt mỏi sau giờ làm", "go for a walk / take a walk: đi dạo", "to clear my mind: để đầu óc thư thái"],
-  breakdown: "[Mệnh đề thời gian: Whenever I feel stressed or tired after work] + [,] + [Mệnh đề chính: I usually go for a walk in the park to clear my mind]",
-  note: "Cụm 'to clear my mind' (giúp đầu óc thư thái, nhẹ nhõm) là collocation cực kỳ tự nhiên của người bản xứ khi nói về cách giải tỏa căng thẳng."
-}, {
-  id: "cp-08",
-  category: "time_habit",
-  categoryLabel: "Speaking • Morning Routine",
-  focus: "Nối 2 hành động song song với while",
-  isTrap: false,
-  vn: "Mình thường nghe podcast tiếng Anh trong lúc mình đi xe buýt đến trường vào mỗi buổi sáng.",
-  en: "I usually listen to English podcasts while I take the bus to school every morning.",
-  accepted: ["I usually listen to English podcasts while I am on the bus to school every morning.", "I usually listen to English podcasts while I am taking the bus to school every morning.", "I usually listen to English podcasts while taking the bus to school every morning.", "I often listen to English podcasts while I take the bus to school every morning."],
-  frame: "I usually listen to English podcasts + while + I take the bus to school + every morning",
-  hints: ["listen to English podcasts: nghe podcast tiếng Anh", "while: trong lúc / trong khi", "take the bus / be on the bus to school: đi xe buýt đến trường"],
-  breakdown: "[Mệnh đề chính: I usually listen to English podcasts] + [Mệnh đề thời gian: while I take the bus to school every morning]",
-  note: "Khi 2 mệnh đề có cùng chủ ngữ ('I'), ngoài việc viết đầy đủ 'while I take the bus', người bản xứ cũng rất hay rút gọn thành 'while taking the bus'."
+  hints: ["clear my mind: đầu óc thư thái"],
+  note: "Whenever đứng đầu câu thì đặt dấu phẩy sau mệnh đề thời gian."
 }, {
   id: "cp-09",
-  category: "time_habit",
-  categoryLabel: "Speaking • Childhood Memories",
-  focus: "Kể kỷ niệm quá khứ với When + V2/ed",
-  isTrap: false,
+  categoryLabel: "Childhood",
   vn: "Khi mình còn nhỏ, mình thường dành cả kỳ nghỉ hè ở quê với ông bà.",
   en: "When I was a child, I usually spent the whole summer holiday in the countryside with my grandparents.",
   accepted: ["When I was a kid, I usually spent the whole summer holiday in the countryside with my grandparents.", "When I was young, I usually spent the whole summer holiday in the countryside with my grandparents.", "When I was a child, I often spent the whole summer holiday in the countryside with my grandparents.", "When I was a child, I used to spend the whole summer holiday in the countryside with my grandparents.", "I usually spent the whole summer holiday in the countryside with my grandparents when I was a child."],
-  frame: "When I was a child, I usually spent + the whole summer holiday + in the countryside + with my grandparents",
-  hints: ["When I was a child / kid: khi mình còn nhỏ", "spent (quá khứ của spend) / used to spend: đã thường dành", "the whole summer holiday / vacation: cả kỳ nghỉ hè", "in the countryside: ở quê"],
-  breakdown: "[Mệnh đề thời gian (Quá khứ): When I was a child] + [,] + [Mệnh đề chính (Quá khứ): I usually spent the whole summer holiday in the countryside with my grandparents]",
-  note: "Khi mở đầu bằng 'When I was a child,' cả 2 mệnh đề đều kể về thói quen trong quá khứ nên nhớ lùi động từ về Quá khứ đơn ('was' - 'spent' hoặc 'used to spend')."
-}, {
-  id: "cp-10",
-  category: "time_habit",
-  categoryLabel: "Speaking • Evening Routine",
-  focus: "Mệnh đề thời gian với Before",
-  isTrap: false,
-  vn: "Trước khi đi ngủ, mình luôn kiểm tra lịch làm việc cho ngày hôm sau và đọc vài trang sách.",
-  en: "Before I go to bed, I always check my schedule for the next day and read a few pages of a book.",
-  accepted: ["Before going to bed, I always check my schedule for the next day and read a few pages of a book.", "Before I go to sleep, I always check my schedule for the next day and read a few pages of a book.", "Before I go to bed, I always check my work schedule for the next day and read a few pages of a book.", "I always check my schedule for the next day and read a few pages of a book before I go to bed."],
-  frame: "Before I go to bed, I always + check my schedule for the next day + and + read a few pages of a book",
-  hints: ["Before I go to bed / Before going to bed: trước khi đi ngủ", "check my (work) schedule: kiểm tra lịch làm việc", "for the next day / for tomorrow: cho ngày hôm sau", "read a few pages of a book: đọc vài trang sách"],
-  breakdown: "[Mệnh đề thời gian: Before I go to bed] + [,] + [Mệnh đề chính: I always check my schedule for the next day and read a few pages of a book]",
-  note: "Sau 'Before' bạn có thể dùng mệnh đề đầy đủ 'Before I go to bed' hoặc rút gọn thành cụm V-ing 'Before going to bed' khi cùng chủ ngữ."
+  hints: ["the whole: cả / toàn bộ", "in the countryside: ở quê"],
+  note: "Cả hai vế kể chuyện quá khứ nên dùng Quá khứ đơn (was — spent / used to spend)."
 }, {
   id: "cp-11",
-  category: "time_habit",
-  categoryLabel: "Speaking • Future Plans",
-  focus: "Bẫy thì: Không dùng will sau As soon as",
-  isTrap: true,
+  categoryLabel: "Future Plans",
   vn: "Ngay khi tiết kiệm đủ tiền, mình sẽ đăng ký một khóa học nhiếp ảnh chuyên nghiệp.",
   en: "As soon as I save enough money, I will sign up for a professional photography course.",
   accepted: ["As soon as I save enough money, I will register for a professional photography course.", "As soon as I save enough money, I will enroll in a professional photography course.", "As soon as I save enough money, I will take a professional photography course.", "Once I save enough money, I will sign up for a professional photography course.", "I will sign up for a professional photography course as soon as I save enough money."],
-  frame: "As soon as + I save enough money (Hiện tại đơn), I + will sign up for + a professional photography course",
-  hints: ["As soon as / Once: ngay khi (KHÔNG dùng 'will' ở vế này!)", "save enough money: tiết kiệm đủ tiền", "sign up for / register for: đăng ký", "a professional photography course: một khóa học nhiếp ảnh chuyên nghiệp"],
-  breakdown: "[Mệnh đề thời gian (Hiện tại đơn): As soon as I save enough money] + [,] + [Mệnh đề chính (Tương lai): I will sign up for a professional photography course]",
-  note: "Lưu ý: Dù hành động xảy ra trong tương lai, động từ ngay sau 'As soon as / When / Before / After' luôn chia ở Hiện tại đơn ('save'), còn 'will' đặt ở mệnh đề chính."
+  hints: ["sign up for: đăng ký", "photography course: khóa nhiếp ảnh"],
+  note: "Sau As soon as dùng Hiện tại đơn (save), còn 'will' đặt ở mệnh đề chính."
 }, {
   id: "cp-12",
-  category: "time_habit",
-  categoryLabel: "Speaking • Personal Growth",
-  focus: "Hiện tại hoàn thành + since + Quá khứ đơn",
-  isTrap: false,
+  categoryLabel: "Personal Growth",
   vn: "Mình đã trở nên tự tin hơn rất nhiều kể từ khi mình tham gia câu lạc bộ tiếng Anh ở trường đại học.",
   en: "I have become much more confident since I joined the English club at university.",
   accepted: ["I have become a lot more confident since I joined the English club at university.", "I have become much more confident ever since I joined the English club at university.", "I have become much more confident since I joined the English club at my university.", "Since I joined the English club at university, I have become much more confident."],
-  frame: "I have become + much more confident + since + I joined + the English club at university",
-  hints: ["have become (Hiện tại hoàn thành): đã trở nên", "much / a lot more confident: tự tin hơn rất nhiều", "since (kể từ khi) + V2/ed: kể từ khi...", "join (joined) the English club: tham gia câu lạc bộ tiếng Anh"],
-  breakdown: "[Mệnh đề chính (Hiện tại hoàn thành): I have become much more confident] + [Mệnh đề thời gian (Quá khứ đơn): since I joined the English club at university]",
-  note: "Khi 'since' mang nghĩa 'kể từ khi', mệnh đề chính dùng thì Hiện tại hoàn thành ('have become') để chỉ sự thay đổi kéo dài đến nay, còn mệnh đề sau 'since' chia Quá khứ đơn ('joined')."
+  hints: ["confident (adj): tự tin"],
+  note: "since ('kể từ khi') + Quá khứ đơn (joined); vế chính dùng Hiện tại hoàn thành (have become)."
 },
-// --- NHÓM 3: ĐIỀU KIỆN & NHƯỢNG BỘ 2 CHIỀU (6 CÂU) ---
+// Điều kiện & nhượng bộ (4)
 {
   id: "cp-13",
-  category: "condition_contrast",
-  categoryLabel: "Speaking • Weekend Plans",
-  focus: "Bẫy If: Chia hiện tại đơn ở mệnh đề If",
-  isTrap: true,
+  categoryLabel: "Weekend Plans",
   vn: "Nếu cuối tuần này thời tiết đẹp, mình và bạn bè sẽ đi dã ngoại bên bờ hồ.",
   en: "If the weather is nice this weekend, my friends and I will have a picnic by the lake.",
   accepted: ["If the weather is nice this weekend, my friends and I will go for a picnic by the lake.", "If the weather is good this weekend, my friends and I will have a picnic by the lake.", "If the weather is nice this weekend, my friends and I will have a picnic near the lake.", "My friends and I will have a picnic by the lake if the weather is nice this weekend."],
-  frame: "If + the weather is nice this weekend, my friends and I + will have a picnic + by the lake",
-  hints: ["If the weather is nice: nếu thời tiết đẹp (KHÔNG dùng 'will be'!)", "my friends and I: mình và bạn bè", "have a picnic / go for a picnic: đi dã ngoại", "by / near the lake: bên bờ hồ"],
-  breakdown: "[Mệnh đề điều kiện (Hiện tại đơn): If the weather is nice this weekend] + [,] + [Mệnh đề chính (Tương lai đơn): my friends and I will have a picnic by the lake]",
-  note: "Trong câu điều kiện loại 1 (có thật ở tương lai), mệnh đề 'If' chia Hiện tại đơn ('If the weather is nice'), tuyệt đối không viết 'If the weather will be nice'."
-}, {
-  id: "cp-14",
-  category: "condition_contrast",
-  categoryLabel: "Speaking • Learning Advice",
-  focus: "Câu điều kiện khuyên nhủ If + should",
-  isTrap: false,
-  vn: "Nếu bạn muốn nói tiếng Anh trôi chảy hơn, bạn nên luyện nói mỗi ngày thay vì chỉ học ngữ pháp.",
-  en: "If you want to speak English more fluently, you should practice speaking every day instead of only learning grammar.",
-  accepted: ["If you want to speak English more fluently, you should practice speaking every day instead of just learning grammar.", "If you want to speak English more fluently, you should practice communicating every day instead of only learning grammar.", "If you want to speak English more fluently, you should practice speaking every day instead of only studying grammar.", "You should practice speaking every day instead of only learning grammar if you want to speak English more fluently."],
-  frame: "If + you want to speak English more fluently, you should + practice speaking every day + instead of only learning grammar",
-  hints: ["speak English more fluently: nói tiếng Anh trôi chảy hơn", "practice + V-ing (practice speaking): luyện nói", "instead of + V-ing: thay vì làm gì", "only / just learning grammar: chỉ học ngữ pháp"],
-  breakdown: "[Mệnh đề điều kiện: If you want to speak English more fluently] + [,] + [Mệnh đề chính: you should practice speaking every day instead of only learning grammar]",
-  note: "Chú ý 2 cấu trúc đi với V-ing trong câu này: 'practice + V-ing' (practice speaking) và giới từ 'instead of + V-ing' (instead of learning)."
+  hints: ["have a picnic: đi dã ngoại", "by the lake: bên bờ hồ"],
+  note: "Câu điều kiện loại 1: vế If chia Hiện tại đơn (is nice), không dùng 'will be'."
 }, {
   id: "cp-15",
-  category: "condition_contrast",
-  categoryLabel: "Speaking • Work-Life Balance",
-  focus: "Mệnh đề điều kiện phủ định với Unless",
-  isTrap: false,
+  categoryLabel: "Work-Life Balance",
   vn: "Trừ khi có việc thật sự khẩn cấp, mình không bao giờ kiểm tra email công việc vào dịp cuối tuần.",
   en: "Unless there is something really urgent, I never check work emails on weekends.",
   accepted: ["Unless there is something really urgent, I never check my work emails on weekends.", "Unless there is an urgent matter, I never check work emails on weekends.", "I never check work emails on weekends unless there is something really urgent.", "I never check my work emails on weekends unless there is something really urgent."],
-  frame: "Unless + there is something really urgent, I never + check (my) work emails + on weekends",
-  hints: ["Unless (= If ... not): trừ khi", "there is something really urgent: có việc gì đó thật sự khẩn cấp", "check work emails: kiểm tra email công việc", "on weekends: vào dịp cuối tuần"],
-  breakdown: "[Mệnh đề điều kiện: Unless there is something really urgent] + [,] + [Mệnh đề chính: I never check work emails on weekends]",
-  note: "Chữ 'something' có tính từ đứng SAU nó ('something really urgent'). Bản thân 'Unless' đã mang nghĩa phủ định ('Nếu không...') nên động từ đi cùng nó chia ở thể khẳng định ('there is')."
+  hints: ["urgent (adj): khẩn cấp"],
+  note: "Unless đã mang nghĩa phủ định nên động từ đi kèm chia khẳng định (there is); tính từ đứng sau something."
 }, {
   id: "cp-16",
-  category: "condition_contrast",
-  categoryLabel: "Speaking • Health & Fitness",
-  focus: "Bẫy 'Mặc dù... nhưng...' (Không dùng but)",
-  isTrap: true,
+  categoryLabel: "Health & Fitness",
   vn: "Mặc dù công việc hiện tại khá bận rộn và áp lực, nhưng mình vẫn cố gắng tập thể dục ít nhất ba lần một tuần.",
   en: "Although my current job is quite busy and stressful, I still try to exercise at least three times a week.",
   accepted: ["Even though my current job is quite busy and stressful, I still try to exercise at least three times a week.", "Although my current job is quite busy and stressful, I still try to work out at least three times a week.", "Although my job is quite busy and stressful, I still try to exercise at least three times a week.", "I still try to exercise at least three times a week although my current job is quite busy and stressful."],
-  frame: "Although / Even though + my current job is quite busy and stressful, I still + try to exercise + at least three times a week",
-  hints: ["Although / Even though: mặc dù (TUYỆT ĐỐI KHÔNG dùng 'but' ở vế sau!)", "my current job: công việc hiện tại của mình", "busy and stressful: bận rộn và áp lực", "still try to exercise / work out: vẫn cố gắng tập thể dục", "at least three times a week: ít nhất ba lần một tuần"],
-  breakdown: "[Mệnh đề nhượng bộ: Although my current job is quite busy and stressful] + [,] + [Mệnh đề chính: I still try to exercise at least three times a week]",
-  note: "Trong tiếng Anh, khi đã có 'Although / Even though' ở đầu câu, để dịch sắc thái 'nhưng mình vẫn...' của tiếng Việt, hãy dùng trạng từ 'still' trước động từ ('I still try...') chứ tuyệt đối KHÔNG dùng 'but'."
-}, {
-  id: "cp-17",
-  category: "condition_contrast",
-  categoryLabel: "Speaking • Favorite Cafe",
-  focus: "Nhượng bộ với even though / although",
-  isTrap: false,
-  vn: "Mình rất thích làm việc ở quán cà phê nhỏ đó mặc dù đồ uống ở đấy hơi đắt một chút.",
-  en: "I really enjoy working at that small coffee shop even though the drinks there are a bit pricey.",
-  accepted: ["I really enjoy working at that small coffee shop although the drinks there are a bit pricey.", "I really enjoy working at that small coffee shop even though the drinks there are a bit expensive.", "I really enjoy working at that small cafe even though the drinks there are a bit pricey.", "I really like working at that small coffee shop even though the drinks there are a bit expensive."],
-  frame: "I really enjoy working at + that small coffee shop + even though + the drinks there + are a bit pricey",
-  hints: ["really enjoy working at: rất thích làm việc ở", "that small coffee shop / cafe: quán cà phê nhỏ đó", "even though / although: mặc dù", "the drinks there: đồ uống ở đấy", "a bit pricey / expensive: hơi đắt một chút"],
-  breakdown: "[Mệnh đề chính: I really enjoy working at that small coffee shop] + [Mệnh đề nhượng bộ: even though the drinks there are a bit pricey]",
-  note: "Dùng 'even though' nhấn mạnh sự đối lập mạnh hơn 'although' một chút và nghe rất tự nhiên trong văn nói; tính từ 'pricey' (hơi đắt đỏ) cũng là từ vựng Speaking rất hay."
+  hints: ["stressful (adj): áp lực", "at least: ít nhất"],
+  note: "Đã có Although đầu câu thì không thêm 'but'; có thể dùng 'still' để giữ nghĩa 'vẫn'."
 }, {
   id: "cp-18",
-  category: "condition_contrast",
-  categoryLabel: "Speaking • Part 3 Comparison",
-  focus: "Đối chiếu 2 mặt bằng While / Whereas",
-  isTrap: false,
+  categoryLabel: "Comparison",
   vn: "Trong khi các thành phố lớn mang lại nhiều cơ hội việc làm tốt, thì cuộc sống ở nông thôn lại yên bình và đỡ tốn kém hơn.",
   en: "While big cities offer many good job opportunities, life in the countryside is more peaceful and less expensive.",
   accepted: ["Whereas big cities offer many good job opportunities, life in the countryside is more peaceful and less expensive.", "While big cities offer many good job opportunities, life in the countryside is more peaceful and cheaper.", "While large cities offer many good job opportunities, life in the countryside is more peaceful and less expensive.", "While big cities provide many good job opportunities, life in the countryside is more peaceful and less expensive."],
-  frame: "While + big cities offer many good job opportunities, life in the countryside + is more peaceful and less expensive",
-  hints: ["While / Whereas: trong khi (dùng để so sánh đối lập 2 vế)", "offer / provide many good job opportunities: mang lại nhiều cơ hội việc làm tốt", "life in the countryside: cuộc sống ở nông thôn", "more peaceful and less expensive / cheaper: yên bình và đỡ tốn kém hơn"],
-  breakdown: "[Mệnh đề phụ đối chiếu: While big cities offer many good job opportunities] + [,] + [Mệnh đề chính: life in the countryside is more peaceful and less expensive]",
-  note: "Mở đầu bằng 'While S1 + V1, S2 + V2' rất tiện dùng trong IELTS / VSTEP Speaking Part 3 khi so sánh 2 mặt (thành thị và nông thôn, làm việc nhóm và độc lập...)."
+  hints: ["job opportunities: cơ hội việc làm", "less expensive: đỡ tốn kém hơn"],
+  note: "While / Whereas đầu câu dùng để đối chiếu 2 mặt, ngăn cách bằng dấu phẩy."
 },
-// --- NHÓM 4: CẤU TRÚC WHETHER / IF MANG NGHĨA "LIỆU ..." (6 CÂU) ---
+// Whether / If — 'liệu...' (4)
 {
   id: "cp-19",
-  category: "whether_clause",
-  categoryLabel: "Giao tiếp • Daily Conversation",
-  focus: "I am still not sure whether / if + S + V",
-  isTrap: false,
+  categoryLabel: "Daily Conversation",
   vn: "Mình vẫn chưa chắc liệu cuối tuần này mình có thể đến bữa tiệc sinh nhật của bạn được hay không.",
   en: "I am still not sure whether I can come to your birthday party this weekend.",
   accepted: ["I am still not sure if I can come to your birthday party this weekend.", "I am still not sure whether I can come to your birthday party this weekend or not.", "I am still not sure whether I can go to your birthday party this weekend.", "I am still not sure whether I can join your birthday party this weekend.", "I am still not sure whether I can attend your birthday party this weekend."],
-  frame: "I am still not sure + whether / if + I can come to + your birthday party + this weekend",
-  hints: ["I am still not sure: mình vẫn chưa chắc", "whether / if: liệu (... hay không)", "come to / go to your birthday party: đến bữa tiệc sinh nhật của bạn", "this weekend: cuối tuần này"],
-  breakdown: "[Mệnh đề chính: I am still not sure] + [Mệnh đề Whether: whether I can come to your birthday party this weekend]",
-  note: "Khi dịch chữ 'liệu ... hay không' sau các cụm 'not sure / don't know / wonder', ta dùng 'whether' hoặc 'if' + S + V (tuyệt đối không dùng 'that')."
-}, {
-  id: "cp-20",
-  category: "whether_clause",
-  categoryLabel: "Giao tiếp & Công việc • Polite Request",
-  focus: "I wonder whether / if + S + V",
-  isTrap: false,
-  vn: "Mình tự hỏi liệu bạn có thể gửi giúp mình tài liệu cuộc họp trước chiều thứ Sáu được không.",
-  en: "I wonder whether you could send me the meeting documents before Friday afternoon.",
-  accepted: ["I wonder if you could send me the meeting documents before Friday afternoon.", "I wonder whether you can send me the meeting documents before Friday afternoon.", "I am wondering whether you could send me the meeting documents before Friday afternoon.", "I wonder whether you could email me the meeting documents before Friday afternoon."],
-  frame: "I wonder + whether / if + you could send me + the meeting documents + before Friday afternoon",
-  hints: ["I wonder whether / if: mình tự hỏi liệu...", "you could send me: bạn có thể gửi cho mình (giữ trật tự S + V!)", "the meeting documents: tài liệu cuộc họp", "before Friday afternoon: trước chiều thứ Sáu"],
-  breakdown: "[Mệnh đề chính: I wonder] + [Mệnh đề Whether: whether you could send me the meeting documents before Friday afternoon]",
-  note: "Cấu trúc 'I wonder whether/if you could + Vo...' là cách nhờ vả cực kỳ lịch sự và tự nhiên trong cả giao tiếp công sở lẫn viết thư VSTEP."
+  hints: ["still not sure: vẫn chưa chắc"],
+  note: "Sau not sure mang nghĩa 'liệu... hay không' dùng whether / if + S + V (không dùng that)."
 }, {
   id: "cp-21",
-  category: "whether_clause",
-  categoryLabel: "Speaking • Weekend Plans",
-  focus: "Sau giới từ (depends on) dùng whether",
-  isTrap: true,
+  categoryLabel: "Weekend Plans",
   vn: "Điều đó còn tùy thuộc vào việc thứ Bảy tuần này mình có phải làm thêm giờ hay không.",
   en: "It depends on whether I have to work overtime this Saturday.",
   accepted: ["It depends on whether I have to work overtime at the office this Saturday.", "It depends on whether I have to work overtime at work this Saturday.", "It depends on whether I have to work overtime at my company this Saturday.", "It depends on whether I have to work overtime this Saturday or not."],
-  frame: "It depends on + whether + I have to work overtime + this Saturday",
-  hints: ["It depends on whether: điều đó còn tùy thuộc vào việc liệu...", "have to work overtime: phải làm thêm giờ (tăng ca)", "this Saturday: thứ Bảy tuần này"],
-  breakdown: "[Mệnh đề chính: It depends on] + [Mệnh đề Whether: whether I have to work overtime this Saturday]",
-  note: "Lưu ý ngữ pháp quan trọng: Đứng ngay sau giới từ ('depends on / thinking about / worry about'), chuẩn ngữ pháp ưu tiên dùng 'whether' thay vì 'if'."
+  hints: ["depend on: tùy thuộc vào", "work overtime: làm thêm giờ"],
+  note: "Sau giới từ (depends on) dùng whether thay vì if."
 }, {
   id: "cp-22",
-  category: "whether_clause",
-  categoryLabel: "Speaking • Career Decisions",
-  focus: "Phân vân 2 lựa chọn whether ... or ...",
-  isTrap: false,
+  categoryLabel: "Career",
   vn: "Hiện tại mình đang phân vân liệu mình nên tìm việc mới hay tiếp tục làm ở công ty hiện tại.",
   en: "I am currently wondering whether I should find a new job or continue working at my current company.",
   accepted: ["I am currently wondering whether I should look for a new job or continue working at my current company.", "I am currently thinking about whether I should find a new job or continue working at my current company.", "I am currently wondering if I should find a new job or continue working at my current company.", "I am currently wondering whether I should find a new job or keep working at my current company.", "I am currently wondering whether I should find a new job or stay at my current company."],
-  frame: "I am currently wondering + whether + I should find a new job + or + continue working at my current company",
-  hints: ["be currently wondering / thinking about: hiện đang phân vân / suy nghĩ", "whether ... or ...: liệu ... hay ...", "find / look for a new job: tìm việc mới", "continue working at my current company: tiếp tục làm ở công ty hiện tại"],
-  breakdown: "[Mệnh đề chính: I am currently wondering] + [Mệnh đề Whether... or...: whether I should find a new job or continue working at my current company]",
-  note: "Khi có 2 phương án lựa chọn ('liệu nên làm A hay B'), cặp 'whether S + should + V1 or V2' giúp câu nói mạch lạc và rõ ý hơn hẳn."
-}, {
-  id: "cp-23",
-  category: "whether_clause",
-  categoryLabel: "Giao tiếp & Du lịch • Booking a Hotel",
-  focus: "I would like to know whether / if + S + V",
-  isTrap: false,
-  vn: "Mình muốn biết liệu giá phòng khách sạn đã bao gồm bữa sáng cho hai người hay chưa.",
-  en: "I would like to know whether the room price includes breakfast for two people.",
-  accepted: ["I would like to know if the room price includes breakfast for two people.", "I would like to know whether the hotel room price includes breakfast for two people.", "I would like to know whether the room rate includes breakfast for two people.", "I want to know whether the room price includes breakfast for two people."],
-  frame: "I would like to know + whether / if + the room price + includes breakfast for two people",
-  hints: ["I would like to know: mình muốn biết", "whether / if: liệu", "the room price / rate: giá phòng", "include (includes) breakfast for two people: bao gồm bữa sáng cho hai người"],
-  breakdown: "[Mệnh đề chính: I would like to know] + [Mệnh đề Whether: whether the room price includes breakfast for two people]",
-  note: "Trong tiếng Việt ta hay hỏi 'đã bao gồm ... hay chưa', nhưng vì đây là thông tin quy định chung của khách sạn nên tiếng Anh chia Hiện tại đơn ('includes')."
+  hints: ["currently (adv): hiện tại", "wonder (v): phân vân / tự hỏi"],
+  note: "Khi có 2 phương án lựa chọn, dùng cặp whether ... or ... giữ câu rõ ý."
 }, {
   id: "cp-24",
-  category: "whether_clause",
-  categoryLabel: "Giao tiếp • Everyday Help",
-  focus: "Bẫy đảo ngữ sau whether / if",
-  isTrap: true,
+  categoryLabel: "Everyday Help",
   vn: "Bạn có thể kiểm tra giúp mình xem liệu hiệu sách đó có còn mở cửa vào tối Chủ nhật hay không?",
   en: "Could you check for me whether that bookstore is still open on Sunday evening?",
   accepted: ["Could you check for me if that bookstore is still open on Sunday evening?", "Can you check for me whether that bookstore is still open on Sunday evening?", "Could you check whether that bookstore is still open on Sunday evening?", "Could you check for me whether that bookshop is still open on Sunday evening?"],
-  frame: "Could you check (for me) + whether / if + that bookstore + is still open + on Sunday evening?",
-  hints: ["Could you check (for me): bạn có thể kiểm tra giúp mình", "whether / if: xem liệu...", "that bookstore is still open: hiệu sách đó có còn mở cửa (KHÔNG đảo 'is' lên trước!)", "on Sunday evening: vào tối Chủ nhật"],
-  breakdown: "[Mệnh đề hỏi: Could you check for me] + [Mệnh đề Whether: whether that bookstore is still open on Sunday evening?]",
-  note: "Tuyệt đối không đảo 'is' lên trước 'that bookstore' ('whether is that bookstore open' là SAI), phải giữ nguyên 'whether that bookstore is still open'."
+  hints: ["bookstore (n): hiệu sách"],
+  note: "Không đảo 'is' lên trước 'that bookstore' — giữ nguyên trật tự S + V."
 },
-// --- NHÓM 5: CÂU HỎI GIÁN TIẾP (INDIRECT QUESTIONS: WH- + S + V) (6 CÂU) ---
+// Câu hỏi gián tiếp — Wh- + S + V (4)
 {
   id: "cp-25",
-  category: "indirect_question",
-  categoryLabel: "Speaking • Flexible Opener",
-  focus: "Bẫy đảo ngữ sau how much / what",
-  isTrap: true,
+  categoryLabel: "Speaking Opener",
   vn: "Điều đó còn tùy thuộc vào việc mình có bao nhiêu thời gian rảnh và thời tiết vào cuối tuần như thế nào.",
   en: "It depends on how much free time I have and what the weather is like on the weekend.",
   accepted: ["It depends on how much free time I have and what the weather is like on weekends.", "It depends on how much free time I have and how the weather is on the weekend.", "That depends on how much free time I have and what the weather is like on the weekend."],
-  frame: "It depends on + how much free time I have + and + what the weather is like + on the weekend",
-  hints: ["It depends on: điều đó còn tùy thuộc vào", "how much free time I have: mình có bao nhiêu thời gian rảnh (S + V)", "what the weather is like: thời tiết như thế nào (KHÔNG đảo 'is' lên trước 'the weather'!)", "on the weekend: vào cuối tuần"],
-  breakdown: "[Mệnh đề chính: It depends on] + [Câu hỏi gián tiếp 1: how much free time I have] + [and] + [Câu hỏi gián tiếp 2: what the weather is like on the weekend]",
-  note: "Mở đầu câu trả lời bằng 'It depends on + từ để hỏi + S + V' giúp bạn kéo dài câu trả lời cực kỳ tự nhiên. Nhớ giữ trật tự 'what the weather is like' (không viết 'what is the weather like')."
+  hints: ["what ... is like: ... như thế nào"],
+  note: "Giữ trật tự khẳng định: how much free time I have và what the weather is like."
 }, {
   id: "cp-26",
-  category: "indirect_question",
-  categoryLabel: "Giao tiếp & Email • Asking Politely",
-  focus: "Bẫy đảo ngữ: Could you tell me how long / how much",
-  isTrap: true,
+  categoryLabel: "Asking Politely",
   vn: "Bạn có thể cho mình biết khóa học giao tiếp tiếng Anh này kéo dài bao lâu và học phí là bao nhiêu được không?",
   en: "Could you tell me how long this English communication course lasts and how much the tuition fee is?",
   accepted: ["Could you please tell me how long this English communication course lasts and how much the tuition fee is?", "Can you tell me how long this English communication course lasts and how much the tuition fee is?", "Could you tell me how long this English communication course lasts and how much it costs?", "Could you tell me how long this English communication course is and how much the tuition fee is?"],
-  frame: "Could you tell me + how long + S1 + V1 + and + how much + S2 + V2?",
-  hints: ["Could you tell me: bạn có thể cho mình biết", "how long this English communication course lasts: khóa học giao tiếp tiếng Anh này kéo dài bao lâu", "how much the tuition fee is / how much it costs: học phí là bao nhiêu (S + V, không đảo ngữ!)"],
-  breakdown: "[Mệnh đề hỏi lịch sự: Could you tell me] + [Câu hỏi gián tiếp 1: how long this English communication course lasts] + [and] + [Câu hỏi gián tiếp 2: how much the tuition fee is?]",
-  note: "Phần hỏi đã nằm ở 'Could you tell me' đầu câu, nên 2 mệnh đề phía sau bắt buộc giữ nguyên trật tự khẳng định S + V ('this course lasts' và 'the tuition fee is')."
+  hints: ["last (v): kéo dài", "tuition fee: học phí"],
+  note: "Phần hỏi nằm ở Could you tell me nên cả hai vế sau giữ nguyên S + V (this course lasts / the tuition fee is)."
 }, {
   id: "cp-27",
-  category: "indirect_question",
-  categoryLabel: "Giao tiếp • Asking Directions",
-  focus: "Bẫy đảo ngữ: Do you know where / what time...",
-  isTrap: true,
+  categoryLabel: "Directions",
   vn: "Xin lỗi, bạn có biết hiệu thuốc gần nhất nằm ở đâu và mấy giờ nó đóng cửa không?",
   en: "Excuse me, do you know where the nearest pharmacy is and what time it closes?",
   accepted: ["Excuse me, do you know where the nearest drugstore is and what time it closes?", "Excuse me, do you know where the closest pharmacy is and what time it closes?", "Excuse me, do you know where the nearest pharmacy is and when it closes?"],
-  frame: "Excuse me, do you know + where + the nearest pharmacy is + and + what time + it closes?",
-  hints: ["Excuse me, do you know: xin lỗi, bạn có biết...", "where the nearest pharmacy is: hiệu thuốc gần nhất nằm ở đâu (KHÔNG viết 'where is the nearest pharmacy'!)", "what time it closes: mấy giờ nó đóng cửa (bỏ 'does', chia 'closes' trực tiếp!)"],
-  breakdown: "[Mệnh đề hỏi: Excuse me, do you know] + [Câu hỏi gián tiếp 1: where the nearest pharmacy is] + [and] + [Câu hỏi gián tiếp 2: what time it closes?]",
-  note: "Trong giao tiếp thực tế, câu hỏi gián tiếp 'Do you know where ... is and what time it closes?' lịch sự hơn câu hỏi trực tiếp rất nhiều. Nhớ bỏ trợ động từ 'does' và thêm '-s' vào 'closes'!"
+  hints: ["pharmacy (n): hiệu thuốc"],
+  note: "Bỏ trợ động từ does và giữ S + V: where the nearest pharmacy is / what time it closes."
 }, {
   id: "cp-28",
-  category: "indirect_question",
-  categoryLabel: "Giao tiếp • Daily Tech Issue",
-  focus: "Bẫy đảo ngữ: I do not understand why + S + V",
-  isTrap: true,
+  categoryLabel: "Tech Issue",
   vn: "Mình thực sự không hiểu tại sao dạo này máy tính xách tay của mình lại chạy chậm như vậy.",
   en: "I really do not understand why my laptop is running so slowly these days.",
   accepted: ["I really do not understand why my laptop runs so slowly these days.", "I really do not know why my laptop is running so slowly these days.", "I really do not understand why my laptop is running so slowly lately.", "I really do not understand why my laptop is working so slowly these days."],
-  frame: "I really do not understand + why + my laptop + is running / runs + so slowly + these days",
-  hints: ["I really do not understand: mình thực sự không hiểu", "why my laptop is running / runs: tại sao máy tính xách tay của mình lại chạy (KHÔNG đảo 'is/does' lên trước!)", "so slowly: chậm như vậy", "these days / lately: dạo này"],
-  breakdown: "[Mệnh đề chính: I really do not understand] + [Câu hỏi gián tiếp: why my laptop is running so slowly these days]",
-  note: "Sau 'I do not understand why...', ta viết thẳng chủ ngữ 'my laptop' rồi mới đến động từ 'is running / runs' (tuyệt đối không viết 'why is my laptop running')."
-}, {
-  id: "cp-29",
-  category: "indirect_question",
-  categoryLabel: "Speaking Part 2 • Memorable Event",
-  focus: "Cấu trúc I still remember how + Adj + S + V",
-  isTrap: false,
-  vn: "Mình vẫn nhớ mình đã cảm thấy hào hứng và tự hào như thế nào khi nhận được tháng lương đầu tiên.",
-  en: "I still remember how excited and proud I felt when I received my first monthly salary.",
-  accepted: ["I still remember how excited and proud I was when I received my first monthly salary.", "I still remember how excited and proud I felt when I got my first monthly salary.", "I still remember how excited and proud I felt when I received my first salary."],
-  frame: "I still remember + how excited and proud + I felt + when + I received my first monthly salary",
-  hints: ["I still remember: mình vẫn nhớ", "how excited and proud I felt: mình đã cảm thấy hào hứng và tự hào như thế nào (how + Adj + S + V)", "receive (received) my first monthly salary: nhận được tháng lương đầu tiên"],
-  breakdown: "[Mệnh đề chính: I still remember] + [Câu hỏi gián tiếp: how excited and proud I felt] + [Mệnh đề thời gian: when I received my first monthly salary]",
-  note: "Mẫu 'I still remember how + Adj + I felt when...' giúp kể lại cảm xúc tự nhiên trong IELTS / VSTEP Speaking Part 2."
-}, {
-  id: "cp-30",
-  category: "indirect_question",
-  categoryLabel: "Giao tiếp • Making Arrangements",
-  focus: "Please let me know what time + S + V",
-  isTrap: false,
-  vn: "Hãy báo cho mình biết mấy giờ ngày mai bạn đến sân bay để mình có thể ra đón bạn nhé.",
-  en: "Please let me know what time you arrive at the airport tomorrow so that I can pick you up.",
-  accepted: ["Please let me know what time you will arrive at the airport tomorrow so that I can pick you up.", "Please let me know when you arrive at the airport tomorrow so that I can pick you up.", "Please let me know what time you arrive at the airport tomorrow so I can pick you up.", "Let me know what time you arrive at the airport tomorrow so that I can pick you up."],
-  frame: "Please let me know + what time + you arrive at the airport tomorrow + so that + I can pick you up",
-  hints: ["Please let me know: hãy báo cho mình biết", "what time you arrive at the airport: mấy giờ bạn đến sân bay (giữ trật tự S + V)", "so (that) I can pick you up: để mình có thể ra đón bạn"],
-  breakdown: "[Mệnh đề chính: Please let me know] + [Câu hỏi gián tiếp: what time you arrive at the airport tomorrow] + [Mệnh đề mục đích: so that I can pick you up]",
-  note: "Câu này kết hợp câu hỏi gián tiếp ('what time you arrive...') với mệnh đề chỉ mục đích ('so that I can pick you up') — rất thông dụng trong giao tiếp hằng ngày."
+  hints: ["these days: dạo này"],
+  note: "Sau why viết thẳng chủ ngữ rồi đến động từ (my laptop is running / runs), không đảo is/does."
 }];
-var CAU_PHUC_ITEMS = CAU_PHUC_SPEAKING_ITEMS;
 
-// ==========================================
-// CÁC COMPONENT GIAO DIỆN BÀI HỌC CÂU PHỨC
-// ==========================================
-
-// --- PHẦN 1: TỔNG HỢP NGẮN GỌN CÁCH HÌNH THÀNH CÂU PHỨC & 4 LƯU Ý QUAN TRỌNG ---
-var CauPhucCoreRuleSection = function CauPhucCoreRuleSection() {
-  return /*#__PURE__*/React.createElement("section", {
-    id: "cau-phuc-core-rule",
-    className: "scroll-mt-20 md:scroll-mt-8"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 shadow-sm space-y-6"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-slate-100"
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
-    className: "text-xs font-extrabold uppercase tracking-wider text-violet-600"
-  }, "Ph\u1EA7n 1 \u2022 C\xE1ch d\xF9ng ch\xEDnh"), /*#__PURE__*/React.createElement("h2", {
-    className: "mt-1 text-xl sm:text-2xl font-extrabold text-slate-950"
-  }, "C\xE1ch H\xECnh Th\xE0nh C\xE2u Ph\u1EE9c & 4 L\u1ED7i Th\u01B0\u1EDDng G\u1EB7p Khi D\u1ECBch C\xE2u")), /*#__PURE__*/React.createElement("div", {
-    className: "text-xs sm:text-sm text-slate-500 font-medium"
-  }, "1 M\u1EC7nh \u0111\u1EC1 ch\xEDnh (\u0111\u1ED9c l\u1EADp) + 1 M\u1EC7nh \u0111\u1EC1 ph\u1EE5 (b\u1EAFt \u0111\u1EA7u b\u1EB1ng t\u1EEB n\u1ED1i ph\u1EE5 thu\u1ED9c / whether / Wh-)")), /*#__PURE__*/React.createElement("div", {
-    className: "grid grid-cols-1 lg:grid-cols-2 gap-4"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "rounded-2xl bg-slate-50 border border-slate-200/90 p-4 sm:p-5 flex flex-col justify-between space-y-3.5"
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center justify-between gap-2"
+// --- TIÊU ĐỀ SECTION GỌN ---
+var CauPhucHeading = function CauPhucHeading(_ref) {
+  var step = _ref.step,
+    title = _ref.title,
+    subtitle = _ref.subtitle;
+  return /*#__PURE__*/React.createElement("div", {
+    className: "mb-4 flex items-start gap-3"
   }, /*#__PURE__*/React.createElement("span", {
-    className: "inline-flex items-center px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold uppercase tracking-wider bg-blue-100 text-blue-800"
-  }, "C\xE1ch 1 \u2022 Ph\u1ED5 bi\u1EBFn nh\u1EA5t khi n\xF3i"), /*#__PURE__*/React.createElement("span", {
-    className: "text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-lg"
-  }, "Kh\xF4ng c\u1EA7n d\u1EA5u ph\u1EA9y")), /*#__PURE__*/React.createElement("h3", {
-    className: "mt-2.5 font-extrabold text-slate-900 text-sm sm:text-base"
-  }, "M\u1EC7nh \u0111\u1EC1 ch\xEDnh \u0111\u1EE9ng tr\u01B0\u1EDBc + M\u1EC7nh \u0111\u1EC1 ph\u1EE5 \u0111\u1EE9ng sau"), /*#__PURE__*/React.createElement("div", {
-    className: "mt-3 flex flex-wrap items-center gap-2 font-mono text-xs sm:text-sm"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "rounded-xl bg-white border border-blue-200 px-3 py-1.5 font-extrabold text-slate-900 shadow-sm"
-  }, "S1 + V1 (\xDD ch\xEDnh)"), /*#__PURE__*/React.createElement("span", {
-    className: "rounded-xl bg-violet-600 text-white px-3 py-1.5 font-extrabold shadow-sm"
-  }, "because / when / if / whether / Wh- + S2 + V2"))), /*#__PURE__*/React.createElement("div", {
-    className: "rounded-xl bg-white border border-slate-200 p-3 text-xs sm:text-sm text-slate-800 leading-relaxed"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "font-bold text-slate-500"
-  }, "V\xED d\u1EE5: "), "I am still not sure ", /*#__PURE__*/React.createElement("strong", {
-    className: "text-violet-700 font-extrabold"
-  }, "whether I can come to your party this weekend"), ".")), /*#__PURE__*/React.createElement("div", {
-    className: "rounded-2xl bg-slate-50 border border-slate-200/90 p-4 sm:p-5 flex flex-col justify-between space-y-3.5"
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center justify-between gap-2"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "inline-flex items-center px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold uppercase tracking-wider bg-violet-100 text-violet-800"
-  }, "C\xE1ch 2 \u2022 Nh\u1EA5n m\u1EA1nh ho\xE0n c\u1EA3nh / \u0111i\u1EC1u ki\u1EC7n"), /*#__PURE__*/React.createElement("span", {
-    className: "text-xs font-bold text-amber-800 bg-amber-50 border border-amber-300 px-2.5 py-0.5 rounded-lg"
-  }, "B\u1EAFt bu\u1ED9c c\xF3 d\u1EA5u ph\u1EA9y (,)")), /*#__PURE__*/React.createElement("h3", {
-    className: "mt-2.5 font-extrabold text-slate-900 text-sm sm:text-base"
-  }, "M\u1EC7nh \u0111\u1EC1 ph\u1EE5 \u0111\u1EE9ng \u0111\u1EA7u c\xE2u , + M\u1EC7nh \u0111\u1EC1 ch\xEDnh \u0111\u1EE9ng sau"), /*#__PURE__*/React.createElement("div", {
-    className: "mt-3 flex flex-wrap items-center gap-2 font-mono text-xs sm:text-sm"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "rounded-xl bg-violet-600 text-white px-3 py-1.5 font-extrabold shadow-sm"
-  }, "When / If / Although / Since + S1 + V1"), /*#__PURE__*/React.createElement("span", {
-    className: "rounded-lg bg-amber-500 text-white px-2.5 py-1.5 font-black shadow-sm"
-  }, ","), /*#__PURE__*/React.createElement("span", {
-    className: "rounded-xl bg-white border border-blue-200 px-3 py-1.5 font-extrabold text-slate-900 shadow-sm"
-  }, "S2 + V2 (\xDD ch\xEDnh)"))), /*#__PURE__*/React.createElement("div", {
-    className: "rounded-xl bg-white border border-slate-200 p-3 text-xs sm:text-sm text-slate-800 leading-relaxed"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "font-bold text-slate-500"
-  }, "V\xED d\u1EE5: "), /*#__PURE__*/React.createElement("strong", {
-    className: "text-violet-700 font-extrabold"
-  }, "Whenever I feel stressed after work,"), " I usually go for a walk in the park."))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
-    className: "text-xs font-extrabold uppercase tracking-wider text-rose-600 mb-3 flex items-center gap-1.5"
-  }, /*#__PURE__*/React.createElement(AlertTriangle, {
-    size: 15
-  }), /*#__PURE__*/React.createElement("span", null, "4 L\u01B0u \xFD quan tr\u1ECDng nh\u1EA5t \u0111\u1EC3 kh\xF4ng m\u1EA5t \u0111i\u1EC3m oan")), /*#__PURE__*/React.createElement("div", {
-    className: "grid grid-cols-1 md:grid-cols-2 gap-4"
-  }, CAU_PHUC_CRITICAL_NOTES.map(function (item) {
-    return /*#__PURE__*/React.createElement("div", {
-      key: item.num,
-      className: "rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 flex flex-col justify-between space-y-3.5 shadow-sm"
-    }, /*#__PURE__*/React.createElement("div", {
-      className: "space-y-2"
-    }, /*#__PURE__*/React.createElement("div", {
-      className: "flex items-center gap-2"
-    }, /*#__PURE__*/React.createElement("span", {
-      className: "px-2.5 py-0.5 rounded-lg bg-slate-900 text-white text-[11px] font-extrabold uppercase"
-    }, item.num), /*#__PURE__*/React.createElement("h3", {
-      className: "font-extrabold text-slate-900 text-sm sm:text-base leading-snug"
-    }, item.title)), /*#__PURE__*/React.createElement("p", {
-      className: "text-xs sm:text-sm text-slate-600 leading-relaxed"
-    }, item.desc)), /*#__PURE__*/React.createElement("div", {
-      className: "space-y-2 pt-1"
-    }, /*#__PURE__*/React.createElement("div", {
-      className: "rounded-xl bg-rose-50/70 border border-rose-200 px-3 py-2 text-xs sm:text-[13px] flex items-start gap-2"
-    }, /*#__PURE__*/React.createElement(XCircle, {
-      size: 16,
-      className: "text-rose-600 shrink-0 mt-0.5"
-    }), /*#__PURE__*/React.createElement("span", {
-      className: "text-rose-900 line-through decoration-rose-500/80 font-medium"
-    }, item.wrong)), /*#__PURE__*/React.createElement("div", {
-      className: "rounded-xl bg-emerald-50/70 border border-emerald-200 px-3 py-2 text-xs sm:text-[13px] flex items-start gap-2"
-    }, /*#__PURE__*/React.createElement(CheckCircle2, {
-      size: 16,
-      className: "text-emerald-600 shrink-0 mt-0.5"
-    }), /*#__PURE__*/React.createElement("span", {
-      className: "text-emerald-950 font-bold"
-    }, item.right))));
-  })))));
+    className: "shrink-0 mt-0.5 inline-flex items-center justify-center h-7 px-2.5 rounded-[6px] bg-[#0f172a] text-white text-xs font-bold"
+  }, step), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", {
+    className: "text-xl sm:text-2xl font-extrabold text-[#0f172a] tracking-tight leading-snug"
+  }, title), subtitle && /*#__PURE__*/React.createElement("p", {
+    className: "text-[#475569] mt-0.5 text-sm"
+  }, subtitle)));
 };
 
-// --- PHẦN 2: 6 MẪU CÂU PHỨC TỰ NHIÊN NHẤT TRONG GIAO TIẾP & SPEAKING ---
-var CauPhucPatternsSection = function CauPhucPatternsSection() {
-  return /*#__PURE__*/React.createElement("section", {
-    id: "cau-phuc-patterns",
-    className: "scroll-mt-20 md:scroll-mt-8"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "rounded-2xl bg-slate-900 text-white p-5 sm:p-7 shadow-md border border-slate-800"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-slate-800"
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
-    className: "text-xs font-black uppercase tracking-wider text-violet-400"
-  }, "Ph\u1EA7n 2 \u2022 \u1EE8ng d\u1EE5ng th\u1EF1c t\u1EBF v\xE0o giao ti\u1EBFp & Speaking"), /*#__PURE__*/React.createElement("h2", {
-    className: "mt-1 text-xl sm:text-2xl font-extrabold"
-  }, "6 M\u1EABu C\xE2u Ph\u1EE9c T\u1EF1 Nhi\xEAn \u0110\u01B0\u1EE3c D\xF9ng Nhi\u1EC1u Nh\u1EA5t")), /*#__PURE__*/React.createElement("div", {
-    className: "rounded-xl bg-violet-400/15 border border-violet-400/30 px-3.5 py-2 text-xs sm:text-sm text-violet-200 font-medium"
-  }, /*#__PURE__*/React.createElement("strong", null, "L\u01B0u \xFD:"), " Quen d\xF9ng 6 m\u1EABu c\xE2u n\xE0y (nh\u1EA5t l\xE0 ", /*#__PURE__*/React.createElement("strong", null, "whether/if"), " v\xE0 ", /*#__PURE__*/React.createElement("strong", null, "c\xE2u h\u1ECFi gi\xE1n ti\u1EBFp"), ") gi\xFAp c\xE2u n\xF3i r\xF5 r\xE0ng v\xE0 t\u1EF1 nhi\xEAn h\u01A1n.")), /*#__PURE__*/React.createElement("div", {
-    className: "grid grid-cols-1 md:grid-cols-2 gap-4 mt-5"
-  }, CAU_PHUC_CORE_PATTERNS.map(function (pat) {
-    return /*#__PURE__*/React.createElement("div", {
-      key: pat.id,
-      className: "rounded-xl border border-white/10 bg-white/5 p-4 sm:p-5 flex flex-col justify-between"
-    }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
-      className: "flex flex-wrap items-center justify-between gap-2"
-    }, /*#__PURE__*/React.createElement("span", {
-      className: "inline-block rounded-lg border px-3 py-0.5 text-xs font-extrabold ".concat(pat.badgeClass)
-    }, pat.badge), /*#__PURE__*/React.createElement("span", {
-      className: "font-mono text-xs sm:text-sm font-bold text-amber-300 bg-slate-800/90 border border-slate-700 px-2.5 py-0.5 rounded-lg"
-    }, pat.connectors)), /*#__PURE__*/React.createElement("div", {
-      className: "mt-3.5 flex flex-wrap items-center gap-1.5 font-mono text-xs sm:text-[13px]"
-    }, pat.formula.map(function (token, i) {
-      return /*#__PURE__*/React.createElement("span", {
-        key: i,
-        className: "rounded-lg bg-slate-800 border border-slate-700 px-2.5 py-1 font-bold text-slate-200"
-      }, token);
-    })), /*#__PURE__*/React.createElement("p", {
-      className: "mt-3 text-xs sm:text-sm text-slate-300 leading-relaxed"
-    }, pat.usage)), /*#__PURE__*/React.createElement("div", {
-      className: "mt-3.5 pt-3 border-t border-white/10 text-xs sm:text-sm space-y-1"
-    }, /*#__PURE__*/React.createElement("div", {
-      className: "text-slate-100 leading-relaxed",
-      dangerouslySetInnerHTML: {
-        __html: "<span class=\"text-slate-400 font-bold\">V\xED d\u1EE5: </span>".concat(pat.exampleEn)
-      }
-    }), /*#__PURE__*/React.createElement("div", {
-      className: "text-slate-400 text-xs italic"
-    }, "\uD83C\uDDFB\uD83C\uDDF3 ", pat.exampleVn)));
-  }))));
-};
-
-// --- CARD LUYỆN DỊCH TỪNG CÂU PHỨC ---
-var CauPhucPracticeCard = function CauPhucPracticeCard(_ref) {
-  var item = _ref.item,
-    index = _ref.index,
-    resetTick = _ref.resetTick,
-    onSolvedChange = _ref.onSolvedChange;
+// --- PHẦN 3: THẺ BÀI TẬP ---
+var CauPhucPracticeCard = function CauPhucPracticeCard(_ref2) {
+  var item = _ref2.item,
+    index = _ref2.index;
   var _useState = useState(""),
     _useState2 = _slicedToArray(_useState, 2),
     answer = _useState2[0],
@@ -799,7 +370,7 @@ var CauPhucPracticeCard = function CauPhucPracticeCard(_ref) {
   var _useState3 = useState("idle"),
     _useState4 = _slicedToArray(_useState3, 2),
     status = _useState4[0],
-    setStatus = _useState4[1];
+    setStatus = _useState4[1]; // idle | empty | wrong | correct
   var _useState5 = useState("none"),
     _useState6 = _slicedToArray(_useState5, 2),
     errorType = _useState6[0],
@@ -810,19 +381,13 @@ var CauPhucPracticeCard = function CauPhucPracticeCard(_ref) {
     setShowHint = _useState8[1];
   var textareaRef = useRef(null);
   useEffect(function () {
-    setAnswer("");
-    setStatus("idle");
-    setErrorType("none");
-    setShowHint(false);
-  }, [resetTick]);
+    var el = textareaRef.current;
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = el.scrollHeight + 2 + "px";
+  }, [answer, status]);
   var isCorrect = status === "correct";
   var isWrong = status === "wrong";
-  useEffect(function () {
-    if (textareaRef.current) {
-      textareaRef.current.style.height = "auto";
-      textareaRef.current.style.height = textareaRef.current.scrollHeight + 4 + "px";
-    }
-  }, [answer, isCorrect]);
   var handleCheck = function handleCheck() {
     if (!answer.trim()) {
       setStatus("empty");
@@ -832,50 +397,29 @@ var CauPhucPracticeCard = function CauPhucPracticeCard(_ref) {
     if (cauPhucIsMatch(answer, item)) {
       setStatus("correct");
       setErrorType("none");
-      onSolvedChange(item.id, true);
     } else {
       setStatus("wrong");
       setErrorType(cauPhucDetectErrorType(answer));
-      onSolvedChange(item.id, false);
     }
   };
   var handleReset = function handleReset() {
     setAnswer("");
     setStatus("idle");
     setErrorType("none");
-    onSolvedChange(item.id, false);
   };
-  var categoryBadgeMap = {
-    reason_opinion: "bg-amber-50 text-amber-800 border-amber-200",
-    time_habit: "bg-sky-50 text-sky-800 border-sky-200",
-    condition_contrast: "bg-rose-50 text-rose-800 border-rose-200",
-    whether_clause: "bg-violet-50 text-violet-800 border-violet-200",
-    indirect_question: "bg-teal-50 text-teal-800 border-teal-200"
-  };
-  var badgeStyle = categoryBadgeMap[item.category] || categoryBadgeMap.reason_opinion;
   return /*#__PURE__*/React.createElement("article", {
-    className: "rounded-2xl border p-4 sm:p-5 transition-all flex flex-col justify-between ".concat(isCorrect ? "border-emerald-300 bg-emerald-50/50 shadow-sm" : isWrong ? "border-rose-300 bg-rose-50/30" : "border-slate-200 bg-white hover:border-slate-300 shadow-sm")
+    className: "rounded-[10px] border p-4 flex flex-col justify-between transition-colors ".concat(isCorrect ? "border-[#86efac] bg-[#dcfce7]/25" : isWrong ? "border-[#fca5a5] bg-[#fee2e2]/20" : "border-[#e6e3da] bg-[#fdfcfa]")
   }, /*#__PURE__*/React.createElement("div", {
-    className: "space-y-3.5"
+    className: "space-y-3"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-wrap items-center justify-between gap-2"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-wrap items-center gap-1.5"
+    className: "flex items-center justify-between gap-2"
   }, /*#__PURE__*/React.createElement("span", {
-    className: "inline-flex items-center px-2.5 py-0.5 rounded-lg text-[11px] font-bold border ".concat(badgeStyle)
-  }, item.categoryLabel), /*#__PURE__*/React.createElement("span", {
-    className: "inline-flex items-center px-2 py-0.5 rounded-lg text-[11px] font-semibold border ".concat(item.isTrap ? "bg-amber-50 text-amber-800 border-amber-300" : "bg-slate-100 text-slate-600 border-slate-200")
-  }, item.focus))), /*#__PURE__*/React.createElement("div", {
-    className: "flex items-start gap-3"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "shrink-0 h-7 w-7 rounded-lg flex items-center justify-center text-xs font-black mt-0.5 ".concat(isCorrect ? "bg-emerald-600 text-white" : "bg-slate-900 text-white")
-  }, isCorrect ? /*#__PURE__*/React.createElement(CheckCircle2, {
-    size: 15
-  }) : String(index + 1).padStart(2, "0")), /*#__PURE__*/React.createElement("p", {
-    className: "text-[15px] sm:text-base font-bold text-slate-900 leading-relaxed flex-1"
-  }, item.vn)), /*#__PURE__*/React.createElement("div", {
-    className: "space-y-2.5"
-  }, /*#__PURE__*/React.createElement("textarea", {
+    className: "inline-flex items-center justify-center h-5 px-1.5 rounded-[5px] text-[11px] font-bold ".concat(isCorrect ? "bg-[#15803d] text-white" : "bg-[#f0eee8] text-[#475569]")
+  }, String(index + 1).padStart(2, "0")), /*#__PURE__*/React.createElement("span", {
+    className: "text-[11px] font-medium text-[#64748b]"
+  }, item.categoryLabel)), /*#__PURE__*/React.createElement("p", {
+    className: "text-[14.5px] font-medium text-[#0f172a] leading-relaxed"
+  }, item.vn), /*#__PURE__*/React.createElement("textarea", {
     ref: textareaRef,
     value: isCorrect ? item.en : answer,
     onChange: function onChange(e) {
@@ -893,65 +437,36 @@ var CauPhucPracticeCard = function CauPhucPracticeCard(_ref) {
     },
     disabled: isCorrect,
     rows: 2,
-    placeholder: "Nh\u1EADp c\xE2u ph\u1EE9c ti\u1EBFng Anh c\u1EE7a b\u1EA1n...",
-    className: "w-full rounded-xl border-2 px-3.5 py-2.5 text-sm sm:text-base leading-relaxed outline-none transition-all resize-none overflow-hidden ".concat(isCorrect ? "border-emerald-400 bg-white text-emerald-900 font-bold" : isWrong ? "border-rose-300 bg-white text-rose-900 animate-shake" : "border-slate-200 bg-slate-50/70 text-slate-800 focus:border-violet-500 focus:bg-white")
-  }), status === "empty" && /*#__PURE__*/React.createElement("div", {
-    className: "text-xs sm:text-sm font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2"
-  }, "H\xE3y nh\u1EADp c\xE2u tr\u1EA3 l\u1EDDi c\u1EE7a b\u1EA1n tr\u01B0\u1EDBc khi ki\u1EC3m tra nh\xE9."), isWrong && errorType === "double_conjunction_although_but" && /*#__PURE__*/React.createElement("div", {
-    className: "text-xs sm:text-sm font-medium text-rose-800 bg-rose-50 border-2 border-rose-300 rounded-xl px-3.5 py-2.5 flex items-start gap-2.5"
-  }, /*#__PURE__*/React.createElement(AlertTriangle, {
-    size: 18,
-    className: "text-rose-600 shrink-0 mt-0.5"
-  }), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("strong", {
-    className: "font-extrabold"
-  }, "Ph\xE1t hi\u1EC7n l\u1ED7i th\u1EEBa t\u1EEB n\u1ED1i (Although ... but)!"), " Khi \u0111\xE3 d\xF9ng ", /*#__PURE__*/React.createElement("strong", null, "Although / Even though"), " \u1EDF v\u1EBF \u0111\u1EA7u th\xEC tuy\u1EC7t \u0111\u1ED1i ", /*#__PURE__*/React.createElement("strong", null, "KH\xD4NG d\xF9ng th\xEAm 'but'"), " \u1EDF v\u1EBF sau nh\xE9!")), isWrong && errorType === "double_conjunction_because_so" && /*#__PURE__*/React.createElement("div", {
-    className: "text-xs sm:text-sm font-medium text-rose-800 bg-rose-50 border-2 border-rose-300 rounded-xl px-3.5 py-2.5 flex items-start gap-2.5"
-  }, /*#__PURE__*/React.createElement(AlertTriangle, {
-    size: 18,
-    className: "text-rose-600 shrink-0 mt-0.5"
-  }), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("strong", {
-    className: "font-extrabold"
-  }, "Ph\xE1t hi\u1EC7n l\u1ED7i th\u1EEBa t\u1EEB n\u1ED1i (Because/Since ... so)!"), " Trong ti\u1EBFng Anh ch\u1EC9 d\xF9ng ", /*#__PURE__*/React.createElement("strong", null, "Because / Since"), " HO\u1EB6C ", /*#__PURE__*/React.createElement("strong", null, "so"), ", tuy\u1EC7t \u0111\u1ED1i ", /*#__PURE__*/React.createElement("strong", null, "KH\xD4NG d\xF9ng c\u1EA3 hai"), " trong c\xF9ng m\u1ED9t c\xE2u nh\xE9!")), isWrong && errorType === "will_in_time_or_if_clause" && /*#__PURE__*/React.createElement("div", {
-    className: "text-xs sm:text-sm font-medium text-amber-900 bg-amber-50 border-2 border-amber-300 rounded-xl px-3.5 py-2.5 flex items-start gap-2.5"
-  }, /*#__PURE__*/React.createElement(AlertTriangle, {
-    size: 18,
-    className: "text-amber-600 shrink-0 mt-0.5"
-  }), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("strong", {
-    className: "font-extrabold"
-  }, "C\u1EA9n th\u1EADn b\u1EABy th\xEC t\u01B0\u01A1ng lai!"), " Trong m\u1EC7nh \u0111\u1EC1 b\u1EAFt \u0111\u1EA7u b\u1EB1ng ", /*#__PURE__*/React.createElement("strong", null, "if, when, as soon as, before, after, unless"), ", ta chia \u0111\u1ED9ng t\u1EEB \u1EDF ", /*#__PURE__*/React.createElement("strong", null, "Hi\u1EC7n t\u1EA1i \u0111\u01A1n"), " ch\u1EE9 ", /*#__PURE__*/React.createElement("strong", null, "KH\xD4NG d\xF9ng 'will'"), " \u1EDF v\u1EBF n\xE0y nh\xE9!")), isWrong && errorType === "inverted_indirect_question" && /*#__PURE__*/React.createElement("div", {
-    className: "text-xs sm:text-sm font-medium text-amber-900 bg-amber-50 border-2 border-amber-300 rounded-xl px-3.5 py-2.5 flex items-start gap-2.5"
-  }, /*#__PURE__*/React.createElement(AlertTriangle, {
-    size: 18,
-    className: "text-amber-600 shrink-0 mt-0.5"
-  }), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("strong", {
-    className: "font-extrabold"
-  }, "C\u1EA9n th\u1EADn l\u1ED7i \u0111\u1EA3o ng\u1EEF!"), " Sau ", /*#__PURE__*/React.createElement("strong", null, "whether / if"), " ho\u1EB7c t\u1EEB \u0111\u1EC3 h\u1ECFi n\u1ED1i gi\u1EEFa c\xE2u (", /*#__PURE__*/React.createElement("strong", null, "where, what time, how long, how much, why"), "), h\xE3y gi\u1EEF nguy\xEAn tr\u1EADt t\u1EF1 kh\u1EB3ng \u0111\u1ECBnh ", /*#__PURE__*/React.createElement("strong", null, "Ch\u1EE7 ng\u1EEF + \u0110\u1ED9ng t\u1EEB (S + V)"), " ch\u1EE9 kh\xF4ng \u0111\u1EA3o tr\u1EE3 \u0111\u1ED9ng t\u1EEB l\xEAn tr\u01B0\u1EDBc nh\xE9!")), isWrong && errorType === "general" && /*#__PURE__*/React.createElement("div", {
-    className: "text-xs sm:text-sm font-medium text-rose-700 bg-white border border-rose-200 rounded-xl px-3.5 py-2.5"
-  }, "Ch\u01B0a kh\u1EDBp v\u1EDBi c\xE2u m\u1EABu. H\xE3y b\u1EA5m ", /*#__PURE__*/React.createElement("strong", null, "G\u1EE3i \xFD t\u1EEB v\u1EF1ng"), " \u0111\u1EC3 ki\u1EC3m tra l\u1EA1i t\u1EEB n\u1ED1i ph\u1EE5 thu\u1ED9c, th\xEC c\u1EE7a \u0111\u1ED9ng t\u1EEB v\xE0 tr\u1EADt t\u1EF1 t\u1EEB nh\xE9!"), showHint && /*#__PURE__*/React.createElement("div", {
-    className: "rounded-xl border border-amber-200 bg-amber-50/80 p-3.5 animate-pop space-y-2"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "text-xs font-bold text-amber-900 flex flex-wrap items-center gap-1.5"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "uppercase tracking-wider bg-amber-200/70 px-2 py-0.5 rounded text-[10px]"
-  }, "Khung c\xE2u"), /*#__PURE__*/React.createElement("span", {
-    className: "font-mono text-amber-950"
-  }, item.frame)), /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-wrap gap-1.5 pt-1"
+    placeholder: "Vi\u1EBFt c\xE2u ti\u1EBFng Anh...",
+    className: "w-full rounded-[7px] border px-3 py-2 text-sm leading-relaxed outline-none resize-none overflow-hidden transition-colors ".concat(isCorrect ? "border-[#86efac] bg-white text-[#14532d] font-medium" : isWrong ? "border-[#fca5a5] bg-white text-[#7f1d1d] animate-shake" : "border-[#d4d0c5] bg-[#f6f5f1]/60 text-[#0f172a] focus:border-[#2563eb] focus:bg-white")
+  }), showHint && /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-wrap gap-1.5 rounded-[7px] bg-[#f0eee8] border border-[#e6e3da] px-3 py-2"
   }, item.hints.map(function (h) {
     return /*#__PURE__*/React.createElement("span", {
       key: h,
-      className: "rounded-lg border border-amber-200 bg-white px-2.5 py-1 text-xs sm:text-[13px] font-semibold text-slate-800"
+      className: "text-xs text-[#475569]"
     }, h);
-  }))), isCorrect && /*#__PURE__*/React.createElement("div", {
-    className: "rounded-xl border border-emerald-200 bg-white p-3.5 animate-pop space-y-2"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "text-xs font-mono text-slate-700 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 leading-relaxed"
-  }, item.breakdown), /*#__PURE__*/React.createElement("p", {
-    className: "text-xs sm:text-[13px] text-slate-600 leading-relaxed"
-  }, /*#__PURE__*/React.createElement("strong", {
-    className: "text-slate-800"
-  }, "L\u01B0u \xFD:"), " ", item.note)))), /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-wrap items-center gap-2 mt-4 pt-3 border-t border-slate-100"
+  }).reduce(function (acc, el, i) {
+    return i === 0 ? [el] : [].concat(_toConsumableArray(acc), [/*#__PURE__*/React.createElement("span", {
+      key: "sep-".concat(i),
+      className: "text-[#94a3b8] text-xs"
+    }, "\xB7"), el]);
+  }, [])), status === "empty" && /*#__PURE__*/React.createElement("p", {
+    className: "text-xs text-[#b45309]"
+  }, "Nh\u1EADp c\xE2u tr\u1EA3 l\u1EDDi tr\u01B0\u1EDBc khi ki\u1EC3m tra."), isWrong && errorType === "double_conjunction_although_but" && /*#__PURE__*/React.createElement("p", {
+    className: "text-xs text-[#b91c1c]"
+  }, "Th\u1EEBa t\u1EEB n\u1ED1i: \u0111\xE3 d\xF9ng Although / Even though th\xEC kh\xF4ng th\xEAm 'but'."), isWrong && errorType === "double_conjunction_because_so" && /*#__PURE__*/React.createElement("p", {
+    className: "text-xs text-[#b91c1c]"
+  }, "Th\u1EEBa t\u1EEB n\u1ED1i: ch\u1EC9 d\xF9ng Because / Since ho\u1EB7c so, kh\xF4ng d\xF9ng c\u1EA3 hai trong m\u1ED9t c\xE2u."), isWrong && errorType === "will_in_time_or_if_clause" && /*#__PURE__*/React.createElement("p", {
+    className: "text-xs text-[#b45309]"
+  }, "Kh\xF4ng d\xF9ng 'will' ngay sau if / when / as soon as. Chia Hi\u1EC7n t\u1EA1i \u0111\u01A1n \u1EDF v\u1EBF \u0111\xF3."), isWrong && errorType === "inverted_indirect_question" && /*#__PURE__*/React.createElement("p", {
+    className: "text-xs text-[#b91c1c]"
+  }, "Kh\xF4ng \u0111\u1EA3o tr\u1EE3 \u0111\u1ED9ng t\u1EEB sau whether / if / t\u1EEB \u0111\u1EC3 h\u1ECFi. Gi\u1EEF nguy\xEAn tr\u1EADt t\u1EF1 S + V."), isWrong && errorType === "general" && /*#__PURE__*/React.createElement("p", {
+    className: "text-xs text-[#b91c1c]"
+  }, "Ch\u01B0a \u0111\xFAng. Ki\u1EC3m tra l\u1EA1i t\u1EEB n\u1ED1i, th\xEC \u0111\u1ED9ng t\u1EEB v\xE0 tr\u1EADt t\u1EF1 t\u1EEB."), isCorrect && /*#__PURE__*/React.createElement("p", {
+    className: "text-xs text-[#14532d] bg-[#dcfce7]/60 border border-[#86efac] rounded-[7px] px-3 py-2 leading-relaxed"
+  }, item.note)), /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center justify-between gap-2 mt-3.5 pt-3 border-t border-[#e6e3da]"
   }, /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: function onClick() {
@@ -959,144 +474,120 @@ var CauPhucPracticeCard = function CauPhucPracticeCard(_ref) {
         return !v;
       });
     },
-    className: "inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs sm:text-sm font-bold transition-colors ".concat(showHint ? "border-amber-300 bg-amber-100 text-amber-900" : "border-slate-200 bg-white text-slate-700 hover:border-amber-300 hover:text-amber-800")
-  }, /*#__PURE__*/React.createElement(HelpCircle, {
-    size: 15
-  }), showHint ? "Ẩn gợi ý" : "Gợi ý từ vựng"), /*#__PURE__*/React.createElement("button", {
+    className: "text-xs font-medium text-[#64748b] hover:text-[#0f172a] transition-colors"
+  }, showHint ? "Ẩn gợi ý" : "Gợi ý"), /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-2"
+  }, (answer || isCorrect) && /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: handleReset,
+    className: "px-2.5 py-1.5 rounded-[7px] border border-[#d4d0c5] bg-[#fdfcfa] text-[#475569] hover:bg-[#f0eee8] text-xs font-medium transition-colors"
+  }, "L\xE0m l\u1EA1i"), /*#__PURE__*/React.createElement("button", {
     type: "button",
     onClick: handleCheck,
     disabled: isCorrect,
-    className: "inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-bold transition-colors ".concat(isCorrect ? "bg-emerald-600 text-white cursor-default" : "bg-violet-600 text-white hover:bg-violet-700 shadow-sm")
-  }, /*#__PURE__*/React.createElement(IconCheck, {
-    size: 15
-  }), isCorrect ? "Đã đúng" : "Kiểm tra"), (answer || isCorrect) && /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    onClick: handleReset,
-    className: "inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-500 hover:text-slate-800 hover:border-slate-300 transition-colors"
-  }, /*#__PURE__*/React.createElement(Repeat, {
-    size: 14
-  }), "L\xE0m l\u1EA1i")));
+    className: "px-3.5 py-1.5 rounded-[7px] text-xs font-medium transition-colors ".concat(isCorrect ? "bg-[#15803d] text-white cursor-default" : "bg-[#2563eb] text-white hover:bg-[#1d4ed8]")
+  }, isCorrect ? "Đúng" : "Kiểm tra"))));
 };
 
-// --- COMPONENT CHÍNH CỦA BÀI HỌC CÂU PHỨC ---
+// --- COMPONENT CHÍNH ---
 var LessonCauPhuc = function LessonCauPhuc() {
-  var _useState9 = useState("all"),
-    _useState0 = _slicedToArray(_useState9, 2),
-    activeFilter = _useState0[0],
-    setActiveFilter = _useState0[1];
-  var _useState1 = useState(0),
-    _useState10 = _slicedToArray(_useState1, 2),
-    resetTick = _useState10[0],
-    setResetTick = _useState10[1];
-  var _useState11 = useState({}),
-    _useState12 = _slicedToArray(_useState11, 2),
-    solvedMap = _useState12[0],
-    setSolvedMap = _useState12[1];
-  var handleSolvedChange = function handleSolvedChange(id, isSolved) {
-    setSolvedMap(function (prev) {
-      return _objectSpread(_objectSpread({}, prev), {}, _defineProperty({}, id, isSolved));
-    });
-  };
-  var handleResetAll = function handleResetAll() {
-    setResetTick(function (t) {
-      return t + 1;
-    });
-    setSolvedMap({});
-  };
-  var solvedCount = Object.values(solvedMap).filter(Boolean).length;
-  var filteredItems = activeFilter === "all" ? CAU_PHUC_SPEAKING_ITEMS : CAU_PHUC_SPEAKING_ITEMS.filter(function (item) {
-    return item.category === activeFilter;
-  });
-  var scrollToId = function scrollToId(id) {
-    var el = document.getElementById(id);
-    if (el) el.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
-  };
   return /*#__PURE__*/React.createElement("div", {
-    className: "space-y-10 sm:space-y-12 animate-pop pb-20 w-full"
-  }, /*#__PURE__*/React.createElement("section", {
-    className: "rounded-2xl border border-violet-200/80 bg-gradient-to-br from-violet-50 via-white to-amber-50/70 p-5 sm:p-8 shadow-sm relative overflow-hidden"
+    className: "space-y-8 animate-pop w-full text-[#0f172a]"
+  }, /*#__PURE__*/React.createElement("header", {
+    className: "rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-5 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.05)]"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "absolute right-6 top-6 hidden lg:block opacity-10 text-violet-900 pointer-events-none"
-  }, /*#__PURE__*/React.createElement(Layers, {
-    size: 120
-  })), /*#__PURE__*/React.createElement("div", {
-    className: "relative z-10 max-w-3xl"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "inline-flex items-center gap-2 rounded-full border border-violet-200 bg-white px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-violet-700"
-  }, "C\u1EA5u tr\xFAc c\xE2u \u2022 Gi\u1EA3i th\xEDch l\xFD do, \u0111i\u1EC1u ki\u1EC7n, Whether & C\xE2u h\u1ECFi gi\xE1n ti\u1EBFp"), /*#__PURE__*/React.createElement("h1", {
-    className: "mt-3.5 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950 leading-tight"
+    className: "flex items-center gap-2 mb-2"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "px-2 py-0.5 rounded-[6px] bg-[#0f172a] text-white text-[11px] font-bold uppercase tracking-wide"
+  }, "C\xE2u"), /*#__PURE__*/React.createElement("span", {
+    className: "text-xs text-[#64748b] font-medium"
+  }, "Speaking & Giao ti\u1EBFp")), /*#__PURE__*/React.createElement("h1", {
+    className: "text-2xl sm:text-3xl font-extrabold text-[#0f172a] tracking-tight leading-tight"
   }, "C\xE2u Ph\u1EE9c (Complex Sentences)"), /*#__PURE__*/React.createElement("p", {
-    className: "mt-3 text-sm sm:text-lg text-slate-600 leading-relaxed"
-  }, "C\xE1ch k\u1EBFt h\u1EE3p ", /*#__PURE__*/React.createElement("strong", null, "M\u1EC7nh \u0111\u1EC1 ch\xEDnh + M\u1EC7nh \u0111\u1EC1 ph\u1EE5"), ", d\xF9ng ", /*#__PURE__*/React.createElement("strong", null, "whether / if (\u201Cli\u1EC7u...\u201D)"), " v\xE0 ", /*#__PURE__*/React.createElement("strong", null, "c\xE2u h\u1ECFi gi\xE1n ti\u1EBFp (Wh- + S + V)"), ", tr\xE1nh 4 l\u1ED7i th\u01B0\u1EDDng g\u1EB7p v\xE0 luy\u1EC7n ", /*#__PURE__*/React.createElement("strong", null, "30 c\xE2u giao ti\u1EBFp & Speaking"), "."), /*#__PURE__*/React.createElement("div", {
-    className: "mt-5 flex flex-wrap gap-2.5"
-  }, /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    onClick: function onClick() {
-      return scrollToId("cau-phuc-core-rule");
-    },
-    className: "px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:border-violet-300 hover:text-violet-700 text-xs sm:text-sm font-bold shadow-sm transition-colors"
-  }, "1. C\xE1ch h\xECnh th\xE0nh & 4 L\u1ED7i th\u01B0\u1EDDng g\u1EB7p"), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    onClick: function onClick() {
-      return scrollToId("cau-phuc-patterns");
-    },
-    className: "px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:border-violet-300 hover:text-violet-700 text-xs sm:text-sm font-bold shadow-sm transition-colors"
-  }, "2. 6 M\u1EABu c\xE2u ph\u1EE9c giao ti\u1EBFp & Speaking"), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    onClick: function onClick() {
-      return scrollToId("cau-phuc-practice");
-    },
-    className: "px-4 py-2 rounded-xl bg-violet-600 text-white hover:bg-violet-700 text-xs sm:text-sm font-bold shadow-sm transition-colors"
-  }, "3. Luy\u1EC7n d\u1ECBch 30 c\xE2u giao ti\u1EBFp & Speaking \u2192")))), /*#__PURE__*/React.createElement(CauPhucCoreRuleSection, null), /*#__PURE__*/React.createElement(CauPhucPatternsSection, null), /*#__PURE__*/React.createElement("section", {
-    id: "cau-phuc-practice",
-    className: "scroll-mt-20 md:scroll-mt-8 rounded-2xl border border-slate-200 bg-slate-50/70 shadow-sm overflow-hidden"
+    className: "mt-1.5 text-sm text-[#475569]"
+  }, "C\xE1ch n\u1ED1i m\u1EC7nh \u0111\u1EC1 ch\xEDnh v\xE0 m\u1EC7nh \u0111\u1EC1 ph\u1EE5, whether / if, c\xE2u h\u1ECFi gi\xE1n ti\u1EBFp v\xE0 20 c\xE2u luy\u1EC7n vi\u1EBFt.")), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement(CauPhucHeading, {
+    step: "01",
+    title: "C\xE1ch gh\xE9p v\xE0 4 l\u01B0u \xFD th\u01B0\u1EDDng g\u1EB7p",
+    subtitle: "1 m\u1EC7nh \u0111\u1EC1 ch\xEDnh + 1 m\u1EC7nh \u0111\u1EC1 ph\u1EE5 (b\u1EAFt \u0111\u1EA7u b\u1EB1ng because, when, if, although, whether, Wh-)."
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-1 md:grid-cols-2 gap-3 mb-3"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "p-5 sm:p-6 bg-white border-b border-slate-200"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+    className: "rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-4 shadow-[0_1px_2px_rgba(15,23,42,0.05)] flex flex-col justify-between"
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
-    className: "text-xs font-extrabold uppercase tracking-wider text-violet-600"
-  }, "Ph\u1EA7n 3 \u2022 Th\u1EF1c h\xE0nh giao ti\u1EBFp & IELTS / VSTEP Speaking"), /*#__PURE__*/React.createElement("h2", {
-    className: "mt-1 text-2xl sm:text-3xl font-extrabold text-slate-950"
-  }, "D\u1ECBch C\xE2u Ph\u1EE9c Giao Ti\u1EBFp & Speaking Sang Ti\u1EBFng Anh"), /*#__PURE__*/React.createElement("p", {
-    className: "mt-1.5 text-sm sm:text-base text-slate-600"
-  }, "30 c\xE2u ph\u1EE9c ch\u1ECDn l\u1ECDc s\xE1t th\u1EF1c t\u1EBF v\u1EDBi ", /*#__PURE__*/React.createElement("strong", null, "because, since, when, whenever, while, before, as soon as, if, unless, although, even though, whether/if"), " v\xE0 ", /*#__PURE__*/React.createElement("strong", null, "c\xE2u h\u1ECFi gi\xE1n ti\u1EBFp"), ".")), /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-wrap items-center gap-2.5 shrink-0"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm font-extrabold"
-  }, "Ho\xE0n th\xE0nh: ", solvedCount, " / ", CAU_PHUC_SPEAKING_ITEMS.length), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    onClick: handleResetAll,
-    className: "inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-50 transition-colors"
-  }, /*#__PURE__*/React.createElement(Repeat, {
-    size: 15
-  }), "L\xE0m l\u1EA1i t\u1EA5t c\u1EA3"))), /*#__PURE__*/React.createElement("div", {
-    className: "mt-5 flex items-center gap-2 overflow-x-auto hide-scrollbar pb-1"
-  }, CAU_PHUC_FILTER_TABS.map(function (tab) {
-    var isActive = activeFilter === tab.id;
-    return /*#__PURE__*/React.createElement("button", {
-      key: tab.id,
-      type: "button",
-      onClick: function onClick() {
-        return setActiveFilter(tab.id);
-      },
-      className: "shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all ".concat(isActive ? "bg-slate-900 text-white border-slate-900 shadow-sm" : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100 hover:text-slate-900")
-    }, tab.label);
-  }))), /*#__PURE__*/React.createElement("div", {
-    className: "p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-2 gap-4"
-  }, filteredItems.map(function (item) {
-    var globalIndex = CAU_PHUC_SPEAKING_ITEMS.findIndex(function (x) {
-      return x.id === item.id;
-    });
+    className: "text-xs font-bold uppercase tracking-wide text-[#475569] mb-2"
+  }, "M\u1EC7nh \u0111\u1EC1 ph\u1EE5 \u0111\u1EE9ng sau \xB7 Kh\xF4ng d\u1EA5u ph\u1EA9y"), /*#__PURE__*/React.createElement("div", {
+    className: "font-mono text-xs text-[#2563eb] bg-[#eff6ff] border border-[#dbeafe] rounded-[6px] px-2.5 py-1.5 inline-block mb-2"
+  }, "S1 + V1 + t\u1EEB n\u1ED1i + S2 + V2")), /*#__PURE__*/React.createElement("p", {
+    className: "mt-2 pt-2.5 border-t border-[#e6e3da] text-sm text-[#0f172a]"
+  }, "I am not sure ", /*#__PURE__*/React.createElement("strong", {
+    className: "font-semibold text-[#2563eb]"
+  }, "whether I can come"), " this weekend.")), /*#__PURE__*/React.createElement("div", {
+    className: "rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-4 shadow-[0_1px_2px_rgba(15,23,42,0.05)] flex flex-col justify-between"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    className: "text-xs font-bold uppercase tracking-wide text-[#475569] mb-2"
+  }, "M\u1EC7nh \u0111\u1EC1 ph\u1EE5 \u0111\u1EE9ng \u0111\u1EA7u \xB7 C\xF3 d\u1EA5u ph\u1EA9y"), /*#__PURE__*/React.createElement("div", {
+    className: "font-mono text-xs text-[#2563eb] bg-[#eff6ff] border border-[#dbeafe] rounded-[6px] px-2.5 py-1.5 inline-block mb-2"
+  }, "T\u1EEB n\u1ED1i + S1 + V1 , S2 + V2")), /*#__PURE__*/React.createElement("p", {
+    className: "mt-2 pt-2.5 border-t border-[#e6e3da] text-sm text-[#0f172a]"
+  }, /*#__PURE__*/React.createElement("strong", {
+    className: "font-semibold text-[#2563eb]"
+  }, "When I feel tired,"), " I go for a walk in the park."))), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-1 md:grid-cols-2 gap-3"
+  }, CAU_PHUC_CRITICAL_NOTES.map(function (item) {
+    return /*#__PURE__*/React.createElement("div", {
+      key: item.num,
+      className: "rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-4 flex flex-col justify-between"
+    }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+      className: "flex items-center gap-2 mb-1.5"
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "px-2 py-0.5 rounded-[5px] bg-[#f0eee8] text-[#0f172a] text-[11px] font-bold"
+    }, item.num), /*#__PURE__*/React.createElement("h3", {
+      className: "font-bold text-[14.5px] text-[#0f172a] leading-snug"
+    }, item.title)), /*#__PURE__*/React.createElement("p", {
+      className: "text-sm text-[#475569] leading-relaxed"
+    }, item.desc)), /*#__PURE__*/React.createElement("div", {
+      className: "mt-3 pt-2.5 border-t border-[#e6e3da] space-y-1 text-xs sm:text-sm"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "text-[#b91c1c] line-through"
+    }, item.wrong), /*#__PURE__*/React.createElement("div", {
+      className: "text-[#14532d] font-medium"
+    }, item.right)));
+  }))), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement(CauPhucHeading, {
+    step: "02",
+    title: "6 m\u1EABu c\xE2u th\u01B0\u1EDDng d\xF9ng",
+    subtitle: "\xC1p d\u1EE5ng tr\u1EF1c ti\u1EBFp v\xE0o h\u1ED9i tho\u1EA1i h\u1EB1ng ng\xE0y v\xE0 Speaking."
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-1 md:grid-cols-2 gap-3"
+  }, CAU_PHUC_CORE_PATTERNS.map(function (pat) {
+    return /*#__PURE__*/React.createElement("div", {
+      key: pat.num,
+      className: "rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-4 shadow-[0_1px_2px_rgba(15,23,42,0.05)] flex flex-col justify-between"
+    }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+      className: "flex items-center gap-2 mb-2"
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "px-2 py-0.5 rounded-[5px] bg-[#f0eee8] text-[#0f172a] text-[11px] font-bold"
+    }, pat.num), /*#__PURE__*/React.createElement("h3", {
+      className: "font-bold text-[15px] text-[#0f172a]"
+    }, pat.title)), /*#__PURE__*/React.createElement("div", {
+      className: "font-mono text-xs text-[#2563eb] bg-[#eff6ff] border border-[#dbeafe] rounded-[6px] px-2.5 py-1.5 inline-block mb-2.5"
+    }, pat.formula), /*#__PURE__*/React.createElement("p", {
+      className: "text-sm text-[#475569] leading-relaxed"
+    }, pat.desc)), /*#__PURE__*/React.createElement("p", {
+      className: "mt-3 pt-2.5 border-t border-[#e6e3da] text-sm text-[#0f172a]"
+    }, pat.exampleLeft, /*#__PURE__*/React.createElement("strong", {
+      className: "font-semibold text-[#2563eb]"
+    }, pat.exampleKey), pat.exampleRight));
+  }))), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement(CauPhucHeading, {
+    step: "03",
+    title: "Luy\u1EC7n vi\u1EBFt c\xE2u ph\u1EE9c (20 c\xE2u)",
+    subtitle: "T\u1EF1 d\u1ECBch tr\u01B0\u1EDBc; ch\u1EC9 b\u1EA5m G\u1EE3i \xFD khi qu\xEAn t\u1EEB v\u1EF1ng kh\xF3."
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-1 lg:grid-cols-2 gap-3"
+  }, CAU_PHUC_SPEAKING_ITEMS.map(function (item, idx) {
     return /*#__PURE__*/React.createElement(CauPhucPracticeCard, {
       key: item.id,
       item: item,
-      index: globalIndex,
-      resetTick: resetTick,
-      onSolvedChange: handleSolvedChange
+      index: idx
     });
   }))));
 };
