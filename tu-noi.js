@@ -378,7 +378,7 @@ const TU_NOI_LINKERS = [
         title: "Cho ví dụ",
         en: "Giving examples",
         use: "Cho ví dụ cụ thể để ý rõ ràng hơn.",
-        speaking: ["For example", "Like"],
+        speaking: ["For example", "Like", "Such as"],
         writing: ["For example", "For instance"],
         examples: [
             { en: "I enjoy simple hobbies. **For example**, I like reading and cooking on Sundays.", vn: "Mình thích các sở thích đơn giản. Ví dụ như đọc sách và nấu ăn vào Chủ nhật." },
@@ -390,8 +390,8 @@ const TU_NOI_LINKERS = [
         title: "Kết luận",
         en: "Concluding",
         use: "Tóm lại ý chính ở cuối câu trả lời hoặc cuối đoạn.",
-        speaking: ["Overall", "In short"],
-        writing: ["In conclusion", "To sum up"],
+        speaking: ["In conclusion", "To sum up"],
+        writing: ["In conclusion"],
         examples: [
             { en: "**To sum up**, small daily habits are very important for learning English.", vn: "Tóm lại, thói quen nhỏ hằng ngày rất quan trọng khi học tiếng Anh." },
             { en: "**In conclusion**, resting well helps us study and work better.", vn: "Kết luận lại, nghỉ ngơi tốt giúp chúng ta học và làm việc hiệu quả hơn." }
@@ -400,14 +400,6 @@ const TU_NOI_LINKERS = [
 ];
 
 // --- 20 CÂU BÀI TẬP TỪ VỰNG DỄ, GẦN GŨI, KHÔNG TRÙNG VÍ DỤ LÝ THUYẾT ---
-const TU_NOI_PRACTICE_TABS = [
-    { id: "all", label: "Tất cả (20)" },
-    { id: "coordinating", label: "Kết hợp (5)" },
-    { id: "subordinating", label: "Phụ thuộc (5)" },
-    { id: "correlative", label: "Tương quan (5)" },
-    { id: "linkers", label: "Chuyển ý (5)" }
-];
-
 const TU_NOI_PRACTICE_QUESTIONS = [
     {
         id: "c1",
@@ -611,49 +603,6 @@ const TU_NOI_PRACTICE_QUESTIONS = [
         answer: "In addition",
         vn: "Nghe podcast rất vui. Thêm vào đó, nó giúp tiếng Anh của bạn tốt hơn.",
         explain: "Thêm một lợi ích cùng chiều → 'In addition,'."
-    }
-];
-
-const TU_NOI_BRIDGE_SAMPLES = [
-    {
-        id: "and",
-        label: "and",
-        left: "I like watching movies",
-        right: "playing badminton on weekends",
-        result: "I like watching movies and playing badminton on weekends.",
-        rule: "Nối hai cụm giống nhau → không cần dấu phẩy."
-    },
-    {
-        id: "but",
-        label: ", but",
-        left: "My job is busy",
-        right: "I really like my team",
-        result: "My job is busy, but I really like my team.",
-        rule: "Nối hai mệnh đề trái ý → đặt dấu phẩy trước 'but'."
-    },
-    {
-        id: "so",
-        label: ", so",
-        left: "I live near my school",
-        right: "I usually walk there",
-        result: "I live near my school, so I usually walk there.",
-        rule: "Vế sau là kết quả → đặt dấu phẩy trước 'so'."
-    },
-    {
-        id: "because",
-        label: "because",
-        left: "I study English every day",
-        right: "I want a good job",
-        result: "I study English every day because I want a good job.",
-        rule: "Mệnh đề 'because' đứng sau → không cần dấu phẩy."
-    },
-    {
-        id: "although",
-        label: "Although ... ,",
-        left: "it was raining",
-        right: "we still went out for coffee",
-        result: "Although it was raining, we still went out for coffee.",
-        rule: "Mệnh đề phụ đứng đầu câu → thêm dấu phẩy ở giữa."
     }
 ];
 
@@ -1001,110 +950,32 @@ const TuNoiLinkersSection = ({ showAllVn }) => {
     );
 };
 
-// --- XEM NHANH CÁCH GHÉP 2 Ý ---
-const TuNoiBridgeBar = () => {
-    const [active, setActive] = useState(TU_NOI_BRIDGE_SAMPLES[0]);
-
-    return (
-        <div className="rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-5 shadow-[0_1px_2px_rgba(15,23,42,0.05)]">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-                <div>
-                    <h3 className="text-[15px] font-bold text-[#0f172a]">Xem nhanh cách ghép 2 ý</h3>
-                    <p className="text-xs text-[#64748b]">Bấm từng từ nối để xem cách đặt dấu phẩy.</p>
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                    {TU_NOI_BRIDGE_SAMPLES.map((item) => (
-                        <button
-                            key={item.id}
-                            type="button"
-                            onClick={() => setActive(item)}
-                            className={`px-3 py-1.5 rounded-[7px] border text-xs font-semibold transition-colors ${
-                                active.id === item.id
-                                    ? "bg-[#2563eb] text-white border-[#2563eb]"
-                                    : "bg-[#fdfcfa] text-[#475569] border-[#d4d0c5] hover:bg-[#f0eee8]"
-                            }`}
-                        >
-                            {item.label}
-                        </button>
-                    ))}
-                </div>
-            </div>
-
-            <div className="grid md:grid-cols-[1fr_auto_1fr] gap-2.5 items-center">
-                <div className="rounded-[7px] bg-[#f6f5f1] border border-[#e6e3da] px-3.5 py-2.5 text-sm text-[#0f172a]">{active.left}</div>
-                <div className="justify-self-center px-3 py-1 rounded-[6px] bg-[#eff6ff] border border-[#dbeafe] text-[#2563eb] text-xs font-bold">
-                    {active.label}
-                </div>
-                <div className="rounded-[7px] bg-[#f6f5f1] border border-[#e6e3da] px-3.5 py-2.5 text-sm text-[#0f172a]">{active.right}</div>
-            </div>
-
-            <div className="mt-3 rounded-[8px] bg-[#0f172a] text-white px-4 py-3">
-                <p className="text-[14.5px] font-medium leading-relaxed">{active.result}</p>
-                <p className="text-xs text-slate-300 mt-1">{active.rule}</p>
-            </div>
-        </div>
-    );
-};
-
-// --- PHẦN 5: LUYỆN TẬP (20 CÂU DỄ HIỂU) ---
+// --- PHẦN 5: LUYỆN TẬP (20 CÂU — LÀM HẾT RỒI MỚI NỘP BÀI XEM ĐÁP ÁN) ---
 const TuNoiPracticeSection = () => {
-    const [tab, setTab] = useState("all");
     const [answers, setAnswers] = useState({});
+    const [submitted, setSubmitted] = useState(false);
 
-    const visibleQuestions = tab === "all"
-        ? TU_NOI_PRACTICE_QUESTIONS
-        : TU_NOI_PRACTICE_QUESTIONS.filter((q) => q.group === tab);
-
-    const correctCount = TU_NOI_PRACTICE_QUESTIONS.filter((q) => answers[q.id] === q.answer).length;
+    const total = TU_NOI_PRACTICE_QUESTIONS.length;
     const answeredCount = Object.keys(answers).length;
+    const allAnswered = answeredCount === total;
+    const correctCount = TU_NOI_PRACTICE_QUESTIONS.filter((q) => answers[q.id] === q.answer).length;
+
+    const handleReset = () => {
+        setAnswers({});
+        setSubmitted(false);
+    };
 
     return (
         <section id="tu-noi-practice" className="scroll-mt-20 md:scroll-mt-8 space-y-4">
             <TuNoiSectionHeading
                 step="05"
                 title="Luyện tập nhanh (20 câu)"
-                subtitle="Câu ngắn, từ vựng dễ, sát tình huống nói hằng ngày."
+                subtitle="Chọn đáp án cho đủ 20 câu rồi bấm Nộp bài để xem điểm và giải thích."
             />
 
-            <TuNoiBridgeBar />
-
             <div className="rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] shadow-[0_1px_2px_rgba(15,23,42,0.05)] overflow-hidden">
-                <div className="p-4 border-b border-[#e6e3da] bg-[#f0eee8]/60 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-                    <div className="flex flex-wrap gap-1.5">
-                        {TU_NOI_PRACTICE_TABS.map((t) => (
-                            <button
-                                key={t.id}
-                                type="button"
-                                onClick={() => setTab(t.id)}
-                                className={`px-3 py-1.5 rounded-[7px] border text-xs font-semibold transition-colors ${
-                                    tab === t.id
-                                        ? "bg-[#0f172a] text-white border-[#0f172a]"
-                                        : "bg-[#fdfcfa] text-[#475569] border-[#d4d0c5] hover:bg-[#f0eee8]"
-                                }`}
-                            >
-                                {t.label}
-                            </button>
-                        ))}
-                    </div>
-
-                    <div className="flex items-center gap-2 shrink-0">
-                        <span className="px-3 py-1.5 rounded-[7px] bg-[#dcfce7] border border-[#86efac] text-[#15803d] text-xs font-bold">
-                            Đúng {correctCount}/{TU_NOI_PRACTICE_QUESTIONS.length}
-                            {answeredCount > 0 ? ` · Đã làm ${answeredCount}` : ""}
-                        </span>
-                        <button
-                            type="button"
-                            onClick={() => setAnswers({})}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[7px] border border-[#d4d0c5] bg-[#fdfcfa] text-[#0f172a] hover:bg-[#f0eee8] text-xs font-medium transition-colors"
-                        >
-                            <IconRefresh size={13} />
-                            Làm lại
-                        </button>
-                    </div>
-                </div>
-
                 <div className="p-4 grid grid-cols-1 lg:grid-cols-2 gap-3 bg-[#f6f5f1]/60">
-                    {visibleQuestions.map((q, idx) => {
+                    {TU_NOI_PRACTICE_QUESTIONS.map((q, idx) => {
                         const picked = answers[q.id];
                         const isRight = picked === q.answer;
                         return (
@@ -1125,15 +996,23 @@ const TuNoiPracticeSection = () => {
                                         const isPicked = picked === opt;
                                         const isAnswer = opt === q.answer;
                                         let cls = "bg-[#fdfcfa] text-[#0f172a] border-[#d4d0c5] hover:bg-[#f0eee8]";
-                                        if (picked && isAnswer) cls = "bg-[#15803d] text-white border-[#15803d]";
-                                        if (isPicked && !isAnswer) cls = "bg-[#b91c1c] text-white border-[#b91c1c]";
+                                        if (!submitted && isPicked) {
+                                            cls = "bg-[#eff6ff] text-[#2563eb] border-[#2563eb] font-semibold";
+                                        }
+                                        if (submitted && isAnswer) {
+                                            cls = "bg-[#15803d] text-white border-[#15803d]";
+                                        }
+                                        if (submitted && isPicked && !isAnswer) {
+                                            cls = "bg-[#b91c1c] text-white border-[#b91c1c]";
+                                        }
 
                                         return (
                                             <button
                                                 key={opt}
                                                 type="button"
+                                                disabled={submitted}
                                                 onClick={() => setAnswers((prev) => ({ ...prev, [q.id]: opt }))}
-                                                className={`px-3 py-1.5 rounded-[7px] border text-[13px] font-medium transition-colors ${cls}`}
+                                                className={`px-3 py-1.5 rounded-[7px] border text-[13px] font-medium transition-colors disabled:cursor-default ${cls}`}
                                             >
                                                 {opt}
                                             </button>
@@ -1141,7 +1020,7 @@ const TuNoiPracticeSection = () => {
                                     })}
                                 </div>
 
-                                {picked && (
+                                {submitted && (
                                     <div className={`mt-3 rounded-[7px] px-3 py-2 text-xs leading-relaxed border ${
                                         isRight
                                             ? "bg-[#dcfce7]/70 text-[#14532d] border-[#86efac]"
@@ -1155,6 +1034,42 @@ const TuNoiPracticeSection = () => {
                         );
                     })}
                 </div>
+
+                <div className="p-4 border-t border-[#e6e3da] bg-[#fdfcfa] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="text-sm text-[#475569]">
+                        {submitted ? (
+                            <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-[7px] bg-[#dcfce7] border border-[#86efac] text-[#15803d] font-bold">
+                                Kết quả: {correctCount}/{total} câu đúng
+                            </span>
+                        ) : (
+                            <span>
+                                Đã chọn <strong className="text-[#0f172a]">{answeredCount}/{total}</strong> câu
+                                {!allAnswered ? " — hãy hoàn thành hết để nộp bài." : " — sẵn sàng nộp bài!"}
+                            </span>
+                        )}
+                    </div>
+
+                    <div className="flex items-center gap-2 shrink-0">
+                        <button
+                            type="button"
+                            onClick={handleReset}
+                            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[7px] border border-[#d4d0c5] bg-[#fdfcfa] text-[#0f172a] hover:bg-[#f0eee8] text-xs sm:text-sm font-medium transition-colors"
+                        >
+                            <IconRefresh size={14} />
+                            Làm lại
+                        </button>
+                        {!submitted && (
+                            <button
+                                type="button"
+                                disabled={!allAnswered}
+                                onClick={() => setSubmitted(true)}
+                                className="px-4 py-2 rounded-[7px] bg-[#2563eb] text-white border border-[#2563eb] hover:bg-[#1d4ed8] disabled:bg-[#cbd5e1] disabled:border-[#cbd5e1] disabled:text-[#64748b] disabled:cursor-not-allowed text-xs sm:text-sm font-semibold transition-colors"
+                            >
+                                Nộp bài
+                            </button>
+                        )}
+                    </div>
+                </div>
             </div>
         </section>
     );
@@ -1162,8 +1077,6 @@ const TuNoiPracticeSection = () => {
 
 // --- COMPONENT CHÍNH ---
 const LessonTuNoi = () => {
-    const [showAllVn, setShowAllVn] = useState(false);
-
     const scrollToId = (id) => {
         const el = document.getElementById(id);
         if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1173,52 +1086,29 @@ const LessonTuNoi = () => {
         <div className="space-y-7 sm:space-y-8 animate-pop w-full text-[#0f172a]">
             {/* HEADER */}
             <header className="rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-5 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.05)]">
-                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                    <div className="max-w-2xl">
-                        <div className="flex items-center gap-2 mb-2.5">
-                            <span className="px-2 py-0.5 rounded-[6px] bg-[#0f172a] text-white text-[11px] font-bold uppercase tracking-wide">
-                                Từ đơn
-                            </span>
-                            <span className="text-xs text-[#64748b] font-medium">
-                                Giao tiếp cơ bản &amp; IELTS Speaking
-                            </span>
-                        </div>
-                        <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0f172a] tracking-tight leading-tight">
-                            Từ Nối (Conjunctions &amp; Linkers)
-                        </h1>
-                        <p className="mt-2 text-sm text-[#475569] leading-relaxed">
-                            Học cách nối các ý ngắn thành câu tự nhiên, dễ hiểu. Bấm vào từng câu ví dụ để xem nghĩa tiếng Việt.
-                        </p>
+                <div className="max-w-2xl">
+                    <div className="flex items-center gap-2 mb-2.5">
+                        <span className="px-2 py-0.5 rounded-[6px] bg-[#0f172a] text-white text-[11px] font-bold uppercase tracking-wide">
+                            Từ đơn
+                        </span>
+                        <span className="text-xs text-[#64748b] font-medium">
+                            Giao tiếp cơ bản &amp; IELTS Speaking
+                        </span>
                     </div>
-
-                    <div className="flex flex-wrap gap-2 shrink-0">
-                        <button
-                            type="button"
-                            onClick={() => setShowAllVn((v) => !v)}
-                            className={`px-3.5 py-2 rounded-[7px] border text-[13px] font-medium transition-colors ${
-                                showAllVn
-                                    ? "bg-[#0f172a] text-white border-[#0f172a]"
-                                    : "bg-[#fdfcfa] text-[#0f172a] border-[#d4d0c5] hover:bg-[#f0eee8]"
-                            }`}
-                        >
-                            {showAllVn ? "Ẩn nghĩa tiếng Việt" : "Hiện tất cả nghĩa TV"}
-                        </button>
-                        <button
-                            type="button"
-                            onClick={() => scrollToId("tu-noi-practice")}
-                            className="px-4 py-2 rounded-[7px] bg-[#2563eb] text-white border border-[#2563eb] hover:bg-[#1d4ed8] text-[13px] font-medium transition-colors"
-                        >
-                            Làm bài tập (20 câu) →
-                        </button>
-                    </div>
+                    <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0f172a] tracking-tight leading-tight">
+                        Từ Nối (Conjunctions &amp; Linkers)
+                    </h1>
+                    <p className="mt-2 text-sm text-[#475569] leading-relaxed">
+                        Học cách nối các ý ngắn thành câu tự nhiên, dễ hiểu. Bấm vào từng câu ví dụ để xem nghĩa tiếng Việt.
+                    </p>
                 </div>
             </header>
 
             <TuNoiOverview onJump={scrollToId} />
-            <TuNoiCoordinatingSection showAllVn={showAllVn} />
-            <TuNoiSubordinatingSection showAllVn={showAllVn} />
-            <TuNoiCorrelativeSection showAllVn={showAllVn} />
-            <TuNoiLinkersSection showAllVn={showAllVn} />
+            <TuNoiCoordinatingSection />
+            <TuNoiSubordinatingSection />
+            <TuNoiCorrelativeSection />
+            <TuNoiLinkersSection />
             <TuNoiPracticeSection />
         </div>
     );

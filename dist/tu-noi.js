@@ -415,7 +415,7 @@ var TU_NOI_LINKERS = [{
   title: "Cho ví dụ",
   en: "Giving examples",
   use: "Cho ví dụ cụ thể để ý rõ ràng hơn.",
-  speaking: ["For example", "Like"],
+  speaking: ["For example", "Like", "Such as"],
   writing: ["For example", "For instance"],
   examples: [{
     en: "I enjoy simple hobbies. **For example**, I like reading and cooking on Sundays.",
@@ -429,8 +429,8 @@ var TU_NOI_LINKERS = [{
   title: "Kết luận",
   en: "Concluding",
   use: "Tóm lại ý chính ở cuối câu trả lời hoặc cuối đoạn.",
-  speaking: ["Overall", "In short"],
-  writing: ["In conclusion", "To sum up"],
+  speaking: ["In conclusion", "To sum up"],
+  writing: ["In conclusion"],
   examples: [{
     en: "**To sum up**, small daily habits are very important for learning English.",
     vn: "Tóm lại, thói quen nhỏ hằng ngày rất quan trọng khi học tiếng Anh."
@@ -441,22 +441,6 @@ var TU_NOI_LINKERS = [{
 }];
 
 // --- 20 CÂU BÀI TẬP TỪ VỰNG DỄ, GẦN GŨI, KHÔNG TRÙNG VÍ DỤ LÝ THUYẾT ---
-var TU_NOI_PRACTICE_TABS = [{
-  id: "all",
-  label: "Tất cả (20)"
-}, {
-  id: "coordinating",
-  label: "Kết hợp (5)"
-}, {
-  id: "subordinating",
-  label: "Phụ thuộc (5)"
-}, {
-  id: "correlative",
-  label: "Tương quan (5)"
-}, {
-  id: "linkers",
-  label: "Chuyển ý (5)"
-}];
 var TU_NOI_PRACTICE_QUESTIONS = [{
   id: "c1",
   group: "coordinating",
@@ -637,42 +621,6 @@ var TU_NOI_PRACTICE_QUESTIONS = [{
   answer: "In addition",
   vn: "Nghe podcast rất vui. Thêm vào đó, nó giúp tiếng Anh của bạn tốt hơn.",
   explain: "Thêm một lợi ích cùng chiều → 'In addition,'."
-}];
-var TU_NOI_BRIDGE_SAMPLES = [{
-  id: "and",
-  label: "and",
-  left: "I like watching movies",
-  right: "playing badminton on weekends",
-  result: "I like watching movies and playing badminton on weekends.",
-  rule: "Nối hai cụm giống nhau → không cần dấu phẩy."
-}, {
-  id: "but",
-  label: ", but",
-  left: "My job is busy",
-  right: "I really like my team",
-  result: "My job is busy, but I really like my team.",
-  rule: "Nối hai mệnh đề trái ý → đặt dấu phẩy trước 'but'."
-}, {
-  id: "so",
-  label: ", so",
-  left: "I live near my school",
-  right: "I usually walk there",
-  result: "I live near my school, so I usually walk there.",
-  rule: "Vế sau là kết quả → đặt dấu phẩy trước 'so'."
-}, {
-  id: "because",
-  label: "because",
-  left: "I study English every day",
-  right: "I want a good job",
-  result: "I study English every day because I want a good job.",
-  rule: "Mệnh đề 'because' đứng sau → không cần dấu phẩy."
-}, {
-  id: "although",
-  label: "Although ... ,",
-  left: "it was raining",
-  right: "we still went out for coffee",
-  result: "Although it was raining, we still went out for coffee.",
-  rule: "Mệnh đề phụ đứng đầu câu → thêm dấu phẩy ở giữa."
 }];
 
 // --- COMPONENTS THEO PHONG CÁCH CLASS MANAGER (#f6f5f1, #fdfcfa, #e6e3da, #0f172a, #2563eb) ---
@@ -1024,102 +972,38 @@ var TuNoiLinkersSection = function TuNoiLinkersSection(_ref7) {
   })))));
 };
 
-// --- XEM NHANH CÁCH GHÉP 2 Ý ---
-var TuNoiBridgeBar = function TuNoiBridgeBar() {
-  var _useState9 = useState(TU_NOI_BRIDGE_SAMPLES[0]),
-    _useState0 = _slicedToArray(_useState9, 2),
-    active = _useState0[0],
-    setActive = _useState0[1];
-  return /*#__PURE__*/React.createElement("div", {
-    className: "rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-5 shadow-[0_1px_2px_rgba(15,23,42,0.05)]"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4"
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h3", {
-    className: "text-[15px] font-bold text-[#0f172a]"
-  }, "Xem nhanh c\xE1ch gh\xE9p 2 \xFD"), /*#__PURE__*/React.createElement("p", {
-    className: "text-xs text-[#64748b]"
-  }, "B\u1EA5m t\u1EEBng t\u1EEB n\u1ED1i \u0111\u1EC3 xem c\xE1ch \u0111\u1EB7t d\u1EA5u ph\u1EA9y.")), /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-wrap gap-1.5"
-  }, TU_NOI_BRIDGE_SAMPLES.map(function (item) {
-    return /*#__PURE__*/React.createElement("button", {
-      key: item.id,
-      type: "button",
-      onClick: function onClick() {
-        return setActive(item);
-      },
-      className: "px-3 py-1.5 rounded-[7px] border text-xs font-semibold transition-colors ".concat(active.id === item.id ? "bg-[#2563eb] text-white border-[#2563eb]" : "bg-[#fdfcfa] text-[#475569] border-[#d4d0c5] hover:bg-[#f0eee8]")
-    }, item.label);
-  }))), /*#__PURE__*/React.createElement("div", {
-    className: "grid md:grid-cols-[1fr_auto_1fr] gap-2.5 items-center"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "rounded-[7px] bg-[#f6f5f1] border border-[#e6e3da] px-3.5 py-2.5 text-sm text-[#0f172a]"
-  }, active.left), /*#__PURE__*/React.createElement("div", {
-    className: "justify-self-center px-3 py-1 rounded-[6px] bg-[#eff6ff] border border-[#dbeafe] text-[#2563eb] text-xs font-bold"
-  }, active.label), /*#__PURE__*/React.createElement("div", {
-    className: "rounded-[7px] bg-[#f6f5f1] border border-[#e6e3da] px-3.5 py-2.5 text-sm text-[#0f172a]"
-  }, active.right)), /*#__PURE__*/React.createElement("div", {
-    className: "mt-3 rounded-[8px] bg-[#0f172a] text-white px-4 py-3"
-  }, /*#__PURE__*/React.createElement("p", {
-    className: "text-[14.5px] font-medium leading-relaxed"
-  }, active.result), /*#__PURE__*/React.createElement("p", {
-    className: "text-xs text-slate-300 mt-1"
-  }, active.rule)));
-};
-
-// --- PHẦN 5: LUYỆN TẬP (20 CÂU DỄ HIỂU) ---
+// --- PHẦN 5: LUYỆN TẬP (20 CÂU — LÀM HẾT RỒI MỚI NỘP BÀI XEM ĐÁP ÁN) ---
 var TuNoiPracticeSection = function TuNoiPracticeSection() {
-  var _useState1 = useState("all"),
+  var _useState9 = useState({}),
+    _useState0 = _slicedToArray(_useState9, 2),
+    answers = _useState0[0],
+    setAnswers = _useState0[1];
+  var _useState1 = useState(false),
     _useState10 = _slicedToArray(_useState1, 2),
-    tab = _useState10[0],
-    setTab = _useState10[1];
-  var _useState11 = useState({}),
-    _useState12 = _slicedToArray(_useState11, 2),
-    answers = _useState12[0],
-    setAnswers = _useState12[1];
-  var visibleQuestions = tab === "all" ? TU_NOI_PRACTICE_QUESTIONS : TU_NOI_PRACTICE_QUESTIONS.filter(function (q) {
-    return q.group === tab;
-  });
+    submitted = _useState10[0],
+    setSubmitted = _useState10[1];
+  var total = TU_NOI_PRACTICE_QUESTIONS.length;
+  var answeredCount = Object.keys(answers).length;
+  var allAnswered = answeredCount === total;
   var correctCount = TU_NOI_PRACTICE_QUESTIONS.filter(function (q) {
     return answers[q.id] === q.answer;
   }).length;
-  var answeredCount = Object.keys(answers).length;
+  var handleReset = function handleReset() {
+    setAnswers({});
+    setSubmitted(false);
+  };
   return /*#__PURE__*/React.createElement("section", {
     id: "tu-noi-practice",
     className: "scroll-mt-20 md:scroll-mt-8 space-y-4"
   }, /*#__PURE__*/React.createElement(TuNoiSectionHeading, {
     step: "05",
     title: "Luy\u1EC7n t\u1EADp nhanh (20 c\xE2u)",
-    subtitle: "C\xE2u ng\u1EAFn, t\u1EEB v\u1EF1ng d\u1EC5, s\xE1t t\xECnh hu\u1ED1ng n\xF3i h\u1EB1ng ng\xE0y."
-  }), /*#__PURE__*/React.createElement(TuNoiBridgeBar, null), /*#__PURE__*/React.createElement("div", {
+    subtitle: "Ch\u1ECDn \u0111\xE1p \xE1n cho \u0111\u1EE7 20 c\xE2u r\u1ED3i b\u1EA5m N\u1ED9p b\xE0i \u0111\u1EC3 xem \u0111i\u1EC3m v\xE0 gi\u1EA3i th\xEDch."
+  }), /*#__PURE__*/React.createElement("div", {
     className: "rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] shadow-[0_1px_2px_rgba(15,23,42,0.05)] overflow-hidden"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "p-4 border-b border-[#e6e3da] bg-[#f0eee8]/60 flex flex-col lg:flex-row lg:items-center justify-between gap-3"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-wrap gap-1.5"
-  }, TU_NOI_PRACTICE_TABS.map(function (t) {
-    return /*#__PURE__*/React.createElement("button", {
-      key: t.id,
-      type: "button",
-      onClick: function onClick() {
-        return setTab(t.id);
-      },
-      className: "px-3 py-1.5 rounded-[7px] border text-xs font-semibold transition-colors ".concat(tab === t.id ? "bg-[#0f172a] text-white border-[#0f172a]" : "bg-[#fdfcfa] text-[#475569] border-[#d4d0c5] hover:bg-[#f0eee8]")
-    }, t.label);
-  })), /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center gap-2 shrink-0"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "px-3 py-1.5 rounded-[7px] bg-[#dcfce7] border border-[#86efac] text-[#15803d] text-xs font-bold"
-  }, "\u0110\xFAng ", correctCount, "/", TU_NOI_PRACTICE_QUESTIONS.length, answeredCount > 0 ? " \xB7 \u0110\xE3 l\xE0m ".concat(answeredCount) : ""), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    onClick: function onClick() {
-      return setAnswers({});
-    },
-    className: "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[7px] border border-[#d4d0c5] bg-[#fdfcfa] text-[#0f172a] hover:bg-[#f0eee8] text-xs font-medium transition-colors"
-  }, /*#__PURE__*/React.createElement(IconRefresh, {
-    size: 13
-  }), "L\xE0m l\u1EA1i"))), /*#__PURE__*/React.createElement("div", {
     className: "p-4 grid grid-cols-1 lg:grid-cols-2 gap-3 bg-[#f6f5f1]/60"
-  }, visibleQuestions.map(function (q, idx) {
+  }, TU_NOI_PRACTICE_QUESTIONS.map(function (q, idx) {
     var picked = answers[q.id];
     var isRight = picked === q.answer;
     return /*#__PURE__*/React.createElement("article", {
@@ -1139,34 +1023,61 @@ var TuNoiPracticeSection = function TuNoiPracticeSection() {
       var isPicked = picked === opt;
       var isAnswer = opt === q.answer;
       var cls = "bg-[#fdfcfa] text-[#0f172a] border-[#d4d0c5] hover:bg-[#f0eee8]";
-      if (picked && isAnswer) cls = "bg-[#15803d] text-white border-[#15803d]";
-      if (isPicked && !isAnswer) cls = "bg-[#b91c1c] text-white border-[#b91c1c]";
+      if (!submitted && isPicked) {
+        cls = "bg-[#eff6ff] text-[#2563eb] border-[#2563eb] font-semibold";
+      }
+      if (submitted && isAnswer) {
+        cls = "bg-[#15803d] text-white border-[#15803d]";
+      }
+      if (submitted && isPicked && !isAnswer) {
+        cls = "bg-[#b91c1c] text-white border-[#b91c1c]";
+      }
       return /*#__PURE__*/React.createElement("button", {
         key: opt,
         type: "button",
+        disabled: submitted,
         onClick: function onClick() {
           return setAnswers(function (prev) {
             return _objectSpread(_objectSpread({}, prev), {}, _defineProperty({}, q.id, opt));
           });
         },
-        className: "px-3 py-1.5 rounded-[7px] border text-[13px] font-medium transition-colors ".concat(cls)
+        className: "px-3 py-1.5 rounded-[7px] border text-[13px] font-medium transition-colors disabled:cursor-default ".concat(cls)
       }, opt);
-    })), picked && /*#__PURE__*/React.createElement("div", {
+    })), submitted && /*#__PURE__*/React.createElement("div", {
       className: "mt-3 rounded-[7px] px-3 py-2 text-xs leading-relaxed border ".concat(isRight ? "bg-[#dcfce7]/70 text-[#14532d] border-[#86efac]" : "bg-[#fee2e2]/70 text-[#7f1d1d] border-[#fca5a5]")
     }, /*#__PURE__*/React.createElement("p", {
       className: "font-semibold"
     }, q.explain), /*#__PURE__*/React.createElement("p", {
       className: "mt-1 opacity-90"
     }, q.vn)));
-  }))));
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "p-4 border-t border-[#e6e3da] bg-[#fdfcfa] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "text-sm text-[#475569]"
+  }, submitted ? /*#__PURE__*/React.createElement("span", {
+    className: "inline-flex items-center gap-2 px-3 py-1.5 rounded-[7px] bg-[#dcfce7] border border-[#86efac] text-[#15803d] font-bold"
+  }, "K\u1EBFt qu\u1EA3: ", correctCount, "/", total, " c\xE2u \u0111\xFAng") : /*#__PURE__*/React.createElement("span", null, "\u0110\xE3 ch\u1ECDn ", /*#__PURE__*/React.createElement("strong", {
+    className: "text-[#0f172a]"
+  }, answeredCount, "/", total), " c\xE2u", !allAnswered ? " — hãy hoàn thành hết để nộp bài." : " — sẵn sàng nộp bài!")), /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-2 shrink-0"
+  }, /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: handleReset,
+    className: "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[7px] border border-[#d4d0c5] bg-[#fdfcfa] text-[#0f172a] hover:bg-[#f0eee8] text-xs sm:text-sm font-medium transition-colors"
+  }, /*#__PURE__*/React.createElement(IconRefresh, {
+    size: 14
+  }), "L\xE0m l\u1EA1i"), !submitted && /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    disabled: !allAnswered,
+    onClick: function onClick() {
+      return setSubmitted(true);
+    },
+    className: "px-4 py-2 rounded-[7px] bg-[#2563eb] text-white border border-[#2563eb] hover:bg-[#1d4ed8] disabled:bg-[#cbd5e1] disabled:border-[#cbd5e1] disabled:text-[#64748b] disabled:cursor-not-allowed text-xs sm:text-sm font-semibold transition-colors"
+  }, "N\u1ED9p b\xE0i")))));
 };
 
 // --- COMPONENT CHÍNH ---
 var LessonTuNoi = function LessonTuNoi() {
-  var _useState13 = useState(false),
-    _useState14 = _slicedToArray(_useState13, 2),
-    showAllVn = _useState14[0],
-    setShowAllVn = _useState14[1];
   var scrollToId = function scrollToId(id) {
     var el = document.getElementById(id);
     if (el) el.scrollIntoView({
@@ -1179,8 +1090,6 @@ var LessonTuNoi = function LessonTuNoi() {
   }, /*#__PURE__*/React.createElement("header", {
     className: "rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-5 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.05)]"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-col lg:flex-row lg:items-center justify-between gap-4"
-  }, /*#__PURE__*/React.createElement("div", {
     className: "max-w-2xl"
   }, /*#__PURE__*/React.createElement("div", {
     className: "flex items-center gap-2 mb-2.5"
@@ -1192,31 +1101,7 @@ var LessonTuNoi = function LessonTuNoi() {
     className: "text-2xl sm:text-3xl font-extrabold text-[#0f172a] tracking-tight leading-tight"
   }, "T\u1EEB N\u1ED1i (Conjunctions & Linkers)"), /*#__PURE__*/React.createElement("p", {
     className: "mt-2 text-sm text-[#475569] leading-relaxed"
-  }, "H\u1ECDc c\xE1ch n\u1ED1i c\xE1c \xFD ng\u1EAFn th\xE0nh c\xE2u t\u1EF1 nhi\xEAn, d\u1EC5 hi\u1EC3u. B\u1EA5m v\xE0o t\u1EEBng c\xE2u v\xED d\u1EE5 \u0111\u1EC3 xem ngh\u0129a ti\u1EBFng Vi\u1EC7t.")), /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-wrap gap-2 shrink-0"
-  }, /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    onClick: function onClick() {
-      return setShowAllVn(function (v) {
-        return !v;
-      });
-    },
-    className: "px-3.5 py-2 rounded-[7px] border text-[13px] font-medium transition-colors ".concat(showAllVn ? "bg-[#0f172a] text-white border-[#0f172a]" : "bg-[#fdfcfa] text-[#0f172a] border-[#d4d0c5] hover:bg-[#f0eee8]")
-  }, showAllVn ? "Ẩn nghĩa tiếng Việt" : "Hiện tất cả nghĩa TV"), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    onClick: function onClick() {
-      return scrollToId("tu-noi-practice");
-    },
-    className: "px-4 py-2 rounded-[7px] bg-[#2563eb] text-white border border-[#2563eb] hover:bg-[#1d4ed8] text-[13px] font-medium transition-colors"
-  }, "L\xE0m b\xE0i t\u1EADp (20 c\xE2u) \u2192")))), /*#__PURE__*/React.createElement(TuNoiOverview, {
+  }, "H\u1ECDc c\xE1ch n\u1ED1i c\xE1c \xFD ng\u1EAFn th\xE0nh c\xE2u t\u1EF1 nhi\xEAn, d\u1EC5 hi\u1EC3u. B\u1EA5m v\xE0o t\u1EEBng c\xE2u v\xED d\u1EE5 \u0111\u1EC3 xem ngh\u0129a ti\u1EBFng Vi\u1EC7t."))), /*#__PURE__*/React.createElement(TuNoiOverview, {
     onJump: scrollToId
-  }), /*#__PURE__*/React.createElement(TuNoiCoordinatingSection, {
-    showAllVn: showAllVn
-  }), /*#__PURE__*/React.createElement(TuNoiSubordinatingSection, {
-    showAllVn: showAllVn
-  }), /*#__PURE__*/React.createElement(TuNoiCorrelativeSection, {
-    showAllVn: showAllVn
-  }), /*#__PURE__*/React.createElement(TuNoiLinkersSection, {
-    showAllVn: showAllVn
-  }), /*#__PURE__*/React.createElement(TuNoiPracticeSection, null));
+  }), /*#__PURE__*/React.createElement(TuNoiCoordinatingSection, null), /*#__PURE__*/React.createElement(TuNoiSubordinatingSection, null), /*#__PURE__*/React.createElement(TuNoiCorrelativeSection, null), /*#__PURE__*/React.createElement(TuNoiLinkersSection, null), /*#__PURE__*/React.createElement(TuNoiPracticeSection, null));
 };
