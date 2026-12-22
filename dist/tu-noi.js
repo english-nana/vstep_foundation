@@ -45,7 +45,7 @@ var TU_NOI_QUICK_MAP = [{
   step: "03",
   title: "Liên từ tương quan",
   desc: "Đi theo cặp, hai vế cùng loại từ.",
-  chips: ["both...and", "not only...but also", "whether...or"]
+  chips: ["both...and", "not only...but also", "whether + S + V"]
 }, {
   id: "tu-noi-linkers",
   step: "04",
@@ -137,7 +137,7 @@ var TU_NOI_COORDINATING = [{
 var TU_NOI_SUBORDINATING = [{
   id: "cause",
   title: "Nguyên nhân",
-  hint: "because • since • as",
+  hint: "because • since",
   tip: "Chỉ dùng 1 từ nối trong câu: không viết 'because ... so'.",
   items: [{
     word: "because",
@@ -145,7 +145,7 @@ var TU_NOI_SUBORDINATING = [{
     meaning: "bởi vì",
     note: "Dùng nhiều nhất khi giải thích lý do.",
     examples: [{
-      en: "I take the bus **because** it is cheap and easy.",
+      en: "I take the bus **because** it is cheap and convenient.",
       vn: "Mình đi xe buýt vì nó rẻ và tiện."
     }, {
       en: "I learn English **because** I want to get a better job.",
@@ -162,18 +162,6 @@ var TU_NOI_SUBORDINATING = [{
     }, {
       en: "I feel much better **since** I started sleeping early.",
       vn: "Mình thấy khỏe hơn nhiều từ khi ngủ sớm."
-    }]
-  }, {
-    word: "as",
-    ipa: "/æz/",
-    meaning: "vì / do",
-    note: "Ngắn gọn, hay đặt ở đầu hoặc giữa câu.",
-    examples: [{
-      en: "**As** I don't like coffee, I usually drink green tea.",
-      vn: "Vì không thích cà phê nên mình thường uống trà xanh."
-    }, {
-      en: "We left early **as** the road is busy at 5 p.m.",
-      vn: "Tụi mình về sớm vì đường đông lúc 5 giờ chiều."
     }]
   }]
 }, {
@@ -241,20 +229,20 @@ var TU_NOI_SUBORDINATING = [{
   id: "condition",
   title: "Điều kiện",
   hint: "if",
-  tip: "Rất hay dùng trong Speaking Part 1 khi trả lời 'bạn thường làm gì nếu...'.",
+  tip: "Mệnh đề 'if' chia hiện tại đơn; mệnh đề chính dùng will hoặc modal verbs (can, should, may...).",
   items: [{
     word: "if",
     ipa: "/ɪf/",
     meaning: "nếu",
     examples: [{
-      en: "**If** I have free time, I stay home and rest.",
-      vn: "Nếu có thời gian rảnh, mình ở nhà nghỉ ngơi."
+      en: "**If** it rains tomorrow, I will stay home and rest.",
+      vn: "Nếu ngày mai trời mưa, mình sẽ ở nhà nghỉ ngơi."
     }, {
       en: "**If** you visit Da Nang, you should try the local food.",
-      vn: "Nếu bạn đi Đà Nẵng, nhớ thử đồ ăn địa phương nhé."
+      vn: "Nếu bạn đi Đà Nẵng, bạn nên thử đồ ăn địa phương."
     }, {
-      en: "Ask me **if** you need any help.",
-      vn: "Cứ hỏi mình nếu bạn cần giúp đỡ nhé."
+      en: "**If** you need help, you can call me anytime.",
+      vn: "Nếu bạn cần giúp đỡ, bạn có thể gọi cho mình bất cứ lúc nào."
     }]
   }]
 }, {
@@ -290,7 +278,7 @@ var TU_NOI_SUBORDINATING = [{
       en: "**Although** I am tired, I still go for a short walk.",
       vn: "Mặc dù mệt, mình vẫn đi bộ một chút."
     }, {
-      en: "I still love my hometown, **although** it is much busier now.",
+      en: "I still love my hometown **although** it is much busier now.",
       vn: "Mình vẫn yêu quê, mặc dù giờ ở đó đông hơn nhiều."
     }, {
       en: "**Even though** the bus is cheap, most people here ride motorbikes.",
@@ -335,22 +323,23 @@ var TU_NOI_CORRELATIVE = [{
     vn: "Học online giúp tiết kiệm cả thời gian lẫn tiền bạc."
   }]
 }, {
-  pair: "whether A or B",
-  ipa: "/ˈweðər ... ɔːr/",
-  meaning: "liệu... hay...",
-  note: "Dùng khi nói về sự phân vân hoặc hai lựa chọn.",
+  pair: "whether + S + V + (O)",
+  badge: "Mệnh đề",
+  ipa: "/ˈweðər/",
+  meaning: "liệu ...",
+  note: "Thường đứng sau 'not sure', 'don't know', 'ask', 'wonder' để nói về điều chưa chắc chắn.",
   examples: [{
-    label: "To V",
-    en: "I don't know **whether** to study now **or** wait until tomorrow.",
-    vn: "Mình không biết nên học bây giờ hay chờ tới ngày mai."
+    label: "Not sure",
+    en: "I'm not sure **whether** he will come tonight.",
+    vn: "Mình không chắc liệu tối nay anh ấy có đến không."
   }, {
-    label: "Lựa chọn",
-    en: "I'm not sure **whether** I like working from home **or** in an office.",
-    vn: "Mình không chắc thích làm ở nhà hay ở văn phòng hơn."
+    label: "Don't know",
+    en: "I don't know **whether** I can finish this today.",
+    vn: "Mình không biết liệu hôm nay mình có làm xong việc này không."
   }, {
-    label: "Du lịch",
-    en: "**Whether** you travel alone **or** with friends, it is always fun.",
-    vn: "Dù bạn đi du lịch một mình hay với bạn bè thì lúc nào cũng vui."
+    label: "Ask",
+    en: "She asked me **whether** I liked the movie.",
+    vn: "Cô ấy hỏi mình liệu mình có thích bộ phim đó không."
   }]
 }];
 var TU_NOI_LINKERS = [{
@@ -827,29 +816,7 @@ var TuNoiCoordinatingSection = function TuNoiCoordinatingSection(_ref4) {
       tag: ex.tag,
       forceShow: showAllVn
     });
-  })))), /*#__PURE__*/React.createElement("div", {
-    className: "grid sm:grid-cols-2 gap-3 mt-3"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-4 shadow-[0_1px_2px_rgba(15,23,42,0.05)]"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "text-[11px] font-bold uppercase tracking-wider text-[#64748b] mb-1"
-  }, "N\u1ED1i 2 c\xE2u \u0111\u1EA7y \u0111\u1EE7"), /*#__PURE__*/React.createElement("p", {
-    className: "text-xs text-[#475569] mb-2"
-  }, "\u0110\u1EB7t d\u1EA5u ph\u1EA9y tr\u01B0\u1EDBc ", /*#__PURE__*/React.createElement("strong", {
-    className: "text-[#0f172a]"
-  }, "and / but / or / so"), "."), /*#__PURE__*/React.createElement("p", {
-    className: "text-sm text-[#0f172a] bg-[#f0eee8]/70 rounded-[7px] px-3 py-2 border border-[#e6e3da]"
-  }, renderTuNoiText("I was tired**, but** I finished my homework."))), /*#__PURE__*/React.createElement("div", {
-    className: "rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-4 shadow-[0_1px_2px_rgba(15,23,42,0.05)]"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "text-[11px] font-bold uppercase tracking-wider text-[#64748b] mb-1"
-  }, "Li\u1EC7t k\xEA 3 th\u1EE9 tr\u1EDF l\xEAn"), /*#__PURE__*/React.createElement("p", {
-    className: "text-xs text-[#475569] mb-2"
-  }, "D\xF9ng d\u1EA5u ph\u1EA9y gi\u1EEFa c\xE1c m\u1EE5c, tr\u01B0\u1EDBc ", /*#__PURE__*/React.createElement("strong", {
-    className: "text-[#0f172a]"
-  }, "and / or"), "."), /*#__PURE__*/React.createElement("p", {
-    className: "text-sm text-[#0f172a] bg-[#f0eee8]/70 rounded-[7px] px-3 py-2 border border-[#e6e3da]"
-  }, renderTuNoiText("I bought apples, bread, **and** milk.")))));
+  })))));
 };
 
 // --- PHẦN 2: LIÊN TỪ PHỤ THUỘC ---
@@ -960,7 +927,7 @@ var TuNoiCorrelativeSection = function TuNoiCorrelativeSection(_ref6) {
       className: "text-xs sm:text-[13px] text-[#475569] mt-1"
     }, item.note)), /*#__PURE__*/React.createElement("span", {
       className: "self-start sm:self-auto px-2.5 py-1 rounded-[6px] bg-[#f0eee8] border border-[#e6e3da] text-[#0f172a] font-mono text-xs font-semibold shrink-0"
-    }, "A = B")), /*#__PURE__*/React.createElement("div", {
+    }, item.badge || "A = B")), /*#__PURE__*/React.createElement("div", {
       className: "grid lg:grid-cols-3 gap-2.5"
     }, item.examples.map(function (ex, idx) {
       return /*#__PURE__*/React.createElement(TuNoiExampleRow, {

@@ -31,7 +31,7 @@ const TU_NOI_QUICK_MAP = [
         step: "03",
         title: "Liên từ tương quan",
         desc: "Đi theo cặp, hai vế cùng loại từ.",
-        chips: ["both...and", "not only...but also", "whether...or"]
+        chips: ["both...and", "not only...but also", "whether + S + V"]
     },
     {
         id: "tu-noi-linkers",
@@ -149,7 +149,7 @@ const TU_NOI_SUBORDINATING = [
     {
         id: "cause",
         title: "Nguyên nhân",
-        hint: "because • since • as",
+        hint: "because • since",
         tip: "Chỉ dùng 1 từ nối trong câu: không viết 'because ... so'.",
         items: [
             {
@@ -158,7 +158,7 @@ const TU_NOI_SUBORDINATING = [
                 meaning: "bởi vì",
                 note: "Dùng nhiều nhất khi giải thích lý do.",
                 examples: [
-                    { en: "I take the bus **because** it is cheap and easy.", vn: "Mình đi xe buýt vì nó rẻ và tiện." },
+                    { en: "I take the bus **because** it is cheap and convenient.", vn: "Mình đi xe buýt vì nó rẻ và tiện." },
                     { en: "I learn English **because** I want to get a better job.", vn: "Mình học tiếng Anh vì muốn có công việc tốt hơn." }
                 ]
             },
@@ -170,16 +170,6 @@ const TU_NOI_SUBORDINATING = [
                 examples: [
                     { en: "**Since** it is already late, let's go home now.", vn: "Vì trời muộn rồi nên mình về nhà thôi." },
                     { en: "I feel much better **since** I started sleeping early.", vn: "Mình thấy khỏe hơn nhiều từ khi ngủ sớm." }
-                ]
-            },
-            {
-                word: "as",
-                ipa: "/æz/",
-                meaning: "vì / do",
-                note: "Ngắn gọn, hay đặt ở đầu hoặc giữa câu.",
-                examples: [
-                    { en: "**As** I don't like coffee, I usually drink green tea.", vn: "Vì không thích cà phê nên mình thường uống trà xanh." },
-                    { en: "We left early **as** the road is busy at 5 p.m.", vn: "Tụi mình về sớm vì đường đông lúc 5 giờ chiều." }
                 ]
             }
         ]
@@ -241,16 +231,16 @@ const TU_NOI_SUBORDINATING = [
         id: "condition",
         title: "Điều kiện",
         hint: "if",
-        tip: "Rất hay dùng trong Speaking Part 1 khi trả lời 'bạn thường làm gì nếu...'.",
+        tip: "Mệnh đề 'if' chia hiện tại đơn; mệnh đề chính dùng will hoặc modal verbs (can, should, may...).",
         items: [
             {
                 word: "if",
                 ipa: "/ɪf/",
                 meaning: "nếu",
                 examples: [
-                    { en: "**If** I have free time, I stay home and rest.", vn: "Nếu có thời gian rảnh, mình ở nhà nghỉ ngơi." },
-                    { en: "**If** you visit Da Nang, you should try the local food.", vn: "Nếu bạn đi Đà Nẵng, nhớ thử đồ ăn địa phương nhé." },
-                    { en: "Ask me **if** you need any help.", vn: "Cứ hỏi mình nếu bạn cần giúp đỡ nhé." }
+                    { en: "**If** it rains tomorrow, I will stay home and rest.", vn: "Nếu ngày mai trời mưa, mình sẽ ở nhà nghỉ ngơi." },
+                    { en: "**If** you visit Da Nang, you should try the local food.", vn: "Nếu bạn đi Đà Nẵng, bạn nên thử đồ ăn địa phương." },
+                    { en: "**If** you need help, you can call me anytime.", vn: "Nếu bạn cần giúp đỡ, bạn có thể gọi cho mình bất cứ lúc nào." }
                 ]
             }
         ]
@@ -285,7 +275,7 @@ const TU_NOI_SUBORDINATING = [
                 meaning: "mặc dù",
                 examples: [
                     { en: "**Although** I am tired, I still go for a short walk.", vn: "Mặc dù mệt, mình vẫn đi bộ một chút." },
-                    { en: "I still love my hometown, **although** it is much busier now.", vn: "Mình vẫn yêu quê, mặc dù giờ ở đó đông hơn nhiều." },
+                    { en: "I still love my hometown **although** it is much busier now.", vn: "Mình vẫn yêu quê, mặc dù giờ ở đó đông hơn nhiều." },
                     { en: "**Even though** the bus is cheap, most people here ride motorbikes.", vn: "Dù xe buýt rẻ, hầu hết mọi người ở đây vẫn đi xe máy." }
                 ]
             }
@@ -317,14 +307,15 @@ const TU_NOI_CORRELATIVE = [
         ]
     },
     {
-        pair: "whether A or B",
-        ipa: "/ˈweðər ... ɔːr/",
-        meaning: "liệu... hay...",
-        note: "Dùng khi nói về sự phân vân hoặc hai lựa chọn.",
+        pair: "whether + S + V + (O)",
+        badge: "Mệnh đề",
+        ipa: "/ˈweðər/",
+        meaning: "liệu ...",
+        note: "Thường đứng sau 'not sure', 'don't know', 'ask', 'wonder' để nói về điều chưa chắc chắn.",
         examples: [
-            { label: "To V", en: "I don't know **whether** to study now **or** wait until tomorrow.", vn: "Mình không biết nên học bây giờ hay chờ tới ngày mai." },
-            { label: "Lựa chọn", en: "I'm not sure **whether** I like working from home **or** in an office.", vn: "Mình không chắc thích làm ở nhà hay ở văn phòng hơn." },
-            { label: "Du lịch", en: "**Whether** you travel alone **or** with friends, it is always fun.", vn: "Dù bạn đi du lịch một mình hay với bạn bè thì lúc nào cũng vui." }
+            { label: "Not sure", en: "I'm not sure **whether** he will come tonight.", vn: "Mình không chắc liệu tối nay anh ấy có đến không." },
+            { label: "Don't know", en: "I don't know **whether** I can finish this today.", vn: "Mình không biết liệu hôm nay mình có làm xong việc này không." },
+            { label: "Ask", en: "She asked me **whether** I liked the movie.", vn: "Cô ấy hỏi mình liệu mình có thích bộ phim đó không." }
         ]
     }
 ];
@@ -796,23 +787,6 @@ const TuNoiCoordinatingSection = ({ showAllVn }) => {
                     </div>
                 </div>
             </div>
-
-            <div className="grid sm:grid-cols-2 gap-3 mt-3">
-                <div className="rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-4 shadow-[0_1px_2px_rgba(15,23,42,0.05)]">
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-[#64748b] mb-1">Nối 2 câu đầy đủ</div>
-                    <p className="text-xs text-[#475569] mb-2">Đặt dấu phẩy trước <strong className="text-[#0f172a]">and / but / or / so</strong>.</p>
-                    <p className="text-sm text-[#0f172a] bg-[#f0eee8]/70 rounded-[7px] px-3 py-2 border border-[#e6e3da]">
-                        {renderTuNoiText("I was tired**, but** I finished my homework.")}
-                    </p>
-                </div>
-                <div className="rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-4 shadow-[0_1px_2px_rgba(15,23,42,0.05)]">
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-[#64748b] mb-1">Liệt kê 3 thứ trở lên</div>
-                    <p className="text-xs text-[#475569] mb-2">Dùng dấu phẩy giữa các mục, trước <strong className="text-[#0f172a]">and / or</strong>.</p>
-                    <p className="text-sm text-[#0f172a] bg-[#f0eee8]/70 rounded-[7px] px-3 py-2 border border-[#e6e3da]">
-                        {renderTuNoiText("I bought apples, bread, **and** milk.")}
-                    </p>
-                </div>
-            </div>
         </section>
     );
 };
@@ -922,7 +896,7 @@ const TuNoiCorrelativeSection = ({ showAllVn }) => (
                             <p className="text-xs sm:text-[13px] text-[#475569] mt-1">{item.note}</p>
                         </div>
                         <span className="self-start sm:self-auto px-2.5 py-1 rounded-[6px] bg-[#f0eee8] border border-[#e6e3da] text-[#0f172a] font-mono text-xs font-semibold shrink-0">
-                            A = B
+                            {item.badge || "A = B"}
                         </span>
                     </div>
 
