@@ -245,118 +245,6 @@ const SectionPracticeDaiTu = () => {
     );
 };
 
-const DAITU_GAME1_PAIRS = [
-    { pairId: 1, text: "Tôi (Chủ ngữ)", match: "I" }, { pairId: 2, text: "Tôi (Tân ngữ)", match: "me" },
-    { pairId: 3, text: "Bọn họ (Chủ ngữ)", match: "They" }, { pairId: 4, text: "Bọn họ (Tân ngữ)", match: "them" },
-    { pairId: 5, text: "Nó (Chủ/Tân ngữ)", match: "it" }, { pairId: 6, text: "Cô ấy (Tân ngữ)", match: "her" },
-    { pairId: 7, text: "Chúng tôi (Chủ ngữ)", match: "We" }, { pairId: 8, text: "Chúng tôi (Tân ngữ)", match: "us" },
-];
-
-const DAITU_FAST_QUESTIONS = [
-    { noun: "The cats", correct: "They", options: ["It", "They", "Them", "We"] }, { noun: "My father", correct: "He", options: ["She", "Him", "He", "It"] },
-    { noun: "Water", correct: "It", options: ["They", "She", "It", "We"] }, { noun: "Those ideas", correct: "They", options: ["It", "Them", "They", "He"] },
-    { noun: "(to) My parents", correct: "them", options: ["they", "them", "us", "him"] }, { noun: "You and I", correct: "We", options: ["They", "Us", "We", "You"] },
-];
-
-const SectionGamesDaiTu = () => {
-    const [cards, setCards] = useState([]);
-    const [flippedIndices, setFlippedIndices] = useState([]);
-    const [matchedPairs, setMatchedPairs] = useState([]);
-    const [moves, setMoves] = useState(0);
-
-    useEffect(() => { initG1(); }, []);
-    const initG1 = () => {
-        let initialCards = [];
-        DAITU_GAME1_PAIRS.forEach(p => { initialCards.push({ id: `vi-${p.pairId}`, pairId: p.pairId, text: p.text, type: 'vi' }); initialCards.push({ id: `en-${p.pairId}`, pairId: p.pairId, text: p.match, type: 'en' }); });
-        setCards(initialCards.sort(() => Math.random() - 0.5));
-        setFlippedIndices([]); setMatchedPairs([]); setMoves(0);
-    };
-
-    const handleCardClick = (index) => {
-        if (flippedIndices.length === 2 || flippedIndices.includes(index) || matchedPairs.includes(cards[index].pairId)) return;
-        const newFlipped = [...flippedIndices, index]; setFlippedIndices(newFlipped);
-        if (newFlipped.length === 2) {
-            setMoves(m => m + 1);
-            const [f, s] = [cards[newFlipped[0]], cards[newFlipped[1]]];
-            if (f.pairId === s.pairId && f.type !== s.type) { setMatchedPairs(prev => [...prev, f.pairId]); setFlippedIndices([]); } 
-            else { setTimeout(() => { setFlippedIndices([]); }, 1000); }
-        }
-    };
-
-    const [g2Q, setG2Q] = useState(0); const [g2Score, setG2Score] = useState(0); const [g2State, setG2State] = useState('start'); const [g2Feedback, setG2Feedback] = useState(null);
-
-    const startG2 = () => { setG2Q(0); setG2Score(0); setG2State('playing'); setG2Feedback(null); };
-    const answerG2 = (opt) => {
-        if (g2Feedback) return;
-        const isCorrect = opt === DAITU_FAST_QUESTIONS[g2Q].correct; setG2Feedback(isCorrect ? 'correct' : 'wrong');
-        if (isCorrect) setG2Score(s => s + 1);
-        setTimeout(() => { if (g2Q < DAITU_FAST_QUESTIONS.length - 1) { setG2Q(c => c + 1); setG2Feedback(null); } else { setG2State('end'); } }, 800);
-    };
-
-    return (
-        <section className="mb-10 sm:mb-14">
-        <div className="mb-6"><h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 flex items-center gap-3"><span className="flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-slate-900 text-white text-sm sm:text-base shrink-0 shadow-md">4</span> Mini-Games Ôn Tập</h2></div>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
-            {/* Game 1 */}
-            <div className="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col relative overflow-hidden group">
-            <div className="absolute top-0 left-0 w-full h-1.5 bg-blue-500"></div>
-            <div className="flex justify-between items-center mb-4">
-                <h3 className="font-bold text-slate-800 text-base sm:text-lg">🧩 Lật Thẻ Trí Nhớ</h3>
-                <div className="flex items-center gap-2 sm:gap-3">
-                <span className="text-xs sm:text-sm font-bold text-slate-500 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200">Lượt lật: <span className="text-blue-600">{moves}</span></span>
-                <button onClick={initG1} className="text-slate-500 hover:text-blue-600 hover:bg-blue-50 bg-slate-100 p-2 rounded-lg transition-colors border border-slate-200" title="Chơi lại"><IconRefresh size={16} /></button>
-                </div>
-            </div>
-            {matchedPairs.length === DAITU_GAME1_PAIRS.length ? (
-                <div className="flex-1 flex flex-col items-center justify-center animate-pop py-10">
-                <div className="text-6xl mb-4">🏆</div><h4 className="text-2xl font-bold text-emerald-600 mb-2">Trí nhớ tuyệt đỉnh!</h4>
-                <p className="text-slate-500 text-base">Bạn đã hoàn thành sau {moves} lượt lật thẻ.</p>
-                </div>
-            ) : (
-                <div className="flex-1 grid grid-cols-4 gap-2 sm:gap-3">
-                {cards.map((card, index) => {
-                    const isFlipped = flippedIndices.includes(index) || matchedPairs.includes(card.pairId); const isMatched = matchedPairs.includes(card.pairId);
-                    return (
-                    <button key={card.id} onClick={() => handleCardClick(index)} disabled={isFlipped}
-                        className={`w-full aspect-[4/3] rounded-xl font-bold text-[11px] sm:text-sm transition-all duration-300 flex items-center justify-center p-1 sm:p-2 text-center border-2 ${
-                        isMatched ? 'bg-emerald-50 border-emerald-200 text-emerald-600 opacity-50 cursor-default shadow-none scale-95' :
-                        isFlipped ? (card.type === 'vi' ? 'bg-indigo-50 border-indigo-300 text-indigo-700 shadow-inner' : 'bg-rose-50 border-rose-300 text-rose-700 shadow-inner') : 'bg-slate-50 border-slate-200 text-slate-400 hover:border-blue-400 hover:bg-blue-50 hover:text-blue-600 shadow-sm hover:-translate-y-1'}`}>
-                        {isFlipped ? card.text : <span className="text-2xl sm:text-3xl opacity-30 font-medium">?</span>}
-                    </button>
-                    );
-                })}
-                </div>
-            )}
-            </div>
-            {/* Game 2 */}
-            <div className="bg-slate-900 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-lg flex flex-col relative overflow-hidden group">
-            <div className="absolute top-0 right-0 p-8 opacity-10 pointer-events-none group-hover:rotate-12 transition-transform duration-700"><IconGamepad size={160} /></div>
-            <div className="absolute top-0 left-0 w-full h-1.5 bg-amber-500"></div>
-            <div className="relative z-10 flex-1 flex flex-col">
-                <h3 className="font-bold text-white text-lg mb-2">⚡ Phản Xạ Đại Từ</h3>
-                {g2State === 'start' && <div className="flex-1 flex flex-col items-center justify-center py-8"><button onClick={startG2} className="bg-amber-500 hover:bg-amber-400 text-slate-900 text-base font-bold px-8 py-3.5 rounded-full transition-transform hover:scale-105 shadow-[0_0_20px_rgba(251,191,36,0.3)]">BẮT ĐẦU NGAY</button></div>}
-                {g2State === 'playing' && (
-                <div className="flex-1 flex flex-col justify-center animate-pop">
-                    <div className="flex justify-between items-center mb-6 text-xs sm:text-sm text-slate-400 font-bold uppercase tracking-wider"><span>Câu: {g2Q + 1}/{DAITU_FAST_QUESTIONS.length}</span><span className="bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700">Điểm: <span className="text-amber-400">{g2Score}</span></span></div>
-                    <div className="text-center mb-10"><p className="text-slate-400 mb-2 text-xs sm:text-sm">Thay thế cho</p><div className={`text-4xl sm:text-5xl font-extrabold transition-all duration-300 ${g2Feedback === 'correct' ? 'text-emerald-400 scale-110' : g2Feedback === 'wrong' ? 'text-rose-400 animate-shake' : 'text-white'}`}>"{DAITU_FAST_QUESTIONS[g2Q].noun}"</div></div>
-                    <div className="grid grid-cols-2 gap-4 max-w-sm mx-auto w-full">
-                    {DAITU_FAST_QUESTIONS[g2Q].options.map((opt, i) => {
-                        let btnClass = "py-3.5 text-lg font-bold rounded-xl border-b-4 transition-all ";
-                        if (g2Feedback) btnClass += opt === DAITU_FAST_QUESTIONS[g2Q].correct ? "bg-emerald-500 border-emerald-700 text-white" : "bg-slate-800 border-slate-900 text-slate-600 opacity-50";
-                        else btnClass += "bg-slate-700 border-slate-800 text-slate-200 hover:bg-amber-500 hover:border-amber-700 hover:text-slate-900 active:translate-y-1 active:border-b-0";
-                        return <button key={i} onClick={() => answerG2(opt)} disabled={g2Feedback !== null} className={btnClass}>{opt}</button>;
-                    })}
-                    </div>
-                </div>
-                )}
-                {g2State === 'end' && <div className="flex-1 flex flex-col items-center justify-center py-6 animate-pop"><h4 className="text-3xl font-bold text-white mb-2">Hoàn thành!</h4><p className="text-lg text-slate-300 mb-8">Điểm của bạn: <strong className="text-amber-400 text-4xl ml-2">{g2Score}</strong> / {DAITU_FAST_QUESTIONS.length}</p><button onClick={startG2} className="bg-slate-700 hover:bg-slate-600 border border-slate-600 text-white font-bold px-8 py-3 rounded-xl transition-colors">Chơi lại</button></div>}
-            </div>
-            </div>
-        </div>
-        </section>
-    );
-};
-
 const LessonDaiTu = () => (
     <div className="animate-pop">
         <div className="mb-8 sm:mb-12 border-l-4 border-blue-600 pl-4 sm:pl-5">
@@ -365,6 +253,5 @@ const LessonDaiTu = () => (
         </div>
         <SectionTheoryDaiTu />
         <SectionPracticeDaiTu />
-        <SectionGamesDaiTu />
     </div>
 );

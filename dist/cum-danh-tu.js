@@ -1,10 +1,6 @@
 "use strict";
 
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
-function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
-function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
@@ -681,228 +677,6 @@ var CumDanhTuSectionExercises = function CumDanhTuSectionExercises() {
     className: "text-red-500 text-sm font-medium"
   }, errB)))));
 };
-var CDT_G1_LEVELS = [{
-  target: ["The", "two", "beautiful", "black", "cats"],
-  scrambled: ["beautiful", "cats", "The", "black", "two"]
-}, {
-  target: ["My", "neighbor's", "new", "car"],
-  scrambled: ["new", "My", "car", "neighbor's"]
-}, {
-  target: ["A", "hot", "cup", "of", "coffee"],
-  scrambled: ["cup", "A", "coffee", "hot", "of"]
-}, {
-  target: ["A", "lot", "of", "important", "information"],
-  scrambled: ["important", "of", "lot", "information", "A"]
-}, {
-  target: ["The", "students", "of", "this", "class"],
-  scrambled: ["class", "this", "The", "of", "students"]
-}, {
-  target: ["That", "tall", "new", "building"],
-  scrambled: ["new", "That", "building", "tall"]
-}, {
-  target: ["Some", "very", "expensive", "shoes"],
-  scrambled: ["very", "shoes", "expensive", "Some"]
-}, {
-  target: ["My", "mom's", "delicious", "cooking"],
-  scrambled: ["cooking", "mom's", "delicious", "My"]
-}, {
-  target: ["A", "small", "cute", "dog"],
-  scrambled: ["cute", "dog", "A", "small"]
-}, {
-  target: ["Those", "beautiful", "red", "flowers"],
-  scrambled: ["red", "Those", "flowers", "beautiful"]
-}];
-var CDT_G2_DB = [{
-  w: "water",
-  ans: "much"
-}, {
-  w: "students",
-  ans: "many"
-}, {
-  w: "information",
-  ans: "much"
-}, {
-  w: "books",
-  ans: "many"
-}, {
-  w: "time",
-  ans: "much"
-}, {
-  w: "money",
-  ans: "much"
-}, {
-  w: "apples",
-  ans: "many"
-}, {
-  w: "knowledge",
-  ans: "much"
-}, {
-  w: "friends",
-  ans: "many"
-}, {
-  w: "ideas",
-  ans: "many"
-}];
-var CumDanhTuSectionGames = function CumDanhTuSectionGames() {
-  var _useState15 = useState(0),
-    _useState16 = _slicedToArray(_useState15, 2),
-    g1Lv = _useState16[0],
-    setG1Lv = _useState16[1];
-  var _useState17 = useState(CDT_G1_LEVELS[0].scrambled),
-    _useState18 = _slicedToArray(_useState17, 2),
-    g1Avail = _useState18[0],
-    setG1Avail = _useState18[1];
-  var _useState19 = useState([]),
-    _useState20 = _slicedToArray(_useState19, 2),
-    g1Sel = _useState20[0],
-    setG1Sel = _useState20[1];
-  var _useState21 = useState(false),
-    _useState22 = _slicedToArray(_useState21, 2),
-    g1Win = _useState22[0],
-    setG1Win = _useState22[1];
-  var _useState23 = useState(false),
-    _useState24 = _slicedToArray(_useState23, 2),
-    g1Err = _useState24[0],
-    setG1Err = _useState24[1]; // Trạng thái lỗi rung/đỏ
-
-  useEffect(function () {
-    if (g1Sel.length === CDT_G1_LEVELS[g1Lv].target.length) {
-      if (g1Sel.join(" ") === CDT_G1_LEVELS[g1Lv].target.join(" ")) {
-        setG1Win(true);
-        setTimeout(function () {
-          if (g1Lv + 1 < CDT_G1_LEVELS.length) {
-            setG1Lv(g1Lv + 1);
-            setG1Sel([]);
-            setG1Avail(CDT_G1_LEVELS[g1Lv + 1].scrambled);
-            setG1Win(false);
-          }
-        }, 1500);
-      } else {
-        // Xếp sai -> báo lỗi rung, đỏ
-        setG1Err(true);
-        setTimeout(function () {
-          setG1Sel([]);
-          setG1Avail(CDT_G1_LEVELS[g1Lv].scrambled);
-          setG1Err(false);
-        }, 600); // Sau 0.6s tự động reset làm lại
-      }
-    }
-  }, [g1Sel]);
-  var pickWord = function pickWord(w, idx) {
-    setG1Sel([].concat(_toConsumableArray(g1Sel), [w]));
-    var newAvail = _toConsumableArray(g1Avail);
-    newAvail.splice(idx, 1);
-    setG1Avail(newAvail);
-  };
-  var removeWord = function removeWord(w, idx) {
-    setG1Avail([].concat(_toConsumableArray(g1Avail), [w]));
-    var newSel = _toConsumableArray(g1Sel);
-    newSel.splice(idx, 1);
-    setG1Sel(newSel);
-  };
-  var _useState25 = useState(0),
-    _useState26 = _slicedToArray(_useState25, 2),
-    g2Idx = _useState26[0],
-    setG2Idx = _useState26[1];
-  var _useState27 = useState(0),
-    _useState28 = _slicedToArray(_useState27, 2),
-    g2Score = _useState28[0],
-    setG2Score = _useState28[1];
-  var _useState29 = useState('playing'),
-    _useState30 = _slicedToArray(_useState29, 2),
-    g2Status = _useState30[0],
-    setG2Status = _useState30[1];
-  var g2Word = CDT_G2_DB[g2Idx];
-  var answerG2 = function answerG2(choice) {
-    if (choice === g2Word.ans) setG2Score(function (s) {
-      return s + 1;
-    });
-    if (g2Idx + 1 < CDT_G2_DB.length) setG2Idx(function (i) {
-      return i + 1;
-    });else setG2Status('over');
-  };
-  return /*#__PURE__*/React.createElement("section", {
-    className: "mb-12"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "mb-6"
-  }, /*#__PURE__*/React.createElement("h2", {
-    className: "text-2xl font-bold text-slate-800 flex items-center gap-2"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "flex items-center justify-center w-8 h-8 rounded-full bg-slate-800 text-white text-sm"
-  }, "4"), "Mini-Games \xD4n T\u1EADp")), /*#__PURE__*/React.createElement("div", {
-    className: "grid grid-cols-1 lg:grid-cols-2 gap-6"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "bg-slate-800 p-6 rounded-2xl border border-slate-700 shadow-sm flex flex-col"
-  }, /*#__PURE__*/React.createElement("h3", {
-    className: "font-bold text-white mb-2"
-  }, "\uD83E\uDDF1 X\u1EBFp C\u1EE5m Danh T\u1EEB"), /*#__PURE__*/React.createElement("p", {
-    className: "text-xs text-slate-400 mb-6"
-  }, "B\u1EA5m v\xE0o c\xE1c t\u1EEB b\xEAn d\u01B0\u1EDBi \u0111\u1EC3 x\u1EBFp th\xE0nh c\u1EE5m danh t\u1EEB \u0111\xFAng (Level ", g1Lv + 1, "/", CDT_G1_LEVELS.length, ")."), /*#__PURE__*/React.createElement("div", {
-    className: "flex-1"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "min-h-[60px] rounded-xl p-3 flex flex-wrap gap-2 items-center mb-6 border-2 transition-all ".concat(g1Err ? 'bg-red-50 border-red-400 animate-shake' : 'bg-slate-700 border-dashed border-slate-500')
-  }, g1Sel.map(function (w, i) {
-    return /*#__PURE__*/React.createElement("button", {
-      key: i,
-      onClick: function onClick() {
-        return removeWord(w, i);
-      },
-      className: "".concat(g1Err ? 'bg-red-600' : 'bg-blue-500', " text-white px-3 py-1.5 rounded font-bold animate-pop")
-    }, w);
-  })), /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-wrap gap-2 justify-center"
-  }, g1Avail.map(function (w, i) {
-    return /*#__PURE__*/React.createElement("button", {
-      key: i,
-      onClick: function onClick() {
-        return pickWord(w, i);
-      },
-      className: "bg-white text-slate-800 px-3 py-1.5 rounded font-bold hover:bg-slate-200 transition-colors"
-    }, w);
-  }))), g1Win && /*#__PURE__*/React.createElement("div", {
-    className: "mt-4 text-center text-green-400 font-bold text-lg animate-pop"
-  }, "Ch\xEDnh x\xE1c!"), g1Lv === CDT_G1_LEVELS.length - 1 && g1Win && /*#__PURE__*/React.createElement("div", {
-    className: "mt-2 text-center text-yellow-300 font-bold"
-  }, "B\u1EA1n \u0111\xE3 ho\xE0n th\xE0nh tr\xF2 ch\u01A1i!")), /*#__PURE__*/React.createElement("div", {
-    className: "bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col text-center"
-  }, /*#__PURE__*/React.createElement("h3", {
-    className: "font-bold text-slate-800 mb-2"
-  }, "\u2696\uFE0F C\xE2n \u0110o L\u01B0\u1EE3ng T\u1EEB"), /*#__PURE__*/React.createElement("p", {
-    className: "text-xs text-slate-500 mb-6"
-  }, "Ch\u1ECDn l\u01B0\u1EE3ng t\u1EEB ph\xF9 h\u1EE3p \u0111i k\xE8m v\u1EDBi danh t\u1EEB hi\u1EC3n th\u1ECB."), g2Status === 'playing' ? /*#__PURE__*/React.createElement("div", {
-    className: "flex-1 flex flex-col justify-center"
-  }, /*#__PURE__*/React.createElement("p", {
-    className: "text-sm font-bold text-slate-400 mb-2"
-  }, "\u0110i\u1EC3m: ", g2Score, "/", CDT_G2_DB.length), /*#__PURE__*/React.createElement("div", {
-    className: "text-3xl font-black text-blue-600 mb-8 animate-pop py-4",
-    key: g2Idx
-  }, g2Word.w), /*#__PURE__*/React.createElement("div", {
-    className: "flex gap-4 px-4"
-  }, /*#__PURE__*/React.createElement("button", {
-    onClick: function onClick() {
-      return answerG2('many');
-    },
-    className: "flex-1 bg-slate-800 text-white py-3 rounded-xl font-bold hover:bg-slate-700"
-  }, "Many (Nhi\u1EC1u)"), /*#__PURE__*/React.createElement("button", {
-    onClick: function onClick() {
-      return answerG2('much');
-    },
-    className: "flex-1 bg-slate-800 text-white py-3 rounded-xl font-bold hover:bg-slate-700"
-  }, "Much (Nhi\u1EC1u)"))) : /*#__PURE__*/React.createElement("div", {
-    className: "flex-1 flex flex-col justify-center items-center animate-pop"
-  }, /*#__PURE__*/React.createElement("h4", {
-    className: "text-xl font-bold text-slate-800 mb-2"
-  }, "Ho\xE0n th\xE0nh!"), /*#__PURE__*/React.createElement("p", {
-    className: "text-4xl font-black text-blue-600 mb-6"
-  }, g2Score, " / ", CDT_G2_DB.length), /*#__PURE__*/React.createElement("button", {
-    onClick: function onClick() {
-      setG2Status('playing');
-      setG2Idx(0);
-      setG2Score(0);
-    },
-    className: "bg-blue-600 text-white px-6 py-2 rounded-lg font-bold"
-  }, "Ch\u01A1i l\u1EA1i")))));
-};
 var CDT_TABS = ['maotu', 'luongtu', 'chidinh', 'sohuu', 'phuctap'];
 var CDT_TAB_LABELS = {
   'maotu': '1. Mạo từ',
@@ -912,14 +686,14 @@ var CDT_TAB_LABELS = {
   'phuctap': '5. Danh từ phức tạp'
 };
 var LessonCumDanhTu = function LessonCumDanhTu() {
-  var _useState31 = useState(null),
-    _useState32 = _slicedToArray(_useState31, 2),
-    activeToken = _useState32[0],
-    setActiveToken = _useState32[1];
-  var _useState33 = useState('maotu'),
-    _useState34 = _slicedToArray(_useState33, 2),
-    theoryTab = _useState34[0],
-    setTheoryTab = _useState34[1];
+  var _useState15 = useState(null),
+    _useState16 = _slicedToArray(_useState15, 2),
+    activeToken = _useState16[0],
+    setActiveToken = _useState16[1];
+  var _useState17 = useState('maotu'),
+    _useState18 = _slicedToArray(_useState17, 2),
+    theoryTab = _useState18[0],
+    setTheoryTab = _useState18[1];
   return /*#__PURE__*/React.createElement("div", {
     className: "animate-pop"
   }, /*#__PURE__*/React.createElement("div", {
@@ -1367,5 +1141,5 @@ var LessonCumDanhTu = function LessonCumDanhTu() {
     textClass: "text-blue-700",
     en: "close friend",
     vn: "b\u1EA1n th\xE2n"
-  })))))))), /*#__PURE__*/React.createElement(CumDanhTuSectionExercises, null), /*#__PURE__*/React.createElement(CumDanhTuSectionGames, null));
+  })))))))), /*#__PURE__*/React.createElement(CumDanhTuSectionExercises, null));
 };

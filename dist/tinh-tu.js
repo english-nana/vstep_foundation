@@ -148,16 +148,14 @@ var VocabularyInput = function VocabularyInput(_ref2) {
     }, item.noun)));
   }
 
-  // Giao diện Bài 2 & 3 (Sử dụng textarea để tự động xuống dòng, không bị che khuất)
+  // Giao diện Bài 3 (Sử dụng textarea để tự động xuống dòng, không bị che khuất)
   return /*#__PURE__*/React.createElement("div", {
     className: "p-4 rounded-xl border flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-4 transition-colors ".concat(containerClass)
   }, /*#__PURE__*/React.createElement("div", {
     className: "sm:w-2/5 flex flex-col pt-2"
   }, /*#__PURE__*/React.createElement("span", {
     className: "text-sm sm:text-base font-bold text-slate-700"
-  }, mode === 'recallAdj' ? "T\xEDnh t\u1EEB: \"".concat(item.adjVn, "\"") : item.vn), mode === 'recallAdj' && /*#__PURE__*/React.createElement("span", {
-    className: "text-xs text-slate-500 italic mt-0.5"
-  }, "N\u1EB1m trong c\u1EE5m: ", item.en)), /*#__PURE__*/React.createElement("div", {
+  }, item.vn)), /*#__PURE__*/React.createElement("div", {
     className: "sm:w-3/5 relative flex items-center"
   }, /*#__PURE__*/React.createElement("textarea", {
     ref: inputRef,
@@ -605,7 +603,6 @@ var TT_PHRASE_DB = [{
   prefix: ""
 }];
 var TT_EX1_DATA = TT_PHRASE_DB.slice(0, 12);
-var TT_EX2_DATA = TT_PHRASE_DB.slice(12, 24);
 var TT_EX3_GROUP1 = TT_PHRASE_DB.slice(0, 13);
 var TT_EX3_GROUP2 = TT_PHRASE_DB.slice(13, 25);
 var TT_EX3_GROUP3 = TT_PHRASE_DB.slice(25, 37);
@@ -655,37 +652,21 @@ var LessonTinhTu = function LessonTinhTu() {
     className: "flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-800 text-white text-xs sm:text-sm shrink-0"
   }, "2"), "Kh\u1EDFi \u0111\u1ED9ng: Nh\u1EADn di\u1EC7n T\xEDnh T\u1EEB"), /*#__PURE__*/React.createElement("p", {
     className: "text-sm sm:text-base text-slate-500 mt-2"
-  }, "B\xE0i t\u1EADp 1 & 2 gi\xFAp b\u1EA1n l\xE0m quen v\xE0 ghi nh\u1EDB m\u1EB7t ch\u1EEF c\u1EE7a c\xE1c t\xEDnh t\u1EEB quan tr\u1ECDng.")), /*#__PURE__*/React.createElement("div", {
-    className: "grid grid-cols-1 lg:grid-cols-2 gap-6"
-  }, /*#__PURE__*/React.createElement("div", {
+  }, "B\xE0i t\u1EADp gi\xFAp b\u1EA1n l\xE0m quen v\xE0 ghi nh\u1EDB m\u1EB7t ch\u1EEF c\u1EE7a c\xE1c t\xEDnh t\u1EEB quan tr\u1ECDng.")), /*#__PURE__*/React.createElement("div", {
     className: "bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col"
   }, /*#__PURE__*/React.createElement("div", {
     className: "flex items-center justify-between mb-4 border-b border-slate-100 pb-3"
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h3", {
     className: "font-bold text-slate-800"
   }, "B\xE0i 1: \u0110i\u1EC1n t\xEDnh t\u1EEB v\xE0o ch\u1ED7 tr\u1ED1ng"))), /*#__PURE__*/React.createElement("div", {
-    className: "space-y-3 overflow-y-auto max-h-[600px] pr-2 hide-scrollbar"
+    className: "grid grid-cols-1 lg:grid-cols-2 gap-3"
   }, TT_EX1_DATA.map(function (item) {
     return /*#__PURE__*/React.createElement(VocabularyInput, {
       key: item.id,
       item: item,
       mode: "fillAdj"
     });
-  }))), /*#__PURE__*/React.createElement("div", {
-    className: "bg-slate-900 p-4 sm:p-6 rounded-2xl border border-slate-800 shadow-md flex flex-col"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center justify-between mb-4 border-b border-slate-700 pb-3"
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h3", {
-    className: "font-bold text-white"
-  }, "B\xE0i 2: Th\u1EED t\xE0i d\u1ECBch thu\u1EADt"))), /*#__PURE__*/React.createElement("div", {
-    className: "space-y-3 overflow-y-auto max-h-[600px] pr-2 hide-scrollbar"
-  }, TT_EX2_DATA.map(function (item) {
-    return /*#__PURE__*/React.createElement(VocabularyInput, {
-      key: item.id,
-      item: item,
-      mode: "recallAdj"
-    });
-  }))))), /*#__PURE__*/React.createElement("section", {
+  })))), /*#__PURE__*/React.createElement("section", {
     className: "mb-14 relative z-20"
   }, /*#__PURE__*/React.createElement("div", {
     className: "mb-6"

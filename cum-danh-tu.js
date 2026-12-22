@@ -433,123 +433,6 @@ const CumDanhTuSectionExercises = () => {
     );
 };
 
-const CDT_G1_LEVELS = [
-    { target: ["The", "two", "beautiful", "black", "cats"], scrambled: ["beautiful", "cats", "The", "black", "two"] },
-    { target: ["My", "neighbor's", "new", "car"], scrambled: ["new", "My", "car", "neighbor's"] },
-    { target: ["A", "hot", "cup", "of", "coffee"], scrambled: ["cup", "A", "coffee", "hot", "of"] },
-    { target: ["A", "lot", "of", "important", "information"], scrambled: ["important", "of", "lot", "information", "A"] },
-    { target: ["The", "students", "of", "this", "class"], scrambled: ["class", "this", "The", "of", "students"] },
-    { target: ["That", "tall", "new", "building"], scrambled: ["new", "That", "building", "tall"] },
-    { target: ["Some", "very", "expensive", "shoes"], scrambled: ["very", "shoes", "expensive", "Some"] },
-    { target: ["My", "mom's", "delicious", "cooking"], scrambled: ["cooking", "mom's", "delicious", "My"] },
-    { target: ["A", "small", "cute", "dog"], scrambled: ["cute", "dog", "A", "small"] },
-    { target: ["Those", "beautiful", "red", "flowers"], scrambled: ["red", "Those", "flowers", "beautiful"] }
-];
-
-const CDT_G2_DB = [
-    {w:"water", ans:"much"}, {w:"students", ans:"many"}, 
-    {w:"information", ans:"much"}, {w:"books", ans:"many"}, 
-    {w:"time", ans:"much"}, {w:"money", ans:"much"}, 
-    {w:"apples", ans:"many"}, {w:"knowledge", ans:"much"}, 
-    {w:"friends", ans:"many"}, {w:"ideas", ans:"many"}
-];
-
-const CumDanhTuSectionGames = () => {
-    const [g1Lv, setG1Lv] = useState(0);
-    const [g1Avail, setG1Avail] = useState(CDT_G1_LEVELS[0].scrambled);
-    const [g1Sel, setG1Sel] = useState([]);
-    const [g1Win, setG1Win] = useState(false);
-    const [g1Err, setG1Err] = useState(false); // Trạng thái lỗi rung/đỏ
-
-    useEffect(() => {
-        if(g1Sel.length === CDT_G1_LEVELS[g1Lv].target.length) {
-            if(g1Sel.join(" ") === CDT_G1_LEVELS[g1Lv].target.join(" ")) {
-                setG1Win(true);
-                setTimeout(() => {
-                    if(g1Lv + 1 < CDT_G1_LEVELS.length) {
-                        setG1Lv(g1Lv+1); setG1Sel([]); setG1Avail(CDT_G1_LEVELS[g1Lv+1].scrambled); setG1Win(false);
-                    }
-                }, 1500);
-            } else {
-                // Xếp sai -> báo lỗi rung, đỏ
-                setG1Err(true);
-                setTimeout(() => {
-                    setG1Sel([]);
-                    setG1Avail(CDT_G1_LEVELS[g1Lv].scrambled);
-                    setG1Err(false);
-                }, 600); // Sau 0.6s tự động reset làm lại
-            }
-        }
-    }, [g1Sel]);
-
-    const pickWord = (w, idx) => {
-        setG1Sel([...g1Sel, w]);
-        const newAvail = [...g1Avail]; newAvail.splice(idx, 1);
-        setG1Avail(newAvail);
-    };
-    const removeWord = (w, idx) => {
-        setG1Avail([...g1Avail, w]);
-        const newSel = [...g1Sel]; newSel.splice(idx, 1);
-        setG1Sel(newSel);
-    };
-
-    const [g2Idx, setG2Idx] = useState(0);
-    const [g2Score, setG2Score] = useState(0);
-    const [g2Status, setG2Status] = useState('playing'); 
-    const g2Word = CDT_G2_DB[g2Idx];
-
-    const answerG2 = (choice) => {
-        if(choice === g2Word.ans) setG2Score(s=>s+1);
-        if(g2Idx + 1 < CDT_G2_DB.length) setG2Idx(i=>i+1);
-        else setG2Status('over');
-    };
-
-    return (
-        <section className="mb-12">
-            <div className="mb-6"><h2 className="text-2xl font-bold text-slate-800 flex items-center gap-2"><span className="flex items-center justify-center w-8 h-8 rounded-full bg-slate-800 text-white text-sm">4</span>Mini-Games Ôn Tập</h2></div>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div className="bg-slate-800 p-6 rounded-2xl border border-slate-700 shadow-sm flex flex-col">
-                    <h3 className="font-bold text-white mb-2">🧱 Xếp Cụm Danh Từ</h3>
-                    <p className="text-xs text-slate-400 mb-6">Bấm vào các từ bên dưới để xếp thành cụm danh từ đúng (Level {g1Lv+1}/{CDT_G1_LEVELS.length}).</p>
-                    
-                    <div className="flex-1">
-                        <div className={`min-h-[60px] rounded-xl p-3 flex flex-wrap gap-2 items-center mb-6 border-2 transition-all ${g1Err ? 'bg-red-50 border-red-400 animate-shake' : 'bg-slate-700 border-dashed border-slate-500'}`}>
-                            {g1Sel.map((w,i) => <button key={i} onClick={()=>removeWord(w,i)} className={`${g1Err ? 'bg-red-600' : 'bg-blue-500'} text-white px-3 py-1.5 rounded font-bold animate-pop`}>{w}</button>)}
-                        </div>
-                        <div className="flex flex-wrap gap-2 justify-center">
-                            {g1Avail.map((w,i) => <button key={i} onClick={()=>pickWord(w,i)} className="bg-white text-slate-800 px-3 py-1.5 rounded font-bold hover:bg-slate-200 transition-colors">{w}</button>)}
-                        </div>
-                    </div>
-                    {g1Win && <div className="mt-4 text-center text-green-400 font-bold text-lg animate-pop">Chính xác!</div>}
-                    {g1Lv === CDT_G1_LEVELS.length - 1 && g1Win && <div className="mt-2 text-center text-yellow-300 font-bold">Bạn đã hoàn thành trò chơi!</div>}
-                </div>
-
-                <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col text-center">
-                    <h3 className="font-bold text-slate-800 mb-2">⚖️ Cân Đo Lượng Từ</h3>
-                    <p className="text-xs text-slate-500 mb-6">Chọn lượng từ phù hợp đi kèm với danh từ hiển thị.</p>
-                    
-                    {g2Status === 'playing' ? (
-                        <div className="flex-1 flex flex-col justify-center">
-                            <p className="text-sm font-bold text-slate-400 mb-2">Điểm: {g2Score}/{CDT_G2_DB.length}</p>
-                            <div className="text-3xl font-black text-blue-600 mb-8 animate-pop py-4" key={g2Idx}>{g2Word.w}</div>
-                            <div className="flex gap-4 px-4">
-                                <button onClick={()=>answerG2('many')} className="flex-1 bg-slate-800 text-white py-3 rounded-xl font-bold hover:bg-slate-700">Many (Nhiều)</button>
-                                <button onClick={()=>answerG2('much')} className="flex-1 bg-slate-800 text-white py-3 rounded-xl font-bold hover:bg-slate-700">Much (Nhiều)</button>
-                            </div>
-                        </div>
-                    ) : (
-                        <div className="flex-1 flex flex-col justify-center items-center animate-pop">
-                            <h4 className="text-xl font-bold text-slate-800 mb-2">Hoàn thành!</h4>
-                            <p className="text-4xl font-black text-blue-600 mb-6">{g2Score} / {CDT_G2_DB.length}</p>
-                            <button onClick={()=>{setG2Status('playing'); setG2Idx(0); setG2Score(0);}} className="bg-blue-600 text-white px-6 py-2 rounded-lg font-bold">Chơi lại</button>
-                        </div>
-                    )}
-                </div>
-            </div>
-        </section>
-    );
-};
-
 const CDT_TABS = ['maotu', 'luongtu', 'chidinh', 'sohuu', 'phuctap'];
 const CDT_TAB_LABELS = {
     'maotu': '1. Mạo từ',
@@ -895,7 +778,6 @@ const LessonCumDanhTu = () => {
             </section>
 
             <CumDanhTuSectionExercises />
-            <CumDanhTuSectionGames />
         </div>
     );
 };

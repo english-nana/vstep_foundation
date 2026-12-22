@@ -125,14 +125,11 @@ const VocabularyInput = ({ item, mode }) => {
         );
     }
 
-    // Giao diện Bài 2 & 3 (Sử dụng textarea để tự động xuống dòng, không bị che khuất)
+    // Giao diện Bài 3 (Sử dụng textarea để tự động xuống dòng, không bị che khuất)
     return (
         <div className={`p-4 rounded-xl border flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-4 transition-colors ${containerClass}`}>
             <div className="sm:w-2/5 flex flex-col pt-2">
-                <span className="text-sm sm:text-base font-bold text-slate-700">
-                    {mode === 'recallAdj' ? `Tính từ: "${item.adjVn}"` : item.vn}
-                </span>
-                {mode === 'recallAdj' && <span className="text-xs text-slate-500 italic mt-0.5">Nằm trong cụm: {item.en}</span>}
+                <span className="text-sm sm:text-base font-bold text-slate-700">{item.vn}</span>
             </div>
             <div className="sm:w-3/5 relative flex items-center">
                 <textarea 
@@ -229,7 +226,6 @@ const TT_PHRASE_DB = [
 ];
 
 const TT_EX1_DATA = TT_PHRASE_DB.slice(0, 12);
-const TT_EX2_DATA = TT_PHRASE_DB.slice(12, 24);
 const TT_EX3_GROUP1 = TT_PHRASE_DB.slice(0, 13);
 const TT_EX3_GROUP2 = TT_PHRASE_DB.slice(13, 25);
 const TT_EX3_GROUP3 = TT_PHRASE_DB.slice(25, 37);
@@ -267,32 +263,18 @@ const LessonTinhTu = () => {
                         <span className="flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-800 text-white text-xs sm:text-sm shrink-0">2</span>
                         Khởi động: Nhận diện Tính Từ
                     </h2>
-                    <p className="text-sm sm:text-base text-slate-500 mt-2">Bài tập 1 & 2 giúp bạn làm quen và ghi nhớ mặt chữ của các tính từ quan trọng.</p>
+                    <p className="text-sm sm:text-base text-slate-500 mt-2">Bài tập giúp bạn làm quen và ghi nhớ mặt chữ của các tính từ quan trọng.</p>
                 </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    {/* Bài 1 */}
-                    <div className="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col">
-                        <div className="flex items-center justify-between mb-4 border-b border-slate-100 pb-3">
-                            <div>
-                                <h3 className="font-bold text-slate-800">Bài 1: Điền tính từ vào chỗ trống</h3>
-                            </div>
-                        </div>
-                        <div className="space-y-3 overflow-y-auto max-h-[600px] pr-2 hide-scrollbar">
-                            {TT_EX1_DATA.map(item => <VocabularyInput key={item.id} item={item} mode="fillAdj" />)}
+                {/* Bài 1 */}
+                <div className="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col">
+                    <div className="flex items-center justify-between mb-4 border-b border-slate-100 pb-3">
+                        <div>
+                            <h3 className="font-bold text-slate-800">Bài 1: Điền tính từ vào chỗ trống</h3>
                         </div>
                     </div>
-
-                    {/* Bài 2 */}
-                    <div className="bg-slate-900 p-4 sm:p-6 rounded-2xl border border-slate-800 shadow-md flex flex-col">
-                        <div className="flex items-center justify-between mb-4 border-b border-slate-700 pb-3">
-                            <div>
-                                <h3 className="font-bold text-white">Bài 2: Thử tài dịch thuật</h3>
-                            </div>
-                        </div>
-                        <div className="space-y-3 overflow-y-auto max-h-[600px] pr-2 hide-scrollbar">
-                            {TT_EX2_DATA.map(item => <VocabularyInput key={item.id} item={item} mode="recallAdj" />)}
-                        </div>
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                        {TT_EX1_DATA.map(item => <VocabularyInput key={item.id} item={item} mode="fillAdj" />)}
                     </div>
                 </div>
             </section>
