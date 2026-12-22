@@ -1,149 +1,7 @@
 // ==========================================
 // BÀI HỌC: CÂU GHÉP (COMPOUND SENTENCES)
-// Quy tắc nối 2 câu đơn (tránh lỗi Comma Splice) + 4 từ nối cốt lõi + 24 câu giao tiếp IELTS / VSTEP Speaking
-// ==========================================
-
-// --- HELPER DÙNG CHUNG CHO BÀI CÂU PHỨC (GIỮ TƯƠNG THÍCH NGƯỢC) ---
-const sentencePracticeExpandContractions = (text) => String(text)
-    .replace(/[‘’]/g, "'")
-    .replace(/\bI'm\b/gi, "I am")
-    .replace(/\bIt's\b/gi, "It is")
-    .replace(/\bdoesn't\b/gi, "does not")
-    .replace(/\bdon't\b/gi, "do not")
-    .replace(/\byou've\b/gi, "you have")
-    .replace(/\bthat's\b/gi, "that is");
-
-const sentencePracticeNormalize = (text) => sentencePracticeExpandContractions(text)
-    .toLowerCase()
-    .replace(/&/g, "and")
-    .replace(/[^a-z0-9]/g, "");
-
-const sentencePracticeIsMatch = (userAnswer, item) => {
-    const acceptedAnswers = [item.en, ...(item.alternatives || [])];
-    const normalizedUser = sentencePracticeNormalize(userAnswer);
-    return acceptedAnswers.some((answer) => sentencePracticeNormalize(answer) === normalizedUser);
-};
-
-const SentencePracticeItem = ({ item, number, config, resetTick }) => {
-    const [answer, setAnswer] = useState("");
-    const [status, setStatus] = useState("idle");
-    const [showHint, setShowHint] = useState(false);
-
-    useEffect(() => {
-        setAnswer("");
-        setStatus("idle");
-        setShowHint(false);
-    }, [resetTick]);
-
-    const isCorrect = status === "correct";
-    const isWrong = status === "wrong";
-
-    const handleCheck = () => {
-        if (!answer.trim()) {
-            setStatus("empty");
-            return;
-        }
-        if (sentencePracticeIsMatch(answer, item)) {
-            setStatus("correct");
-        } else {
-            setStatus("wrong");
-        }
-    };
-
-    const handleReset = () => {
-        setAnswer("");
-        setStatus("idle");
-    };
-
-    return (
-        <article className={`rounded-lg border p-4 transition-all ${isCorrect ? "border-emerald-200 bg-emerald-50" : isWrong ? "border-rose-200 bg-rose-50/50" : "border-slate-200 bg-white hover:border-slate-300"}`}>
-            <div className="flex flex-col gap-3">
-                <div className="flex items-start gap-3">
-                    <div className={`shrink-0 h-7 w-7 rounded-lg flex items-center justify-center text-xs font-black ${isCorrect ? "bg-emerald-600 text-white" : "bg-slate-100 text-slate-500"}`}>
-                        {isCorrect ? <CheckCircle2 size={15} /> : String(number).padStart(2, "0")}
-                    </div>
-                    <div className="min-w-0 flex-1">
-                        <p className="text-base font-semibold text-slate-900 leading-relaxed">{item.vn}</p>
-                    </div>
-                </div>
-
-                <div className="grid gap-3">
-                    <textarea
-                        value={isCorrect ? item.en : answer}
-                        onChange={(event) => {
-                            setAnswer(event.target.value);
-                            if (status === "wrong" || status === "empty") setStatus("idle");
-                        }}
-                        disabled={isCorrect}
-                        rows="2"
-                        placeholder=""
-                        onInput={(e) => {
-                            e.target.style.height = "auto";
-                            e.target.style.height = (e.target.scrollHeight + 4) + "px";
-                        }}
-                        className={`w-full rounded-xl border-2 px-4 py-3 text-base leading-relaxed outline-none transition-all resize-none overflow-hidden ${isCorrect ? "border-emerald-200 bg-white/70 text-emerald-800 font-bold" : isWrong ? "border-rose-300 bg-white text-rose-800 animate-shake" : "border-slate-200 bg-slate-50 text-slate-800 focus:border-blue-500 focus:bg-white"}`}
-                    ></textarea>
-
-                    {status === "empty" && (
-                        <div className="text-sm font-semibold text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
-                            Hãy nhập câu trả lời trước khi kiểm tra.
-                        </div>
-                    )}
-
-                    {isWrong && (
-                        <div className="text-sm font-semibold text-rose-700 bg-white border border-rose-200 rounded-lg px-3 py-2">
-                            Chưa khớp với câu mẫu. Hãy kiểm tra lại động từ, liên từ và trật tự ý.
-                        </div>
-                    )}
-
-                    {showHint && (
-                        <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 animate-pop">
-                            <div className="flex items-center gap-2 text-sm font-black text-amber-800 mb-2">
-                                <HelpCircle size={16} />
-                                Gợi ý từ vựng
-                            </div>
-                            <div className="flex flex-wrap gap-2">
-                                {item.hints.map((hint) => (
-                                    <span key={hint} className="rounded-lg border border-amber-200 bg-white px-2.5 py-1 text-sm font-semibold text-amber-900">{hint}</span>
-                                ))}
-                            </div>
-                        </div>
-                    )}
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2">
-                    <button
-                        onClick={() => setShowHint((value) => !value)}
-                        className={`inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-sm font-bold transition-colors ${showHint ? "border-amber-300 bg-amber-100 text-amber-800" : "border-slate-200 bg-white text-slate-700 hover:border-amber-300 hover:text-amber-700"}`}
-                    >
-                        <HelpCircle size={16} />
-                        {showHint ? "Ẩn gợi ý" : "Gợi ý từ vựng"}
-                    </button>
-                    <button
-                        onClick={handleCheck}
-                        disabled={isCorrect}
-                        className={`inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-bold transition-colors ${isCorrect ? "bg-emerald-600 text-white cursor-default" : `${config.buttonClass}`}`}
-                    >
-                        <IconCheck size={16} />
-                        {isCorrect ? "Đã đúng" : "Kiểm tra"}
-                    </button>
-                    {(answer || isCorrect) && (
-                        <button
-                            onClick={handleReset}
-                            className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-bold text-slate-500 hover:text-slate-800 hover:border-slate-300 transition-colors"
-                        >
-                            <Repeat size={16} />
-                            Làm lại
-                        </button>
-                    )}
-                </div>
-            </div>
-        </article>
-    );
-};
-
-// ==========================================
-// HỆ THỐNG CHẤM & PHÁT HIỆN LỖI DẤU PHẨY CHO BÀI CÂU GHÉP
+// Thiết kế gọn theo phong cách Quản lý lớp học:
+// 1. Quy tắc nối câu | 2. 4 từ nối cốt lõi | 3. 20 câu luyện viết (gợi ý vừa phải)
 // ==========================================
 
 const cauGhepExpandContractions = (text) => String(text || "")
@@ -229,13 +87,6 @@ const CAU_GHEP_ITEM_SYNONYMS = {
         [/\b(big|large)\b/g, "spacious"],
         [/\breally\s+cozy\b/g, "very cozy"]
     ],
-    "cg-04": [
-        [/^my\s+home\b/g, "my house"],
-        [/\bis\s+(located\s+near|close\s+to)\b/g, "is near"],
-        [/\blarge\s+park\b/g, "big park"],
-        [/\boften\b/g, "usually"],
-        [/\btake\s+a\s+walk\b/g, "go for a walk"]
-    ],
     "cg-05": [
         [/^the\s+summer\b/g, "summer"],
         [/\b(really|very)\s+hot\b/g, "extremely hot"],
@@ -266,11 +117,6 @@ const CAU_GHEP_ITEM_SYNONYMS = {
         [/\b(extremely|very)\s+(good|delicious|tasty)\b/g, "really good"],
         [/\b(delicious|tasty)\b/g, "good"],
         [/\baffordable\b/g, "cheap"]
-    ],
-    "cg-10": [
-        [/\bi\s+(am\s+really\s+into|really\s+like|am\s+a\s+big\s+fan\s+of)\b/g, "i really love"],
-        [/\bkorean\s+spicy\s+food\b/g, "spicy korean food"],
-        [/\b(my\s+stomach\s+is\s+(not\s+very\s+good|quite\s+weak|weak))\b/g, "i have a sensitive stomach"]
     ],
     "cg-11": [
         [/\boften\b/g, "usually"],
@@ -310,13 +156,6 @@ const CAU_GHEP_ITEM_SYNONYMS = {
         [/\band\s+this\s+habit\s+(really\s+)?helps\b/g, "and it really helps"],
         [/\band\s+it\s+helps\s+me\s+relax\b/g, "and it really helps me relax"]
     ],
-    "cg-17": [
-        [/\bi\s+would\s+really\s+like\s+to\b/g, "i really want to"],
-        [/\blearn\s+how\s+to\s+play\b/g, "learn to play"],
-        [/\bplay\s+guitar\b/g, "play the guitar"],
-        [/\bspare\s+time\b/g, "free time"],
-        [/\bat\s+the\s+moment\b/g, "right now"]
-    ],
     "cg-18": [
         [/\bcolleagues\b/g, "coworkers"],
         [/\b(easygoing|friendly)\b/g, "sociable"],
@@ -341,11 +180,6 @@ const CAU_GHEP_ITEM_SYNONYMS = {
         [/\btakes\s+more\b/g, "requires more"],
         [/\bbrings\s+me\b/g, "gives me"],
         [/\bmore\s+freedom\b/g, "freedom"]
-    ],
-    "cg-22": [
-        [/\ba\s+lot\s+faster\b/g, "much faster"],
-        [/\b(surfing|browsing|scrolling\s+on|using)\b/g, "scrolling through"],
-        [/\b(pretty|very)\s+time\s+consuming\b/g, "quite time consuming"]
     ],
     "cg-23": [
         [/\bmy\s+close\s+friend\s+and\s+i\b/g, "my best friend and i"],
@@ -378,7 +212,7 @@ const cauGhepIsMatch = (userAnswer, item) => {
     return allAccepted.some((ans) => cauGhepNormalizeForItem(ans, item.id) === normUser);
 };
 
-// Phát hiện lỗi nối 2 câu đơn chỉ bằng dấu phẩy (Comma Splice) hoặc dùng nhầm ', however,'
+// Phát hiện lỗi nối 2 câu đơn bằng dấu phẩy (Comma Splice) hoặc dùng nhầm ', however,'
 const cauGhepDetectErrorType = (rawAnswer) => {
     const text = String(rawAnswer || "").trim();
     if (!text) return "none";
@@ -410,85 +244,52 @@ const cauGhepDetectErrorType = (rawAnswer) => {
     return "general";
 };
 
-// ==========================================
-// DỮ LIỆU LÝ THUYẾT: 4 TỪ NỐI CỐT LÕI TRONG SPEAKING
-// ==========================================
-
+// --- 2. 4 TỪ NỐI CỐT LÕI ---
 const CAU_GHEP_CONNECTORS = [
     {
-        word: "and",
-        meaning: "và (thêm ý tiếp nối)",
-        badgeClass: "bg-emerald-500/20 text-emerald-300 border-emerald-400/30",
-        highlightClass: "text-emerald-300 border-emerald-500/40 bg-emerald-500/15",
-        formulaLeft: "S1 + V1",
-        connectorToken: ", and",
-        formulaRight: "S2 + V2",
-        desc: "Nêu thông tin chính ở vế đầu, rồi bồi thêm một đặc điểm hoặc lợi ích liên quan ở vế sau để câu trả lời đầy đặn hơn.",
+        num: "01",
+        title: "Thêm ý (và)",
+        formula: "S1 + V1, and S2 + V2",
+        desc: "Nối hai ý cùng chiều để bổ sung thêm đặc điểm hoặc lợi ích liên quan.",
         exampleLeft: "Da Lat has nice views",
         exampleConnector: ", and ",
         exampleRight: "the weather is cool all year."
     },
     {
-        word: "but",
-        meaning: "nhưng (tương phản, 2 mặt)",
-        badgeClass: "bg-rose-500/20 text-rose-300 border-rose-400/30",
-        highlightClass: "text-rose-300 border-rose-500/40 bg-rose-500/15",
-        formulaLeft: "S1 + V1",
-        connectorToken: ", but",
-        formulaRight: "S2 + V2",
-        desc: "Khen một điểm rồi nêu mặt hạn chế (hoặc ngược lại) — cách tự nhiên nhất để mở rộng câu trả lời IELTS / VSTEP Speaking.",
+        num: "02",
+        title: "Tương phản (nhưng)",
+        formula: "S1 + V1, but S2 + V2",
+        desc: "Khen một điểm rồi nêu hạn chế (hoặc ngược lại) khi mở rộng câu trả lời.",
         exampleLeft: "I really love cooking at home",
         exampleConnector: ", but ",
         exampleRight: "I am usually too busy on weekdays."
     },
     {
-        word: "so",
-        meaning: "nên / vì vậy (kết quả)",
-        badgeClass: "bg-amber-500/20 text-amber-300 border-amber-400/30",
-        highlightClass: "text-amber-300 border-amber-500/40 bg-amber-500/15",
-        formulaLeft: "S1 + V1",
-        connectorToken: ", so",
-        formulaRight: "S2 + V2",
-        desc: "Nêu lý do thực tế ở vế trước rồi chốt thói quen/hành động ở vế sau (gần gũi và tự nhiên trong giao tiếp hơn 'therefore').",
+        num: "03",
+        title: "Kết quả (nên / vì vậy)",
+        formula: "S1 + V1, so S2 + V2",
+        desc: "Nêu lý do ở vế trước và kết quả/thói quen ở vế sau (tự nhiên hơn 'therefore').",
         exampleLeft: "Coffee helps me stay awake and focused",
         exampleConnector: ", so ",
         exampleRight: "I always drink a cup every morning."
     },
     {
-        word: "or",
-        meaning: "hoặc (2 lựa chọn linh hoạt)",
-        badgeClass: "bg-sky-500/20 text-sky-300 border-sky-400/30",
-        highlightClass: "text-sky-300 border-sky-500/40 bg-sky-500/15",
-        formulaLeft: "S1 + V1",
-        connectorToken: ", or",
-        formulaRight: "S2 + V2",
-        desc: "Kể 2 hoạt động thay đổi tùy tâm trạng hoặc hoàn cảnh khi nói về thời gian rảnh, cuối tuần, mua sắm.",
+        num: "04",
+        title: "Lựa chọn (hoặc)",
+        formula: "S1 + V1, or S2 + V2",
+        desc: "Kể 2 hoạt động thay đổi tùy hoàn cảnh khi nói về thói quen, cuối tuần.",
         exampleLeft: "On weekends, I usually go to a cafe with friends",
         exampleConnector: ", or ",
         exampleRight: "I just stay at home to read books."
     }
 ];
 
-const CAU_GHEP_FILTER_TABS = [
-    { id: "all", label: "Tất cả (24 câu)" },
-    { id: "hometown", label: "Quê hương, Nhà ở & Thời tiết (6)" },
-    { id: "daily_life", label: "Ăn uống & Thói quen hằng ngày (6)" },
-    { id: "work_study", label: "Học tập, Công việc & Sở thích (6)" },
-    { id: "travel_tech", label: "Du lịch, Đi lại & Đời sống (6)" }
-];
-
-// ==========================================
-// DỮ LIỆU 24 CÂU GHÉP GIAO TIẾP IELTS / VSTEP SPEAKING
-// ==========================================
-
+// --- 3. 20 CÂU LUYỆN VIẾT (GỢI Ý VỪA PHẢI — CHỈ ĐƯA TỪ KHÓ, KHÔNG CHO SẴN KHUNG CÂU HAY TỪ NỐI) ---
 const CAU_GHEP_SPEAKING_ITEMS = [
-    // --- NHÓM 1: QUÊ HƯƠNG, NHÀ Ở & THỜI TIẾT (6 CÂU) ---
+    // Quê hương, nhà ở & thời tiết (5)
     {
         id: "cg-01",
-        category: "hometown",
-        categoryLabel: "Speaking • My Hometown",
-        focus: "Nối bằng , but",
-        isCommaTrap: false,
+        categoryLabel: "My Hometown",
         vn: "Quê mình khá nhỏ, nhưng nhịp sống ở đây rất yên bình và dễ chịu.",
         en: "My hometown is quite small, but the pace of life here is very peaceful and pleasant.",
         accepted: [
@@ -500,23 +301,12 @@ const CAU_GHEP_SPEAKING_ITEMS = [
             "My hometown is quite small, but life here is very peaceful and pleasant.",
             "My hometown is quite small, but life here is very peaceful and comfortable."
         ],
-        frame: "My hometown + is + Adj, but + the pace of life here + is + Adj",
-        hints: [
-            "my hometown: quê mình",
-            "quite / pretty small: khá nhỏ",
-            "but: nhưng (nối 2 mệnh đề)",
-            "the pace of life: nhịp sống",
-            "peaceful and pleasant: yên bình và dễ chịu"
-        ],
-        breakdown: "[Câu đơn 1: My hometown is quite small] + [, but] + [Câu đơn 2: the pace of life here is very peaceful and pleasant]",
-        note: "Cả hai vế đều có Chủ ngữ + Động từ riêng (My hometown is... / the pace of life is...), nên bắt buộc có ', but' làm cầu nối."
+        hints: ["the pace of life: nhịp sống", "pleasant (adj): dễ chịu"],
+        note: "Cả hai vế đều có S + V riêng nên cần ', but' ở giữa."
     },
     {
         id: "cg-02",
-        category: "hometown",
-        categoryLabel: "Speaking • My Hometown",
-        focus: "Bẫy dấu phẩy → Thêm từ nối",
-        isCommaTrap: true,
+        categoryLabel: "My Hometown",
         vn: "Người dân ở quê mình rất thân thiện, họ luôn sẵn sàng giúp đỡ khách du lịch.",
         en: "People in my hometown are very friendly, and they are always willing to help tourists.",
         accepted: [
@@ -530,22 +320,12 @@ const CAU_GHEP_SPEAKING_ITEMS = [
             "People in my hometown are very friendly, and they are always willing to help visitors.",
             "People in my hometown are very friendly, so they are always willing to help visitors."
         ],
-        frame: "People in my hometown + are + Adj, and / so + they + are always willing to + Vo",
-        hints: [
-            "people in my hometown: người dân ở quê mình",
-            "and / so: và / vì vậy (BẮT BUỘC thêm để nối 2 câu!)",
-            "be willing / ready to help: sẵn sàng giúp đỡ",
-            "tourists / visitors: khách du lịch"
-        ],
-        breakdown: "[Câu đơn 1: People in my hometown are very friendly] + [, and] + [Câu đơn 2: they are always willing to help tourists]",
-        note: "Trong tiếng Việt ta hay nói liền 2 câu chỉ ngăn bằng dấu phẩy, nhưng tiếng Anh bắt buộc phải thêm ', and' (thêm ý) hoặc ', so' (chỉ kết quả) trước 'they'."
+        hints: ["be willing to: sẵn sàng"],
+        note: "Tiếng Việt nối bằng dấu phẩy nhưng tiếng Anh bắt buộc thêm ', and' hoặc ', so' trước 'they'."
     },
     {
         id: "cg-03",
-        category: "hometown",
-        categoryLabel: "Speaking • Accommodation",
-        focus: "Nối bằng , but",
-        isCommaTrap: false,
+        categoryLabel: "Accommodation",
         vn: "Căn hộ hiện tại của mình không quá rộng, nhưng nó rất ấm cúng và tràn ngập ánh sáng tự nhiên.",
         en: "My current apartment is not very spacious, but it is very cozy and full of natural light.",
         accepted: [
@@ -558,52 +338,12 @@ const CAU_GHEP_SPEAKING_ITEMS = [
             "My apartment is not very spacious, but it is very cozy and full of natural light.",
             "My current apartment is not very spacious, but it is really cozy and full of natural light."
         ],
-        frame: "My current apartment + is not very + Adj, but + it + is + Adj + and + Adj",
-        hints: [
-            "my current apartment / flat: căn hộ hiện tại của mình",
-            "spacious: rộng rãi",
-            "cozy: ấm cúng",
-            "full of natural light: tràn ngập ánh sáng tự nhiên"
-        ],
-        breakdown: "[Câu đơn 1: My current apartment is not very spacious] + [, but] + [Câu đơn 2: it is very cozy and full of natural light]",
-        note: "Khung 'is not very ..., but it is ...' cực kỳ hữu dụng trong Speaking Part 1 khi miêu tả nhà cửa, phòng ngủ hoặc nơi làm việc."
-    },
-    {
-        id: "cg-04",
-        category: "hometown",
-        categoryLabel: "Speaking • Neighbourhood",
-        focus: "Nối bằng , so",
-        isCommaTrap: false,
-        vn: "Nhà mình nằm gần một công viên lớn, vì vậy mình thường đi dạo ở đó vào mỗi buổi tối.",
-        en: "My house is near a big park, so I usually go for a walk there every evening.",
-        accepted: [
-            "My house is located near a big park, so I usually go for a walk there every evening.",
-            "My house is close to a big park, so I usually go for a walk there every evening.",
-            "My house is near a large park, so I usually go for a walk there every evening.",
-            "My house is located near a large park, so I usually go for a walk there every evening.",
-            "My house is close to a large park, so I usually go for a walk there every evening.",
-            "My house is near a big park, so I often go for a walk there every evening.",
-            "My house is near a big park, so I usually take a walk there every evening.",
-            "My house is located near a big park, so I often take a walk there every evening.",
-            "My home is near a big park, so I usually go for a walk there every evening."
-        ],
-        frame: "My house + is (located) near + Cụm DT, so + I + usually + V + ...",
-        hints: [
-            "be (located) near / close to: nằm gần",
-            "a big / large park: một công viên lớn",
-            "so: vì vậy",
-            "go for a walk / take a walk: đi dạo",
-            "every evening: mỗi buổi tối"
-        ],
-        breakdown: "[Câu đơn 1: My house is near a big park] + [, so] + [Câu đơn 2: I usually go for a walk there every evening]",
-        note: "Trong giao tiếp Speaking, dùng ', so' để nối nguyên nhân - kết quả nghe tự nhiên, đời thường hơn rất nhiều so với 'therefore'."
+        hints: ["spacious (adj): rộng rãi", "cozy (adj): ấm cúng"],
+        note: "Mẫu 'is not very ..., but it is ...' dùng rất tự nhiên khi mô tả nhà cửa hoặc phòng ở."
     },
     {
         id: "cg-05",
-        category: "hometown",
-        categoryLabel: "Speaking • Weather",
-        focus: "Nối bằng , so",
-        isCommaTrap: false,
+        categoryLabel: "Weather",
         vn: "Mùa hè ở thành phố của mình cực kỳ nóng và oi bức, nên mình thích ở trong phòng có máy lạnh hơn.",
         en: "Summer in my city is extremely hot and humid, so I prefer staying in an air-conditioned room.",
         accepted: [
@@ -615,22 +355,12 @@ const CAU_GHEP_SPEAKING_ITEMS = [
             "Summer in my city is very hot and humid, so I prefer staying in an air-conditioned room.",
             "Summer in my city is extremely hot and muggy, so I prefer staying in an air-conditioned room."
         ],
-        frame: "Summer in my city + is + Adv + Adj, so + I + prefer + V-ing / to Vo",
-        hints: [
-            "summer in my city: mùa hè ở thành phố của mình",
-            "extremely hot and humid: cực kỳ nóng và oi bức",
-            "prefer + V-ing / to Vo: thích làm gì hơn",
-            "an air-conditioned room: phòng có máy lạnh"
-        ],
-        breakdown: "[Câu đơn 1: Summer in my city is extremely hot and humid] + [, so] + [Câu đơn 2: I prefer staying in an air-conditioned room]",
-        note: "Sau 'prefer' bạn có thể dùng 'staying' hoặc 'to stay'; nhớ dùng mạo từ 'an' trước 'air-conditioned room' vì bắt đầu bằng nguyên âm."
+        hints: ["humid (adj): oi bức", "air-conditioned: có máy lạnh"],
+        note: "Sau prefer dùng V-ing hoặc to Vo; dùng 'an' trước air-conditioned room."
     },
     {
         id: "cg-06",
-        category: "hometown",
-        categoryLabel: "Speaking • City Life",
-        focus: "Nối bằng , and",
-        isCommaTrap: false,
+        categoryLabel: "City Life",
         vn: "Chi phí sinh hoạt ở đây khá hợp lý, và giao thông công cộng cũng rất thuận tiện.",
         en: "The cost of living here is quite reasonable, and public transport is also very convenient.",
         accepted: [
@@ -641,24 +371,14 @@ const CAU_GHEP_SPEAKING_ITEMS = [
             "The cost of living here is quite reasonable, and public transport is very convenient too.",
             "Living costs here are quite reasonable, and public transport is also very convenient."
         ],
-        frame: "The cost of living here + is + Adj, and + public transport + is also + Adj",
-        hints: [
-            "the cost of living: chi phí sinh hoạt",
-            "quite reasonable / affordable: khá hợp lý",
-            "public transport: giao thông công cộng",
-            "convenient: thuận tiện"
-        ],
-        breakdown: "[Câu đơn 1: The cost of living here is quite reasonable] + [, and] + [Câu đơn 2: public transport is also very convenient]",
-        note: "Chủ ngữ chính của vế 1 là 'The cost' (số ít) và vế 2 là 'public transport' (không đếm được) nên cả hai đều đi với động từ 'is'."
+        hints: ["cost of living: chi phí sinh hoạt", "reasonable (adj): hợp lý"],
+        note: "The cost (số ít) và public transport (không đếm được) đều đi với động từ is."
     },
 
-    // --- NHÓM 2: ĂN UỐNG & THÓI QUEN HẰNG NGÀY (6 CÂU) ---
+    // Ăn uống & thói quen hằng ngày (5)
     {
         id: "cg-07",
-        category: "daily_life",
-        categoryLabel: "Speaking • Home Cooking",
-        focus: "Nối bằng , but",
-        isCommaTrap: false,
+        categoryLabel: "Home Cooking",
         vn: "Mình rất thích tự nấu ăn ở nhà, nhưng các ngày trong tuần mình thường quá bận rộn.",
         en: "I really love cooking at home, but I am usually too busy on weekdays.",
         accepted: [
@@ -671,22 +391,12 @@ const CAU_GHEP_SPEAKING_ITEMS = [
             "I really love cooking by myself at home, but I am usually too busy on weekdays.",
             "I really love cooking at home, but on weekdays I am usually too busy."
         ],
-        frame: "I + really love + V-ing, but + I + am usually + too + Adj + on weekdays",
-        hints: [
-            "really love / enjoy cooking at home: rất thích nấu ăn ở nhà",
-            "but: nhưng",
-            "too busy: quá bận rộn",
-            "on weekdays: vào các ngày trong tuần"
-        ],
-        breakdown: "[Câu đơn 1: I really love cooking at home] + [, but] + [Câu đơn 2: I am usually too busy on weekdays]",
-        note: "Lưu ý vị trí trạng từ chỉ tần suất: 'usually / often' đứng SAU động từ tobe ('I am usually too busy')."
+        hints: ["on weekdays: các ngày trong tuần"],
+        note: "Trạng từ tần suất usually/often đứng sau tobe (I am usually too busy)."
     },
     {
         id: "cg-08",
-        category: "daily_life",
-        categoryLabel: "Speaking • Morning Routine",
-        focus: "Nối bằng , so",
-        isCommaTrap: false,
+        categoryLabel: "Morning Routine",
         vn: "Cà phê giúp mình tỉnh táo và tập trung hơn, vì vậy mình luôn uống một tách vào mỗi buổi sáng.",
         en: "Coffee helps me stay awake and focused, so I always drink a cup every morning.",
         accepted: [
@@ -697,22 +407,12 @@ const CAU_GHEP_SPEAKING_ITEMS = [
             "Coffee helps me stay awake and more focused, so I always have a cup every morning.",
             "Coffee helps me keep awake and focused, so I always drink a cup every morning."
         ],
-        frame: "Coffee + helps me + Vo, so + I + always + drink / have + a cup + every morning",
-        hints: [
-            "help me + Vo: giúp mình làm gì",
-            "stay awake and (more) focused: tỉnh táo và tập trung hơn",
-            "so: vì vậy",
-            "drink / have a cup: uống một tách"
-        ],
-        breakdown: "[Câu đơn 1: Coffee helps me stay awake and focused] + [, so] + [Câu đơn 2: I always drink a cup every morning]",
-        note: "'Coffee' nói chung là danh từ không đếm được ở ngôi thứ 3 số ít nên động từ 'helps' phải chia thêm -s."
+        hints: ["stay awake: tỉnh táo", "focused (adj): tập trung"],
+        note: "Coffee không đếm được nên chia động từ số ít (helps)."
     },
     {
         id: "cg-09",
-        category: "daily_life",
-        categoryLabel: "Speaking • Eating Out",
-        focus: "Bẫy dấu phẩy → Thêm từ nối",
-        isCommaTrap: true,
+        categoryLabel: "Eating Out",
         vn: "Quán ăn nhỏ đó nằm trong một con hẻm yên tĩnh, đồ ăn ở đó lại rất ngon và rẻ.",
         en: "That small restaurant is in a quiet alley, but the food there is really good and cheap.",
         accepted: [
@@ -725,48 +425,12 @@ const CAU_GHEP_SPEAKING_ITEMS = [
             "That small restaurant is in a quiet alley, but the food there is very tasty and cheap.",
             "That small restaurant is in a quiet alley, but the food there is very good and cheap."
         ],
-        frame: "That small restaurant + is in + Cụm DT, but / and + the food there + is + Adj",
-        hints: [
-            "that small restaurant: quán ăn nhỏ đó",
-            "in a quiet alley: trong một con hẻm yên tĩnh",
-            "but / and: nhưng / và (ĐỪNG nối trơ bằng dấu phẩy!)",
-            "really good / delicious and cheap: rất ngon và rẻ"
-        ],
-        breakdown: "[Câu đơn 1: That small restaurant is in a quiet alley] + [, but] + [Câu đơn 2: the food there is really good and cheap]",
-        note: "Câu tiếng Việt dùng từ 'lại' để đối lập ngầm mà không có chữ 'nhưng'; khi sang tiếng Anh bạn phải chủ động thêm ', but' (hoặc ', and') giữa 2 mệnh đề."
-    },
-    {
-        id: "cg-10",
-        category: "daily_life",
-        categoryLabel: "Speaking • Food Preferences",
-        focus: "Nối bằng , but",
-        isCommaTrap: false,
-        vn: "Mình rất thích đồ ăn cay Hàn Quốc, nhưng bụng mình khá yếu.",
-        en: "I really love spicy Korean food, but I have a sensitive stomach.",
-        accepted: [
-            "I am really into spicy Korean food, but I have a sensitive stomach.",
-            "I really like spicy Korean food, but I have a sensitive stomach.",
-            "I am a big fan of spicy Korean food, but I have a sensitive stomach.",
-            "I really love spicy Korean food, but my stomach is weak.",
-            "I really love spicy Korean food, but my stomach is not very good.",
-            "I am really into spicy Korean food, but my stomach is not very good."
-        ],
-        frame: "I + really love / am really into + Cụm DT, but + I + have a sensitive stomach",
-        hints: [
-            "really love / be really into: rất thích / rất mê",
-            "spicy Korean food: đồ ăn cay Hàn Quốc",
-            "but: nhưng",
-            "have a sensitive stomach: có dạ dày nhạy cảm / bụng yếu"
-        ],
-        breakdown: "[Câu đơn 1: I really love spicy Korean food] + [, but] + [Câu đơn 2: I have a sensitive stomach]",
-        note: "Cụm 'be really into + Danh từ / V-ing' là cách diễn đạt sở thích rất tự nhiên, giúp ghi điểm từ vựng giao tiếp trong Speaking."
+        hints: ["alley (n): con hẻm"],
+        note: "Dù tiếng Việt không có chữ 'nhưng', tiếng Anh vẫn bắt buộc thêm ', but' (hoặc ', and') giữa hai mệnh đề."
     },
     {
         id: "cg-11",
-        category: "daily_life",
-        categoryLabel: "Speaking • Evening Routine",
-        focus: "Nối bằng , or",
-        isCommaTrap: false,
+        categoryLabel: "Evening Routine",
         vn: "Sau bữa tối, mình thường nghe nhạc nhẹ để thư giãn, hoặc mình trò chuyện với bố mẹ ở phòng khách.",
         en: "After dinner, I usually listen to soft music to relax, or I chat with my parents in the living room.",
         accepted: [
@@ -778,23 +442,12 @@ const CAU_GHEP_SPEAKING_ITEMS = [
             "After dinner, I usually listen to soft music to relax, or I talk with my parents in the living room.",
             "After dinner, I usually listen to soft music to relax, or I talk to my parents in the living room."
         ],
-        frame: "After dinner, I usually + V1 ..., or + I + V2 ...",
-        hints: [
-            "listen to soft / light music: nghe nhạc nhẹ",
-            "to relax / unwind: để thư giãn",
-            "or: hoặc",
-            "chat / talk with my parents: trò chuyện với bố mẹ",
-            "in the living room: ở phòng khách"
-        ],
-        breakdown: "[Câu đơn 1: After dinner, I usually listen to soft music to relax] + [, or] + [Câu đơn 2: I chat with my parents in the living room]",
-        note: "Dùng ', or' để kể 2 hoạt động buổi tối giúp câu trả lời dài tự nhiên và linh hoạt hơn nhiều so với chỉ nêu 1 ý ngắn."
+        hints: ["soft music: nhạc nhẹ", "chat with: trò chuyện với"],
+        note: "Dùng ', or' để nêu 2 lựa chọn thói quen; listen luôn đi với giới từ to."
     },
     {
         id: "cg-12",
-        category: "daily_life",
-        categoryLabel: "Speaking • Daily Life",
-        focus: "Nối bằng , so (2 thì khác nhau)",
-        isCommaTrap: false,
+        categoryLabel: "Daily Life",
         vn: "Tối qua mình đã thức quá khuya để hoàn thành bài tập, nên sáng nay mình cảm thấy hơi mệt.",
         en: "Last night I stayed up too late to finish my assignment, so I feel a bit tired this morning.",
         accepted: [
@@ -807,24 +460,14 @@ const CAU_GHEP_SPEAKING_ITEMS = [
             "Last night I stayed up too late to finish my assignment, so this morning I feel a bit tired.",
             "Last night I stayed up too late to finish my homework, so this morning I feel a bit tired."
         ],
-        frame: "Last night I + V2/ed ..., so + I + feel + a bit tired + this morning",
-        hints: [
-            "stay up too late (stayed up): thức quá khuya",
-            "finish my assignment / homework: hoàn thành bài tập",
-            "so: nên",
-            "feel a bit / a little tired: cảm thấy hơi mệt"
-        ],
-        breakdown: "[Câu đơn 1 (Quá khứ): Last night I stayed up too late to finish my assignment] + [, so] + [Câu đơn 2 (Hiện tại): I feel a bit tired this morning]",
-        note: "Hai mệnh đề của câu ghép hoàn toàn có thể chia ở 2 thì khác nhau tùy theo mốc thời gian riêng của từng vế ('Last night' → 'stayed', 'this morning' → 'feel')."
+        hints: ["stay up late: thức khuya", "assignment (n): bài tập"],
+        note: "Hai vế có thể chia 2 thì khác nhau theo mốc thời gian: Last night → stayed, this morning → feel."
     },
 
-    // --- NHÓM 3: HỌC TẬP, CÔNG VIỆC & SỞ THÍCH (6 CÂU) ---
+    // Học tập, công việc & sở thích (5)
     {
         id: "cg-13",
-        category: "work_study",
-        categoryLabel: "Speaking • Study & Major",
-        focus: "Nối bằng , but",
-        isCommaTrap: false,
+        categoryLabel: "Study & Major",
         vn: "Chuyên ngành đại học của mình khá thử thách, nhưng các giảng viên luôn hỗ trợ sinh viên rất nhiệt tình.",
         en: "My university major is quite challenging, but the lecturers are always very supportive of students.",
         accepted: [
@@ -836,22 +479,12 @@ const CAU_GHEP_SPEAKING_ITEMS = [
             "My college major is quite challenging, but the professors are always very supportive of students.",
             "My university major is quite demanding, but the lecturers are always very supportive of students."
         ],
-        frame: "My university major + is + Adj, but + the lecturers + are always + Adj",
-        hints: [
-            "my university major: chuyên ngành đại học của mình",
-            "quite challenging / demanding: khá thử thách",
-            "the lecturers: các giảng viên",
-            "be very supportive (of students): hỗ trợ (sinh viên) rất nhiệt tình"
-        ],
-        breakdown: "[Câu đơn 1: My university major is quite challenging] + [, but] + [Câu đơn 2: the lecturers are always very supportive of students]",
-        note: "Tính từ 'supportive' (luôn tận tình nâng đỡ, hỗ trợ) là từ vựng cực đắt giá khi nói về thầy cô, gia đình hoặc đồng nghiệp."
+        hints: ["major (n): chuyên ngành", "supportive of: hỗ trợ nhiệt tình"],
+        note: "supportive đi với giới từ of khi chỉ người được hỗ trợ."
     },
     {
         id: "cg-14",
-        category: "work_study",
-        categoryLabel: "Speaking • Learning English",
-        focus: "Nối bằng , so",
-        isCommaTrap: false,
+        categoryLabel: "Learning English",
         vn: "Tiếng Anh rất cần thiết cho công việc tương lai của mình, vì vậy mình luyện nghe podcast mỗi ngày.",
         en: "English is very important for my future career, so I practice listening to podcasts every day.",
         accepted: [
@@ -863,22 +496,12 @@ const CAU_GHEP_SPEAKING_ITEMS = [
             "English is essential for my future job, so I practice listening to podcasts every day.",
             "English is necessary for my future career, so I practice listening to podcasts every day."
         ],
-        frame: "English + is + Adj + for ..., so + I + practice + V-ing + every day",
-        hints: [
-            "important / essential / necessary for: cần thiết, quan trọng cho",
-            "my future career / job: công việc tương lai của mình",
-            "practice + V-ing: luyện tập làm gì",
-            "listen to podcasts: nghe podcast"
-        ],
-        breakdown: "[Câu đơn 1: English is very important for my future career] + [, so] + [Câu đơn 2: I practice listening to podcasts every day]",
-        note: "Ghi nhớ cấu trúc 'practice + V-ing' (practice listening), tuyệt đối không viết 'practice to listen'."
+        hints: ["practice + V-ing: luyện tập", "future career: công việc tương lai"],
+        note: "Sau practice luôn dùng V-ing (practice listening), không dùng to listen."
     },
     {
         id: "cg-15",
-        category: "work_study",
-        categoryLabel: "Speaking • Free Time",
-        focus: "Nối bằng , or",
-        isCommaTrap: false,
+        categoryLabel: "Free Time",
         vn: "Vào cuối tuần, mình thường đi cà phê với bạn thân, hoặc mình chỉ ở nhà đọc sách.",
         en: "On weekends, I usually go to a coffee shop with my close friends, or I just stay at home to read books.",
         accepted: [
@@ -891,22 +514,12 @@ const CAU_GHEP_SPEAKING_ITEMS = [
             "On weekends, I usually hang out at a cafe with my close friends, or I just stay at home to read books.",
             "On weekends, I usually go to a cafe with my close friends, or just stay at home to read books."
         ],
-        frame: "On weekends, I usually + V1 ..., or + I just + stay at home to + Vo",
-        hints: [
-            "on weekends: vào cuối tuần",
-            "go to a coffee shop / cafe: đi cà phê",
-            "my close friends / best friend: bạn thân",
-            "stay (at) home to read books: ở nhà đọc sách"
-        ],
-        breakdown: "[Câu đơn 1: On weekends, I usually go to a coffee shop with my close friends] + [, or] + [Câu đơn 2: I just stay at home to read books]",
-        note: "Dấu phẩy sau 'On weekends,' chỉ dùng để tách trạng ngữ thời gian đầu câu; còn ', or' mới là từ nối ghép 2 mệnh đề độc lập."
+        hints: ["close friends: bạn thân"],
+        note: "Dấu phẩy sau 'On weekends,' tách trạng ngữ thời gian; còn ', or' nối hai mệnh đề."
     },
     {
         id: "cg-16",
-        category: "work_study",
-        categoryLabel: "Speaking • Sports & Health",
-        focus: "Nối bằng , and",
-        isCommaTrap: false,
+        categoryLabel: "Sports & Health",
         vn: "Mình chạy bộ ở công viên ba lần một tuần, và điều đó giúp mình thư giãn rất nhiều.",
         en: "I go jogging in the park three times a week, and it really helps me relax.",
         accepted: [
@@ -917,48 +530,12 @@ const CAU_GHEP_SPEAKING_ITEMS = [
             "I go jogging in the park three times a week, and this habit helps me reduce stress very effectively.",
             "I jog in the park three times a week, and this habit helps me reduce stress very effectively."
         ],
-        frame: "I + go jogging + ..., and + it + really helps me + relax",
-        hints: [
-            "go jogging: chạy bộ",
-            "three times a week: ba lần một tuần",
-            "it really helps me relax: điều đó giúp mình thư giãn rất nhiều"
-        ],
-        breakdown: "[Câu đơn 1: I go jogging in the park three times a week] + [, and] + [Câu đơn 2: it really helps me relax]",
-        note: "Mẹo Speaking cực hay: Nêu hoạt động ở vế 1, rồi nối bằng ', and this habit helps me...' để nói tiếp lợi ích ở vế 2!"
-    },
-    {
-        id: "cg-17",
-        category: "work_study",
-        categoryLabel: "Speaking • Hobbies",
-        focus: "Nối bằng , but",
-        isCommaTrap: false,
-        vn: "Mình rất muốn học chơi đàn guitar, nhưng hiện tại mình chưa có đủ thời gian rảnh.",
-        en: "I really want to learn to play the guitar, but I do not have enough free time right now.",
-        accepted: [
-            "I really want to learn how to play the guitar, but I do not have enough free time right now.",
-            "I would really like to learn to play the guitar, but I do not have enough free time right now.",
-            "I really want to learn to play the guitar, but currently I do not have enough free time.",
-            "I really want to learn how to play the guitar, but currently I do not have enough free time.",
-            "I really want to learn to play the guitar, but at the moment I do not have enough free time.",
-            "I really want to learn to play the guitar, but I do not have enough spare time right now.",
-            "I really want to learn guitar, but I do not have enough free time right now."
-        ],
-        frame: "I + really want to + Vo, but + I + do not have + enough free time + right now",
-        hints: [
-            "learn (how) to play the guitar: học chơi đàn guitar",
-            "but: nhưng",
-            "enough free / spare time: đủ thời gian rảnh",
-            "right now / currently: hiện tại"
-        ],
-        breakdown: "[Câu đơn 1: I really want to learn to play the guitar] + [, but] + [Câu đơn 2: I do not have enough free time right now]",
-        note: "Tên nhạc cụ đi sau 'play' thường có mạo từ 'the' ('play the guitar / play the piano'), và 'enough' đứng TRƯỚC danh từ ('enough free time')."
+        hints: ["go jogging: chạy bộ"],
+        note: "Dùng ', and it / this habit helps me...' để nối thêm lợi ích của hoạt động."
     },
     {
         id: "cg-18",
-        category: "work_study",
-        categoryLabel: "Speaking • Workplace",
-        focus: "Bẫy dấu phẩy → Thêm từ nối",
-        isCommaTrap: true,
+        categoryLabel: "Workplace",
         vn: "Đồng nghiệp ở công ty mình rất hòa đồng, không khí làm việc lúc nào cũng vui vẻ và thoải mái.",
         en: "My coworkers are very sociable, so the working atmosphere is always cheerful and comfortable.",
         accepted: [
@@ -972,25 +549,14 @@ const CAU_GHEP_SPEAKING_ITEMS = [
             "Coworkers at my company are very sociable, so the working environment is always cheerful and comfortable.",
             "My colleagues are very sociable, so the work environment is always fun and comfortable."
         ],
-        frame: "My coworkers + are + Adj, so / and + the working atmosphere + is always + Adj",
-        hints: [
-            "my coworkers / colleagues: đồng nghiệp của mình",
-            "sociable / easygoing: hòa đồng",
-            "so / and: nên / và (NHỚ thêm từ nối giữa 2 câu!)",
-            "the working atmosphere / environment: không khí làm việc",
-            "cheerful and comfortable: vui vẻ và thoải mái"
-        ],
-        breakdown: "[Câu đơn 1: My coworkers are very sociable] + [, so] + [Câu đơn 2: the working atmosphere is always cheerful and comfortable]",
-        note: "Dù câu tiếng Việt không xuất hiện chữ 'vì vậy' hay 'và', hai vế vẫn là 2 câu đơn độc lập nên sang tiếng Anh bắt buộc dùng ', so' hoặc ', and'."
+        hints: ["sociable (adj): hòa đồng", "working atmosphere: không khí làm việc"],
+        note: "Dù tiếng Việt không có 'vì vậy' hay 'và', sang tiếng Anh vẫn cần ', so' hoặc ', and' nối hai câu đơn."
     },
 
-    // --- NHÓM 4: DU LỊCH, ĐI LẠI & ĐỜI SỐNG CÔNG NGHỆ (6 CÂU) ---
+    // Du lịch, đi lại & đời sống (5)
     {
         id: "cg-19",
-        category: "travel_tech",
-        categoryLabel: "Speaking • Transport",
-        focus: "Nối bằng , so",
-        isCommaTrap: false,
+        categoryLabel: "Transport",
         vn: "Giao thông giờ cao điểm rất đông xe, nên mình thường đi xe buýt đi học.",
         en: "Traffic during rush hour is really heavy, so I usually take the bus to school.",
         accepted: [
@@ -1002,22 +568,12 @@ const CAU_GHEP_SPEAKING_ITEMS = [
             "Traffic during rush hour is extremely heavy, so I usually take the bus to school.",
             "Traffic during rush hour is extremely heavy, so I usually go to school by bus."
         ],
-        frame: "Traffic during rush hour + is + really heavy/bad, so + I + usually + V ...",
-        hints: [
-            "traffic during rush hour: giao thông giờ cao điểm",
-            "heavy / bad (KHÔNG dùng 'crowded' cho traffic!)",
-            "so: nên",
-            "take the bus to school / go to school by bus: đi học bằng xe buýt"
-        ],
-        breakdown: "[Câu đơn 1: Traffic during rush hour is really heavy] + [, so] + [Câu đơn 2: I usually take the bus to school]",
-        note: "'Traffic' là danh từ không đếm được nên đi với 'is'; bạn có thể dùng 'go to school by bus' hoặc 'take the bus to school' đều rất tự nhiên."
+        hints: ["rush hour: giờ cao điểm", "heavy traffic: giao thông đông"],
+        note: "Traffic không đếm được (dùng is); giao thông đông dùng heavy/bad thay vì crowded."
     },
     {
         id: "cg-20",
-        category: "travel_tech",
-        categoryLabel: "Speaking • Travelling",
-        focus: "Nối bằng , and",
-        isCommaTrap: false,
+        categoryLabel: "Travelling",
         vn: "Đà Lạt có phong cảnh thiên nhiên tuyệt đẹp, và thời tiết ở đó mát mẻ quanh năm.",
         en: "Da Lat has beautiful natural scenery, and the weather there is cool all year round.",
         accepted: [
@@ -1028,22 +584,12 @@ const CAU_GHEP_SPEAKING_ITEMS = [
             "Da Lat has beautiful scenery, and the weather there is cool all year round.",
             "Da Lat has stunning scenery, and the weather there is cool all year round."
         ],
-        frame: "Da Lat + has + Cụm DT, and + the weather there + is + cool all year round",
-        hints: [
-            "beautiful / stunning natural scenery: phong cảnh thiên nhiên tuyệt đẹp",
-            "and: và",
-            "the weather there: thời tiết ở đó",
-            "cool all year round: mát mẻ quanh năm"
-        ],
-        breakdown: "[Câu đơn 1: Da Lat has beautiful natural scenery] + [, and] + [Câu đơn 2: the weather there is cool all year round]",
-        note: "Cả 'scenery' và 'weather' đều là danh từ không đếm được (không thêm mạo từ 'a' và không thêm -s)."
+        hints: ["natural scenery: phong cảnh thiên nhiên", "all year round: quanh năm"],
+        note: "scenery và weather đều không đếm được nên không dùng a/an hay -s."
     },
     {
         id: "cg-21",
-        category: "travel_tech",
-        categoryLabel: "Speaking • Travel Style",
-        focus: "Nối bằng , but (Chủ ngữ V-ing)",
-        isCommaTrap: false,
+        categoryLabel: "Travel Style",
         vn: "Đi du lịch tự túc đòi hỏi nhiều sự chuẩn bị hơn, nhưng nó mang lại cho mình sự tự do và linh hoạt.",
         en: "Travelling independently requires more preparation, but it gives me freedom and flexibility.",
         accepted: [
@@ -1054,49 +600,12 @@ const CAU_GHEP_SPEAKING_ITEMS = [
             "Travelling independently takes more preparation, but it gives me freedom and flexibility.",
             "Travelling independently requires more preparation, but it gives me more freedom and flexibility."
         ],
-        frame: "Travelling independently + requires + Cụm DT, but + it + gives me + Cụm DT",
-        hints: [
-            "travelling independently / independent travel: đi du lịch tự túc",
-            "require more preparation: đòi hỏi nhiều sự chuẩn bị hơn",
-            "give me: mang lại cho mình",
-            "freedom and flexibility: sự tự do và linh hoạt"
-        ],
-        breakdown: "[Câu đơn 1: Travelling independently requires more preparation] + [, but] + [Câu đơn 2: it gives me freedom and flexibility]",
-        note: "Cụm V-ing làm chủ ngữ ('Travelling independently') luôn chia động từ số ít ('requires'), và ở vế 2 dùng đại từ 'it' để tránh lặp từ."
-    },
-    {
-        id: "cg-22",
-        category: "travel_tech",
-        categoryLabel: "Speaking • Technology",
-        focus: "Nối bằng , but",
-        isCommaTrap: false,
-        vn: "Điện thoại thông minh giúp việc liên lạc nhanh chóng hơn rất nhiều, nhưng việc lướt mạng xã hội quá lâu khá tốn thời gian.",
-        en: "Smartphones make communication much faster, but scrolling through social media for too long is quite time-consuming.",
-        accepted: [
-            "Smartphones make communication a lot faster, but scrolling through social media for too long is quite time-consuming.",
-            "Smartphones make communication much faster, but surfing social media for too long is quite time-consuming.",
-            "Smartphones make communication much faster, but browsing social media for too long is quite time-consuming.",
-            "Smartphones make communication much faster, but scrolling on social media for too long is quite time-consuming.",
-            "Smartphones make communication much faster, but using social media for too long is quite time-consuming.",
-            "Smartphones make communication much faster, but scrolling through social media too much is quite time-consuming.",
-            "A smartphone makes communication much faster, but scrolling through social media for too long is quite time-consuming."
-        ],
-        frame: "Smartphones + make + O + Adj, but + V-ing ... + is + quite time-consuming",
-        hints: [
-            "make communication much faster: giúp việc liên lạc nhanh hơn rất nhiều",
-            "scroll through / browse social media: lướt mạng xã hội",
-            "for too long: quá lâu",
-            "time-consuming: tốn thời gian"
-        ],
-        breakdown: "[Câu đơn 1: Smartphones make communication much faster] + [, but] + [Câu đơn 2: scrolling through social media for too long is quite time-consuming]",
-        note: "Ở vế 2, cả cụm hành động 'scrolling through social media for too long' làm chủ ngữ số ít nên động từ tobe là 'is'."
+        hints: ["travel independently: du lịch tự túc", "flexibility (n): sự linh hoạt"],
+        note: "Chủ ngữ V-ing (Travelling independently) chia động từ số ít (requires)."
     },
     {
         id: "cg-23",
-        category: "travel_tech",
-        categoryLabel: "Speaking • Friends",
-        focus: "Nối bằng , but",
-        isCommaTrap: false,
+        categoryLabel: "Friends",
         vn: "Mình và bạn thân hiện sống ở hai thành phố khác nhau, nhưng bọn mình vẫn gọi video cho nhau vào mỗi cuối tuần.",
         en: "My best friend and I currently live in two different cities, but we still video call each other every weekend.",
         accepted: [
@@ -1107,23 +616,12 @@ const CAU_GHEP_SPEAKING_ITEMS = [
             "My close friend and I currently live in two different cities, but we still video call each other every weekend.",
             "I and my best friend currently live in two different cities, but we still video call each other every weekend."
         ],
-        frame: "My best friend and I + live in ..., but + we + still + video call each other + every weekend",
-        hints: [
-            "my best friend and I: mình và bạn thân",
-            "currently: hiện tại",
-            "two different cities: hai thành phố khác nhau",
-            "video call each other: gọi video cho nhau",
-            "every weekend: mỗi cuối tuần"
-        ],
-        breakdown: "[Câu đơn 1: My best friend and I currently live in two different cities] + [, but] + [Câu đơn 2: we still video call each other every weekend]",
-        note: "Trong tiếng Anh lịch sự và tự nhiên, khi ghép chủ ngữ có bản thân mình, hãy đặt người khác trước: 'My best friend and I' (thay vì 'I and my best friend')."
+        hints: ["video call each other: gọi video cho nhau"],
+        note: "Khi ghép chủ ngữ có mình, thường đặt người khác trước: My best friend and I."
     },
     {
         id: "cg-24",
-        category: "travel_tech",
-        categoryLabel: "Speaking • Shopping",
-        focus: "Nối bằng , or",
-        isCommaTrap: false,
+        categoryLabel: "Shopping",
         vn: "Mình thường mua quần áo trực tuyến vào các đợt giảm giá, hoặc mình đi dạo trung tâm thương mại cùng chị gái.",
         en: "I usually buy clothes online during sales, or I go window-shopping at the mall with my sister.",
         accepted: [
@@ -1135,237 +633,41 @@ const CAU_GHEP_SPEAKING_ITEMS = [
             "I usually buy clothes online on sale, or I walk around the shopping mall with my sister.",
             "I usually buy clothes online during sales, or go window-shopping at the mall with my sister."
         ],
-        frame: "I + usually + buy clothes online ..., or + I + go window-shopping / walk around the mall ...",
-        hints: [
-            "buy / shop for clothes online: mua quần áo trực tuyến",
-            "during sales: vào các đợt giảm giá",
-            "go window-shopping / walk around the shopping mall: đi dạo trung tâm thương mại",
-            "with my sister: cùng chị gái"
-        ],
-        breakdown: "[Câu đơn 1: I usually buy clothes online during sales] + [, or] + [Câu đơn 2: I go window-shopping at the mall with my sister]",
-        note: "'Go window-shopping' (đi dạo ngắm đồ ở trung tâm thương mại) là cụm từ vựng tự nhiên rất hay dùng trong chủ đề Shopping của IELTS / VSTEP Speaking."
+        hints: ["during sales: dịp giảm giá", "window-shopping: đi dạo ngắm đồ"],
+        note: "go window-shopping là cụm tự nhiên nghĩa là đi dạo xem đồ mà không nhất thiết mua."
     }
 ];
 
-const CAU_GHEP_ITEMS = CAU_GHEP_SPEAKING_ITEMS;
-
-// ==========================================
-// CÁC COMPONENT GIAO DIỆN BÀI HỌC CÂU GHÉP
-// ==========================================
-
-// --- PHẦN 1: QUY TẮC SỐNG CÒN — KHÔNG NỐI 2 CÂU ĐƠN BẰNG DẤU PHẨY ---
-const CauGhepCoreRuleSection = () => (
-    <section id="cau-ghep-core-rule" className="scroll-mt-20 md:scroll-mt-8">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 shadow-sm space-y-6">
-            {/* Tiêu đề phần 1 */}
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-slate-100">
-                <div>
-                    <div className="text-xs font-extrabold uppercase tracking-wider text-sky-600">
-                        Phần 1 • Nguyên tắc sống còn khi viết &amp; nói
-                    </div>
-                    <h2 className="mt-1 text-xl sm:text-2xl font-extrabold text-slate-950">
-                        Nối 2 Câu Đơn Thành Câu Ghép: Bắt Buộc Có Từ Nối, Không Dùng Dấu Phẩy Trống!
-                    </h2>
-                </div>
-            </div>
-
-            {/* Thanh công thức trực quan 3 khối */}
-            <div className="rounded-2xl bg-slate-50 border border-slate-200/90 p-4 sm:p-5">
-                <div className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-3">
-                    Công thức cấu tạo 1 câu ghép chuẩn (Compound Sentence)
-                </div>
-                <div className="flex flex-col md:flex-row items-stretch md:items-center gap-2.5 sm:gap-3">
-                    <div className="flex-1 rounded-xl bg-white border border-blue-200 px-4 py-3 shadow-sm">
-                        <div className="text-[11px] font-extrabold uppercase tracking-wide text-blue-600">Câu đơn 1 (Độc lập)</div>
-                        <div className="mt-0.5 font-mono text-sm sm:text-base font-extrabold text-slate-900">S1 + V1 ...</div>
-                    </div>
-
-                    <div className="shrink-0 flex items-center justify-center">
-                        <div className="rounded-xl bg-emerald-600 text-white px-4 py-2.5 font-mono text-sm sm:text-base font-extrabold shadow-sm text-center">
-                            , + and / but / so / or
-                        </div>
-                    </div>
-
-                    <div className="flex-1 rounded-xl bg-white border border-blue-200 px-4 py-3 shadow-sm">
-                        <div className="text-[11px] font-extrabold uppercase tracking-wide text-blue-600">Câu đơn 2 (Độc lập)</div>
-                        <div className="mt-0.5 font-mono text-sm sm:text-base font-extrabold text-slate-900">S2 + V2 ...</div>
-                    </div>
-                </div>
-            </div>
-
-            {/* Bảng đối chiếu trực quan SAI (Dấu phẩy trống) vs ĐÚNG (Có từ nối) */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                {/* Ô SAI */}
-                <div className="rounded-2xl border-2 border-rose-200 bg-rose-50/50 p-4 sm:p-5 flex flex-col justify-between space-y-4">
-                    <div className="space-y-3">
-                        <div className="flex items-center gap-2 text-rose-700 font-extrabold text-sm sm:text-base">
-                            <XCircle size={20} />
-                            <span>SAI NGỮ PHÁP: Ghép 2 câu đơn chỉ bằng dấu phẩy</span>
-                        </div>
-
-                        <div className="flex flex-wrap items-center gap-2 font-mono text-xs sm:text-sm">
-                            <span className="rounded-lg bg-white border border-rose-200 px-2.5 py-1 font-bold text-slate-800">
-                                S1 + V1
-                            </span>
-                            <span className="rounded-lg bg-rose-600 text-white px-2.5 py-1 font-black shadow-sm">
-                                , (thiếu từ nối!)
-                            </span>
-                            <span className="rounded-lg bg-white border border-rose-200 px-2.5 py-1 font-bold text-slate-800">
-                                S2 + V2
-                            </span>
-                        </div>
-
-                        <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                            Trong tiếng Việt, ta quen nói liền <em>“Quê mình khá nhỏ, nhịp sống ở đây rất yên bình”</em>. Nhưng trong tiếng Anh, <strong>dấu phẩy chỉ tạo nhịp nghỉ chứ KHÔNG có chức năng nối 2 câu đơn</strong> (lỗi <em>Comma Splice</em>).
-                        </p>
-                    </div>
-
-                    <div className="rounded-xl bg-white border border-rose-200 p-3.5 text-xs sm:text-sm leading-relaxed">
-                        <div className="text-[11px] font-extrabold uppercase tracking-wide text-rose-600 mb-1">
-                            Ví dụ lỗi dịch theo thói quen tiếng Việt
-                        </div>
-                        <p className="text-slate-800 line-through decoration-rose-500/80 decoration-2">
-                            My hometown is quite small<strong className="text-rose-600 font-black px-0.5">,</strong> life here is very peaceful.
-                        </p>
-                    </div>
-                </div>
-
-                {/* Ô ĐÚNG */}
-                <div className="rounded-2xl border-2 border-emerald-200 bg-emerald-50/50 p-4 sm:p-5 flex flex-col justify-between space-y-4">
-                    <div className="space-y-3">
-                        <div className="flex items-center gap-2 text-emerald-800 font-extrabold text-sm sm:text-base">
-                            <CheckCircle2 size={20} />
-                            <span>ĐÚNG CHUẨN: Thêm từ nối sau dấu phẩy</span>
-                        </div>
-
-                        <div className="flex flex-wrap items-center gap-2 font-mono text-xs sm:text-sm">
-                            <span className="rounded-lg bg-white border border-emerald-200 px-2.5 py-1 font-bold text-slate-800">
-                                S1 + V1
-                            </span>
-                            <span className="rounded-lg bg-emerald-600 text-white px-2.5 py-1 font-black shadow-sm">
-                                , + and / but / so / or
-                            </span>
-                            <span className="rounded-lg bg-white border border-emerald-200 px-2.5 py-1 font-bold text-slate-800">
-                                S2 + V2
-                            </span>
-                        </div>
-
-                        <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                            Chỉ cần xác định mối quan hệ ý giữa 2 câu đơn (thêm ý, đối lập, kết quả hay lựa chọn) rồi đặt <strong>dấu phẩy + từ nối tương ứng</strong> vào giữa là bạn có ngay một câu ghép tự nhiên, đúng chuẩn.
-                        </p>
-                    </div>
-
-                    <div className="rounded-xl bg-white border border-emerald-200 p-3.5 text-xs sm:text-sm leading-relaxed">
-                        <div className="text-[11px] font-extrabold uppercase tracking-wide text-emerald-700 mb-1">
-                            Ví dụ câu ghép chuẩn trong Speaking
-                        </div>
-                        <p className="text-slate-900 font-medium">
-                            My hometown is quite small<strong className="text-emerald-700 font-black bg-emerald-100 px-1.5 py-0.5 rounded mx-0.5">, but</strong> life here is very peaceful.
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            {/* Lưu ý ngắn gọn về bẫy However / Therefore */}
-            <div className="rounded-xl border border-amber-200 bg-amber-50/80 px-4 py-3.5 flex items-start gap-3">
-                <AlertTriangle size={19} className="text-amber-600 shrink-0 mt-0.5" />
-                <p className="text-xs sm:text-sm text-amber-950 leading-relaxed">
-                    <strong>Cẩn thận bẫy từ chuyển ý (However / Therefore / Moreover):</strong> Những từ này <strong>không phải</strong> liên từ nối câu ghép nên <strong>không được viết</strong> <code className="bg-white px-1.5 py-0.5 rounded border border-amber-200 text-rose-700 font-bold">S1 + V1, however, S2 + V2</code>. Khi nói câu ghép, hãy dùng <code className="bg-white px-1.5 py-0.5 rounded border border-amber-200 text-emerald-700 font-bold">, but</code> / <code className="bg-white px-1.5 py-0.5 rounded border border-amber-200 text-emerald-700 font-bold">, so</code> (hoặc phải chấm câu tách hẳn <code className="bg-white px-1.5 py-0.5 rounded border border-amber-200 text-slate-800 font-bold">. However,</code>).
-                </p>
-            </div>
+// --- TIÊU ĐỀ SECTION GỌN ---
+const CauGhepHeading = ({ step, title, subtitle }) => (
+    <div className="mb-4 flex items-start gap-3">
+        <span className="shrink-0 mt-0.5 inline-flex items-center justify-center h-7 px-2.5 rounded-[6px] bg-[#0f172a] text-white text-xs font-bold">
+            {step}
+        </span>
+        <div>
+            <h2 className="text-xl sm:text-2xl font-extrabold text-[#0f172a] tracking-tight leading-snug">{title}</h2>
+            {subtitle && <p className="text-[#475569] mt-0.5 text-sm">{subtitle}</p>}
         </div>
-    </section>
+    </div>
 );
 
-// --- PHẦN 2: 4 TỪ NỐI VÀNG TRONG IELTS / VSTEP SPEAKING ---
-const CauGhepConnectorsSection = () => (
-    <section id="cau-ghep-connectors" className="scroll-mt-20 md:scroll-mt-8">
-        <div className="rounded-2xl bg-slate-900 text-white p-5 sm:p-7 shadow-md border border-slate-800">
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-slate-800">
-                <div>
-                    <div className="text-xs font-black uppercase tracking-wider text-sky-400">
-                        Phần 2 • Mở rộng câu trả lời Speaking
-                    </div>
-                    <h2 className="mt-1 text-xl sm:text-2xl font-extrabold">
-                        4 Từ Nối Cốt Lõi Ghép 2 Câu Đơn Mượt Mà
-                    </h2>
-                </div>
-                <div className="rounded-xl bg-sky-400/15 border border-sky-400/30 px-3.5 py-2 text-xs sm:text-sm text-sky-200 font-medium">
-                    <strong>Mẹo dấu câu:</strong> Đặt dấu phẩy <strong>ngay trước</strong> <em>and / but / so / or</em> khi nối 2 mệnh đề đầy đủ <strong>S + V</strong>.
-                </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
-                {CAU_GHEP_CONNECTORS.map((conn) => (
-                    <div
-                        key={conn.word}
-                        className="rounded-xl border border-white/10 bg-white/5 p-4 sm:p-5 flex flex-col justify-between"
-                    >
-                        <div>
-                            <div className="flex flex-wrap items-center gap-2.5">
-                                <span className={`inline-block rounded-lg border px-3 py-0.5 font-mono text-sm font-black ${conn.badgeClass}`}>
-                                    {conn.word}
-                                </span>
-                                <h3 className="font-extrabold text-sm sm:text-base text-white">
-                                    {conn.meaning}
-                                </h3>
-                            </div>
-
-                            {/* Khung công thức trực quan */}
-                            <div className="mt-3.5 flex flex-wrap items-center gap-1.5 font-mono text-xs sm:text-[13px]">
-                                <span className="rounded-lg bg-slate-800 border border-slate-700 px-2.5 py-1 font-bold text-slate-200">
-                                    {conn.formulaLeft}
-                                </span>
-                                <span className={`rounded-lg border px-2.5 py-1 font-black ${conn.highlightClass}`}>
-                                    {conn.connectorToken}
-                                </span>
-                                <span className="rounded-lg bg-slate-800 border border-slate-700 px-2.5 py-1 font-bold text-slate-200">
-                                    {conn.formulaRight}
-                                </span>
-                            </div>
-
-                            <p className="mt-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
-                                {conn.desc}
-                            </p>
-                        </div>
-
-                        <div className="mt-3.5 pt-3 border-t border-white/10 text-xs sm:text-sm text-slate-100 leading-relaxed">
-                            <span className="text-slate-400 font-bold">Ví dụ: </span>
-                            {conn.exampleLeft}
-                            <strong className="text-amber-300 font-extrabold">{conn.exampleConnector}</strong>
-                            {conn.exampleRight}
-                        </div>
-                    </div>
-                ))}
-            </div>
-        </div>
-    </section>
-);
-
-// --- CARD LUYỆN DỊCH TỪNG CÂU GHÉP (KHÔNG CÓ NÚT XEM ĐÁP ÁN) ---
-const CauGhepPracticeCard = ({ item, index, resetTick, onSolvedChange }) => {
+// --- PHẦN 3: THẺ BÀI TẬP ---
+const CauGhepPracticeCard = ({ item, index }) => {
     const [answer, setAnswer] = useState("");
-    const [status, setStatus] = useState("idle");
+    const [status, setStatus] = useState("idle"); // idle | empty | wrong | correct
     const [errorType, setErrorType] = useState("none");
     const [showHint, setShowHint] = useState(false);
     const textareaRef = useRef(null);
 
     useEffect(() => {
-        setAnswer("");
-        setStatus("idle");
-        setErrorType("none");
-        setShowHint(false);
-    }, [resetTick]);
+        const el = textareaRef.current;
+        if (!el) return;
+        el.style.height = "auto";
+        el.style.height = (el.scrollHeight + 2) + "px";
+    }, [answer, status]);
 
     const isCorrect = status === "correct";
     const isWrong = status === "wrong";
-
-    useEffect(() => {
-        if (textareaRef.current) {
-            textareaRef.current.style.height = "auto";
-            textareaRef.current.style.height = textareaRef.current.scrollHeight + 4 + "px";
-        }
-    }, [answer, isCorrect]);
 
     const handleCheck = () => {
         if (!answer.trim()) {
@@ -1376,11 +678,9 @@ const CauGhepPracticeCard = ({ item, index, resetTick, onSolvedChange }) => {
         if (cauGhepIsMatch(answer, item)) {
             setStatus("correct");
             setErrorType("none");
-            onSolvedChange(item.id, true);
         } else {
             setStatus("wrong");
             setErrorType(cauGhepDetectErrorType(answer));
-            onSolvedChange(item.id, false);
         }
     };
 
@@ -1388,341 +688,253 @@ const CauGhepPracticeCard = ({ item, index, resetTick, onSolvedChange }) => {
         setAnswer("");
         setStatus("idle");
         setErrorType("none");
-        onSolvedChange(item.id, false);
     };
-
-    const categoryBadgeMap = {
-        hometown: "bg-sky-50 text-sky-800 border-sky-200",
-        daily_life: "bg-emerald-50 text-emerald-800 border-emerald-200",
-        work_study: "bg-indigo-50 text-indigo-800 border-indigo-200",
-        travel_tech: "bg-purple-50 text-purple-800 border-purple-200"
-    };
-    const badgeStyle = categoryBadgeMap[item.category] || categoryBadgeMap.hometown;
 
     return (
-        <article
-            className={`rounded-2xl border p-4 sm:p-5 transition-all flex flex-col justify-between ${
-                isCorrect
-                    ? "border-emerald-300 bg-emerald-50/50 shadow-sm"
-                    : isWrong
-                    ? "border-rose-300 bg-rose-50/30"
-                    : "border-slate-200 bg-white hover:border-slate-300 shadow-sm"
-            }`}
-        >
-            <div className="space-y-3.5">
-                {/* Nhãn chủ đề Speaking & Từ nối trọng tâm */}
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                        <span className={`inline-flex items-center px-2.5 py-0.5 rounded-lg text-[11px] font-bold border ${badgeStyle}`}>
-                            {item.categoryLabel}
-                        </span>
-                        <span
-                            className={`inline-flex items-center px-2 py-0.5 rounded-lg text-[11px] font-semibold border ${
-                                item.isCommaTrap
-                                    ? "bg-amber-50 text-amber-800 border-amber-300"
-                                    : "bg-slate-100 text-slate-600 border-slate-200"
-                            }`}
-                        >
-                            {item.focus}
-                        </span>
-                    </div>
+        <article className={`rounded-[10px] border p-4 flex flex-col justify-between transition-colors ${
+            isCorrect
+                ? "border-[#86efac] bg-[#dcfce7]/25"
+                : isWrong
+                ? "border-[#fca5a5] bg-[#fee2e2]/20"
+                : "border-[#e6e3da] bg-[#fdfcfa]"
+        }`}>
+            <div className="space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                    <span className={`inline-flex items-center justify-center h-5 px-1.5 rounded-[5px] text-[11px] font-bold ${
+                        isCorrect ? "bg-[#15803d] text-white" : "bg-[#f0eee8] text-[#475569]"
+                    }`}>
+                        {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span className="text-[11px] font-medium text-[#64748b]">
+                        {item.categoryLabel}
+                    </span>
                 </div>
 
-                {/* Câu tiếng Việt */}
-                <div className="flex items-start gap-3">
-                    <div
-                        className={`shrink-0 h-7 w-7 rounded-lg flex items-center justify-center text-xs font-black mt-0.5 ${
-                            isCorrect ? "bg-emerald-600 text-white" : "bg-slate-900 text-white"
-                        }`}
-                    >
-                        {isCorrect ? <CheckCircle2 size={15} /> : String(index + 1).padStart(2, "0")}
+                <p className="text-[14.5px] font-medium text-[#0f172a] leading-relaxed">
+                    {item.vn}
+                </p>
+
+                <textarea
+                    ref={textareaRef}
+                    value={isCorrect ? item.en : answer}
+                    onChange={(e) => {
+                        setAnswer(e.target.value);
+                        if (status === "wrong" || status === "empty") {
+                            setStatus("idle");
+                            setErrorType("none");
+                        }
+                    }}
+                    onKeyDown={(e) => {
+                        if (e.key === "Enter" && !e.shiftKey) {
+                            e.preventDefault();
+                            if (!isCorrect) handleCheck();
+                        }
+                    }}
+                    disabled={isCorrect}
+                    rows={2}
+                    placeholder="Viết câu tiếng Anh..."
+                    className={`w-full rounded-[7px] border px-3 py-2 text-sm leading-relaxed outline-none resize-none overflow-hidden transition-colors ${
+                        isCorrect
+                            ? "border-[#86efac] bg-white text-[#14532d] font-medium"
+                            : isWrong
+                            ? "border-[#fca5a5] bg-white text-[#7f1d1d] animate-shake"
+                            : "border-[#d4d0c5] bg-[#f6f5f1]/60 text-[#0f172a] focus:border-[#2563eb] focus:bg-white"
+                    }`}
+                />
+
+                {showHint && (
+                    <div className="flex flex-wrap gap-1.5 rounded-[7px] bg-[#f0eee8] border border-[#e6e3da] px-3 py-2">
+                        {item.hints.map((h) => (
+                            <span key={h} className="text-xs text-[#475569]">
+                                {h}
+                            </span>
+                        )).reduce((acc, el, i) => (i === 0 ? [el] : [...acc, <span key={`sep-${i}`} className="text-[#94a3b8] text-xs">·</span>, el]), [])}
                     </div>
-                    <p className="text-[15px] sm:text-base font-bold text-slate-900 leading-relaxed flex-1">
-                        {item.vn}
+                )}
+
+                {status === "empty" && (
+                    <p className="text-xs text-[#b45309]">Nhập câu trả lời trước khi kiểm tra.</p>
+                )}
+
+                {isWrong && errorType === "comma_splice" && (
+                    <p className="text-xs text-[#b91c1c]">
+                        Lỗi nối bằng dấu phẩy (Comma Splice). Thêm từ nối (and, but, so, or) giữa hai mệnh đề.
                     </p>
-                </div>
+                )}
 
-                {/* Ô nhập bản dịch câu ghép */}
-                <div className="space-y-2.5">
-                    <textarea
-                        ref={textareaRef}
-                        value={isCorrect ? item.en : answer}
-                        onChange={(e) => {
-                            setAnswer(e.target.value);
-                            if (status === "wrong" || status === "empty") {
-                                setStatus("idle");
-                                setErrorType("none");
-                            }
-                        }}
-                        onKeyDown={(e) => {
-                            if (e.key === "Enter" && !e.shiftKey) {
-                                e.preventDefault();
-                                if (!isCorrect) handleCheck();
-                            }
-                        }}
-                        disabled={isCorrect}
-                        rows={2}
-                        placeholder="Nhập câu ghép tiếng Anh của bạn (nhớ dùng từ nối and / but / so / or)..."
-                        className={`w-full rounded-xl border-2 px-3.5 py-2.5 text-sm sm:text-base leading-relaxed outline-none transition-all resize-none overflow-hidden ${
-                            isCorrect
-                                ? "border-emerald-400 bg-white text-emerald-900 font-bold"
-                                : isWrong
-                                ? "border-rose-300 bg-white text-rose-900 animate-shake"
-                                : "border-slate-200 bg-slate-50/70 text-slate-800 focus:border-sky-500 focus:bg-white"
-                        }`}
-                    />
+                {isWrong && errorType === "conjunctive_adverb_splice" && (
+                    <p className="text-xs text-[#b45309]">
+                        However / Therefore không nối được 2 câu sau dấu phẩy. Đổi sang , but hoặc , so.
+                    </p>
+                )}
 
-                    {status === "empty" && (
-                        <div className="text-xs sm:text-sm font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2">
-                            Hãy nhập câu trả lời của bạn trước khi kiểm tra nhé.
-                        </div>
-                    )}
+                {isWrong && errorType === "general" && (
+                    <p className="text-xs text-[#b91c1c]">
+                        Chưa đúng. Kiểm tra lại từ nối, thì động từ và trật tự từ ở cả hai vế.
+                    </p>
+                )}
 
-                    {/* Cảnh báo chuyên biệt nếu học sinh mắc lỗi nối 2 câu đơn chỉ bằng dấu phẩy */}
-                    {isWrong && errorType === "comma_splice" && (
-                        <div className="text-xs sm:text-sm font-medium text-rose-800 bg-rose-50 border-2 border-rose-300 rounded-xl px-3.5 py-2.5 flex items-start gap-2.5">
-                            <AlertTriangle size={18} className="text-rose-600 shrink-0 mt-0.5" />
-                            <div>
-                                <strong className="font-extrabold">Phát hiện lỗi nối câu bằng dấu phẩy (Comma Splice)!</strong> Trong tiếng Anh không được ghép 2 câu đơn chỉ bằng dấu phẩy — hãy thêm từ nối (<strong>and, but, so, or</strong>) vào giữa hai mệnh đề nhé!
-                            </div>
-                        </div>
-                    )}
-
-                    {/* Cảnh báo chuyên biệt nếu học sinh dùng nhầm ', however,' / ', therefore,' */}
-                    {isWrong && errorType === "conjunctive_adverb_splice" && (
-                        <div className="text-xs sm:text-sm font-medium text-amber-900 bg-amber-50 border-2 border-amber-300 rounded-xl px-3.5 py-2.5 flex items-start gap-2.5">
-                            <AlertTriangle size={18} className="text-amber-600 shrink-0 mt-0.5" />
-                            <div>
-                                <strong className="font-extrabold">Cẩn thận bẫy từ nối!</strong> <em>However / Therefore</em> không nối được 2 câu đơn sau dấu phẩy. Để tạo câu ghép tự nhiên trong Speaking, hãy đổi sang <strong>, but</strong> hoặc <strong>, so</strong> nhé!
-                            </div>
-                        </div>
-                    )}
-
-                    {isWrong && errorType === "general" && (
-                        <div className="text-xs sm:text-sm font-medium text-rose-700 bg-white border border-rose-200 rounded-xl px-3.5 py-2.5">
-                            Chưa khớp với câu mẫu. Hãy bấm <strong>Gợi ý từ vựng</strong> để kiểm tra lại từ nối, chia động từ ở cả 2 mệnh đề và từ vựng nhé!
-                        </div>
-                    )}
-
-                    {/* Khung Gợi ý từ vựng & Khung câu */}
-                    {showHint && (
-                        <div className="rounded-xl border border-amber-200 bg-amber-50/80 p-3.5 animate-pop space-y-2">
-                            <div className="text-xs font-bold text-amber-900 flex flex-wrap items-center gap-1.5">
-                                <span className="uppercase tracking-wider bg-amber-200/70 px-2 py-0.5 rounded text-[10px]">Khung câu</span>
-                                <span className="font-mono text-amber-950">{item.frame}</span>
-                            </div>
-                            <div className="flex flex-wrap gap-1.5 pt-1">
-                                {item.hints.map((h) => (
-                                    <span
-                                        key={h}
-                                        className="rounded-lg border border-amber-200 bg-white px-2.5 py-1 text-xs sm:text-[13px] font-semibold text-slate-800"
-                                    >
-                                        {h}
-                                    </span>
-                                ))}
-                            </div>
-                        </div>
-                    )}
-
-                    {/* Khi làm ĐÚNG hiện sơ đồ tách 2 mệnh đề & ghi chú Speaking */}
-                    {isCorrect && (
-                        <div className="rounded-xl border border-emerald-200 bg-white p-3.5 animate-pop space-y-2">
-                            <div className="text-xs font-mono text-slate-700 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 leading-relaxed">
-                                {item.breakdown}
-                            </div>
-                            <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
-                                <strong className="text-slate-800">Lưu ý:</strong> {item.note}
-                            </p>
-                        </div>
-                    )}
-                </div>
+                {isCorrect && (
+                    <p className="text-xs text-[#14532d] bg-[#dcfce7]/60 border border-[#86efac] rounded-[7px] px-3 py-2 leading-relaxed">
+                        {item.note}
+                    </p>
+                )}
             </div>
 
-            {/* Thanh nút thao tác (Không có nút Xem đáp án) */}
-            <div className="flex flex-wrap items-center gap-2 mt-4 pt-3 border-t border-slate-100">
+            <div className="flex items-center justify-between gap-2 mt-3.5 pt-3 border-t border-[#e6e3da]">
                 <button
                     type="button"
                     onClick={() => setShowHint((v) => !v)}
-                    className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs sm:text-sm font-bold transition-colors ${
-                        showHint
-                            ? "border-amber-300 bg-amber-100 text-amber-900"
-                            : "border-slate-200 bg-white text-slate-700 hover:border-amber-300 hover:text-amber-800"
-                    }`}
+                    className="text-xs font-medium text-[#64748b] hover:text-[#0f172a] transition-colors"
                 >
-                    <HelpCircle size={15} />
-                    {showHint ? "Ẩn gợi ý" : "Gợi ý từ vựng"}
+                    {showHint ? "Ẩn gợi ý" : "Gợi ý"}
                 </button>
 
-                <button
-                    type="button"
-                    onClick={handleCheck}
-                    disabled={isCorrect}
-                    className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-bold transition-colors ${
-                        isCorrect
-                            ? "bg-emerald-600 text-white cursor-default"
-                            : "bg-sky-600 text-white hover:bg-sky-700 shadow-sm"
-                    }`}
-                >
-                    <IconCheck size={15} />
-                    {isCorrect ? "Đã đúng" : "Kiểm tra"}
-                </button>
-
-                {(answer || isCorrect) && (
+                <div className="flex items-center gap-2">
+                    {(answer || isCorrect) && (
+                        <button
+                            type="button"
+                            onClick={handleReset}
+                            className="px-2.5 py-1.5 rounded-[7px] border border-[#d4d0c5] bg-[#fdfcfa] text-[#475569] hover:bg-[#f0eee8] text-xs font-medium transition-colors"
+                        >
+                            Làm lại
+                        </button>
+                    )}
                     <button
                         type="button"
-                        onClick={handleReset}
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-500 hover:text-slate-800 hover:border-slate-300 transition-colors"
+                        onClick={handleCheck}
+                        disabled={isCorrect}
+                        className={`px-3.5 py-1.5 rounded-[7px] text-xs font-medium transition-colors ${
+                            isCorrect
+                                ? "bg-[#15803d] text-white cursor-default"
+                                : "bg-[#2563eb] text-white hover:bg-[#1d4ed8]"
+                        }`}
                     >
-                        <Repeat size={14} />
-                        Làm lại
+                        {isCorrect ? "Đúng" : "Kiểm tra"}
                     </button>
-                )}
+                </div>
             </div>
         </article>
     );
 };
 
-// --- COMPONENT CHÍNH CỦA BÀI HỌC CÂU GHÉP ---
+// --- COMPONENT CHÍNH ---
 const LessonCauGhep = () => {
-    const [activeFilter, setActiveFilter] = useState("all");
-    const [resetTick, setResetTick] = useState(0);
-    const [solvedMap, setSolvedMap] = useState({});
-
-    const handleSolvedChange = (id, isSolved) => {
-        setSolvedMap((prev) => ({ ...prev, [id]: isSolved }));
-    };
-
-    const handleResetAll = () => {
-        setResetTick((t) => t + 1);
-        setSolvedMap({});
-    };
-
-    const solvedCount = Object.values(solvedMap).filter(Boolean).length;
-
-    const filteredItems = activeFilter === "all"
-        ? CAU_GHEP_SPEAKING_ITEMS
-        : CAU_GHEP_SPEAKING_ITEMS.filter((item) => item.category === activeFilter);
-
-    const scrollToId = (id) => {
-        const el = document.getElementById(id);
-        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-    };
-
     return (
-        <div className="space-y-10 sm:space-y-12 animate-pop pb-20 w-full">
-            {/* HERO BANNER */}
-            <section className="rounded-2xl border border-sky-200/80 bg-gradient-to-br from-sky-50 via-white to-indigo-50 p-5 sm:p-8 shadow-sm relative overflow-hidden">
-                <div className="absolute right-6 top-6 hidden lg:block opacity-10 text-sky-900 pointer-events-none">
-                    <Layers size={120} />
+        <div className="space-y-8 animate-pop w-full text-[#0f172a]">
+            {/* HEADER GỌN */}
+            <header className="rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-5 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.05)]">
+                <div className="flex items-center gap-2 mb-2">
+                    <span className="px-2 py-0.5 rounded-[6px] bg-[#0f172a] text-white text-[11px] font-bold uppercase tracking-wide">
+                        Câu
+                    </span>
+                    <span className="text-xs text-[#64748b] font-medium">
+                        Speaking · IELTS &amp; VSTEP
+                    </span>
                 </div>
-                <div className="relative z-10 max-w-3xl">
-                    <div className="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-white px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-sky-700">
-                        Cấu trúc câu • Mở rộng ý tự nhiên trong Speaking
+                <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0f172a] tracking-tight leading-tight">
+                    Câu Ghép (Compound Sentences)
+                </h1>
+                <p className="mt-1.5 text-sm text-[#475569]">
+                    Nắm quy tắc nối 2 câu đơn, 4 từ nối cốt lõi và luyện viết 20 câu giao tiếp.
+                </p>
+            </header>
+
+            {/* PHẦN 1: QUY TẮC NỐI CÂU */}
+            <section>
+                <CauGhepHeading
+                    step="01"
+                    title="Quy tắc nối 2 câu đơn"
+                    subtitle="Không nối trơ bằng dấu phẩy; bắt buộc có từ nối sau dấu phẩy."
+                />
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div className="rounded-[10px] border border-[#fca5a5] bg-[#fee2e2]/20 p-4 flex flex-col justify-between">
+                        <div>
+                            <div className="text-xs font-bold uppercase tracking-wide text-[#b91c1c] mb-2">
+                                Sai · Nối chỉ bằng dấu phẩy
+                            </div>
+                            <div className="font-mono text-xs text-[#b91c1c] bg-white border border-[#fca5a5] rounded-[6px] px-2.5 py-1.5 inline-block mb-2.5">
+                                S1 + V1 , S2 + V2
+                            </div>
+                            <p className="text-sm text-[#475569] leading-relaxed">
+                                Trong tiếng Anh, dấu phẩy không có chức năng nối 2 câu đơn (lỗi Comma Splice).
+                            </p>
+                        </div>
+                        <p className="mt-3 pt-2.5 border-t border-[#fca5a5]/60 text-sm text-[#7f1d1d] line-through">
+                            My hometown is small, life here is peaceful.
+                        </p>
                     </div>
-                    <h1 className="mt-3.5 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950 leading-tight">
-                        Câu Ghép (Compound Sentences)
-                    </h1>
-                    <p className="mt-3 text-sm sm:text-lg text-slate-600 leading-relaxed">
-                        Nắm chắc nguyên tắc cốt lõi khi nối 2 câu đơn bằng từ nối <strong>(tuyệt đối không ghép trơ bằng dấu phẩy)</strong> và thực hành dịch 24 câu giao tiếp thường ngày trong <strong>IELTS &amp; VSTEP Speaking</strong>.
-                    </p>
-                    <div className="mt-5 flex flex-wrap gap-2.5">
-                        <button
-                            type="button"
-                            onClick={() => scrollToId("cau-ghep-core-rule")}
-                            className="px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:border-sky-300 hover:text-sky-700 text-xs sm:text-sm font-bold shadow-sm transition-colors"
-                        >
-                            1. Quy tắc nối câu (Tránh lỗi dấu phẩy)
-                        </button>
-                        <button
-                            type="button"
-                            onClick={() => scrollToId("cau-ghep-connectors")}
-                            className="px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:border-sky-300 hover:text-sky-700 text-xs sm:text-sm font-bold shadow-sm transition-colors"
-                        >
-                            2. 4 Từ nối Speaking cốt lõi
-                        </button>
-                        <button
-                            type="button"
-                            onClick={() => scrollToId("cau-ghep-practice")}
-                            className="px-4 py-2 rounded-xl bg-sky-600 text-white hover:bg-sky-700 text-xs sm:text-sm font-bold shadow-sm transition-colors"
-                        >
-                            3. Luyện dịch 24 câu Speaking →
-                        </button>
+
+                    <div className="rounded-[10px] border border-[#86efac] bg-[#dcfce7]/25 p-4 flex flex-col justify-between">
+                        <div>
+                            <div className="text-xs font-bold uppercase tracking-wide text-[#15803d] mb-2">
+                                Đúng · Dấu phẩy + từ nối
+                            </div>
+                            <div className="font-mono text-xs text-[#15803d] bg-white border border-[#86efac] rounded-[6px] px-2.5 py-1.5 inline-block mb-2.5">
+                                S1 + V1 , and / but / so / or S2 + V2
+                            </div>
+                            <p className="text-sm text-[#475569] leading-relaxed">
+                                Chọn từ nối theo quan hệ ý giữa 2 vế (thêm ý, tương phản, kết quả, lựa chọn).
+                            </p>
+                        </div>
+                        <p className="mt-3 pt-2.5 border-t border-[#86efac]/70 text-sm text-[#14532d]">
+                            My hometown is small<strong className="font-bold text-[#15803d]">, but</strong> life here is peaceful.
+                        </p>
                     </div>
+                </div>
+                <p className="mt-3 rounded-[10px] border border-[#e6e3da] bg-[#f0eee8]/70 px-4 py-2.5 text-xs sm:text-sm text-[#475569] leading-relaxed">
+                    <strong className="text-[#0f172a]">Lưu ý bẫy từ chuyển ý:</strong>{" "}
+                    <em>however / therefore / moreover</em> không nối 2 câu sau dấu phẩy (sai:{" "}
+                    <code className="font-mono text-xs text-[#b91c1c]">, however,</code>). Dùng{" "}
+                    <code className="font-mono text-xs text-[#0f172a]">, but</code> /{" "}
+                    <code className="font-mono text-xs text-[#0f172a]">, so</code> hoặc tách câu bằng dấu chấm (
+                    <code className="font-mono text-xs text-[#0f172a]">. However,</code>).
+                </p>
+            </section>
+
+            {/* PHẦN 2: 4 TỪ NỐI CỐT LÕI */}
+            <section>
+                <CauGhepHeading
+                    step="02"
+                    title="4 từ nối cốt lõi"
+                    subtitle="Đặt dấu phẩy ngay trước từ nối khi hai vế đều có chủ ngữ và động từ riêng."
+                />
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    {CAU_GHEP_CONNECTORS.map((conn) => (
+                        <div key={conn.num} className="rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-4 shadow-[0_1px_2px_rgba(15,23,42,0.05)] flex flex-col justify-between">
+                            <div>
+                                <div className="flex items-center gap-2 mb-2">
+                                    <span className="px-2 py-0.5 rounded-[5px] bg-[#f0eee8] text-[#0f172a] text-[11px] font-bold">
+                                        {conn.num}
+                                    </span>
+                                    <h3 className="font-bold text-[15px] text-[#0f172a]">{conn.title}</h3>
+                                </div>
+                                <div className="font-mono text-xs text-[#2563eb] bg-[#eff6ff] border border-[#dbeafe] rounded-[6px] px-2.5 py-1.5 inline-block mb-2.5">
+                                    {conn.formula}
+                                </div>
+                                <p className="text-sm text-[#475569] leading-relaxed">{conn.desc}</p>
+                            </div>
+                            <p className="mt-3 pt-2.5 border-t border-[#e6e3da] text-sm text-[#0f172a]">
+                                {conn.exampleLeft}
+                                <strong className="font-semibold text-[#2563eb]">{conn.exampleConnector}</strong>
+                                {conn.exampleRight}
+                            </p>
+                        </div>
+                    ))}
                 </div>
             </section>
 
-            {/* PHẦN 1: QUY TẮC CỐT LÕI — KHÔNG GHÉP 2 CÂU ĐƠN BẰNG DẤU PHẨY */}
-            <CauGhepCoreRuleSection />
-
-            {/* PHẦN 2: 4 TỪ NỐI VÀNG TRONG IELTS / VSTEP SPEAKING */}
-            <CauGhepConnectorsSection />
-
-            {/* PHẦN 3: LUYỆN DỊCH 24 CÂU GHÉP GIAO TIẾP THƯỜNG NGÀY */}
-            <section id="cau-ghep-practice" className="scroll-mt-20 md:scroll-mt-8 rounded-2xl border border-slate-200 bg-slate-50/70 shadow-sm overflow-hidden">
-                <div className="p-5 sm:p-6 bg-white border-b border-slate-200">
-                    <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                        <div>
-                            <div className="text-xs font-extrabold uppercase tracking-wider text-sky-600">
-                                Phần 3 • Thực hành giao tiếp IELTS / VSTEP Speaking
-                            </div>
-                            <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold text-slate-950">
-                                Dịch Câu Ghép Giao Tiếp Thường Ngày
-                            </h2>
-                            <p className="mt-1.5 text-sm sm:text-base text-slate-600">
-                                Hãy nối 2 mệnh đề bằng <strong>and, but, so, or</strong> (chú ý các câu <em>Bẫy dấu phẩy</em> không có sẵn từ nối trong tiếng Việt).
-                            </p>
-                        </div>
-
-                        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-                            <div className="px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm font-extrabold">
-                                Hoàn thành: {solvedCount} / {CAU_GHEP_SPEAKING_ITEMS.length}
-                            </div>
-                            <button
-                                type="button"
-                                onClick={handleResetAll}
-                                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-50 transition-colors"
-                            >
-                                <Repeat size={15} />
-                                Làm lại tất cả
-                            </button>
-                        </div>
-                    </div>
-
-                    {/* Bộ lọc theo nhóm chủ đề Speaking */}
-                    <div className="mt-5 flex items-center gap-2 overflow-x-auto hide-scrollbar pb-1">
-                        {CAU_GHEP_FILTER_TABS.map((tab) => {
-                            const isActive = activeFilter === tab.id;
-                            return (
-                                <button
-                                    key={tab.id}
-                                    type="button"
-                                    onClick={() => setActiveFilter(tab.id)}
-                                    className={`shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all ${
-                                        isActive
-                                            ? "bg-slate-900 text-white border-slate-900 shadow-sm"
-                                            : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100 hover:text-slate-900"
-                                    }`}
-                                >
-                                    {tab.label}
-                                </button>
-                            );
-                        })}
-                    </div>
-                </div>
-
-                <div className="p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-2 gap-4">
-                    {filteredItems.map((item) => {
-                        const globalIndex = CAU_GHEP_SPEAKING_ITEMS.findIndex((x) => x.id === item.id);
-                        return (
-                            <CauGhepPracticeCard
-                                key={item.id}
-                                item={item}
-                                index={globalIndex}
-                                resetTick={resetTick}
-                                onSolvedChange={handleSolvedChange}
-                            />
-                        );
-                    })}
+            {/* PHẦN 3: LUYỆN VIẾT 20 CÂU */}
+            <section>
+                <CauGhepHeading
+                    step="03"
+                    title="Luyện viết câu ghép (20 câu)"
+                    subtitle="Tự dịch trước; chú ý câu không có sẵn từ nối tiếng Việt và chỉ bấm Gợi ý khi cần."
+                />
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                    {CAU_GHEP_SPEAKING_ITEMS.map((item, idx) => (
+                        <CauGhepPracticeCard key={item.id} item={item} index={idx} />
+                    ))}
                 </div>
             </section>
         </div>
