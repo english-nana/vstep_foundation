@@ -12,91 +12,47 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-// Component con: Xử lý hiệu ứng lật cho từng thẻ riêng biệt
-var PossessiveCard = function PossessiveCard(_ref) {
-  var item = _ref.item;
-  var _useState = useState(false),
-    _useState2 = _slicedToArray(_useState, 2),
-    isFlipped = _useState2[0],
-    setIsFlipped = _useState2[1];
-  return /*#__PURE__*/React.createElement("div", {
-    className: "flip-card w-32 sm:w-36 h-16 sm:h-20 cursor-pointer ".concat(isFlipped ? 'flipped' : ''),
-    onClick: function onClick() {
-      return setIsFlipped(!isFlipped);
-    },
-    onMouseLeave: function onMouseLeave() {
-      return setIsFlipped(false);
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flip-card-inner relative w-full h-full"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flip-card-front absolute w-full h-full bg-white border border-slate-200 rounded-2xl shadow-sm flex items-center justify-center gap-1.5 hover:border-blue-400 hover:shadow-md transition-all"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "text-base sm:text-lg font-bold text-slate-800"
-  }, item.front), /*#__PURE__*/React.createElement("span", {
-    className: "text-sm sm:text-base font-medium text-slate-500"
-  }, item.frontVn)), /*#__PURE__*/React.createElement("div", {
-    className: "flip-card-back absolute w-full h-full bg-blue-600 rounded-2xl shadow-md flex flex-col items-center justify-center text-center border-2 border-blue-600"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "text-white font-bold text-lg sm:text-xl"
-  }, item.back), /*#__PURE__*/React.createElement("span", {
-    className: "text-blue-100 font-medium text-xs sm:text-sm mt-0.5"
-  }, item.backVn))));
-};
+// ==========================================
+// BÀI HỌC: CỤM DANH TỪ (NOUN PHRASES)
+// Thiết kế gọn phẳng theo phong cách Class Manager
+// ==========================================
+
 var CDT_POSSESSIVES = [{
   front: "I",
-  frontVn: "(Tôi)",
+  frontVn: "Tôi",
   back: "my",
   backVn: "của tôi"
 }, {
   front: "You",
-  frontVn: "(Bạn)",
+  frontVn: "Bạn",
   back: "your",
   backVn: "của bạn"
 }, {
   front: "He",
-  frontVn: "(Anh ấy)",
+  frontVn: "Anh ấy",
   back: "his",
   backVn: "của anh ấy"
 }, {
   front: "She",
-  frontVn: "(Cô ấy)",
+  frontVn: "Cô ấy",
   back: "her",
   backVn: "của cô ấy"
 }, {
   front: "It",
-  frontVn: "(Nó)",
+  frontVn: "Nó",
   back: "its",
   backVn: "của nó"
 }, {
   front: "We",
-  frontVn: "(Chúng tôi)",
+  frontVn: "Chúng tôi",
   back: "our",
   backVn: "của chúng tôi"
 }, {
   front: "They",
-  frontVn: "(Họ)",
+  frontVn: "Họ",
   back: "their",
   backVn: "của họ"
 }];
-
-// Component chính: Vùng chứa toàn bộ các thẻ
-var PossessiveMemoryCards = function PossessiveMemoryCards() {
-  return /*#__PURE__*/React.createElement("div", {
-    className: "bg-slate-50/50 border border-blue-100 p-5 sm:p-6 rounded-2xl mb-4 shadow-inner"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "text-center mb-5"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "inline-flex items-center gap-2 bg-white px-4 py-1.5 rounded-full border border-blue-200 text-sm font-bold text-blue-800 shadow-sm"
-  }, "\uD83E\uDDE0 T\xEDnh t\u1EEB s\u1EDF h\u1EEFu (B\u1EA5m th\u1EBB \u0111\u1EC3 l\u1EADt)")), /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-wrap justify-center gap-3 sm:gap-4"
-  }, CDT_POSSESSIVES.map(function (item, i) {
-    return /*#__PURE__*/React.createElement(PossessiveCard, {
-      key: i,
-      item: item
-    });
-  })));
-};
 var CDT_QUANTIFIER_QUESTIONS = [{
   id: 1,
   before: "She has",
@@ -106,10 +62,9 @@ var CDT_QUANTIFIER_QUESTIONS = [{
   options: ["much", "many", "a little"],
   correct: "many",
   nounType: "Đếm được số nhiều",
-  nounColor: "text-blue-600 bg-blue-50 border-blue-200",
   vn: "Cô ấy có nhiều người bạn thân ở trường.",
   rightExp: "\"friends\" (có -s) là danh từ đếm được số nhiều + nghĩa \"nhiều\" → dùng \"many\" (hoặc \"a lot of\").",
-  wrongExp: "\"much\" và \"a little\" chỉ đi với danh từ KHÔNG đếm được, còn \"friends\" (có -s) là danh từ đếm được số nhiều!"
+  wrongExp: "\"much\" và \"a little\" chỉ đi với danh từ không đếm được, còn \"friends\" là danh từ đếm được số nhiều."
 }, {
   id: 2,
   before: "Hurry up! We don't have",
@@ -119,10 +74,9 @@ var CDT_QUANTIFIER_QUESTIONS = [{
   options: ["many", "much", "several"],
   correct: "much",
   nounType: "Không đếm được",
-  nounColor: "text-red-600 bg-red-50 border-red-200",
   vn: "Nhanh lên! Chúng ta không còn nhiều thời gian nữa.",
   rightExp: "\"time\" (thời gian) là danh từ không đếm được + nghĩa \"nhiều\" → dùng \"much\".",
-  wrongExp: "\"many\" và \"several\" chỉ đi với danh từ đếm được số nhiều, còn \"time\" là danh từ không đếm được!"
+  wrongExp: "\"many\" và \"several\" chỉ đi với danh từ đếm được số nhiều, còn \"time\" không đếm được."
 }, {
   id: 3,
   before: "I bought",
@@ -132,10 +86,9 @@ var CDT_QUANTIFIER_QUESTIONS = [{
   options: ["a little", "a few", "much"],
   correct: "a few",
   nounType: "Đếm được số nhiều",
-  nounColor: "text-blue-600 bg-blue-50 border-blue-200",
   vn: "Tôi đã mua một vài quả táo và một ít sữa ở siêu thị.",
   rightExp: "\"apples\" (có -s) là danh từ đếm được số nhiều + nghĩa \"một vài\" → dùng \"a few\" (hoặc \"several\").",
-  wrongExp: "\"a little\" và \"much\" chỉ đi với danh từ KHÔNG đếm được, còn \"apples\" là danh từ đếm được số nhiều!"
+  wrongExp: "\"a little\" và \"much\" chỉ đi với danh từ không đếm được, còn \"apples\" đếm được số nhiều."
 }, {
   id: 4,
   before: "She only puts",
@@ -145,10 +98,9 @@ var CDT_QUANTIFIER_QUESTIONS = [{
   options: ["a few", "a little", "many"],
   correct: "a little",
   nounType: "Không đếm được",
-  nounColor: "text-red-600 bg-red-50 border-red-200",
   vn: "Cô ấy chỉ cho một chút đường vào cà phê của mình.",
   rightExp: "\"sugar\" (đường) là danh từ không đếm được + nghĩa \"một chút / một ít\" → dùng \"a little\".",
-  wrongExp: "\"a few\" và \"many\" chỉ đi với danh từ đếm được số nhiều, còn \"sugar\" là danh từ không đếm được!"
+  wrongExp: "\"a few\" và \"many\" chỉ đi với danh từ đếm được số nhiều, còn \"sugar\" không đếm được."
 }, {
   id: 5,
   before: "To stay healthy, you should eat",
@@ -158,10 +110,9 @@ var CDT_QUANTIFIER_QUESTIONS = [{
   options: ["several", "many", "less"],
   correct: "less",
   nounType: "Không đếm được",
-  nounColor: "text-red-600 bg-red-50 border-red-200",
   vn: "Để giữ sức khỏe, bạn nên ăn ít đồ ăn nhanh hơn mỗi tuần.",
   rightExp: "\"fast food\" (đồ ăn nhanh) là danh từ không đếm được + nghĩa \"ít hơn\" → dùng \"less\".",
-  wrongExp: "\"several\" và \"many\" chỉ đi với danh từ đếm được số nhiều và không mang nghĩa \"ít hơn\"!"
+  wrongExp: "\"several\" và \"many\" chỉ đi với danh từ đếm được số nhiều và không mang nghĩa \"ít hơn\"."
 }, {
   id: 6,
   before: "In our class,",
@@ -171,10 +122,9 @@ var CDT_QUANTIFIER_QUESTIONS = [{
   options: ["many", "each", "some"],
   correct: "each",
   nounType: "Đếm được số ít",
-  nounColor: "text-blue-600 bg-blue-50 border-blue-200",
   vn: "Trong lớp chúng tôi, mỗi học sinh đều có một cuốn sách giáo khoa.",
-  rightExp: "\"student\" đang ở dạng đếm được SỐ ÍT (không có -s) + nghĩa \"mỗi\" → dùng \"each\" (hoặc \"every\").",
-  wrongExp: "\"many\" và \"some\" phải đi với danh từ số nhiều (students), trong khi \"student\" ở đây là số ít!"
+  rightExp: "\"student\" đang ở dạng đếm được số ít (không có -s) + nghĩa \"mỗi\" → dùng \"each\" (hoặc \"every\").",
+  wrongExp: "\"many\" và \"some\" phải đi với danh từ số nhiều (students), còn \"student\" ở đây là số ít."
 }, {
   id: 7,
   before: "Nowadays,",
@@ -184,108 +134,10 @@ var CDT_QUANTIFIER_QUESTIONS = [{
   options: ["most", "much", "every"],
   correct: "most",
   nounType: "Đếm được số nhiều",
-  nounColor: "text-green-600 bg-green-50 border-green-200",
   vn: "Ngày nay, đa số người trẻ sử dụng mạng xã hội mỗi ngày.",
   rightExp: "\"young people\" là danh từ số nhiều + nghĩa \"đa số, hầu hết\" → dùng \"most\".",
-  wrongExp: "\"much\" chỉ đi với danh từ không đếm được, còn \"every\" chỉ đi với danh từ số ít!"
+  wrongExp: "\"much\" chỉ đi với danh từ không đếm được, còn \"every\" chỉ đi với danh từ số ít."
 }];
-
-// Component bài tập tương tác nhỏ cho phần Lượng từ + Danh từ
-var QuantifierMiniPractice = function QuantifierMiniPractice() {
-  var _useState3 = useState({}),
-    _useState4 = _slicedToArray(_useState3, 2),
-    selected = _useState4[0],
-    setSelected = _useState4[1];
-  var handleSelect = function handleSelect(qId, opt) {
-    setSelected(function (prev) {
-      return _objectSpread(_objectSpread({}, prev), {}, _defineProperty({}, qId, opt));
-    });
-  };
-  var completedCount = CDT_QUANTIFIER_QUESTIONS.filter(function (q) {
-    return selected[q.id] === q.correct;
-  }).length;
-  return /*#__PURE__*/React.createElement("div", {
-    className: "p-4 sm:p-5 bg-amber-50/70 border border-amber-200 rounded-2xl text-slate-800"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-amber-200/70"
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
-    className: "font-bold text-slate-800 text-base flex items-center gap-2"
-  }, /*#__PURE__*/React.createElement("span", null, "\uD83C\uDFAF Th\u1EF1c h\xE0nh nhanh: Ch\u1ECDn l\u01B0\u1EE3ng t\u1EEB ph\xF9 h\u1EE3p")), /*#__PURE__*/React.createElement("p", {
-    className: "text-xs sm:text-sm text-slate-600 mt-0.5"
-  }, "Nh\xECn v\xE0o ", /*#__PURE__*/React.createElement("strong", null, "ngh\u0129a g\u1EE3i \xFD"), " v\xE0 ", /*#__PURE__*/React.createElement("strong", null, "danh t\u1EEB in \u0111\u1EADm ph\xEDa sau"), " (\u0111\u1EBFm \u0111\u01B0\u1EE3c hay kh\xF4ng \u0111\u1EBFm \u0111\u01B0\u1EE3c) \u0111\u1EC3 b\u1EA5m ch\u1ECDn l\u01B0\u1EE3ng t\u1EEB \u0111\xFAng:")), /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center gap-2 shrink-0"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "text-xs font-bold bg-white text-amber-800 px-3 py-1.5 rounded-full border border-amber-200 shadow-sm"
-  }, "\u0110\xFAng: ", completedCount, "/", CDT_QUANTIFIER_QUESTIONS.length), Object.keys(selected).length > 0 && /*#__PURE__*/React.createElement("button", {
-    onClick: function onClick() {
-      return setSelected({});
-    },
-    className: "text-xs font-semibold bg-white hover:bg-slate-100 text-slate-600 px-3 py-1.5 rounded-full border border-slate-200 transition-colors"
-  }, "L\xE0m l\u1EA1i"))), /*#__PURE__*/React.createElement("div", {
-    className: "grid grid-cols-1 lg:grid-cols-2 gap-3"
-  }, CDT_QUANTIFIER_QUESTIONS.map(function (q, idx) {
-    var userChoice = selected[q.id];
-    var isCorrect = userChoice === q.correct;
-    var isWrong = userChoice && userChoice !== q.correct;
-    return /*#__PURE__*/React.createElement("div", {
-      key: q.id,
-      className: "p-3 sm:p-4 rounded-xl border transition-all bg-white ".concat(isCorrect ? 'border-emerald-300 shadow-sm' : isWrong ? 'border-red-300 shadow-sm' : 'border-slate-200')
-    }, /*#__PURE__*/React.createElement("div", {
-      className: "flex flex-col lg:flex-row lg:items-center justify-between gap-3"
-    }, /*#__PURE__*/React.createElement("div", {
-      className: "text-sm sm:text-base leading-relaxed text-slate-800"
-    }, /*#__PURE__*/React.createElement("span", {
-      className: "font-bold text-slate-400 mr-1.5"
-    }, idx + 1, "."), /*#__PURE__*/React.createElement("span", null, q.before, " "), isCorrect ? /*#__PURE__*/React.createElement("span", {
-      className: "highlight-text mx-0.5"
-    }, q.correct, " ", q.noun) : /*#__PURE__*/React.createElement(Fragment, null, /*#__PURE__*/React.createElement("span", {
-      className: "inline-flex items-center px-2 py-0.5 mx-1 rounded-md border text-xs sm:text-sm font-bold ".concat(isWrong ? 'bg-red-50 text-red-600 border-red-300 line-through' : 'bg-amber-100/80 text-amber-800 border-amber-300 border-dashed')
-    }, isWrong ? userChoice : "... (".concat(q.hintVn, ")")), /*#__PURE__*/React.createElement("span", {
-      className: "font-bold text-slate-900 underline decoration-amber-400 decoration-2 underline-offset-4"
-    }, q.noun)), /*#__PURE__*/React.createElement("span", null, " ", q.after)), /*#__PURE__*/React.createElement("div", {
-      className: "flex flex-wrap items-center gap-1.5 sm:gap-2 shrink-0"
-    }, q.options.map(function (opt) {
-      var isThisSelected = userChoice === opt;
-      var isThisRight = isThisSelected && opt === q.correct;
-      var isThisWrong = isThisSelected && opt !== q.correct;
-      var btnStyle = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold border transition-all ";
-      if (isThisRight) {
-        btnStyle += "bg-emerald-600 text-white border-emerald-600 shadow-sm";
-      } else if (isThisWrong) {
-        btnStyle += "bg-red-100 text-red-700 border-red-300 animate-shake";
-      } else if (isCorrect) {
-        btnStyle += "bg-slate-50 text-slate-400 border-slate-200 opacity-60";
-      } else {
-        btnStyle += "bg-slate-50 text-slate-700 border-slate-200 hover:border-blue-400 hover:bg-blue-50 hover:text-blue-700";
-      }
-      return /*#__PURE__*/React.createElement("button", {
-        key: opt,
-        onClick: function onClick() {
-          return handleSelect(q.id, opt);
-        },
-        className: btnStyle
-      }, opt);
-    }))), userChoice && /*#__PURE__*/React.createElement("div", {
-      className: "mt-2.5 pt-2.5 border-t text-xs sm:text-sm animate-pop ".concat(isCorrect ? 'border-emerald-100' : 'border-red-100')
-    }, isCorrect ? /*#__PURE__*/React.createElement("div", {
-      className: "flex flex-col sm:flex-row sm:items-center justify-between gap-1.5"
-    }, /*#__PURE__*/React.createElement("div", {
-      className: "text-emerald-700"
-    }, /*#__PURE__*/React.createElement("span", {
-      className: "font-bold"
-    }, "\u2713 Ch\xEDnh x\xE1c!"), " ", /*#__PURE__*/React.createElement("span", {
-      className: "inline-block text-[11px] font-bold px-1.5 py-0.5 rounded border mr-1 ".concat(q.nounColor)
-    }, q.nounType), q.rightExp), /*#__PURE__*/React.createElement("div", {
-      className: "text-slate-500 italic shrink-0"
-    }, "\uD83C\uDDFB\uD83C\uDDF3 ", q.vn)) : /*#__PURE__*/React.createElement("div", {
-      className: "text-red-600"
-    }, /*#__PURE__*/React.createElement("span", {
-      className: "font-bold"
-    }, "\u2717 Ch\u01B0a \u0111\xFAng:"), " ", q.wrongExp, " ", /*#__PURE__*/React.createElement("span", {
-      className: "text-slate-600 font-medium"
-    }, "(H\xE3y th\u1EED ch\u1ECDn l\u1EA1i!)"))));
-  })));
-};
 var CDT_STRUCTURES = [{
   tokens: [{
     id: 'ct_s1',
@@ -486,30 +338,299 @@ var CDT_EX_B_QUESTIONS = [{
   start: "The",
   end: "weather"
 }];
-var CumDanhTuSectionExercises = function CumDanhTuSectionExercises() {
+var CDT_TABS = ['maotu', 'luongtu', 'chidinh', 'sohuu', 'phuctap'];
+var CDT_TAB_LABELS = {
+  'maotu': '1. Mạo từ',
+  'luongtu': '2. Lượng từ',
+  'chidinh': '3. Từ chỉ định',
+  'sohuu': '4. Tính từ sở hữu',
+  'phuctap': '5. Danh từ phức tạp'
+};
+var CDT_COMPLEX_PATTERNS = [{
+  num: "01",
+  title: "Danh từ + Danh từ",
+  formula: "N1 + N2",
+  desc: "Danh từ 1 bổ nghĩa cho danh từ 2.",
+  examples: [{
+    en: "coffee shop",
+    vn: "quán cà phê"
+  }, {
+    en: "school uniform",
+    vn: "đồng phục trường"
+  }]
+}, {
+  num: "02",
+  title: "Sở hữu cách",
+  formula: "N1's + N2",
+  desc: "Sự vật thuộc sở hữu của ai / cái gì.",
+  examples: [{
+    en: "my mom's cooking",
+    vn: "đồ ăn mẹ nấu"
+  }, {
+    en: "my neighbor's dog",
+    vn: "chó của hàng xóm"
+  }]
+}, {
+  num: "03",
+  title: "Danh từ + of + Danh từ",
+  formula: "N1 + of + N2",
+  desc: "Chỉ định lượng hoặc mối quan hệ.",
+  examples: [{
+    en: "a bottle of water",
+    vn: "1 chai nước"
+  }, {
+    en: "a piece of cake",
+    vn: "một miếng bánh"
+  }]
+}, {
+  num: "04",
+  title: "Tính từ + Danh từ",
+  formula: "Adj + N",
+  desc: "Tính từ miêu tả đặc điểm danh từ.",
+  examples: [{
+    en: "busy street",
+    vn: "đường phố đông đúc"
+  }, {
+    en: "close friend",
+    vn: "bạn thân"
+  }]
+}];
+var CDT_DEMONSTRATIVES = [{
+  word: "This",
+  noun: "apple",
+  vn: "Quả táo này",
+  badge: "Số ít · Ở gần",
+  place: "Here",
+  isNear: true,
+  count: 1
+}, {
+  word: "That",
+  noun: "apple",
+  vn: "Quả táo kia",
+  badge: "Số ít · Ở xa",
+  place: "Over there",
+  isNear: false,
+  count: 1
+}, {
+  word: "These",
+  noun: "apples",
+  pluralTail: true,
+  vn: "Những quả táo này",
+  badge: "Số nhiều · Ở gần",
+  place: "Here",
+  isNear: true,
+  count: 3
+}, {
+  word: "Those",
+  noun: "apples",
+  pluralTail: true,
+  vn: "Những quả táo kia",
+  badge: "Số nhiều · Ở xa",
+  place: "Over there",
+  isNear: false,
+  count: 3
+}];
+
+// --- TIÊU ĐỀ SECTION GỌN ---
+var CumDanhTuHeading = function CumDanhTuHeading(_ref) {
+  var step = _ref.step,
+    title = _ref.title,
+    subtitle = _ref.subtitle;
+  return /*#__PURE__*/React.createElement("div", {
+    className: "mb-4 flex items-start gap-3"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "shrink-0 mt-0.5 inline-flex items-center justify-center h-7 px-2.5 rounded-[6px] bg-[#0f172a] text-white text-xs font-bold"
+  }, step), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", {
+    className: "text-xl sm:text-2xl font-extrabold text-[#0f172a] tracking-tight leading-snug"
+  }, title), subtitle && /*#__PURE__*/React.createElement("p", {
+    className: "text-[#475569] mt-0.5 text-sm"
+  }, subtitle)));
+};
+
+// --- ICON ĐƠN GIẢN CHO SƠ ĐỒ TỪ CHỈ ĐỊNH ---
+var SpeakerDot = function SpeakerDot() {
+  return /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-col items-center shrink-0"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "w-8 h-8 rounded-full bg-[#0f172a] text-white flex items-center justify-center"
+  }, /*#__PURE__*/React.createElement("svg", {
+    xmlns: "http://www.w3.org/2000/svg",
+    width: "15",
+    height: "15",
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: "2.2",
+    strokeLinecap: "round",
+    strokeLinejoin: "round"
+  }, /*#__PURE__*/React.createElement("circle", {
+    cx: "12",
+    cy: "8",
+    r: "4"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M5 20a7 7 0 0 1 14 0"
+  }))), /*#__PURE__*/React.createElement("span", {
+    className: "text-[10px] font-medium text-[#64748b] mt-1"
+  }, "Ng\u01B0\u1EDDi n\xF3i"));
+};
+
+// --- TAB 4: TÍNH TỪ SỞ HỮU (THẺ PHẲNG BẤM XEM) ---
+var PossessiveMemoryCards = function PossessiveMemoryCards() {
+  var _useState = useState({}),
+    _useState2 = _slicedToArray(_useState, 2),
+    openMap = _useState2[0],
+    setOpenMap = _useState2[1];
+  var _useState3 = useState(false),
+    _useState4 = _slicedToArray(_useState3, 2),
+    showAll = _useState4[0],
+    setShowAll = _useState4[1];
+  var toggle = function toggle(key) {
+    setOpenMap(function (prev) {
+      return _objectSpread(_objectSpread({}, prev), {}, _defineProperty({}, key, !prev[key]));
+    });
+  };
+  return /*#__PURE__*/React.createElement("div", {
+    className: "rounded-[10px] border border-[#e6e3da] bg-[#f6f5f1]/60 p-4 mb-4"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-wrap items-center justify-between gap-2 mb-3"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "text-xs font-bold uppercase tracking-wide text-[#475569]"
+  }, "B\u1EA3ng t\xEDnh t\u1EEB s\u1EDF h\u1EEFu (b\u1EA5m \u0111\u1EC3 xem)"), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: function onClick() {
+      return setShowAll(!showAll);
+    },
+    className: "px-2.5 py-1 rounded-[6px] border border-[#d4d0c5] bg-[#fdfcfa] text-[#475569] hover:bg-[#f0eee8] text-xs font-medium transition-colors"
+  }, showAll ? "Ẩn tất cả" : "Hiện tất cả")), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2"
+  }, CDT_POSSESSIVES.map(function (item, i) {
+    var isOpen = showAll || openMap[i];
+    return /*#__PURE__*/React.createElement("button", {
+      key: i,
+      type: "button",
+      onClick: function onClick() {
+        return toggle(i);
+      },
+      className: "rounded-[8px] border p-2.5 text-center transition-colors min-h-[68px] flex flex-col items-center justify-center ".concat(isOpen ? "bg-[#eff6ff] border-[#bfdbfe]" : "bg-[#fdfcfa] border-[#e6e3da] hover:bg-[#f0eee8]/70 hover:border-[#d4d0c5]")
+    }, isOpen ? /*#__PURE__*/React.createElement(Fragment, null, /*#__PURE__*/React.createElement("span", {
+      className: "text-base font-bold text-[#2563eb]"
+    }, item.back), /*#__PURE__*/React.createElement("span", {
+      className: "text-[11px] text-[#475569] mt-0.5"
+    }, item.backVn)) : /*#__PURE__*/React.createElement(Fragment, null, /*#__PURE__*/React.createElement("span", {
+      className: "text-sm font-bold text-[#0f172a]"
+    }, item.front), /*#__PURE__*/React.createElement("span", {
+      className: "text-[11px] text-[#64748b] mt-0.5"
+    }, "(", item.frontVn, ")")));
+  })));
+};
+
+// --- TAB 2: MINI QUIZ LƯỢNG TỪ (7 CÂU) ---
+var QuantifierMiniPractice = function QuantifierMiniPractice() {
   var _useState5 = useState({}),
     _useState6 = _slicedToArray(_useState5, 2),
-    ansA = _useState6[0],
-    setAnsA = _useState6[1];
-  var _useState7 = useState(false),
-    _useState8 = _slicedToArray(_useState7, 2),
-    showResA = _useState8[0],
-    setShowResA = _useState8[1];
-  var _useState9 = useState(''),
-    _useState0 = _slicedToArray(_useState9, 2),
-    errA = _useState0[0],
-    setErrA = _useState0[1];
-  var submitA = function submitA() {
-    var isComplete = CDT_EX_A_QUESTIONS.every(function (q) {
-      return (ansA[q.id] || '').trim() !== '';
+    selected = _useState6[0],
+    setSelected = _useState6[1];
+  var handleSelect = function handleSelect(qId, opt) {
+    setSelected(function (prev) {
+      return _objectSpread(_objectSpread({}, prev), {}, _defineProperty({}, qId, opt));
     });
-    if (!isComplete) {
-      setErrA("Vui lòng dịch đủ 5 câu trước khi kiểm tra!");
-      return;
-    }
-    setErrA('');
-    setShowResA(true);
   };
+  var completedCount = CDT_QUANTIFIER_QUESTIONS.filter(function (q) {
+    return selected[q.id] === q.correct;
+  }).length;
+  return /*#__PURE__*/React.createElement("div", {
+    className: "rounded-[10px] border border-[#e6e3da] bg-[#f6f5f1]/60 p-4"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-wrap items-center justify-between gap-2 mb-3 pb-3 border-b border-[#e6e3da]"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h4", {
+    className: "font-bold text-[#0f172a] text-sm"
+  }, "Th\u1EF1c h\xE0nh nhanh: Ch\u1ECDn l\u01B0\u1EE3ng t\u1EEB ph\xF9 h\u1EE3p"), /*#__PURE__*/React.createElement("p", {
+    className: "text-xs text-[#64748b] mt-0.5"
+  }, "Xem ngh\u0129a g\u1EE3i \xFD v\xE0 danh t\u1EEB ph\xEDa sau \u0111\u1EC3 ch\u1ECDn l\u01B0\u1EE3ng t\u1EEB \u0111\xFAng.")), /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-2 shrink-0"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "px-2.5 py-1 rounded-[6px] border text-xs font-bold ".concat(completedCount === CDT_QUANTIFIER_QUESTIONS.length ? "bg-[#dcfce7] text-[#14532d] border-[#86efac]" : "bg-[#fdfcfa] text-[#0f172a] border-[#d4d0c5]")
+  }, "\u0110\xFAng: ", completedCount, "/", CDT_QUANTIFIER_QUESTIONS.length), Object.keys(selected).length > 0 && /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: function onClick() {
+      return setSelected({});
+    },
+    className: "px-2.5 py-1 rounded-[6px] border border-[#d4d0c5] bg-[#fdfcfa] text-[#475569] hover:bg-[#f0eee8] text-xs font-medium transition-colors"
+  }, "L\xE0m l\u1EA1i"))), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-1 lg:grid-cols-2 gap-2.5"
+  }, CDT_QUANTIFIER_QUESTIONS.map(function (q, idx) {
+    var userChoice = selected[q.id];
+    var isCorrect = userChoice === q.correct;
+    var isWrong = userChoice && userChoice !== q.correct;
+    return /*#__PURE__*/React.createElement("div", {
+      key: q.id,
+      className: "p-3.5 rounded-[8px] border transition-colors bg-[#fdfcfa] ".concat(isCorrect ? 'border-[#86efac] bg-[#dcfce7]/20' : isWrong ? 'border-[#fca5a5] bg-[#fee2e2]/15' : 'border-[#e6e3da]')
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "flex flex-col gap-2.5"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "text-sm leading-relaxed text-[#0f172a]"
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "inline-flex items-center justify-center h-5 px-1.5 mr-1.5 rounded-[5px] bg-[#f0eee8] text-[#475569] text-[11px] font-bold"
+    }, String(idx + 1).padStart(2, "0")), /*#__PURE__*/React.createElement("span", null, q.before, " "), isCorrect ? /*#__PURE__*/React.createElement("span", {
+      className: "highlight-text mx-0.5"
+    }, q.correct, " ", q.noun) : /*#__PURE__*/React.createElement(Fragment, null, /*#__PURE__*/React.createElement("span", {
+      className: "inline-flex items-center px-2 py-0.5 mx-0.5 rounded-[5px] border text-xs font-semibold ".concat(isWrong ? 'bg-[#fee2e2] text-[#b91c1c] border-[#fca5a5] line-through' : 'bg-[#fef3c7] text-[#b45309] border-[#fcd34d]')
+    }, isWrong ? userChoice : q.hintVn), /*#__PURE__*/React.createElement("span", {
+      className: "font-semibold text-[#0f172a] underline decoration-[#d4d0c5] decoration-2 underline-offset-4"
+    }, " ", q.noun)), /*#__PURE__*/React.createElement("span", null, " ", q.after)), /*#__PURE__*/React.createElement("div", {
+      className: "flex flex-wrap items-center gap-1.5"
+    }, q.options.map(function (opt) {
+      var isThisSelected = userChoice === opt;
+      var isThisRight = isThisSelected && opt === q.correct;
+      var isThisWrong = isThisSelected && opt !== q.correct;
+      var btnStyle = "px-2.5 py-1 rounded-[6px] text-xs font-medium border transition-colors ";
+      if (isThisRight) {
+        btnStyle += "bg-[#15803d] text-white border-[#15803d]";
+      } else if (isThisWrong) {
+        btnStyle += "bg-[#fee2e2] text-[#b91c1c] border-[#fca5a5]";
+      } else if (isCorrect) {
+        btnStyle += "bg-[#f6f5f1] text-[#94a3b8] border-[#e6e3da]";
+      } else {
+        btnStyle += "bg-[#f6f5f1] text-[#0f172a] border-[#d4d0c5] hover:bg-[#eff6ff] hover:border-[#bfdbfe] hover:text-[#2563eb]";
+      }
+      return /*#__PURE__*/React.createElement("button", {
+        key: opt,
+        type: "button",
+        onClick: function onClick() {
+          return handleSelect(q.id, opt);
+        },
+        className: btnStyle
+      }, opt);
+    }))), userChoice && /*#__PURE__*/React.createElement("div", {
+      className: "mt-2.5 pt-2 border-t text-xs leading-relaxed ".concat(isCorrect ? 'border-[#86efac] text-[#14532d]' : 'border-[#fca5a5] text-[#7f1d1d]')
+    }, isCorrect ? /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
+      className: "font-bold"
+    }, "\u0110\xFAng"), /*#__PURE__*/React.createElement("span", {
+      className: "mx-1.5 text-[#94a3b8]"
+    }, "\xB7"), /*#__PURE__*/React.createElement("span", {
+      className: "inline-block text-[11px] font-medium px-1.5 py-0.5 rounded-[4px] bg-white border border-[#86efac] mr-1.5"
+    }, q.nounType), q.rightExp, /*#__PURE__*/React.createElement("div", {
+      className: "text-[#475569] italic mt-0.5"
+    }, "D\u1ECBch: ", q.vn)) : /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
+      className: "font-bold"
+    }, "Ch\u01B0a \u0111\xFAng:"), " ", q.wrongExp)));
+  })));
+};
+
+// --- PHẦN 3: BÀI TẬP THỰC HÀNH (A & B) ---
+var CumDanhTuSectionExercises = function CumDanhTuSectionExercises() {
+  var _useState7 = useState({}),
+    _useState8 = _slicedToArray(_useState7, 2),
+    ansA = _useState8[0],
+    setAnsA = _useState8[1];
+  var _useState9 = useState(false),
+    _useState0 = _slicedToArray(_useState9, 2),
+    showResA = _useState0[0],
+    setShowResA = _useState0[1];
+  var _useState1 = useState(''),
+    _useState10 = _slicedToArray(_useState1, 2),
+    errA = _useState10[0],
+    setErrA = _useState10[1];
   var checkMatch = function checkMatch(userAns, correctArr) {
     if (!userAns) return false;
     var cleanUser = userAns.toLowerCase().trim().replace(/\s+/g, ' ');
@@ -517,67 +638,89 @@ var CumDanhTuSectionExercises = function CumDanhTuSectionExercises() {
       return c.toLowerCase() === cleanUser;
     });
   };
+  var submitA = function submitA() {
+    var isComplete = CDT_EX_A_QUESTIONS.every(function (q) {
+      return (ansA[q.id] || '').trim() !== '';
+    });
+    if (!isComplete) {
+      setErrA("Vui lòng dịch đủ 5 cụm trước khi kiểm tra.");
+      return;
+    }
+    setErrA('');
+    setShowResA(true);
+  };
+  var scoreA = showResA ? CDT_EX_A_QUESTIONS.filter(function (q) {
+    return checkMatch(ansA[q.id], q.ans);
+  }).length : 0;
+  var _useState11 = useState({}),
+    _useState12 = _slicedToArray(_useState11, 2),
+    ansB = _useState12[0],
+    setAnsB = _useState12[1];
+  var _useState13 = useState(false),
+    _useState14 = _slicedToArray(_useState13, 2),
+    showResB = _useState14[0],
+    setShowResB = _useState14[1];
+  var _useState15 = useState(''),
+    _useState16 = _slicedToArray(_useState15, 2),
+    errB = _useState16[0],
+    setErrB = _useState16[1];
   var checkB = function checkB(q, uStart, uEnd) {
     var uS = (uStart || '').trim().toLowerCase();
     var uE = (uEnd || '').trim().toLowerCase();
     return uS === q.start.toLowerCase() && uE === q.end.toLowerCase();
   };
-  var _useState1 = useState({}),
-    _useState10 = _slicedToArray(_useState1, 2),
-    ansB = _useState10[0],
-    setAnsB = _useState10[1];
-  var _useState11 = useState(false),
-    _useState12 = _slicedToArray(_useState11, 2),
-    showResB = _useState12[0],
-    setShowResB = _useState12[1];
-  var _useState13 = useState(''),
-    _useState14 = _slicedToArray(_useState13, 2),
-    errB = _useState14[0],
-    setErrB = _useState14[1];
   var submitB = function submitB() {
     var isComplete = CDT_EX_B_QUESTIONS.every(function (q) {
       var _ansB$q$id, _ansB$q$id2;
       return (((_ansB$q$id = ansB[q.id]) === null || _ansB$q$id === void 0 ? void 0 : _ansB$q$id.start) || '').trim() !== '' && (((_ansB$q$id2 = ansB[q.id]) === null || _ansB$q$id2 === void 0 ? void 0 : _ansB$q$id2.end) || '').trim() !== '';
     });
     if (!isComplete) {
-      setErrB("Vui l\xF2ng \u0111i\u1EC1n \u0111\u1EE7 t\u1EEB B\u1EAFt \u0111\u1EA7u v\xE0 K\u1EBFt th\xFAc cho c\u1EA3 ".concat(CDT_EX_B_QUESTIONS.length, " c\xE2u!"));
+      setErrB("Vui l\xF2ng \u0111i\u1EC1n \u0111\u1EE7 t\u1EEB b\u1EAFt \u0111\u1EA7u v\xE0 k\u1EBFt th\xFAc cho c\u1EA3 ".concat(CDT_EX_B_QUESTIONS.length, " c\xE2u."));
       return;
     }
     setErrB('');
     setShowResB(true);
   };
-  return /*#__PURE__*/React.createElement("section", {
-    className: "mb-12"
+  var scoreB = showResB ? CDT_EX_B_QUESTIONS.filter(function (q) {
+    var _ansB$q$id3, _ansB$q$id4;
+    return checkB(q, (_ansB$q$id3 = ansB[q.id]) === null || _ansB$q$id3 === void 0 ? void 0 : _ansB$q$id3.start, (_ansB$q$id4 = ansB[q.id]) === null || _ansB$q$id4 === void 0 ? void 0 : _ansB$q$id4.end);
+  }).length : 0;
+  return /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement(CumDanhTuHeading, {
+    step: "03",
+    title: "B\xE0i t\u1EADp th\u1EF1c h\xE0nh",
+    subtitle: "Ho\xE0n th\xE0nh \u0111\u1EE7 t\u1EEBng ph\u1EA7n tr\u01B0\u1EDBc khi b\u1EA5m ki\u1EC3m tra."
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-1 lg:grid-cols-2 gap-4 items-start"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "mb-6"
-  }, /*#__PURE__*/React.createElement("h2", {
-    className: "text-2xl font-bold text-slate-800 flex items-center gap-2"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "flex items-center justify-center w-8 h-8 rounded-full bg-slate-800 text-white text-sm"
-  }, "3"), "B\xE0i t\u1EADp th\u1EF1c h\xE0nh")), /*#__PURE__*/React.createElement("div", {
-    className: "grid grid-cols-1 lg:grid-cols-2 gap-6 items-start"
+    className: "rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-4 sm:p-5 shadow-[0_1px_2px_rgba(15,23,42,0.05)]"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm"
-  }, /*#__PURE__*/React.createElement("h3", {
-    className: "font-bold text-slate-800 mb-2"
+    className: "flex flex-wrap items-center justify-between gap-2 mb-3"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h3", {
+    className: "font-bold text-[#0f172a] text-[15.5px]"
   }, "A. D\u1ECBch C\u1EE5m Danh T\u1EEB"), /*#__PURE__*/React.createElement("p", {
-    className: "text-sm text-slate-500 mb-4"
-  }, "Chuy\u1EC3n c\xE1c c\u1EE5m t\u1EEB ti\u1EBFng Vi\u1EC7t sau sang ti\u1EBFng Anh."), /*#__PURE__*/React.createElement("div", {
-    className: "space-y-4"
+    className: "text-xs sm:text-sm text-[#64748b]"
+  }, "Chuy\u1EC3n c\xE1c c\u1EE5m ti\u1EBFng Vi\u1EC7t sang ti\u1EBFng Anh.")), showResA && /*#__PURE__*/React.createElement("span", {
+    className: "px-2.5 py-1 rounded-[6px] border text-xs font-bold ".concat(scoreA === CDT_EX_A_QUESTIONS.length ? "bg-[#dcfce7] text-[#14532d] border-[#86efac]" : "bg-[#f0eee8] text-[#0f172a] border-[#d4d0c5]")
+  }, "\u0110i\u1EC3m: ", scoreA, "/", CDT_EX_A_QUESTIONS.length)), /*#__PURE__*/React.createElement("div", {
+    className: "space-y-2.5"
   }, CDT_EX_A_QUESTIONS.map(function (q, i) {
     var uAns = ansA[q.id] || '';
     var isCorrect = showResA && checkMatch(uAns, q.ans);
+    var isWrong = showResA && !isCorrect;
     return /*#__PURE__*/React.createElement("div", {
       key: q.id,
-      className: "flex flex-col md:flex-row gap-2 md:items-center"
+      className: "p-3 rounded-[8px] border transition-colors ".concat(isCorrect ? 'bg-[#dcfce7]/25 border-[#86efac]' : isWrong ? 'bg-[#fee2e2]/20 border-[#fca5a5]' : 'bg-[#f6f5f1]/60 border-[#e6e3da]')
     }, /*#__PURE__*/React.createElement("div", {
-      className: "md:w-1/3 text-sm font-medium text-slate-700"
-    }, i + 1, ". ", q.vn), /*#__PURE__*/React.createElement("div", {
-      className: "md:w-2/3 flex items-center gap-2"
-    }, /*#__PURE__*/React.createElement("input", {
+      className: "flex items-center gap-2 mb-2"
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "inline-flex items-center justify-center h-5 px-1.5 rounded-[5px] text-[11px] font-bold ".concat(isCorrect ? "bg-[#15803d] text-white" : "bg-[#f0eee8] text-[#475569]")
+    }, String(i + 1).padStart(2, "0")), /*#__PURE__*/React.createElement("span", {
+      className: "text-sm font-medium text-[#0f172a]"
+    }, q.vn)), /*#__PURE__*/React.createElement("input", {
       type: "text",
-      className: "flex-1 border-2 py-3 px-4 rounded-xl text-sm outline-none focus:border-blue-500 ".concat(showResA ? isCorrect ? 'bg-green-50 border-green-300' : 'bg-red-50 border-red-300' : 'border-slate-300'),
-      placeholder: "",
+      placeholder: "Vi\u1EBFt c\u1EE5m ti\u1EBFng Anh...",
+      "aria-label": "D\u1ECBch c\u1EE5m ".concat(i + 1),
+      className: "w-full rounded-[7px] border px-3 py-1.5 text-sm outline-none transition-colors ".concat(isCorrect ? 'bg-white border-[#86efac] text-[#14532d] font-medium' : isWrong ? 'bg-white border-[#fca5a5] text-[#7f1d1d]' : 'bg-white border-[#d4d0c5] text-[#0f172a] focus:border-[#2563eb]'),
       value: uAns,
       onChange: function onChange(e) {
         setAnsA(_objectSpread(_objectSpread({}, ansA), {}, _defineProperty({}, q.id, e.target.value)));
@@ -585,52 +728,63 @@ var CumDanhTuSectionExercises = function CumDanhTuSectionExercises() {
         setErrA('');
       },
       disabled: showResA
-    }), showResA && (isCorrect ? /*#__PURE__*/React.createElement("span", {
-      className: "text-green-600 font-bold"
-    }, "\u2713") : /*#__PURE__*/React.createElement("span", {
-      className: "text-red-600 font-bold"
-    }, "\u2717"))), showResA && !isCorrect && /*#__PURE__*/React.createElement("div", {
-      className: "text-xs font-semibold text-blue-600 w-full md:w-auto"
-    }, "\u0110.\xE1n: ", q.ans[0]));
+    }), isCorrect && /*#__PURE__*/React.createElement("div", {
+      className: "text-xs font-medium text-[#15803d] mt-1.5"
+    }, "Ch\xEDnh x\xE1c"), isWrong && /*#__PURE__*/React.createElement("div", {
+      className: "text-xs font-medium text-[#b91c1c] mt-1.5"
+    }, "Ch\u01B0a \u0111\xFAng \xB7 \u0110\xE1p \xE1n: ", q.ans[0]));
   })), /*#__PURE__*/React.createElement("div", {
-    className: "mt-6 flex flex-col sm:flex-row items-center gap-3"
+    className: "mt-4 pt-3 border-t border-[#e6e3da] flex flex-wrap items-center gap-2.5"
   }, !showResA ? /*#__PURE__*/React.createElement("button", {
+    type: "button",
     onClick: submitA,
-    className: "w-full sm:w-auto px-6 py-2 bg-blue-600 text-white rounded-lg text-sm font-semibold hover:bg-blue-700"
+    className: "px-4 py-1.5 rounded-[7px] bg-[#2563eb] text-white text-xs sm:text-sm font-medium hover:bg-[#1d4ed8] transition-colors"
   }, "Ki\u1EC3m tra Ph\u1EA7n A") : /*#__PURE__*/React.createElement("button", {
+    type: "button",
     onClick: function onClick() {
       setAnsA({});
       setShowResA(false);
+      setErrA('');
     },
-    className: "w-full sm:w-auto px-6 py-2 bg-slate-200 text-slate-700 rounded-lg text-sm font-semibold"
+    className: "px-3.5 py-1.5 rounded-[7px] border border-[#d4d0c5] bg-[#fdfcfa] text-[#475569] hover:bg-[#f0eee8] text-xs sm:text-sm font-medium transition-colors"
   }, "L\xE0m l\u1EA1i"), errA && /*#__PURE__*/React.createElement("span", {
-    className: "text-red-500 text-sm font-medium"
+    className: "text-xs text-[#b91c1c] font-medium"
   }, errA))), /*#__PURE__*/React.createElement("div", {
-    className: "bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm"
-  }, /*#__PURE__*/React.createElement("h3", {
-    className: "font-bold text-slate-800 mb-2"
+    className: "rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-4 sm:p-5 shadow-[0_1px_2px_rgba(15,23,42,0.05)]"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-wrap items-center justify-between gap-2 mb-3"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h3", {
+    className: "font-bold text-[#0f172a] text-[15.5px]"
   }, "B. X\xE1c \u0111\u1ECBnh C\u1EE5m Danh T\u1EEB"), /*#__PURE__*/React.createElement("p", {
-    className: "text-sm text-slate-500 mb-4"
-  }, "\u0110\u1ECDc \u0111o\u1EA1n v\u0103n v\xE0 x\xE1c \u0111\u1ECBnh t\u1EEB \u0111\u1EA7u ti\xEAn & t\u1EEB cu\u1ED1i c\xF9ng c\u1EE7a c\u1EE5m danh t\u1EEB theo y\xEAu c\u1EA7u."), /*#__PURE__*/React.createElement("div", {
-    className: "bg-slate-100 p-4 rounded-lg text-slate-800 font-medium italic mb-6 leading-relaxed border border-slate-200 text-center sm:text-left"
-  }, "\"", CDT_PARAGRAPH_B, "\""), /*#__PURE__*/React.createElement("div", {
-    className: "space-y-4"
+    className: "text-xs sm:text-sm text-[#64748b]"
+  }, "\u0110i\u1EC1n t\u1EEB \u0111\u1EA7u ti\xEAn v\xE0 t\u1EEB cu\u1ED1i c\xF9ng c\u1EE7a c\u1EE5m danh t\u1EEB.")), showResB && /*#__PURE__*/React.createElement("span", {
+    className: "px-2.5 py-1 rounded-[6px] border text-xs font-bold ".concat(scoreB === CDT_EX_B_QUESTIONS.length ? "bg-[#dcfce7] text-[#14532d] border-[#86efac]" : "bg-[#f0eee8] text-[#0f172a] border-[#d4d0c5]")
+  }, "\u0110i\u1EC3m: ", scoreB, "/", CDT_EX_B_QUESTIONS.length)), /*#__PURE__*/React.createElement("div", {
+    className: "rounded-[8px] border border-[#e6e3da] bg-[#f6f5f1] p-3.5 text-sm text-[#0f172a] italic leading-relaxed mb-3"
+  }, "\u201C", CDT_PARAGRAPH_B, "\u201D"), /*#__PURE__*/React.createElement("div", {
+    className: "space-y-2.5"
   }, CDT_EX_B_QUESTIONS.map(function (q, i) {
-    var _ansB$q$id3, _ansB$q$id4;
-    var uStart = ((_ansB$q$id3 = ansB[q.id]) === null || _ansB$q$id3 === void 0 ? void 0 : _ansB$q$id3.start) || '';
-    var uEnd = ((_ansB$q$id4 = ansB[q.id]) === null || _ansB$q$id4 === void 0 ? void 0 : _ansB$q$id4.end) || '';
+    var _ansB$q$id5, _ansB$q$id6;
+    var uStart = ((_ansB$q$id5 = ansB[q.id]) === null || _ansB$q$id5 === void 0 ? void 0 : _ansB$q$id5.start) || '';
+    var uEnd = ((_ansB$q$id6 = ansB[q.id]) === null || _ansB$q$id6 === void 0 ? void 0 : _ansB$q$id6.end) || '';
     var isCorrect = showResB && checkB(q, uStart, uEnd);
+    var isWrong = showResB && !isCorrect;
     return /*#__PURE__*/React.createElement("div", {
       key: q.id,
-      className: "p-3 bg-slate-50 border border-slate-200 rounded-lg flex flex-col lg:flex-row lg:items-center gap-3"
+      className: "p-3 rounded-[8px] border transition-colors ".concat(isCorrect ? 'bg-[#dcfce7]/25 border-[#86efac]' : isWrong ? 'bg-[#fee2e2]/20 border-[#fca5a5]' : 'bg-[#f6f5f1]/60 border-[#e6e3da]')
     }, /*#__PURE__*/React.createElement("div", {
-      className: "lg:w-1/2 text-sm text-slate-700 font-medium"
-    }, i + 1, ". ", q.label), /*#__PURE__*/React.createElement("div", {
-      className: "flex items-center gap-2 lg:w-1/2"
+      className: "flex items-start gap-2 mb-2"
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "shrink-0 mt-0.5 inline-flex items-center justify-center h-5 px-1.5 rounded-[5px] text-[11px] font-bold ".concat(isCorrect ? "bg-[#15803d] text-white" : "bg-[#f0eee8] text-[#475569]")
+    }, String(i + 1).padStart(2, "0")), /*#__PURE__*/React.createElement("span", {
+      className: "text-xs sm:text-sm font-medium text-[#0f172a] leading-snug"
+    }, q.label)), /*#__PURE__*/React.createElement("div", {
+      className: "flex items-center gap-2"
     }, /*#__PURE__*/React.createElement("input", {
       type: "text",
-      placeholder: "",
-      className: "w-1/2 border-2 py-3 px-4 text-sm rounded-xl outline-none ".concat(showResB ? isCorrect ? 'bg-green-50 border-green-300' : 'bg-red-50 border-red-300' : 'border-slate-300'),
+      placeholder: "T\u1EEB \u0111\u1EA7u",
+      "aria-label": "T\u1EEB \u0111\u1EA7u c\xE2u ".concat(i + 1),
+      className: "flex-1 min-w-0 rounded-[7px] border px-3 py-1.5 text-sm outline-none transition-colors ".concat(isCorrect ? 'bg-white border-[#86efac] text-[#14532d] font-medium' : isWrong ? 'bg-white border-[#fca5a5] text-[#7f1d1d]' : 'bg-white border-[#d4d0c5] text-[#0f172a] focus:border-[#2563eb]'),
       value: uStart,
       onChange: function onChange(e) {
         setAnsB(_objectSpread(_objectSpread({}, ansB), {}, _defineProperty({}, q.id, _objectSpread(_objectSpread({}, ansB[q.id]), {}, {
@@ -641,11 +795,12 @@ var CumDanhTuSectionExercises = function CumDanhTuSectionExercises() {
       },
       disabled: showResB
     }), /*#__PURE__*/React.createElement("span", {
-      className: "text-slate-400"
-    }, "..."), /*#__PURE__*/React.createElement("input", {
+      className: "text-[#94a3b8] text-sm shrink-0"
+    }, "\u2026"), /*#__PURE__*/React.createElement("input", {
       type: "text",
-      placeholder: "",
-      className: "w-1/2 border-2 py-3 px-4 text-sm rounded-xl outline-none ".concat(showResB ? isCorrect ? 'bg-green-50 border-green-300' : 'bg-red-50 border-red-300' : 'border-slate-300'),
+      placeholder: "T\u1EEB cu\u1ED1i",
+      "aria-label": "T\u1EEB cu\u1ED1i c\xE2u ".concat(i + 1),
+      className: "flex-1 min-w-0 rounded-[7px] border px-3 py-1.5 text-sm outline-none transition-colors ".concat(isCorrect ? 'bg-white border-[#86efac] text-[#14532d] font-medium' : isWrong ? 'bg-white border-[#fca5a5] text-[#7f1d1d]' : 'bg-white border-[#d4d0c5] text-[#0f172a] focus:border-[#2563eb]'),
       value: uEnd,
       onChange: function onChange(e) {
         setAnsB(_objectSpread(_objectSpread({}, ansB), {}, _defineProperty({}, q.id, _objectSpread(_objectSpread({}, ansB[q.id]), {}, {
@@ -655,117 +810,103 @@ var CumDanhTuSectionExercises = function CumDanhTuSectionExercises() {
         setErrB('');
       },
       disabled: showResB
-    }), showResB && (isCorrect ? /*#__PURE__*/React.createElement("span", {
-      className: "text-green-600 font-bold"
-    }, "\u2713") : /*#__PURE__*/React.createElement("span", {
-      className: "text-red-600 font-bold"
-    }, "\u2717"))), showResB && !isCorrect && /*#__PURE__*/React.createElement("div", {
-      className: "text-xs font-semibold text-blue-600 w-full mt-1 lg:mt-0 lg:w-auto text-right"
-    }, "\u0110\xE1p \xE1n: ", q.start, " ... ", q.end));
+    })), isCorrect && /*#__PURE__*/React.createElement("div", {
+      className: "text-xs font-medium text-[#15803d] mt-1.5"
+    }, "Ch\xEDnh x\xE1c"), isWrong && /*#__PURE__*/React.createElement("div", {
+      className: "text-xs font-medium text-[#b91c1c] mt-1.5"
+    }, "Ch\u01B0a \u0111\xFAng \xB7 \u0110\xE1p \xE1n: ", q.start, " \u2026 ", q.end));
   })), /*#__PURE__*/React.createElement("div", {
-    className: "mt-6 flex flex-col sm:flex-row items-center gap-3"
+    className: "mt-4 pt-3 border-t border-[#e6e3da] flex flex-wrap items-center gap-2.5"
   }, !showResB ? /*#__PURE__*/React.createElement("button", {
+    type: "button",
     onClick: submitB,
-    className: "w-full sm:w-auto px-6 py-2 bg-blue-600 text-white rounded-lg text-sm font-semibold hover:bg-blue-700"
+    className: "px-4 py-1.5 rounded-[7px] bg-[#2563eb] text-white text-xs sm:text-sm font-medium hover:bg-[#1d4ed8] transition-colors"
   }, "Ki\u1EC3m tra Ph\u1EA7n B") : /*#__PURE__*/React.createElement("button", {
+    type: "button",
     onClick: function onClick() {
       setAnsB({});
       setShowResB(false);
+      setErrB('');
     },
-    className: "w-full sm:w-auto px-6 py-2 bg-slate-200 text-slate-700 rounded-lg text-sm font-semibold"
+    className: "px-3.5 py-1.5 rounded-[7px] border border-[#d4d0c5] bg-[#fdfcfa] text-[#475569] hover:bg-[#f0eee8] text-xs sm:text-sm font-medium transition-colors"
   }, "L\xE0m l\u1EA1i"), errB && /*#__PURE__*/React.createElement("span", {
-    className: "text-red-500 text-sm font-medium"
+    className: "text-xs text-[#b91c1c] font-medium"
   }, errB)))));
 };
-var CDT_TABS = ['maotu', 'luongtu', 'chidinh', 'sohuu', 'phuctap'];
-var CDT_TAB_LABELS = {
-  'maotu': '1. Mạo từ',
-  'luongtu': '2. Lượng từ',
-  'chidinh': '3. Từ chỉ định',
-  'sohuu': '4. Tính từ sở hữu',
-  'phuctap': '5. Danh từ phức tạp'
-};
+
+// --- COMPONENT CHÍNH ---
 var LessonCumDanhTu = function LessonCumDanhTu() {
-  var _useState15 = useState(null),
-    _useState16 = _slicedToArray(_useState15, 2),
-    activeToken = _useState16[0],
-    setActiveToken = _useState16[1];
-  var _useState17 = useState('maotu'),
+  var _useState17 = useState(null),
     _useState18 = _slicedToArray(_useState17, 2),
-    theoryTab = _useState18[0],
-    setTheoryTab = _useState18[1];
+    activeToken = _useState18[0],
+    setActiveToken = _useState18[1];
+  var _useState19 = useState('maotu'),
+    _useState20 = _slicedToArray(_useState19, 2),
+    theoryTab = _useState20[0],
+    setTheoryTab = _useState20[1];
   return /*#__PURE__*/React.createElement("div", {
-    className: "animate-pop"
+    className: "space-y-8 animate-pop w-full text-[#0f172a]"
+  }, /*#__PURE__*/React.createElement("header", {
+    className: "rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-5 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.05)]"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "mb-8 sm:mb-12 border-l-4 border-teal-500 pl-4"
-  }, /*#__PURE__*/React.createElement("h1", {
-    className: "text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight"
-  }, "C\u1EE5m Danh T\u1EEB (Noun Phrases)"), /*#__PURE__*/React.createElement("p", {
-    className: "text-sm sm:text-base text-slate-500 mt-2 font-medium"
-  }, "T\xECm hi\u1EC3u c\u1EA5u t\u1EA1o v\xE0 c\xE1ch m\u1EDF r\u1ED9ng ngh\u0129a cho danh t\u1EEB.")), /*#__PURE__*/React.createElement("section", {
-    className: "mb-12 sm:mb-16"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "mb-6"
-  }, /*#__PURE__*/React.createElement("h2", {
-    className: "text-xl sm:text-2xl font-bold text-slate-800 flex items-center gap-2"
+    className: "flex items-center gap-2 mb-2"
   }, /*#__PURE__*/React.createElement("span", {
-    className: "flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-800 text-white text-xs sm:text-sm shrink-0"
-  }, "1"), "T\u1EA1i sao c\u1EA7n d\xF9ng C\u1EE5m Danh T\u1EEB?"), /*#__PURE__*/React.createElement("p", {
-    className: "text-sm sm:text-base text-slate-500 mt-2"
-  }, "C\u1EE5m danh t\u1EEB c\xF3 ch\u1EE9c n\u0103ng ", /*#__PURE__*/React.createElement("strong", {
-    className: "text-slate-800"
-  }, "t\u01B0\u01A1ng \u0111\u01B0\u01A1ng m\u1ED9t danh t\u1EEB"), " nh\u01B0ng cung c\u1EA5p th\xF4ng tin chi ti\u1EBFt h\u01A1n. B\u1EA5m v\xE0o c\u1EA5u tr\xFAc \u0111\u1EC3 xem ch\u1EE9c n\u0103ng.")), CDT_STRUCTURES.map(function (struct, idx) {
+    className: "px-2 py-0.5 rounded-[6px] bg-[#0f172a] text-white text-[11px] font-bold uppercase tracking-wide"
+  }, "T\u1EEB & C\u1EE5m t\u1EEB"), /*#__PURE__*/React.createElement("span", {
+    className: "text-xs text-[#64748b] font-medium"
+  }, "N\u1EC1n t\u1EA3ng c\u01A1 b\u1EA3n")), /*#__PURE__*/React.createElement("h1", {
+    className: "text-2xl sm:text-3xl font-extrabold text-[#0f172a] tracking-tight leading-tight"
+  }, "C\u1EE5m Danh T\u1EEB (Noun Phrases)"), /*#__PURE__*/React.createElement("p", {
+    className: "mt-1.5 text-sm text-[#475569]"
+  }, "C\xE1ch m\u1EDF r\u1ED9ng ngh\u0129a cho danh t\u1EEB v\u1EDBi m\u1EA1o t\u1EEB, l\u01B0\u1EE3ng t\u1EEB, t\u1EEB ch\u1EC9 \u0111\u1ECBnh, t\xEDnh t\u1EEB s\u1EDF h\u1EEFu v\xE0 4 c\u1EA5u tr\xFAc danh t\u1EEB ph\u1EE9c t\u1EA1p.")), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement(CumDanhTuHeading, {
+    step: "01",
+    title: "T\u1EA1i sao c\u1EA7n d\xF9ng C\u1EE5m Danh T\u1EEB?",
+    subtitle: "C\u1EE5m danh t\u1EEB c\xF3 ch\u1EE9c n\u0103ng t\u01B0\u01A1ng \u0111\u01B0\u01A1ng m\u1ED9t danh t\u1EEB nh\u01B0ng r\xF5 \xFD h\u01A1n. B\u1EA5m v\xE0o S, V, O ho\u1EB7c t\u1EEBng v\xED d\u1EE5 \u0111\u1EC3 xem chi ti\u1EBFt."
+  }), CDT_STRUCTURES.map(function (struct, idx) {
     return /*#__PURE__*/React.createElement(StructureRow, {
       key: idx,
       struct: struct,
       activeToken: activeToken,
       setActiveToken: setActiveToken
     });
-  })), /*#__PURE__*/React.createElement("section", {
-    className: "mb-12 sm:mb-16"
+  })), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement(CumDanhTuHeading, {
+    step: "02",
+    title: "C\u1EA5u t\u1EA1o C\u1EE5m Danh T\u1EEB",
+    subtitle: "M\u1ED9t c\u1EE5m danh t\u1EEB \u0111\u1EA7y \u0111\u1EE7 = T\u1EEB m\u1EDF r\u1ED9ng ngh\u0129a + Danh t\u1EEB ch\xEDnh."
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] shadow-[0_1px_2px_rgba(15,23,42,0.05)] overflow-hidden"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "mb-6"
-  }, /*#__PURE__*/React.createElement("h2", {
-    className: "text-xl sm:text-2xl font-bold text-slate-800 flex items-center gap-2"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-800 text-white text-xs sm:text-sm shrink-0"
-  }, "2"), "C\u1EA5u t\u1EA1o C\u1EE5m Danh T\u1EEB"), /*#__PURE__*/React.createElement("p", {
-    className: "text-sm sm:text-base text-slate-500 mt-2"
-  }, "M\u1ED9t c\u1EE5m danh t\u1EEB \u0111\u1EA7y \u0111\u1EE7 = ", /*#__PURE__*/React.createElement("strong", {
-    className: "text-blue-600"
-  }, "T\u1EEB m\u1EDF r\u1ED9ng ngh\u0129a"), " + ", /*#__PURE__*/React.createElement("strong", {
-    className: "text-red-600"
-  }, "Danh t\u1EEB ch\xEDnh"), ".")), /*#__PURE__*/React.createElement("div", {
-    className: "bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-nowrap overflow-x-auto bg-slate-50 border-b border-slate-200"
+    className: "flex flex-nowrap overflow-x-auto hide-scrollbar bg-[#f0eee8]/70 border-b border-[#e6e3da]"
   }, CDT_TABS.map(function (tab) {
     return /*#__PURE__*/React.createElement("button", {
       key: tab,
+      type: "button",
       onClick: function onClick() {
         return setTheoryTab(tab);
       },
-      className: "shrink-0 px-4 py-3 text-sm font-semibold transition-colors border-b-2 ".concat(theoryTab === tab ? 'border-blue-600 text-blue-600 bg-white' : 'border-transparent text-slate-500 hover:text-slate-800')
+      className: "shrink-0 px-4 py-2.5 text-xs sm:text-sm font-medium transition-colors border-b-2 ".concat(theoryTab === tab ? 'border-[#2563eb] text-[#2563eb] bg-[#fdfcfa] font-semibold' : 'border-transparent text-[#475569] hover:text-[#0f172a]')
     }, CDT_TAB_LABELS[tab]);
   })), /*#__PURE__*/React.createElement("div", {
-    className: "p-4 sm:p-6 bg-white min-h-[300px]"
-  }, theoryTab !== 'luongtu' && /*#__PURE__*/React.createElement("div", {
-    className: "mb-4 text-center sm:text-left"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "inline-block bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-bold animate-pulse"
-  }, "\uD83D\uDCA1 M\u1EB9o: B\u1EA5m v\xE0o c\xE1c c\xE2u ho\u1EB7c t\u1EEB ti\u1EBFng Anh b\xEAn d\u01B0\u1EDBi \u0111\u1EC3 xem ngh\u0129a Ti\u1EBFng Vi\u1EC7t")), theoryTab === 'maotu' && /*#__PURE__*/React.createElement("div", {
-    className: "animate-pop grid grid-cols-1 lg:grid-cols-2 gap-6 items-start"
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h3", {
-    className: "text-lg font-bold text-blue-700 mb-3"
+    className: "p-4 sm:p-5 bg-[#fdfcfa]"
+  }, theoryTab !== 'luongtu' && /*#__PURE__*/React.createElement("p", {
+    className: "text-xs text-[#64748b] mb-3"
+  }, "B\u1EA5m v\xE0o c\xE2u ho\u1EB7c t\u1EEB ti\u1EBFng Anh b\xEAn d\u01B0\u1EDBi \u0111\u1EC3 xem ngh\u0129a ti\u1EBFng Vi\u1EC7t."), theoryTab === 'maotu' && /*#__PURE__*/React.createElement("div", {
+    className: "animate-pop grid grid-cols-1 lg:grid-cols-2 gap-4 items-start"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "rounded-[8px] border border-[#e6e3da] bg-[#f6f5f1]/60 p-4"
+  }, /*#__PURE__*/React.createElement("h3", {
+    className: "text-sm font-bold text-[#0f172a] mb-2"
   }, "M\u1EA1o t\u1EEB (a, an, the) + Danh t\u1EEB"), /*#__PURE__*/React.createElement("ul", {
-    className: "list-disc pl-5 text-sm sm:text-base text-slate-700 space-y-2"
+    className: "list-disc pl-5 text-sm text-[#475569] space-y-1.5"
   }, /*#__PURE__*/React.createElement("li", null, /*#__PURE__*/React.createElement("strong", {
-    className: "text-slate-900"
-  }, "A / An:"), " \"m\u1ED9t\" (d\xF9ng khi n\xF3i chung, l\u1EA7n \u0111\u1EA7u nh\u1EAFc t\u1EDBi, s\u1ED1 \xEDt)."), /*#__PURE__*/React.createElement("li", null, /*#__PURE__*/React.createElement("strong", {
-    className: "text-slate-900"
-  }, "The:"), " \"c\xE1i/ng\u01B0\u1EDDi \u0111\xF3\" (d\xF9ng khi \u0111\xE3 x\xE1c \u0111\u1ECBnh r\xF5, nh\u1EAFc l\u1EA1i l\u1EA7n 2)."))), /*#__PURE__*/React.createElement("div", {
-    className: "p-4 bg-amber-50 border border-amber-200 rounded-xl text-slate-800 leading-relaxed text-sm sm:text-base"
-  }, /*#__PURE__*/React.createElement("strong", null, "V\xED d\u1EE5: "), /*#__PURE__*/React.createElement("br", null), /*#__PURE__*/React.createElement(ClickableSentence, {
+    className: "text-[#0f172a]"
+  }, "A / An:"), " \u201Cm\u1ED9t\u201D (n\xF3i chung, nh\u1EAFc l\u1EA7n \u0111\u1EA7u, s\u1ED1 \xEDt)."), /*#__PURE__*/React.createElement("li", null, /*#__PURE__*/React.createElement("strong", {
+    className: "text-[#0f172a]"
+  }, "The:"), " \u201Cc\xE1i / ng\u01B0\u1EDDi \u0111\xF3\u201D (\u0111\xE3 x\xE1c \u0111\u1ECBnh r\xF5, nh\u1EAFc l\u1EA1i l\u1EA7n 2)."))), /*#__PURE__*/React.createElement("div", {
+    className: "rounded-[8px] border border-[#e6e3da] bg-[#f6f5f1]/60 p-4 text-sm text-[#0f172a] leading-relaxed"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "text-xs font-bold uppercase tracking-wide text-[#64748b] mb-2"
+  }, "V\xED d\u1EE5"), /*#__PURE__*/React.createElement(ClickableSentence, {
     en: "Yesterday, I went to <span class='highlight-text'>a caf\xE9</span> and bought <span class='highlight-text'>an iced coffee</span>.",
     vn: "H\xF4m qua t\xF4i gh\xE9 m\u1ED9t qu\xE1n c\xE0 ph\xEA v\xE0 mua m\u1ED9t ly c\xE0 ph\xEA \u0111\xE1."
   }), /*#__PURE__*/React.createElement(ClickableSentence, {
@@ -775,275 +916,135 @@ var LessonCumDanhTu = function LessonCumDanhTu() {
     en: "I met <span class='highlight-text'>a friend</span> there, and we chatted for <span class='highlight-text'>an hour</span>.",
     vn: "T\xF4i g\u1EB7p m\u1ED9t ng\u01B0\u1EDDi b\u1EA1n \u1EDF \u0111\xF3 v\xE0 t\u1EE5i t\xF4i n\xF3i chuy\u1EC7n su\u1ED1t m\u1ED9t ti\u1EBFng."
   }))), theoryTab === 'luongtu' && /*#__PURE__*/React.createElement("div", {
-    className: "animate-pop"
-  }, /*#__PURE__*/React.createElement("h3", {
-    className: "text-lg font-bold text-blue-700 mb-3"
+    className: "animate-pop space-y-4"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h3", {
+    className: "text-sm font-bold text-[#0f172a] mb-2.5"
   }, "L\u01B0\u1EE3ng t\u1EEB + Danh t\u1EEB"), /*#__PURE__*/React.createElement("div", {
-    className: "overflow-x-auto mb-6"
+    className: "overflow-x-auto rounded-[8px] border border-[#e6e3da]"
   }, /*#__PURE__*/React.createElement("table", {
-    className: "w-full text-sm text-left border-collapse border border-slate-200"
+    className: "w-full text-xs sm:text-sm text-left border-collapse"
   }, /*#__PURE__*/React.createElement("thead", {
-    className: "bg-slate-100 text-slate-700"
+    className: "bg-[#f0eee8] text-[#475569]"
   }, /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("th", {
-    className: "border p-2 w-1/4"
+    className: "border-b border-r border-[#e6e3da] px-3 py-2 font-semibold w-1/4"
   }, "Ph\xE2n lo\u1EA1i"), /*#__PURE__*/React.createElement("th", {
-    className: "border p-2"
+    className: "border-b border-r border-[#e6e3da] px-3 py-2 font-semibold"
   }, "Nhi\u1EC1u"), /*#__PURE__*/React.createElement("th", {
-    className: "border p-2"
+    className: "border-b border-r border-[#e6e3da] px-3 py-2 font-semibold"
   }, "M\u1ED9t v\xE0i / \xEDt"), /*#__PURE__*/React.createElement("th", {
-    className: "border p-2"
-  }, "T\u1EA5t c\u1EA3 / M\u1ED7i"))), /*#__PURE__*/React.createElement("tbody", null, /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", {
-    className: "border p-2 font-bold text-blue-600"
-  }, "\u0110i v\u1EDBi \u0110\u1EBFm \u0111\u01B0\u1EE3c"), /*#__PURE__*/React.createElement("td", {
-    className: "border p-2"
+    className: "border-b border-[#e6e3da] px-3 py-2 font-semibold"
+  }, "T\u1EA5t c\u1EA3 / M\u1ED7i"))), /*#__PURE__*/React.createElement("tbody", {
+    className: "bg-[#fdfcfa] text-[#0f172a]"
+  }, /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", {
+    className: "border-b border-r border-[#e6e3da] px-3 py-2 font-semibold text-[#2563eb]"
+  }, "\u0110\u1EBFm \u0111\u01B0\u1EE3c"), /*#__PURE__*/React.createElement("td", {
+    className: "border-b border-r border-[#e6e3da] px-3 py-2"
   }, "many"), /*#__PURE__*/React.createElement("td", {
-    className: "border p-2"
+    className: "border-b border-r border-[#e6e3da] px-3 py-2"
   }, "several, a few"), /*#__PURE__*/React.createElement("td", {
-    className: "border p-2"
+    className: "border-b border-[#e6e3da] px-3 py-2"
   }, "each, every")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", {
-    className: "border p-2 font-bold text-red-600"
-  }, "\u0110i v\u1EDBi K. \u0110\u1EBFm \u0111\u01B0\u1EE3c"), /*#__PURE__*/React.createElement("td", {
-    className: "border p-2"
+    className: "border-b border-r border-[#e6e3da] px-3 py-2 font-semibold text-[#b91c1c]"
+  }, "Kh\xF4ng \u0111\u1EBFm \u0111\u01B0\u1EE3c"), /*#__PURE__*/React.createElement("td", {
+    className: "border-b border-r border-[#e6e3da] px-3 py-2"
   }, "much"), /*#__PURE__*/React.createElement("td", {
-    className: "border p-2"
-  }, "a little, ", /*#__PURE__*/React.createElement("span", {
-    className: "text-amber-600 font-bold"
+    className: "border-b border-r border-[#e6e3da] px-3 py-2"
+  }, "a little, ", /*#__PURE__*/React.createElement("strong", {
+    className: "text-[#b45309]"
   }, "less"), " ", /*#__PURE__*/React.createElement("span", {
-    className: "text-sm text-slate-500"
+    className: "text-xs text-[#64748b]"
   }, "(\xEDt h\u01A1n)")), /*#__PURE__*/React.createElement("td", {
-    className: "border p-2 bg-slate-50"
-  }, "-")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", {
-    className: "border p-2 font-bold text-green-600"
-  }, "\u0110i v\u1EDBi C\u1EA3 2 lo\u1EA1i"), /*#__PURE__*/React.createElement("td", {
-    className: "border p-2"
+    className: "border-b border-[#e6e3da] px-3 py-2 bg-[#f6f5f1] text-[#94a3b8]"
+  }, "\u2014")), /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", {
+    className: "border-r border-[#e6e3da] px-3 py-2 font-semibold text-[#15803d]"
+  }, "C\u1EA3 2 lo\u1EA1i"), /*#__PURE__*/React.createElement("td", {
+    className: "border-r border-[#e6e3da] px-3 py-2"
   }, "a lot of / lots of"), /*#__PURE__*/React.createElement("td", {
-    className: "border p-2"
+    className: "border-r border-[#e6e3da] px-3 py-2"
   }, "some"), /*#__PURE__*/React.createElement("td", {
-    className: "border p-2"
-  }, "all, ", /*#__PURE__*/React.createElement("span", {
-    className: "text-amber-600 font-bold"
+    className: "px-3 py-2"
+  }, "all, ", /*#__PURE__*/React.createElement("strong", {
+    className: "text-[#b45309]"
   }, "most"), " ", /*#__PURE__*/React.createElement("span", {
-    className: "text-sm text-slate-500"
-  }, "(\u0111a s\u1ED1, g\u1EA7n nh\u01B0)")))))), /*#__PURE__*/React.createElement(QuantifierMiniPractice, null)), theoryTab === 'chidinh' && /*#__PURE__*/React.createElement("div", {
-    className: "animate-pop"
+    className: "text-xs text-[#64748b]"
+  }, "(\u0111a s\u1ED1)"))))))), /*#__PURE__*/React.createElement(QuantifierMiniPractice, null)), theoryTab === 'chidinh' && /*#__PURE__*/React.createElement("div", {
+    className: "animate-pop space-y-4"
   }, /*#__PURE__*/React.createElement("h3", {
-    className: "text-lg font-bold text-blue-700 mb-3"
+    className: "text-sm font-bold text-[#0f172a]"
   }, "T\u1EEB ch\u1EC9 \u0111\u1ECBnh (this, that, these, those) + Danh t\u1EEB"), /*#__PURE__*/React.createElement("div", {
-    className: "bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 mb-5 shadow-inner"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "grid grid-cols-1 md:grid-cols-2 gap-4"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "bg-white rounded-xl border-2 border-blue-200 p-4 shadow-sm hover:border-blue-400 transition-all flex flex-col justify-between"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center justify-between mb-3"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "px-2.5 py-1 rounded-full text-xs font-extrabold bg-blue-100 text-blue-800"
-  }, "1 V\u1EACT (S\u1ED1 \xEDt) \u2022 \u1EDE G\u1EA6N"), /*#__PURE__*/React.createElement("span", {
-    className: "text-xs font-bold text-slate-400"
-  }, "Here (\u0110\xE2y)")), /*#__PURE__*/React.createElement("div", {
-    className: "bg-blue-50/50 rounded-xl p-3 my-1 flex items-center justify-start gap-2 border border-blue-100 min-h-[76px]"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-col items-center shrink-0"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "text-2xl sm:text-3xl",
-    title: "Ng\u01B0\u1EDDi n\xF3i"
-  }, "\uD83E\uDDD1\u200D\uD83C\uDFEB"), /*#__PURE__*/React.createElement("span", {
-    className: "text-[10px] font-bold text-slate-500"
-  }, "Ng\u01B0\u1EDDi n\xF3i")), /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-col items-center w-14 sm:w-16 shrink-0"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "text-[10px] font-extrabold text-blue-600 mb-0.5"
-  }, "G\u1EA7n"), /*#__PURE__*/React.createElement("svg", {
-    viewBox: "0 0 60 16",
-    className: "w-full h-4"
-  }, /*#__PURE__*/React.createElement("line", {
-    x1: "2",
-    y1: "8",
-    x2: "48",
-    y2: "8",
-    stroke: "#2563eb",
-    strokeWidth: "3",
-    strokeLinecap: "round"
-  }), /*#__PURE__*/React.createElement("polygon", {
-    points: "46,3 58,8 46,13",
-    fill: "#2563eb"
-  }))), /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-col items-center bg-white px-3 py-1.5 rounded-xl border border-blue-200 shadow-sm"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "text-2xl sm:text-3xl"
-  }, "\uD83C\uDF4E"))), /*#__PURE__*/React.createElement("div", {
-    className: "mt-3 pt-2.5 border-t border-slate-100 flex items-baseline justify-between"
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
-    className: "text-lg sm:text-xl font-black text-blue-600"
-  }, "This"), /*#__PURE__*/React.createElement("span", {
-    className: "text-sm sm:text-base font-bold text-slate-700"
-  }, " apple")), /*#__PURE__*/React.createElement("span", {
-    className: "text-xs sm:text-sm text-slate-500 italic"
-  }, "Qu\u1EA3 t\xE1o ", /*#__PURE__*/React.createElement("strong", null, "n\xE0y")))), /*#__PURE__*/React.createElement("div", {
-    className: "bg-white rounded-xl border-2 border-amber-200 p-4 shadow-sm hover:border-amber-400 transition-all flex flex-col justify-between"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center justify-between mb-3"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "px-2.5 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800"
-  }, "1 V\u1EACT (S\u1ED1 \xEDt) \u2022 \u1EDE XA"), /*#__PURE__*/React.createElement("span", {
-    className: "text-xs font-bold text-slate-400"
-  }, "Over there (\u0110\u1EB1ng kia)")), /*#__PURE__*/React.createElement("div", {
-    className: "bg-amber-50/50 rounded-xl p-3 my-1 flex items-center justify-between gap-2 border border-amber-100 min-h-[76px]"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-col items-center shrink-0"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "text-2xl sm:text-3xl",
-    title: "Ng\u01B0\u1EDDi n\xF3i"
-  }, "\uD83E\uDDD1\u200D\uD83C\uDFEB"), /*#__PURE__*/React.createElement("span", {
-    className: "text-[10px] font-bold text-slate-500"
-  }, "Ng\u01B0\u1EDDi n\xF3i")), /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-col items-center flex-1 px-1"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "text-[10px] font-extrabold text-amber-600 mb-0.5"
-  }, "C\xE1ch xa"), /*#__PURE__*/React.createElement("svg", {
-    viewBox: "0 0 140 16",
-    className: "w-full h-4"
-  }, /*#__PURE__*/React.createElement("line", {
-    x1: "2",
-    y1: "8",
-    x2: "126",
-    y2: "8",
-    stroke: "#d97706",
-    strokeWidth: "2.5",
-    strokeDasharray: "5 4",
-    strokeLinecap: "round"
-  }), /*#__PURE__*/React.createElement("polygon", {
-    points: "124,3 138,8 124,13",
-    fill: "#d97706"
-  }))), /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-col items-center bg-white px-2.5 py-1 rounded-xl border border-amber-200 shadow-sm shrink-0"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "text-xl sm:text-2xl opacity-90"
-  }, "\uD83C\uDF4E"))), /*#__PURE__*/React.createElement("div", {
-    className: "mt-3 pt-2.5 border-t border-slate-100 flex items-baseline justify-between"
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
-    className: "text-lg sm:text-xl font-black text-amber-600"
-  }, "That"), /*#__PURE__*/React.createElement("span", {
-    className: "text-sm sm:text-base font-bold text-slate-700"
-  }, " apple")), /*#__PURE__*/React.createElement("span", {
-    className: "text-xs sm:text-sm text-slate-500 italic"
-  }, "Qu\u1EA3 t\xE1o ", /*#__PURE__*/React.createElement("strong", null, "kia")))), /*#__PURE__*/React.createElement("div", {
-    className: "bg-white rounded-xl border-2 border-blue-200 p-4 shadow-sm hover:border-blue-400 transition-all flex flex-col justify-between"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center justify-between mb-3"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "px-2.5 py-1 rounded-full text-xs font-extrabold bg-blue-100 text-blue-800"
-  }, "NHI\u1EC0U V\u1EACT (S\u1ED1 nhi\u1EC1u) \u2022 \u1EDE G\u1EA6N"), /*#__PURE__*/React.createElement("span", {
-    className: "text-xs font-bold text-slate-400"
-  }, "Here (\u0110\xE2y)")), /*#__PURE__*/React.createElement("div", {
-    className: "bg-blue-50/50 rounded-xl p-3 my-1 flex items-center justify-start gap-2 border border-blue-100 min-h-[76px]"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-col items-center shrink-0"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "text-2xl sm:text-3xl",
-    title: "Ng\u01B0\u1EDDi n\xF3i"
-  }, "\uD83E\uDDD1\u200D\uD83C\uDFEB"), /*#__PURE__*/React.createElement("span", {
-    className: "text-[10px] font-bold text-slate-500"
-  }, "Ng\u01B0\u1EDDi n\xF3i")), /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-col items-center w-14 sm:w-16 shrink-0"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "text-[10px] font-extrabold text-blue-600 mb-0.5"
-  }, "G\u1EA7n"), /*#__PURE__*/React.createElement("svg", {
-    viewBox: "0 0 60 16",
-    className: "w-full h-4"
-  }, /*#__PURE__*/React.createElement("line", {
-    x1: "2",
-    y1: "8",
-    x2: "48",
-    y2: "8",
-    stroke: "#2563eb",
-    strokeWidth: "3",
-    strokeLinecap: "round"
-  }), /*#__PURE__*/React.createElement("polygon", {
-    points: "46,3 58,8 46,13",
-    fill: "#2563eb"
-  }))), /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center gap-0.5 bg-white px-2.5 py-1.5 rounded-xl border border-blue-200 shadow-sm"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "text-xl sm:text-2xl"
-  }, "\uD83C\uDF4E"), /*#__PURE__*/React.createElement("span", {
-    className: "text-xl sm:text-2xl"
-  }, "\uD83C\uDF4E"), /*#__PURE__*/React.createElement("span", {
-    className: "text-xl sm:text-2xl"
-  }, "\uD83C\uDF4E"))), /*#__PURE__*/React.createElement("div", {
-    className: "mt-3 pt-2.5 border-t border-slate-100 flex items-baseline justify-between"
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
-    className: "text-lg sm:text-xl font-black text-blue-600"
-  }, "These"), /*#__PURE__*/React.createElement("span", {
-    className: "text-sm sm:text-base font-bold text-slate-700"
-  }, " apple", /*#__PURE__*/React.createElement("u", {
-    className: "text-red-500"
-  }, "s"))), /*#__PURE__*/React.createElement("span", {
-    className: "text-xs sm:text-sm text-slate-500 italic"
-  }, /*#__PURE__*/React.createElement("strong", null, "Nh\u1EEFng"), " qu\u1EA3 t\xE1o ", /*#__PURE__*/React.createElement("strong", null, "n\xE0y")))), /*#__PURE__*/React.createElement("div", {
-    className: "bg-white rounded-xl border-2 border-amber-200 p-4 shadow-sm hover:border-amber-400 transition-all flex flex-col justify-between"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center justify-between mb-3"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "px-2.5 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800"
-  }, "NHI\u1EC0U V\u1EACT (S\u1ED1 nhi\u1EC1u) \u2022 \u1EDE XA"), /*#__PURE__*/React.createElement("span", {
-    className: "text-xs font-bold text-slate-400"
-  }, "Over there (\u0110\u1EB1ng kia)")), /*#__PURE__*/React.createElement("div", {
-    className: "bg-amber-50/50 rounded-xl p-3 my-1 flex items-center justify-between gap-2 border border-amber-100 min-h-[76px]"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-col items-center shrink-0"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "text-2xl sm:text-3xl",
-    title: "Ng\u01B0\u1EDDi n\xF3i"
-  }, "\uD83E\uDDD1\u200D\uD83C\uDFEB"), /*#__PURE__*/React.createElement("span", {
-    className: "text-[10px] font-bold text-slate-500"
-  }, "Ng\u01B0\u1EDDi n\xF3i")), /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-col items-center flex-1 px-1"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "text-[10px] font-extrabold text-amber-600 mb-0.5"
-  }, "C\xE1ch xa"), /*#__PURE__*/React.createElement("svg", {
-    viewBox: "0 0 140 16",
-    className: "w-full h-4"
-  }, /*#__PURE__*/React.createElement("line", {
-    x1: "2",
-    y1: "8",
-    x2: "126",
-    y2: "8",
-    stroke: "#d97706",
-    strokeWidth: "2.5",
-    strokeDasharray: "5 4",
-    strokeLinecap: "round"
-  }), /*#__PURE__*/React.createElement("polygon", {
-    points: "124,3 138,8 124,13",
-    fill: "#d97706"
-  }))), /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center gap-0.5 bg-white px-2 py-1 rounded-xl border border-amber-200 shadow-sm shrink-0"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "text-lg sm:text-xl opacity-90"
-  }, "\uD83C\uDF4E"), /*#__PURE__*/React.createElement("span", {
-    className: "text-lg sm:text-xl opacity-90"
-  }, "\uD83C\uDF4E"), /*#__PURE__*/React.createElement("span", {
-    className: "text-lg sm:text-xl opacity-90"
-  }, "\uD83C\uDF4E"))), /*#__PURE__*/React.createElement("div", {
-    className: "mt-3 pt-2.5 border-t border-slate-100 flex items-baseline justify-between"
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("span", {
-    className: "text-lg sm:text-xl font-black text-amber-600"
-  }, "Those"), /*#__PURE__*/React.createElement("span", {
-    className: "text-sm sm:text-base font-bold text-slate-700"
-  }, " apple", /*#__PURE__*/React.createElement("u", {
-    className: "text-red-500"
-  }, "s"))), /*#__PURE__*/React.createElement("span", {
-    className: "text-xs sm:text-sm text-slate-500 italic"
-  }, /*#__PURE__*/React.createElement("strong", null, "Nh\u1EEFng"), " qu\u1EA3 t\xE1o ", /*#__PURE__*/React.createElement("strong", null, "kia"))))), /*#__PURE__*/React.createElement("div", {
-    className: "mt-3 text-xs sm:text-sm text-slate-600 bg-white px-3.5 py-2 rounded-lg border border-slate-200 flex items-center gap-2"
-  }, /*#__PURE__*/React.createElement("span", null, "\uD83D\uDCCC"), /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("strong", null, "L\u01B0u \xFD:"), " V\u1EDBi ", /*#__PURE__*/React.createElement("strong", null, "Danh t\u1EEB kh\xF4ng \u0111\u1EBFm \u0111\u01B0\u1EE3c"), " (water, information, money...), ta lu\xF4n d\xF9ng nh\u01B0 s\u1ED1 \xEDt: ", /*#__PURE__*/React.createElement("strong", {
-    className: "text-blue-600"
+    className: "grid grid-cols-1 md:grid-cols-2 gap-3"
+  }, CDT_DEMONSTRATIVES.map(function (d) {
+    var accentText = d.isNear ? "text-[#2563eb]" : "text-[#b45309]";
+    var badgeCls = d.isNear ? "bg-[#eff6ff] border-[#dbeafe] text-[#2563eb]" : "bg-[#fef3c7] border-[#fcd34d] text-[#b45309]";
+    var arrowColor = d.isNear ? "#2563eb" : "#d97706";
+    var stripCls = d.isNear ? "bg-[#eff6ff]/60 border-[#dbeafe]" : "bg-[#fef3c7]/50 border-[#fcd34d]/70";
+    var dotCls = d.isNear ? "bg-[#2563eb]" : "bg-[#d97706]";
+    return /*#__PURE__*/React.createElement("div", {
+      key: d.word,
+      className: "rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-4 flex flex-col justify-between"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "flex items-center justify-between gap-2 mb-3"
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "px-2 py-0.5 rounded-[5px] border text-[11px] font-semibold ".concat(badgeCls)
+    }, d.badge), /*#__PURE__*/React.createElement("span", {
+      className: "text-[11px] text-[#64748b] font-medium"
+    }, d.place)), /*#__PURE__*/React.createElement("div", {
+      className: "rounded-[8px] border p-3 flex items-center gap-2.5 min-h-[68px] ".concat(stripCls, " ").concat(d.isNear ? "justify-start" : "justify-between")
+    }, /*#__PURE__*/React.createElement(SpeakerDot, null), /*#__PURE__*/React.createElement("div", {
+      className: "flex flex-col items-center ".concat(d.isNear ? "w-12 shrink-0" : "flex-1 px-1")
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "text-[10px] font-semibold mb-0.5 ".concat(accentText)
+    }, d.isNear ? "Gần" : "Cách xa"), /*#__PURE__*/React.createElement("svg", {
+      viewBox: d.isNear ? "0 0 56 12" : "0 0 120 12",
+      className: "w-full h-3"
+    }, /*#__PURE__*/React.createElement("line", {
+      x1: "2",
+      y1: "6",
+      x2: d.isNear ? "44" : "108",
+      y2: "6",
+      stroke: arrowColor,
+      strokeWidth: "2.2",
+      strokeDasharray: d.isNear ? undefined : "5 4",
+      strokeLinecap: "round"
+    }), /*#__PURE__*/React.createElement("polygon", {
+      points: d.isNear ? "43,2 54,6 43,10" : "107,2 118,6 107,10",
+      fill: arrowColor
+    }))), /*#__PURE__*/React.createElement("div", {
+      className: "flex items-center gap-1 bg-white px-2.5 py-2 rounded-[7px] border border-[#e6e3da] shrink-0"
+    }, Array.from({
+      length: d.count
+    }).map(function (_, ci) {
+      return /*#__PURE__*/React.createElement("span", {
+        key: ci,
+        className: "w-3.5 h-3.5 rounded-full ".concat(dotCls)
+      });
+    }))), /*#__PURE__*/React.createElement("div", {
+      className: "mt-3 pt-2.5 border-t border-[#e6e3da] flex items-baseline justify-between gap-2"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "text-base font-bold"
+    }, /*#__PURE__*/React.createElement("span", {
+      className: accentText
+    }, d.word), /*#__PURE__*/React.createElement("span", {
+      className: "text-[#0f172a]"
+    }, " ", d.pluralTail ? /*#__PURE__*/React.createElement(Fragment, null, "apple", /*#__PURE__*/React.createElement("u", {
+      className: "text-[#b91c1c]"
+    }, "s")) : d.noun)), /*#__PURE__*/React.createElement("span", {
+      className: "text-xs text-[#64748b] italic"
+    }, d.vn)));
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "rounded-[8px] border border-[#e6e3da] bg-[#f6f5f1] px-3.5 py-2.5 text-xs sm:text-sm text-[#475569]"
+  }, /*#__PURE__*/React.createElement("strong", {
+    className: "text-[#0f172a]"
+  }, "L\u01B0u \xFD:"), " V\u1EDBi danh t\u1EEB kh\xF4ng \u0111\u1EBFm \u0111\u01B0\u1EE3c (water, information, money...), lu\xF4n d\xF9ng nh\u01B0 s\u1ED1 \xEDt: ", /*#__PURE__*/React.createElement("strong", {
+    className: "text-[#2563eb]"
   }, "this"), " water / ", /*#__PURE__*/React.createElement("strong", {
-    className: "text-amber-600"
-  }, "that"), " information."))), /*#__PURE__*/React.createElement("div", {
-    className: "p-4 bg-amber-50 border border-amber-200 rounded-xl text-slate-800 leading-relaxed text-sm sm:text-base"
-  }, /*#__PURE__*/React.createElement("strong", null, "V\xED d\u1EE5 trong c\xE2u (B\u1EA5m v\xE0o c\xE2u \u0111\u1EC3 xem ngh\u0129a): "), /*#__PURE__*/React.createElement("ul", {
-    className: "list-disc pl-5 text-sm sm:text-base text-slate-700 space-y-2 mt-2"
+    className: "text-[#b45309]"
+  }, "that"), " information."), /*#__PURE__*/React.createElement("div", {
+    className: "rounded-[8px] border border-[#e6e3da] bg-[#f6f5f1]/60 p-4 text-sm text-[#0f172a]"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "text-xs font-bold uppercase tracking-wide text-[#64748b] mb-2"
+  }, "V\xED d\u1EE5 trong c\xE2u"), /*#__PURE__*/React.createElement("ul", {
+    className: "list-disc pl-5 space-y-1.5"
   }, /*#__PURE__*/React.createElement(ClickableItem, {
     en: "<span class='highlight-text'>This book</span> is very interesting.",
     vn: "Quy\u1EC3n s\xE1ch n\xE0y (\u1EDF ngay \u0111\xE2y) r\u1EA5t th\xFA v\u1ECB."
@@ -1056,10 +1057,12 @@ var LessonCumDanhTu = function LessonCumDanhTu() {
   })))), theoryTab === 'sohuu' && /*#__PURE__*/React.createElement("div", {
     className: "animate-pop"
   }, /*#__PURE__*/React.createElement("h3", {
-    className: "text-lg font-bold text-blue-700 mb-3"
+    className: "text-sm font-bold text-[#0f172a] mb-3"
   }, "T\xEDnh t\u1EEB s\u1EDF h\u1EEFu + Danh t\u1EEB"), /*#__PURE__*/React.createElement(PossessiveMemoryCards, null), /*#__PURE__*/React.createElement("div", {
-    className: "p-4 bg-amber-50 border border-amber-200 rounded-xl text-slate-800 leading-relaxed text-sm sm:text-base mt-2"
-  }, /*#__PURE__*/React.createElement("strong", null, "V\xED d\u1EE5: "), /*#__PURE__*/React.createElement("br", null), /*#__PURE__*/React.createElement(ClickableSentence, {
+    className: "rounded-[8px] border border-[#e6e3da] bg-[#f6f5f1]/60 p-4 text-sm text-[#0f172a] leading-relaxed"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "text-xs font-bold uppercase tracking-wide text-[#64748b] mb-2"
+  }, "V\xED d\u1EE5"), /*#__PURE__*/React.createElement(ClickableSentence, {
     en: "Today, <span class='highlight-text'>our class</span> worked on a small group project.",
     vn: "H\xF4m nay l\u1EDBp ch\xFAng t\xF4i l\xE0m m\u1ED9t d\u1EF1 \xE1n nh\xF3m nh\u1ECF."
   }), /*#__PURE__*/React.createElement(ClickableSentence, {
@@ -1074,72 +1077,32 @@ var LessonCumDanhTu = function LessonCumDanhTu() {
   }))), theoryTab === 'phuctap' && /*#__PURE__*/React.createElement("div", {
     className: "animate-pop"
   }, /*#__PURE__*/React.createElement("h3", {
-    className: "text-lg font-bold text-blue-700 mb-3"
+    className: "text-sm font-bold text-[#0f172a] mb-3"
   }, "C\u1EA5u tr\xFAc Danh t\u1EEB ch\xEDnh ph\u1EE9c t\u1EA1p"), /*#__PURE__*/React.createElement("div", {
-    className: "grid grid-cols-1 md:grid-cols-2 gap-4 text-sm sm:text-base"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "border border-slate-200 p-4 rounded-xl shadow-sm bg-slate-50 hover:bg-white transition-colors"
-  }, /*#__PURE__*/React.createElement("h4", {
-    className: "font-bold text-slate-800 mb-2"
-  }, "1. Danh t\u1EEB + Danh t\u1EEB (N1 + N2)"), /*#__PURE__*/React.createElement("p", {
-    className: "text-slate-600 mb-3 text-xs italic"
-  }, "Danh t\u1EEB 1 b\u1ED5 ngh\u0129a cho danh t\u1EEB 2."), /*#__PURE__*/React.createElement("ul", {
-    className: "list-disc pl-5"
-  }, /*#__PURE__*/React.createElement(ClickableItem, {
-    textClass: "text-blue-700",
-    en: "coffee shop",
-    vn: "qu\xE1n c\xE0 ph\xEA"
-  }), /*#__PURE__*/React.createElement(ClickableItem, {
-    textClass: "text-blue-700",
-    en: "school uniform",
-    vn: "\u0111\u1ED3ng ph\u1EE5c tr\u01B0\u1EDDng"
-  }))), /*#__PURE__*/React.createElement("div", {
-    className: "border border-slate-200 p-4 rounded-xl shadow-sm bg-slate-50 hover:bg-white transition-colors"
-  }, /*#__PURE__*/React.createElement("h4", {
-    className: "font-bold text-slate-800 mb-2"
-  }, "2. S\u1EDF h\u1EEFu c\xE1ch (N1's + N2)"), /*#__PURE__*/React.createElement("p", {
-    className: "text-slate-600 mb-3 text-xs italic"
-  }, "S\u1EF1 v\u1EADt thu\u1ED9c s\u1EDF h\u1EEFu c\u1EE7a ai/c\xE1i g\xEC."), /*#__PURE__*/React.createElement("ul", {
-    className: "list-disc pl-5"
-  }, /*#__PURE__*/React.createElement(ClickableItem, {
-    textClass: "text-blue-700",
-    en: "my mom's cooking",
-    vn: "\u0111\u1ED3 \u0103n m\u1EB9 n\u1EA5u"
-  }), /*#__PURE__*/React.createElement(ClickableItem, {
-    textClass: "text-blue-700",
-    en: "my neighbor's dog",
-    vn: "ch\xF3 c\u1EE7a h\xE0ng x\xF3m"
-  }))), /*#__PURE__*/React.createElement("div", {
-    className: "border border-slate-200 p-4 rounded-xl shadow-sm bg-slate-50 hover:bg-white transition-colors"
-  }, /*#__PURE__*/React.createElement("h4", {
-    className: "font-bold text-slate-800 mb-2"
-  }, "3. N1 + of + N2"), /*#__PURE__*/React.createElement("p", {
-    className: "text-slate-600 mb-3 text-xs italic"
-  }, "Ch\u1EC9 \u0111\u1ECBnh l\u01B0\u1EE3ng ho\u1EB7c m\u1ED1i quan h\u1EC7."), /*#__PURE__*/React.createElement("ul", {
-    className: "list-disc pl-5"
-  }, /*#__PURE__*/React.createElement(ClickableItem, {
-    textClass: "text-blue-700",
-    en: "a bottle of water",
-    vn: "1 chai n\u01B0\u1EDBc"
-  }), /*#__PURE__*/React.createElement(ClickableItem, {
-    textClass: "text-blue-700",
-    en: "a piece of cake",
-    vn: "m\u1ED9t mi\u1EBFng b\xE1nh"
-  }))), /*#__PURE__*/React.createElement("div", {
-    className: "border border-slate-200 p-4 rounded-xl shadow-sm bg-slate-50 hover:bg-white transition-colors"
-  }, /*#__PURE__*/React.createElement("h4", {
-    className: "font-bold text-slate-800 mb-2"
-  }, "4. T\xEDnh t\u1EEB + Danh t\u1EEB (Adj + N)"), /*#__PURE__*/React.createElement("p", {
-    className: "text-slate-600 mb-3 text-xs italic"
-  }, "T\xEDnh t\u1EEB mi\xEAu t\u1EA3 \u0111\u1EB7c \u0111i\u1EC3m danh t\u1EEB."), /*#__PURE__*/React.createElement("ul", {
-    className: "list-disc pl-5"
-  }, /*#__PURE__*/React.createElement(ClickableItem, {
-    textClass: "text-blue-700",
-    en: "busy street",
-    vn: "\u0111\u01B0\u1EDDng ph\u1ED1 \u0111\xF4ng \u0111\xFAc"
-  }), /*#__PURE__*/React.createElement(ClickableItem, {
-    textClass: "text-blue-700",
-    en: "close friend",
-    vn: "b\u1EA1n th\xE2n"
-  })))))))), /*#__PURE__*/React.createElement(CumDanhTuSectionExercises, null));
+    className: "grid grid-cols-1 md:grid-cols-2 gap-3"
+  }, CDT_COMPLEX_PATTERNS.map(function (pat) {
+    return /*#__PURE__*/React.createElement("div", {
+      key: pat.num,
+      className: "rounded-[10px] border border-[#e6e3da] bg-[#f6f5f1]/60 p-4 flex flex-col justify-between"
+    }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+      className: "flex items-center gap-2 mb-2"
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "px-2 py-0.5 rounded-[5px] bg-[#f0eee8] text-[#0f172a] text-[11px] font-bold"
+    }, pat.num), /*#__PURE__*/React.createElement("h4", {
+      className: "font-bold text-sm text-[#0f172a]"
+    }, pat.title)), /*#__PURE__*/React.createElement("div", {
+      className: "font-mono text-xs text-[#2563eb] bg-[#eff6ff] border border-[#dbeafe] rounded-[6px] px-2.5 py-1 inline-block mb-2"
+    }, pat.formula), /*#__PURE__*/React.createElement("p", {
+      className: "text-xs text-[#475569] mb-2.5"
+    }, pat.desc)), /*#__PURE__*/React.createElement("ul", {
+      className: "list-disc pl-5 text-sm pt-2 border-t border-[#e6e3da]"
+    }, pat.examples.map(function (ex, ei) {
+      return /*#__PURE__*/React.createElement(ClickableItem, {
+        key: ei,
+        textClass: "text-[#2563eb]",
+        en: ex.en,
+        vn: ex.vn
+      });
+    })));
+  })))))), /*#__PURE__*/React.createElement(CumDanhTuSectionExercises, null));
 };

@@ -1,3 +1,8 @@
+// ==========================================
+// BÀI HỌC: DANH TỪ (NOUNS)
+// Thiết kế gọn phẳng theo phong cách Class Manager
+// ==========================================
+
 const DT_STRUCTURES = [
     {
         tokens: [
@@ -42,270 +47,80 @@ const DT_STRUCTURES = [
 ];
 
 const DT_CONCRETE_GROUPS = [
-    { group: "Người", icon: "👤", words: [{ en: "student", vn: "học sinh" }, { en: "teacher", vn: "giáo viên" }, { en: "worker", vn: "công nhân" }, { en: "customer", vn: "khách hàng" }] },
-    { group: "Sự vật", icon: "📦", words: [{ en: "bicycle", vn: "xe đạp" }, { en: "computer", vn: "máy tính" }, { en: "gift", vn: "món quà" }, { en: "uniform", vn: "đồng phục" }] },
-    { group: "Địa điểm", icon: "📍", words: [{ en: "school", vn: "trường học" }, { en: "library", vn: "thư viện" }, { en: "hospital", vn: "bệnh viện" }, { en: "museum", vn: "bảo tàng" }] },
-    { group: "Hiện tượng", icon: "⚡", words: [{ en: "rain", vn: "cơn mưa" }, { en: "pollution", vn: "sự ô nhiễm" }, { en: "accident", vn: "tai nạn" }, { en: "flood", vn: "lũ lụt" }] }
+    { group: "Người", words: [{ en: "student", vn: "học sinh" }, { en: "teacher", vn: "giáo viên" }, { en: "worker", vn: "công nhân" }, { en: "customer", vn: "khách hàng" }] },
+    { group: "Sự vật", words: [{ en: "bicycle", vn: "xe đạp" }, { en: "computer", vn: "máy tính" }, { en: "gift", vn: "món quà" }, { en: "uniform", vn: "đồng phục" }] },
+    { group: "Địa điểm", words: [{ en: "school", vn: "trường học" }, { en: "library", vn: "thư viện" }, { en: "hospital", vn: "bệnh viện" }, { en: "museum", vn: "bảo tàng" }] },
+    { group: "Hiện tượng", words: [{ en: "rain", vn: "cơn mưa" }, { en: "pollution", vn: "sự ô nhiễm" }, { en: "accident", vn: "tai nạn" }, { en: "flood", vn: "lũ lụt" }] }
 ];
 
 const DT_ABSTRACT_GROUPS = [
-    { group: "Khái niệm", icon: "💡", words: [{ en: "health", vn: "sức khỏe" }, { en: "environment", vn: "môi trường" }, { en: "solution", vn: "giải pháp" }, { en: "experience", vn: "kinh nghiệm" }] },
-    { group: "Cảm xúc", icon: "❤️", words: [{ en: "happiness", vn: "hạnh phúc" }, { en: "stress", vn: "căng thẳng" }, { en: "fear", vn: "nỗi sợ" }, { en: "sadness", vn: "nỗi buồn" }] },
-    { group: "Hoạt động", note: "V-ing", icon: "🏃", words: [{ en: "travelling", vn: "việc du lịch" }, { en: "learning", vn: "việc học" }, { en: "shopping", vn: "việc mua sắm" }, { en: "exercising", vn: "tập thể dục" }] }
+    { group: "Khái niệm", words: [{ en: "health", vn: "sức khỏe" }, { en: "environment", vn: "môi trường" }, { en: "solution", vn: "giải pháp" }, { en: "experience", vn: "kinh nghiệm" }] },
+    { group: "Cảm xúc", words: [{ en: "happiness", vn: "hạnh phúc" }, { en: "stress", vn: "căng thẳng" }, { en: "fear", vn: "nỗi sợ" }, { en: "sadness", vn: "nỗi buồn" }] },
+    { group: "Hoạt động", note: "V-ing", words: [{ en: "travelling", vn: "việc du lịch" }, { en: "learning", vn: "việc học" }, { en: "shopping", vn: "việc mua sắm" }, { en: "exercising", vn: "tập thể dục" }] }
 ];
-
-const DanhTuSectionDefinition = () => {
-    const [revealed, setRevealed] = useState({});
-    const [showAll, setShowAll] = useState(false);
-
-    const toggleWord = (key) => {
-        setRevealed(prev => ({ ...prev, [key]: !prev[key] }));
-    };
-
-    const renderRow = (item, prefix, accentColor) => (
-        <div key={item.group} className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 py-3 border-b border-slate-100 last:border-b-0 last:pb-0 first:pt-0">
-            <div className="w-36 shrink-0 flex items-center gap-2 font-bold text-slate-700 text-sm sm:text-base">
-                <span className="text-lg">{item.icon}</span>
-                <span>{item.group}</span>
-                {item.note && <span className="text-[11px] font-semibold bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded">{item.note}</span>}
-            </div>
-            <div className="flex flex-wrap gap-2 flex-1">
-                {item.words.map((w, wIdx) => {
-                    const key = `${prefix}-${wIdx}`;
-                    const isOpen = showAll || revealed[key];
-                    return (
-                        <button
-                            key={wIdx}
-                            onClick={() => toggleWord(key)}
-                            className={`px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all border ${
-                                isOpen
-                                    ? accentColor
-                                    : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-300 hover:bg-slate-100'
-                            }`}
-                        >
-                            <span className="font-semibold">{w.en}</span>
-                            {isOpen && <span className="ml-1.5 opacity-90 font-normal">({w.vn})</span>}
-                        </button>
-                    );
-                })}
-            </div>
-        </div>
-    );
-
-    return (
-        <section className="mb-12 sm:mb-16">
-            <div className="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-                <div>
-                    <h2 className="text-xl sm:text-2xl font-bold text-slate-800 flex items-center gap-2">
-                        <span className="flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-800 text-white text-xs sm:text-sm shrink-0">2</span>
-                        Định nghĩa Danh từ
-                    </h2>
-                    <p className="text-sm sm:text-base text-slate-500 mt-2">
-                        Chia làm <strong>2 nhóm chính</strong>. Bấm vào từng từ tiếng Anh để xem nghĩa tiếng Việt.
-                    </p>
-                </div>
-                <button
-                    onClick={() => setShowAll(!showAll)}
-                    className="self-start sm:self-auto px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition-colors"
-                >
-                    {showAll ? "Ẩn nghĩa tiếng Việt" : "Hiện tất cả nghĩa"}
-                </button>
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                {/* Cột 1: Danh từ cụ thể */}
-                <div className="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm">
-                    <div className="flex items-center gap-2.5 pb-4 mb-4 border-b border-slate-100">
-                        <span className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center font-bold">👀</span>
-                        <div>
-                            <h3 className="font-bold text-slate-800 text-base sm:text-lg">1. Nhóm Cụ thể (Nhìn thấy được)</h3>
-                            <p className="text-xs text-slate-500">Con người, đồ vật, nơi chốn, hiện tượng xung quanh ta</p>
-                        </div>
-                    </div>
-                    <div>
-                        {DT_CONCRETE_GROUPS.map((g, i) => renderRow(g, `c-${i}`, 'bg-blue-600 text-white border-blue-600'))}
-                    </div>
-                </div>
-
-                {/* Cột 2: Danh từ trừu tượng */}
-                <div className="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
-                    <div>
-                        <div className="flex items-center gap-2.5 pb-4 mb-4 border-b border-slate-100">
-                            <span className="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center font-bold">💭</span>
-                            <div>
-                                <h3 className="font-bold text-slate-800 text-base sm:text-lg">2. Nhóm Trừu tượng (Không chạm vào được)</h3>
-                                <p className="text-xs text-slate-500">Những thứ chỉ cảm nhận hoặc gọi tên — rất dễ nhầm với Tính từ / Động từ</p>
-                            </div>
-                        </div>
-                        <div>
-                            {DT_ABSTRACT_GROUPS.map((g, i) => renderRow(g, `a-${i}`, 'bg-amber-600 text-white border-amber-600'))}
-                        </div>
-                    </div>
-
-                    <div className="mt-4 pt-3 border-t border-slate-100 text-xs sm:text-sm text-slate-600 bg-slate-50 px-3.5 py-2.5 rounded-xl">
-                        💡 <strong>Mẹo nhớ:</strong> Khi nói về <em>sức khỏe (health)</em>, <em>niềm vui (happiness)</em> hay <em>việc học (learning)</em>, chúng đều là <strong>Danh từ</strong> và đứng làm Chủ ngữ / Tân ngữ trong câu.
-                    </div>
-                </div>
-            </div>
-        </section>
-    );
-};
 
 const DT_NOUN_SUFFIXES = [
-    { category: "Người / Nghề nghiệp", items: [
-        { suffix: "-er", meaning: "Người làm việc", examples: "teacher, worker" },
-        { suffix: "-or", meaning: "Người làm việc", examples: "actor, doctor" },
-        { suffix: "-ist", meaning: "Chuyên gia", examples: "scientist, tourist" },
-        { suffix: "-ee", meaning: "Người nhận HĐ", examples: "employee, interviewee" }
-    ]},
-    { category: "Trạng thái / Tính chất", items: [
-        { suffix: "-ness", meaning: "Sự / Trạng thái", examples: "happiness, sadness" },
-        { suffix: "-ity / -ty", meaning: "Tính chất", examples: "safety, reality" },
-        { suffix: "-ship", meaning: "Mối quan hệ", examples: "friendship, scholarship" }
-    ]},
-    { category: "Hành động / Kết quả", items: [
-        { suffix: "-tion/-sion", meaning: "Quá trình", examples: "education, decision" },
-        { suffix: "-ment", meaning: "Kết quả HĐ", examples: "improvement, equipment" },
-        { suffix: "-ance/-ence", meaning: "Trạng thái", examples: "importance, difference" }
-    ]}
-];
-
-const SuffixFlipCard = ({ item }) => {
-    const [isFlipped, setIsFlipped] = useState(false);
-    return (
-        <div className={`flip-card h-24 sm:h-28 cursor-pointer ${isFlipped ? 'flipped' : ''}`} onClick={() => setIsFlipped(!isFlipped)} onMouseLeave={() => setIsFlipped(false)}>
-            <div className="flip-card-inner relative w-full h-full">
-                <div className="flip-card-front absolute w-full h-full bg-white border border-slate-200 rounded-xl shadow-sm flex items-center justify-center">
-                    <span className="text-xl sm:text-2xl font-bold text-blue-600">{item.suffix}</span>
-                </div>
-                <div className="flip-card-back absolute w-full h-full bg-slate-800 rounded-xl shadow-sm p-2 sm:p-3 flex flex-col items-center justify-center text-center">
-                    <span className="text-blue-300 font-bold text-xs sm:text-sm mb-1">{item.meaning}</span>
-                    <span className="text-white text-[10px] sm:text-xs leading-tight">{item.examples}</span>
-                </div>
-            </div>
-        </div>
-    );
-};
-
-const DanhTuSectionSuffix = () => (
-    <section className="mb-12 sm:mb-16">
-        <div className="mb-6">
-            <h2 className="text-xl sm:text-2xl font-bold text-slate-800 flex items-center gap-2">
-                <span className="flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-800 text-white text-xs sm:text-sm shrink-0">3</span>
-                Hậu tố Danh từ
-            </h2>
-            <p className="text-sm sm:text-base text-slate-500 mt-2">Bấm (chạm) vào thẻ để lật xem ý nghĩa và ví dụ.</p>
-        </div>
-        <div className="space-y-6 sm:space-y-8">
-            {DT_NOUN_SUFFIXES.map((cat, idx) => (
-                <div key={idx}>
-                    <h3 className="text-xs sm:text-sm font-bold text-slate-400 uppercase tracking-wider mb-3 sm:mb-4 border-b border-slate-200 pb-2">{cat.category}</h3>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
-                        {cat.items.map((item, iIdx) => (
-                            <SuffixFlipCard key={iIdx} item={item} />
-                        ))}
-                    </div>
-                </div>
-            ))}
-        </div>
-    </section>
-);
-
-const DT_COUNTABLE_TRAITS = [
-    { 
-        id: 'number', label: 'Hình thái (Số lượng)', 
-        c: 'Có hình thái số ít & số nhiều.', 
-        exC: 'a car, two cars',
-        u: 'Tâm bất biến (không phân biệt ít/nhiều).',
-        exU: 'information'
+    {
+        category: "Người / Nghề nghiệp",
+        items: [
+            { suffix: "-er", meaning: "Người làm việc", examples: "teacher, worker" },
+            { suffix: "-or", meaning: "Người làm việc", examples: "actor, doctor" },
+            { suffix: "-ist", meaning: "Chuyên gia", examples: "scientist, tourist" },
+            { suffix: "-ee", meaning: "Người nhận HĐ", examples: "employee, interviewee" }
+        ]
     },
-    { 
-        id: 'article', label: 'Mạo từ (a/an)', 
-        c: 'Số ít CÓ THỂ đi với a/an.', 
-        exC: 'an apple, a book',
-        u: 'KHÔNG đi với a/an.',
-        exU: 'some water (không dùng: a water)'
+    {
+        category: "Trạng thái / Tính chất",
+        items: [
+            { suffix: "-ness", meaning: "Sự / Trạng thái", examples: "happiness, sadness" },
+            { suffix: "-ity / -ty", meaning: "Tính chất", examples: "safety, reality" },
+            { suffix: "-ship", meaning: "Mối quan hệ", examples: "friendship, scholarship" }
+        ]
     },
-    { 
-        id: 'plural', label: 'Thêm s/es', 
-        c: 'Số nhiều được phép thêm s/es.', 
-        exC: 'chairs, boxes',
-        u: 'KHÔNG thêm s/es.',
-        exU: 'money (không dùng: moneys)'
-    },
-    { 
-        id: 'counting', label: 'Đếm bằng số (1,2...)', 
-        c: 'Đếm trực tiếp được.', 
-        exC: 'one cat, three cats',
-        u: 'KHÔNG đếm trực tiếp được. (Phải mượn đơn vị đo)',
-        exU: 'a cup of coffee, two bottles of water'
+    {
+        category: "Hành động / Kết quả",
+        items: [
+            { suffix: "-tion / -sion", meaning: "Quá trình", examples: "education, decision" },
+            { suffix: "-ment", meaning: "Kết quả HĐ", examples: "improvement, equipment" },
+            { suffix: "-ance / -ence", meaning: "Trạng thái", examples: "importance, difference" }
+        ]
     }
 ];
 
-const DanhTuSectionCountable = () => {
-    const [activeNode, setActiveNode] = useState('all');
-
-    return (
-        <section className="mb-12 sm:mb-16">
-            <div className="mb-6">
-                <h2 className="text-xl sm:text-2xl font-bold text-slate-800 flex items-center gap-2">
-                    <span className="flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-800 text-white text-xs sm:text-sm shrink-0">4</span>
-                    Đếm được & Không đếm được
-                </h2>
-                <p className="text-sm sm:text-base text-slate-500 mt-2">Bấm vào các nút ĐẶC ĐIỂM ở giữa để so sánh và xem ví dụ.</p>
-            </div>
-
-            <div className="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm">
-                <div className="flex flex-col lg:flex-row gap-6 lg:gap-8 items-stretch">
-                    
-                    {/* Cột giữa (Menu trên Mobile, ở giữa trên Desktop) */}
-                    <div className="w-full lg:w-48 flex flex-row lg:flex-col flex-wrap lg:flex-nowrap gap-2 justify-center lg:py-4 order-1 lg:order-2">
-                        <h3 className="w-full text-center font-bold text-slate-400 text-xs sm:text-sm tracking-widest mb-1 lg:mb-2 hidden lg:block">ĐẶC ĐIỂM</h3>
-                        <button onClick={() => setActiveNode('all')} className={`flex-1 min-w-[80px] lg:w-full py-2 px-2 sm:px-3 rounded-lg text-xs sm:text-sm font-semibold border transition-all ${activeNode === 'all' ? 'bg-slate-800 text-white border-slate-800' : 'bg-white text-slate-600 border-slate-200 hover:border-slate-400'}`}>
-                            Tất cả
-                        </button>
-                        {DT_COUNTABLE_TRAITS.map(t => (
-                            <button key={`btn-${t.id}`} onClick={() => setActiveNode(t.id)} className={`flex-1 min-w-[120px] lg:w-full py-2 px-2 sm:px-3 rounded-lg text-xs sm:text-sm transition-all ${activeNode === t.id ? 'bg-slate-200 text-slate-800 font-bold shadow-inner border border-slate-300' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'}`}>
-                                {t.label}
-                            </button>
-                        ))}
-                    </div>
-
-                    {/* Cột trái: Countable */}
-                    <div className="flex-1 bg-slate-50 rounded-xl p-4 sm:p-6 border border-slate-100 relative overflow-hidden order-2 lg:order-1">
-                        <div className="absolute top-0 left-0 w-full h-1 bg-blue-500"></div>
-                        <h3 className="font-bold text-base sm:text-lg text-slate-800 mb-1 text-center">COUNTABLE</h3>
-                        <p className="text-xs sm:text-sm text-slate-500 mb-4 sm:mb-6 text-center">(Đếm được)</p>
-                        <div className="space-y-3">
-                            {DT_COUNTABLE_TRAITS.map(t => (
-                                <div key={`c-${t.id}`} className={`p-3 rounded-lg transition-all ${activeNode === t.id || activeNode === 'all' ? 'bg-blue-50 border border-blue-200' : 'hidden'}`}>
-                                    <span className="text-xs sm:text-sm font-semibold text-slate-800 block mb-1">{t.c}</span>
-                                    <span className="text-[11px] sm:text-xs text-blue-700 bg-white px-2 py-1.5 rounded border border-blue-100 block mt-2">Ví dụ: {t.exC}</span>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-
-                    {/* Cột phải: Uncountable */}
-                    <div className="flex-1 bg-slate-50 rounded-xl p-4 sm:p-6 border border-slate-100 relative overflow-hidden order-3 lg:order-3">
-                        <div className="absolute top-0 left-0 w-full h-1 bg-slate-400"></div>
-                        <h3 className="font-bold text-base sm:text-lg text-slate-800 mb-1 text-center">UNCOUNTABLE</h3>
-                        <p className="text-xs sm:text-sm text-slate-500 mb-4 sm:mb-6 text-center">(Không đếm được)</p>
-                        <div className="space-y-3">
-                            {DT_COUNTABLE_TRAITS.map(t => (
-                                <div key={`u-${t.id}`} className={`p-3 rounded-lg transition-all ${activeNode === t.id || activeNode === 'all' ? 'bg-white border border-slate-200' : 'hidden'}`}>
-                                    <span className="text-xs sm:text-sm font-semibold text-slate-800 block mb-1">{t.u}</span>
-                                    <span className="text-[11px] sm:text-xs text-slate-600 bg-slate-100 px-2 py-1.5 rounded border border-slate-200 block mt-2">Ví dụ: {t.exU}</span>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-    );
-};
+const DT_COUNTABLE_TRAITS = [
+    {
+        id: 'number',
+        label: 'Hình thái (Số lượng)',
+        c: 'Có hình thái số ít & số nhiều.',
+        exC: 'a car, two cars',
+        u: 'Không đổi hình thái (không phân biệt ít/nhiều).',
+        exU: 'information'
+    },
+    {
+        id: 'article',
+        label: 'Mạo từ (a/an)',
+        c: 'Số ít có thể đi với a/an.',
+        exC: 'an apple, a book',
+        u: 'Không đi với a/an.',
+        exU: 'some water (không dùng: a water)'
+    },
+    {
+        id: 'plural',
+        label: 'Thêm s/es',
+        c: 'Số nhiều được phép thêm s/es.',
+        exC: 'chairs, boxes',
+        u: 'Không thêm s/es.',
+        exU: 'money (không dùng: moneys)'
+    },
+    {
+        id: 'counting',
+        label: 'Đếm bằng số (1, 2...)',
+        c: 'Đếm trực tiếp được.',
+        exC: 'one cat, three cats',
+        u: 'Không đếm trực tiếp (mượn đơn vị đo).',
+        exU: 'a cup of coffee, two bottles of water'
+    }
+];
 
 // ================== DỮ LIỆU BÀI TẬP DANH TỪ ==================
 const DT_RAW_WORDS = [
@@ -332,9 +147,9 @@ const DT_SENTENCES_B = [
 const DT_PARAGRAPH_C = `Dear Alex,\nI am very glad to hear from you. Next month, I will have a travel to your city for a conference. I have to finish a lot of works before leaving. Because this is my first time, I need some informations about the city. Can you give me some advices about the weathers there? I also want to buy some furnitures for my new apartment, so please recommend a good store. I will bring a lot of moneys so we can go shopping together. I heard your city has beautiful scenerys.\nWrite to me soon,\nNam.`;
 
 const DT_ERRORS_C = [
-    { id: 1, wrong: "travel", correct: "trip", exp: "Dịch word-by-word 'một chuyến du lịch'. 'Travel' thường là danh từ không đếm được (chỉ việc đi lại nói chung) hoặc động từ. Để đếm được (a...), phải dùng 'a trip'." },
+    { id: 1, wrong: "travel", correct: "trip", exp: "Dịch word-by-word 'một chuyến du lịch'. 'Travel' thường là danh từ không đếm được hoặc động từ. Để đếm được (a...), phải dùng 'a trip'." },
     { id: 2, wrong: "works", correct: "work", exp: "'Work' (công việc) là danh từ không đếm được, không thêm 's'. ('Works' thêm 's' thường có nghĩa là tác phẩm nghệ thuật/nhà máy)." },
-    { id: 3, wrong: "informations", correct: "information", exp: "'Information' (thông tin) là danh từ không đếm được, không bao giờ thêm 's'." },
+    { id: 3, wrong: "informations", correct: "information", exp: "'Information' (thông tin) là danh từ không đếm được, không thêm 's'." },
     { id: 4, wrong: "advices", correct: "advice", exp: "'Advice' (lời khuyên) là danh từ không đếm được, không thêm 's'." },
     { id: 5, wrong: "weathers", correct: "weather", exp: "'Weather' (thời tiết) là danh từ không đếm được, không thêm 's'." },
     { id: 6, wrong: "furnitures", correct: "furniture", exp: "'Furniture' (đồ nội thất) là danh từ không đếm được, không thêm 's'." },
@@ -344,8 +159,286 @@ const DT_ERRORS_C = [
 
 const createEmptyAnsC = () => Array.from({ length: 8 }, () => ({ wrong: "", correct: "" }));
 
+// --- TIÊU ĐỀ SECTION GỌN ---
+const DanhTuHeading = ({ step, title, subtitle, action }) => (
+    <div className="mb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5">
+        <div className="flex items-start gap-3">
+            <span className="shrink-0 mt-0.5 inline-flex items-center justify-center h-7 px-2.5 rounded-[6px] bg-[#0f172a] text-white text-xs font-bold">
+                {step}
+            </span>
+            <div>
+                <h2 className="text-xl sm:text-2xl font-extrabold text-[#0f172a] tracking-tight leading-snug">{title}</h2>
+                {subtitle && <p className="text-[#475569] mt-0.5 text-sm">{subtitle}</p>}
+            </div>
+        </div>
+        {action}
+    </div>
+);
+
+// --- PHẦN 2: ĐỊNH NGHĨA DANH TỪ ---
+const DanhTuSectionDefinition = () => {
+    const [revealed, setRevealed] = useState({});
+    const [showAll, setShowAll] = useState(false);
+
+    const toggleWord = (key) => {
+        setRevealed(prev => ({ ...prev, [key]: !prev[key] }));
+    };
+
+    const renderRow = (item, prefix, openClass) => (
+        <div key={item.group} className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 py-2.5 border-b border-[#e6e3da] last:border-b-0 last:pb-0 first:pt-0">
+            <div className="w-28 shrink-0 flex items-center gap-1.5 text-xs font-bold text-[#475569]">
+                <span>{item.group}</span>
+                {item.note && (
+                    <span className="text-[10.5px] font-semibold bg-[#fef3c7] text-[#b45309] border border-[#fcd34d] px-1.5 py-0.5 rounded-[5px]">
+                        {item.note}
+                    </span>
+                )}
+            </div>
+            <div className="flex flex-wrap gap-1.5 flex-1">
+                {item.words.map((w, wIdx) => {
+                    const key = `${prefix}-${wIdx}`;
+                    const isOpen = showAll || revealed[key];
+                    return (
+                        <button
+                            key={wIdx}
+                            type="button"
+                            onClick={() => toggleWord(key)}
+                            className={`px-2.5 py-1 rounded-[7px] text-xs sm:text-[13px] transition-colors border ${
+                                isOpen
+                                    ? openClass
+                                    : 'bg-[#f6f5f1] text-[#0f172a] border-[#e6e3da] hover:bg-[#f0eee8] hover:border-[#d4d0c5]'
+                            }`}
+                        >
+                            <span className="font-semibold">{w.en}</span>
+                            {isOpen && <span className="ml-1.5 opacity-90 font-normal">({w.vn})</span>}
+                        </button>
+                    );
+                })}
+            </div>
+        </div>
+    );
+
+    return (
+        <section>
+            <DanhTuHeading
+                step="02"
+                title="Định nghĩa Danh từ"
+                subtitle="Chia làm 2 nhóm chính. Bấm vào từng từ tiếng Anh để xem nghĩa tiếng Việt."
+                action={
+                    <button
+                        type="button"
+                        onClick={() => setShowAll(!showAll)}
+                        className="self-start sm:self-auto px-3 py-1.5 rounded-[7px] text-xs font-medium border border-[#d4d0c5] bg-[#fdfcfa] text-[#475569] hover:bg-[#f0eee8] transition-colors"
+                    >
+                        {showAll ? "Ẩn nghĩa tiếng Việt" : "Hiện tất cả nghĩa"}
+                    </button>
+                }
+            />
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                <div className="rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-4 sm:p-5 shadow-[0_1px_2px_rgba(15,23,42,0.05)]">
+                    <div className="pb-3 mb-3 border-b border-[#e6e3da] flex items-center justify-between gap-2">
+                        <div>
+                            <h3 className="font-bold text-[#0f172a] text-[15px]">1. Nhóm Cụ thể</h3>
+                            <p className="text-xs text-[#64748b]">Con người, đồ vật, nơi chốn, hiện tượng quan sát được</p>
+                        </div>
+                        <span className="shrink-0 px-2 py-0.5 rounded-[5px] bg-[#eff6ff] border border-[#dbeafe] text-[#2563eb] text-[11px] font-semibold">
+                            Cụ thể
+                        </span>
+                    </div>
+                    <div>
+                        {DT_CONCRETE_GROUPS.map((g, i) => renderRow(g, `c-${i}`, 'bg-[#2563eb] text-white border-[#2563eb]'))}
+                    </div>
+                </div>
+
+                <div className="rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-4 sm:p-5 shadow-[0_1px_2px_rgba(15,23,42,0.05)] flex flex-col justify-between">
+                    <div>
+                        <div className="pb-3 mb-3 border-b border-[#e6e3da] flex items-center justify-between gap-2">
+                            <div>
+                                <h3 className="font-bold text-[#0f172a] text-[15px]">2. Nhóm Trừu tượng</h3>
+                                <p className="text-xs text-[#64748b]">Dễ nhầm với Tính từ / Động từ trong câu</p>
+                            </div>
+                            <span className="shrink-0 px-2 py-0.5 rounded-[5px] bg-[#fef3c7] border border-[#fcd34d] text-[#b45309] text-[11px] font-semibold">
+                                Trừu tượng
+                            </span>
+                        </div>
+                        <div>
+                            {DT_ABSTRACT_GROUPS.map((g, i) => renderRow(g, `a-${i}`, 'bg-[#fef3c7] text-[#92400e] border-[#fcd34d]'))}
+                        </div>
+                    </div>
+
+                    <div className="mt-4 pt-3 border-t border-[#e6e3da] text-xs text-[#475569] leading-relaxed">
+                        <strong className="text-[#0f172a]">Mẹo nhớ:</strong> Khi nói về <em>sức khỏe (health)</em>, <em>niềm vui (happiness)</em> hay <em>việc học (learning)</em>, chúng đều là danh từ và đứng làm Chủ ngữ / Tân ngữ.
+                    </div>
+                </div>
+            </div>
+        </section>
+    );
+};
+
+// --- PHẦN 3: HẬU TỐ DANH TỪ (THẺ PHẲNG BẤM XEM) ---
+const DanhTuSectionSuffix = () => {
+    const [openMap, setOpenMap] = useState({});
+    const [showAll, setShowAll] = useState(false);
+
+    const toggleItem = (key) => {
+        setOpenMap(prev => ({ ...prev, [key]: !prev[key] }));
+    };
+
+    return (
+        <section>
+            <DanhTuHeading
+                step="03"
+                title="Hậu tố Danh từ"
+                subtitle="Bấm vào từng hậu tố để xem ý nghĩa và ví dụ nhận diện."
+                action={
+                    <button
+                        type="button"
+                        onClick={() => setShowAll(!showAll)}
+                        className="self-start sm:self-auto px-3 py-1.5 rounded-[7px] text-xs font-medium border border-[#d4d0c5] bg-[#fdfcfa] text-[#475569] hover:bg-[#f0eee8] transition-colors"
+                    >
+                        {showAll ? "Thu gọn tất cả" : "Hiện tất cả"}
+                    </button>
+                }
+            />
+
+            <div className="space-y-4">
+                {DT_NOUN_SUFFIXES.map((cat, idx) => (
+                    <div key={idx}>
+                        <h3 className="text-xs font-bold text-[#64748b] uppercase tracking-wider mb-2">
+                            {cat.category}
+                        </h3>
+                        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+                            {cat.items.map((item, iIdx) => {
+                                const key = `${idx}-${iIdx}`;
+                                const isOpen = showAll || openMap[key];
+                                return (
+                                    <button
+                                        key={key}
+                                        type="button"
+                                        onClick={() => toggleItem(key)}
+                                        className={`rounded-[10px] border p-3.5 text-left transition-colors shadow-[0_1px_2px_rgba(15,23,42,0.04)] flex flex-col justify-between min-h-[78px] ${
+                                            isOpen
+                                                ? "border-[#bfdbfe] bg-[#eff6ff]"
+                                                : "border-[#e6e3da] bg-[#fdfcfa] hover:bg-[#f0eee8]/60 hover:border-[#d4d0c5]"
+                                        }`}
+                                    >
+                                        <div className="flex items-center justify-between gap-2">
+                                            <span className="font-mono text-base sm:text-lg font-bold text-[#2563eb]">
+                                                {item.suffix}
+                                            </span>
+                                            <span className="text-[11px] text-[#64748b]">
+                                                {isOpen ? "Ẩn" : "Xem"}
+                                            </span>
+                                        </div>
+                                        {isOpen ? (
+                                            <div className="mt-1.5 pt-1.5 border-t border-[#dbeafe]">
+                                                <div className="text-xs font-semibold text-[#0f172a]">{item.meaning}</div>
+                                                <div className="text-xs text-[#475569] mt-0.5">{item.examples}</div>
+                                            </div>
+                                        ) : (
+                                            <span className="text-[11px] text-[#94a3b8] mt-1">Bấm xem nghĩa &amp; ví dụ</span>
+                                        )}
+                                    </button>
+                                );
+                            })}
+                        </div>
+                    </div>
+                ))}
+            </div>
+        </section>
+    );
+};
+
+// --- PHẦN 4: ĐẾM ĐƯỢC & KHÔNG ĐẾM ĐƯỢC ---
+const DanhTuSectionCountable = () => {
+    const [activeNode, setActiveNode] = useState('all');
+    const visibleTraits = activeNode === 'all'
+        ? DT_COUNTABLE_TRAITS
+        : DT_COUNTABLE_TRAITS.filter(t => t.id === activeNode);
+
+    return (
+        <section>
+            <DanhTuHeading
+                step="04"
+                title="Đếm được & Không đếm được"
+                subtitle="Chọn từng đặc điểm để so sánh nhanh Countable và Uncountable."
+            />
+
+            <div className="rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-4 sm:p-5 shadow-[0_1px_2px_rgba(15,23,42,0.05)]">
+                <div className="flex flex-wrap gap-1.5 pb-4 mb-4 border-b border-[#e6e3da]">
+                    <button
+                        type="button"
+                        onClick={() => setActiveNode('all')}
+                        className={`px-3 py-1.5 rounded-[7px] text-xs font-medium border transition-colors ${
+                            activeNode === 'all'
+                                ? 'bg-[#0f172a] text-white border-[#0f172a]'
+                                : 'bg-[#fdfcfa] text-[#475569] border-[#d4d0c5] hover:bg-[#f0eee8]'
+                        }`}
+                    >
+                        Tất cả
+                    </button>
+                    {DT_COUNTABLE_TRAITS.map(t => (
+                        <button
+                            key={t.id}
+                            type="button"
+                            onClick={() => setActiveNode(t.id)}
+                            className={`px-3 py-1.5 rounded-[7px] text-xs font-medium border transition-colors ${
+                                activeNode === t.id
+                                    ? 'bg-[#eff6ff] text-[#2563eb] border-[#bfdbfe] font-semibold'
+                                    : 'bg-[#fdfcfa] text-[#475569] border-[#d4d0c5] hover:bg-[#f0eee8]'
+                            }`}
+                        >
+                            {t.label}
+                        </button>
+                    ))}
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div className="rounded-[8px] border border-[#e6e3da] bg-[#f6f5f1]/60 p-3.5">
+                        <div className="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-[#e6e3da]">
+                            <h3 className="font-bold text-sm text-[#0f172a]">Countable</h3>
+                            <span className="px-2 py-0.5 rounded-[5px] bg-[#eff6ff] border border-[#dbeafe] text-[#2563eb] text-[11px] font-semibold">
+                                Đếm được
+                            </span>
+                        </div>
+                        <div className="space-y-2">
+                            {visibleTraits.map(t => (
+                                <div key={`c-${t.id}`} className="rounded-[7px] border border-[#e6e3da] bg-[#fdfcfa] p-3">
+                                    <div className="text-[11px] font-semibold text-[#64748b] uppercase tracking-wide mb-0.5">{t.label}</div>
+                                    <div className="text-sm font-medium text-[#0f172a]">{t.c}</div>
+                                    <div className="text-xs text-[#2563eb] mt-1 font-medium">VD: {t.exC}</div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+
+                    <div className="rounded-[8px] border border-[#e6e3da] bg-[#f6f5f1]/60 p-3.5">
+                        <div className="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-[#e6e3da]">
+                            <h3 className="font-bold text-sm text-[#0f172a]">Uncountable</h3>
+                            <span className="px-2 py-0.5 rounded-[5px] bg-[#f0eee8] border border-[#d4d0c5] text-[#475569] text-[11px] font-semibold">
+                                Không đếm được
+                            </span>
+                        </div>
+                        <div className="space-y-2">
+                            {visibleTraits.map(t => (
+                                <div key={`u-${t.id}`} className="rounded-[7px] border border-[#e6e3da] bg-[#fdfcfa] p-3">
+                                    <div className="text-[11px] font-semibold text-[#64748b] uppercase tracking-wide mb-0.5">{t.label}</div>
+                                    <div className="text-sm font-medium text-[#0f172a]">{t.u}</div>
+                                    <div className="text-xs text-[#475569] mt-1">VD: {t.exU}</div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    );
+};
+
+// --- PHẦN 5: BÀI TẬP THỰC HÀNH (A, B, C) ---
 const DanhTuSectionExercises = () => {
-    // ================== PHẦN A ==================
+    // PHẦN A
     const [classified, setClassified] = useState({});
     const [part1Done, setPart1Done] = useState(false);
     const [part1Score, setPart1Score] = useState(0);
@@ -360,7 +453,7 @@ const DanhTuSectionExercises = () => {
 
     const checkPart1 = () => {
         if (!isPart1Complete) {
-            setPart1Error(`Bạn mới phân loại ${Object.keys(classified).length}/${DT_RAW_WORDS.length} từ. Vui lòng chọn hết trước khi nộp!`);
+            setPart1Error(`Bạn mới phân loại ${Object.keys(classified).length}/${DT_RAW_WORDS.length} từ. Vui lòng chọn hết trước khi nộp.`);
             return;
         }
         let count = 0;
@@ -369,18 +462,18 @@ const DanhTuSectionExercises = () => {
         setPart1Done(true);
     };
 
-    // ================== PHẦN B ==================
-    const [ansB, setAnsB] = useState({}); 
+    // PHẦN B
+    const [ansB, setAnsB] = useState({});
     const [showResultsB, setShowResultsB] = useState(false);
     const [partBError, setPartBError] = useState('');
 
     const isPartBComplete = DT_SENTENCES_B.every(q => {
         const ans = ansB[q.id];
-        if (!ans || ans.isCorrectStr === undefined) return false; 
-        if (ans.isCorrectStr === false) { 
+        if (!ans || ans.isCorrectStr === undefined) return false;
+        if (ans.isCorrectStr === false) {
             return ans.wrongW?.trim() && ans.correctW?.trim();
         }
-        return true; 
+        return true;
     });
 
     const updateAnsB = (id, field, value) => {
@@ -391,7 +484,7 @@ const DanhTuSectionExercises = () => {
 
     const submitPartB = () => {
         if (!isPartBComplete) {
-            setPartBError("Vui lòng hoàn thành tất cả các câu (Chọn Đúng/Sai, nếu Sai phải điền từ sửa lỗi) trước khi nộp bài!");
+            setPartBError("Vui lòng hoàn thành tất cả các câu (chọn Đúng/Sai; nếu Sai điền từ sai và từ sửa) trước khi nộp.");
             return;
         }
         setPartBError('');
@@ -402,13 +495,15 @@ const DanhTuSectionExercises = () => {
         if (!userAns) return false;
         if (q.isCorrectStr && userAns.isCorrectStr === true) return true;
         if (!q.isCorrectStr && userAns.isCorrectStr === false) {
-            if (userAns.wrongW?.trim().toLowerCase() === q.wrongWord.toLowerCase() && 
-                userAns.correctW?.trim().toLowerCase() === q.correctWord.toLowerCase()) return true;
+            return userAns.wrongW?.trim().toLowerCase() === q.wrongWord.toLowerCase() &&
+                userAns.correctW?.trim().toLowerCase() === q.correctWord.toLowerCase();
         }
         return false;
     };
 
-    // ================== PHẦN C ==================
+    const scoreB = showResultsB ? DT_SENTENCES_B.filter(q => checkAnsBIsFullyCorrect(q, ansB[q.id])).length : 0;
+
+    // PHẦN C
     const [ansC, setAnsC] = useState(createEmptyAnsC);
     const [showResultsC, setShowResultsC] = useState(false);
     const [partCError, setPartCError] = useState('');
@@ -425,192 +520,379 @@ const DanhTuSectionExercises = () => {
 
     const submitPartC = () => {
         if (!isPartCComplete) {
-            setPartCError("Vui lòng điền đầy đủ cả 8 cặp lỗi (Từ sai và Sửa thành) trước khi nộp bài!");
+            setPartCError("Vui lòng điền đủ cả 8 cặp lỗi (Từ sai và Sửa thành) trước khi nộp.");
             return;
         }
         setPartCError('');
         setShowResultsC(true);
     };
 
+    const scoreC = showResultsC
+        ? DT_ERRORS_C.filter(err =>
+            ansC.some(a => a.wrong.toLowerCase().trim() === err.wrong.toLowerCase() && a.correct.toLowerCase().trim() === err.correct.toLowerCase())
+        ).length
+        : 0;
+
     const getHighlightedParagraph = () => {
         let html = DT_PARAGRAPH_C.replace(/\n/g, '<br/>');
         if (showResultsC) {
             DT_ERRORS_C.forEach(err => {
                 const regex = new RegExp(`\\b${err.wrong}\\b`, 'g');
-                html = html.replace(regex, `<span class="bg-red-200 text-red-800 line-through px-1 rounded">${err.wrong}</span> <span class="bg-green-200 text-green-800 font-bold px-1 rounded">${err.correct}</span>`);
+                html = html.replace(
+                    regex,
+                    `<span class="bg-[#fee2e2] text-[#b91c1c] line-through px-1 rounded-[4px]">${err.wrong}</span> <span class="bg-[#dcfce7] text-[#14532d] font-semibold px-1 rounded-[4px]">${err.correct}</span>`
+                );
             });
         }
         return html;
     };
 
     return (
-        <section className="mb-12 sm:mb-16">
-            <div className="mb-6">
-                <h2 className="text-xl sm:text-2xl font-bold text-slate-800 flex items-center gap-2">
-                    <span className="flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-800 text-white text-xs sm:text-sm shrink-0">5</span>
-                    Bài tập thực hành
-                </h2>
-            </div>
+        <section className="space-y-4">
+            <DanhTuHeading
+                step="05"
+                title="Bài tập thực hành"
+                subtitle="Hoàn thành đủ từng phần trước khi bấm kiểm tra."
+            />
 
-            {/* Exercise A */}
-            <div className="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm mb-6 sm:mb-8">
-                <h3 className="font-bold text-slate-800 mb-2">A. Phân loại danh từ</h3>
-                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-4 sm:mb-6 gap-2">
-                    <p className="text-sm text-slate-500">Chọn phân loại đúng cho các từ sau.</p>
-                    {part1Done && <span className="bg-green-100 text-green-700 px-3 py-1 rounded font-bold text-sm w-fit">Điểm: {part1Score}/10</span>}
+            {/* PHẦN A */}
+            <div className="rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-4 sm:p-5 shadow-[0_1px_2px_rgba(15,23,42,0.05)]">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div>
+                        <h3 className="font-bold text-[#0f172a] text-[15.5px]">A. Phân loại danh từ</h3>
+                        <p className="text-xs sm:text-sm text-[#64748b]">Chọn Đếm được hoặc Không đếm được cho 10 từ sau.</p>
+                    </div>
+                    {part1Done && (
+                        <span className={`px-2.5 py-1 rounded-[6px] border text-xs font-bold ${
+                            part1Score === DT_RAW_WORDS.length
+                                ? "bg-[#dcfce7] text-[#14532d] border-[#86efac]"
+                                : "bg-[#f0eee8] text-[#0f172a] border-[#d4d0c5]"
+                        }`}>
+                            Điểm: {part1Score}/{DT_RAW_WORDS.length}
+                        </span>
+                    )}
                 </div>
-                
-                <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 mb-6">
+
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
                     {DT_RAW_WORDS.map((item, idx) => {
                         const currentStatus = classified[item.w];
                         const isCorrect = part1Done && currentStatus === item.type;
                         const isWrong = part1Done && currentStatus && currentStatus !== item.type;
 
                         return (
-                            <div key={idx} className={`p-3 rounded-lg border text-center flex flex-col gap-2 transition-all ${isCorrect ? 'bg-green-50 border-green-300' : isWrong ? 'bg-red-50 border-red-300' : 'bg-slate-50 border-slate-200'}`}>
-                                <span className="font-semibold text-slate-700 text-sm sm:text-base">{item.w}</span>
-                                <div className="flex flex-col sm:flex-row bg-slate-200 rounded-md p-1 gap-1">
-                                    <button onClick={() => handleClassify(item.w, 'c')} disabled={part1Done} className={`flex-1 text-[10px] sm:text-[11px] py-1.5 sm:py-1 rounded transition-colors ${currentStatus === 'c' ? 'bg-blue-600 text-white font-bold' : 'hover:bg-slate-300 text-slate-600'}`}>Đếm được</button>
-                                    <button onClick={() => handleClassify(item.w, 'u')} disabled={part1Done} className={`flex-1 text-[10px] sm:text-[11px] py-1.5 sm:py-1 rounded transition-colors ${currentStatus === 'u' ? 'bg-slate-700 text-white font-bold' : 'hover:bg-slate-300 text-slate-600'}`}>Không đếm được</button>
+                            <div
+                                key={idx}
+                                className={`p-3 rounded-[8px] border text-center flex flex-col gap-2 transition-colors ${
+                                    isCorrect
+                                        ? 'bg-[#dcfce7]/30 border-[#86efac]'
+                                        : isWrong
+                                        ? 'bg-[#fee2e2]/25 border-[#fca5a5]'
+                                        : 'bg-[#f6f5f1]/70 border-[#e6e3da]'
+                                }`}
+                            >
+                                <span className="font-semibold text-[#0f172a] text-sm">{item.w}</span>
+                                <div className="grid grid-cols-2 bg-[#f0eee8] rounded-[6px] p-0.5 gap-0.5">
+                                    <button
+                                        type="button"
+                                        onClick={() => handleClassify(item.w, 'c')}
+                                        disabled={part1Done}
+                                        className={`text-[11px] py-1 rounded-[5px] transition-colors ${
+                                            currentStatus === 'c'
+                                                ? 'bg-[#2563eb] text-white font-semibold'
+                                                : 'text-[#475569] hover:bg-white/70'
+                                        }`}
+                                    >
+                                        Đếm được
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => handleClassify(item.w, 'u')}
+                                        disabled={part1Done}
+                                        className={`text-[11px] py-1 rounded-[5px] transition-colors ${
+                                            currentStatus === 'u'
+                                                ? 'bg-[#0f172a] text-white font-semibold'
+                                                : 'text-[#475569] hover:bg-white/70'
+                                        }`}
+                                    >
+                                        K. đếm
+                                    </button>
                                 </div>
-                            </div>
-                        );
-                    })}
-                </div>
-                <div className="flex flex-col sm:flex-row items-center gap-3">
-                    {!part1Done && <button onClick={checkPart1} className="w-full sm:w-auto px-6 py-2.5 bg-slate-800 text-white rounded-lg text-sm font-semibold hover:bg-slate-700">Kiểm tra Phần A</button>}
-                    {part1Done && <button onClick={() => {setPart1Done(false); setClassified({});}} className="w-full sm:w-auto px-6 py-2.5 bg-slate-200 text-slate-700 rounded-lg text-sm font-semibold hover:bg-slate-300">Làm lại</button>}
-                    {part1Error && <span className="text-red-500 text-xs sm:text-sm font-medium">{part1Error}</span>}
-                </div>
-            </div>
-
-            {/* Exercise B */}
-            <div className="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm mb-6 sm:mb-8">
-                <h3 className="font-bold text-slate-800 mb-2">B. Thám tử Ngữ pháp</h3>
-                <p className="text-sm text-slate-500 mb-6">Xác định câu sau Đúng hay Sai. Nếu Sai, hãy tìm từ viết sai và sửa lại cho đúng.</p>
-                
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                    {DT_SENTENCES_B.map((q, i) => {
-                        const uAns = ansB[q.id] || {};
-                        const isFinalCorrect = checkAnsBIsFullyCorrect(q, uAns);
-
-                        return (
-                            <div key={q.id} className="p-3 sm:p-4 bg-slate-50 border border-slate-200 rounded-xl flex flex-col justify-between">
-                                <div className="flex gap-2 text-slate-800 font-medium mb-3 text-sm sm:text-base">
-                                    <span>{i + 1}.</span>
-                                    <p>{q.text}</p>
-                                </div>
-                                
-                                <div className="flex flex-col gap-3 items-start text-sm">
-                                    <div className="flex w-full sm:w-auto gap-2">
-                                        <label className="flex-1 sm:flex-none flex items-center justify-center gap-1 cursor-pointer">
-                                            <input type="radio" name={`q${q.id}`} checked={uAns.isCorrectStr === true} onChange={() => updateAnsB(q.id, 'isCorrectStr', true)} disabled={showResultsB}/>
-                                            <span className="w-full sm:w-auto text-center px-3 py-1.5 bg-white border border-slate-300 rounded hover:bg-slate-100 peer-checked:bg-green-100 peer-checked:border-green-300 peer-checked:font-bold transition-all">Câu Đúng</span>
-                                        </label>
-                                        <label className="flex-1 sm:flex-none flex items-center justify-center gap-1 cursor-pointer">
-                                            <input type="radio" name={`q${q.id}`} checked={uAns.isCorrectStr === false} onChange={() => updateAnsB(q.id, 'isCorrectStr', false)} disabled={showResultsB}/>
-                                            <span className="w-full sm:w-auto text-center px-3 py-1.5 bg-white border border-slate-300 rounded hover:bg-slate-100 peer-checked:bg-red-100 peer-checked:border-red-300 peer-checked:font-bold transition-all">Câu Sai</span>
-                                        </label>
-                                    </div>
-
-                                    {uAns.isCorrectStr === false && (
-                                        <div className="flex w-full items-center gap-2 animate-pop">
-                                            <input type="text" placeholder="" className="flex-1 min-w-0 border-2 border-slate-300 py-2.5 px-3 rounded-xl outline-none focus:border-blue-500" value={uAns.wrongW || ''} onChange={e => updateAnsB(q.id, 'wrongW', e.target.value)} disabled={showResultsB}/>
-                                            <span className="shrink-0 text-slate-400">→</span>
-                                            <input type="text" placeholder="" className="flex-1 min-w-0 border-2 border-slate-300 py-2.5 px-3 rounded-xl outline-none focus:border-blue-500" value={uAns.correctW || ''} onChange={e => updateAnsB(q.id, 'correctW', e.target.value)} disabled={showResultsB}/>
-                                        </div>
-                                    )}
-                                </div>
-
-                                {/* Result Area */}
-                                {showResultsB && (
-                                    <div className={`mt-4 p-3 rounded-lg border text-xs sm:text-sm ${isFinalCorrect ? 'bg-green-50 border-green-200' : 'bg-red-50 border-red-200'}`}>
-                                        <div className="font-bold flex items-center gap-2 mb-1">
-                                            {isFinalCorrect ? <span className="text-green-600">✅ Chính xác!</span> : <span className="text-red-600">❌ Chưa đúng.</span>}
-                                        </div>
-                                        <p className="text-slate-700 italic mb-1">Dịch: {q.vn}</p>
-                                        <p className="text-slate-800"><strong>Giải thích:</strong> {q.exp}</p>
-                                    </div>
+                                {isWrong && (
+                                    <span className="text-[11px] font-medium text-[#b91c1c]">
+                                        Đáp án: {item.type === 'c' ? 'Đếm được' : 'Không đếm được'}
+                                    </span>
                                 )}
                             </div>
                         );
                     })}
                 </div>
-                <div className="mt-6 flex flex-col sm:flex-row items-center gap-3">
-                    {!showResultsB ? (
-                        <button onClick={submitPartB} className="w-full sm:w-auto px-6 py-2.5 bg-blue-600 text-white rounded-lg text-sm font-semibold hover:bg-blue-700 transition-colors">Nộp bài Phần B</button>
+
+                <div className="mt-4 pt-3 border-t border-[#e6e3da] flex flex-wrap items-center gap-2.5">
+                    {!part1Done ? (
+                        <button
+                            type="button"
+                            onClick={checkPart1}
+                            className="px-4 py-1.5 rounded-[7px] bg-[#2563eb] text-white text-xs sm:text-sm font-medium hover:bg-[#1d4ed8] transition-colors"
+                        >
+                            Kiểm tra Phần A
+                        </button>
                     ) : (
-                        <button onClick={() => { setAnsB({}); setShowResultsB(false); }} className="w-full sm:w-auto px-6 py-2.5 bg-slate-200 text-slate-700 rounded-lg text-sm font-semibold hover:bg-slate-300 transition-colors">Làm lại</button>
+                        <button
+                            type="button"
+                            onClick={() => { setPart1Done(false); setClassified({}); setPart1Error(''); }}
+                            className="px-3.5 py-1.5 rounded-[7px] border border-[#d4d0c5] bg-[#fdfcfa] text-[#475569] hover:bg-[#f0eee8] text-xs sm:text-sm font-medium transition-colors"
+                        >
+                            Làm lại
+                        </button>
                     )}
-                    {partBError && <span className="text-red-500 text-xs sm:text-sm font-medium text-center">{partBError}</span>}
+                    {part1Error && <span className="text-xs text-[#b91c1c] font-medium">{part1Error}</span>}
                 </div>
             </div>
 
-            {/* Exercise C: VSTEP WRITING TASK 1 */}
-            <div className="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm">
-                <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 mb-2">
-                    <h3 className="font-bold text-slate-800">C. VSTEP WRITING TASK 1</h3>
-                    <span className="bg-orange-100 text-orange-700 text-[10px] sm:text-xs font-bold px-2 py-1 rounded w-fit uppercase tracking-wide">Viết thư điện tử</span>
-                </div>
-                <p className="text-sm text-slate-500 mb-4 sm:mb-6">Đoạn email phản hồi cho một người bạn dưới đây có chứa <strong>08 lỗi sai</strong> về danh từ đếm được, không đếm được và dịch word-by-word. Hãy tìm và sửa lại cho đúng.</p>
-                
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
-                    <div className="bg-amber-50 border border-amber-100 p-4 sm:p-5 rounded-xl font-medium text-slate-800 text-sm sm:text-base leading-relaxed sm:leading-loose" dangerouslySetInnerHTML={{ __html: getHighlightedParagraph() }}>
+            {/* PHẦN B */}
+            <div className="rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-4 sm:p-5 shadow-[0_1px_2px_rgba(15,23,42,0.05)]">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h3 className="font-bold text-[#0f172a] text-[15.5px]">B. Thám tử Ngữ pháp</h3>
+                        <p className="text-xs sm:text-sm text-[#64748b]">Xác định câu Đúng hay Sai. Nếu Sai, ghi từ sai và từ sửa lại.</p>
                     </div>
+                    {showResultsB && (
+                        <span className={`px-2.5 py-1 rounded-[6px] border text-xs font-bold ${
+                            scoreB === DT_SENTENCES_B.length
+                                ? "bg-[#dcfce7] text-[#14532d] border-[#86efac]"
+                                : "bg-[#f0eee8] text-[#0f172a] border-[#d4d0c5]"
+                        }`}>
+                            Điểm: {scoreB}/{DT_SENTENCES_B.length}
+                        </span>
+                    )}
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                    {DT_SENTENCES_B.map((q, i) => {
+                        const uAns = ansB[q.id] || {};
+                        const isFinalCorrect = showResultsB && checkAnsBIsFullyCorrect(q, uAns);
+                        const isFinalWrong = showResultsB && !isFinalCorrect;
+
+                        return (
+                            <article
+                                key={q.id}
+                                className={`rounded-[10px] border p-4 flex flex-col justify-between transition-colors ${
+                                    isFinalCorrect
+                                        ? "border-[#86efac] bg-[#dcfce7]/25"
+                                        : isFinalWrong
+                                        ? "border-[#fca5a5] bg-[#fee2e2]/20"
+                                        : "border-[#e6e3da] bg-[#f6f5f1]/50"
+                                }`}
+                            >
+                                <div className="space-y-3">
+                                    <div className="flex items-start gap-2.5">
+                                        <span className={`shrink-0 mt-0.5 inline-flex items-center justify-center h-5 px-1.5 rounded-[5px] text-[11px] font-bold ${
+                                            isFinalCorrect ? "bg-[#15803d] text-white" : "bg-[#f0eee8] text-[#475569]"
+                                        }`}>
+                                            {String(i + 1).padStart(2, "0")}
+                                        </span>
+                                        <p className="text-sm sm:text-[14.5px] font-medium text-[#0f172a] leading-relaxed">{q.text}</p>
+                                    </div>
+
+                                    <div className="flex items-center gap-2">
+                                        <button
+                                            type="button"
+                                            disabled={showResultsB}
+                                            onClick={() => updateAnsB(q.id, 'isCorrectStr', true)}
+                                            className={`flex-1 sm:flex-none px-3 py-1.5 rounded-[7px] text-xs font-medium border transition-colors ${
+                                                uAns.isCorrectStr === true
+                                                    ? "bg-[#15803d] text-white border-[#15803d]"
+                                                    : "bg-[#fdfcfa] text-[#475569] border-[#d4d0c5] hover:bg-[#f0eee8]"
+                                            }`}
+                                        >
+                                            Câu Đúng
+                                        </button>
+                                        <button
+                                            type="button"
+                                            disabled={showResultsB}
+                                            onClick={() => updateAnsB(q.id, 'isCorrectStr', false)}
+                                            className={`flex-1 sm:flex-none px-3 py-1.5 rounded-[7px] text-xs font-medium border transition-colors ${
+                                                uAns.isCorrectStr === false
+                                                    ? "bg-[#b91c1c] text-white border-[#b91c1c]"
+                                                    : "bg-[#fdfcfa] text-[#475569] border-[#d4d0c5] hover:bg-[#f0eee8]"
+                                            }`}
+                                        >
+                                            Câu Sai
+                                        </button>
+                                    </div>
+
+                                    {uAns.isCorrectStr === false && (
+                                        <div className="flex items-center gap-2">
+                                            <input
+                                                type="text"
+                                                placeholder="Từ sai"
+                                                aria-label={`Từ sai câu ${i + 1}`}
+                                                className="flex-1 min-w-0 rounded-[7px] border border-[#d4d0c5] bg-white px-3 py-1.5 text-xs sm:text-sm text-[#0f172a] outline-none focus:border-[#2563eb]"
+                                                value={uAns.wrongW || ''}
+                                                onChange={e => updateAnsB(q.id, 'wrongW', e.target.value)}
+                                                disabled={showResultsB}
+                                            />
+                                            <span className="shrink-0 text-[#94a3b8] text-sm">→</span>
+                                            <input
+                                                type="text"
+                                                placeholder="Sửa thành"
+                                                aria-label={`Từ sửa câu ${i + 1}`}
+                                                className="flex-1 min-w-0 rounded-[7px] border border-[#d4d0c5] bg-white px-3 py-1.5 text-xs sm:text-sm text-[#0f172a] outline-none focus:border-[#2563eb]"
+                                                value={uAns.correctW || ''}
+                                                onChange={e => updateAnsB(q.id, 'correctW', e.target.value)}
+                                                disabled={showResultsB}
+                                            />
+                                        </div>
+                                    )}
+                                </div>
+
+                                {showResultsB && (
+                                    <div className={`mt-3 pt-2.5 border-t text-xs leading-relaxed ${
+                                        isFinalCorrect ? 'border-[#86efac] text-[#14532d]' : 'border-[#fca5a5] text-[#7f1d1d]'
+                                    }`}>
+                                        <div className="font-bold mb-0.5">
+                                            {isFinalCorrect ? "Chính xác" : "Chưa đúng"}
+                                            {!isFinalCorrect && !q.isCorrectStr && ` · Sửa đúng: ${q.wrongWord} → ${q.correctWord}`}
+                                        </div>
+                                        <div className="text-[#475569] italic mb-0.5">Dịch: {q.vn}</div>
+                                        <div>{q.exp}</div>
+                                    </div>
+                                )}
+                            </article>
+                        );
+                    })}
+                </div>
+
+                <div className="mt-4 pt-3 border-t border-[#e6e3da] flex flex-wrap items-center gap-2.5">
+                    {!showResultsB ? (
+                        <button
+                            type="button"
+                            onClick={submitPartB}
+                            className="px-4 py-1.5 rounded-[7px] bg-[#2563eb] text-white text-xs sm:text-sm font-medium hover:bg-[#1d4ed8] transition-colors"
+                        >
+                            Nộp bài Phần B
+                        </button>
+                    ) : (
+                        <button
+                            type="button"
+                            onClick={() => { setAnsB({}); setShowResultsB(false); setPartBError(''); }}
+                            className="px-3.5 py-1.5 rounded-[7px] border border-[#d4d0c5] bg-[#fdfcfa] text-[#475569] hover:bg-[#f0eee8] text-xs sm:text-sm font-medium transition-colors"
+                        >
+                            Làm lại
+                        </button>
+                    )}
+                    {partBError && <span className="text-xs text-[#b91c1c] font-medium">{partBError}</span>}
+                </div>
+            </div>
+
+            {/* PHẦN C */}
+            <div className="rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-4 sm:p-5 shadow-[0_1px_2px_rgba(15,23,42,0.05)]">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div>
+                        <div className="flex flex-wrap items-center gap-2">
+                            <h3 className="font-bold text-[#0f172a] text-[15.5px]">C. VSTEP Writing Task 1</h3>
+                            <span className="px-2 py-0.5 rounded-[5px] bg-[#f0eee8] border border-[#d4d0c5] text-[#475569] text-[11px] font-semibold">
+                                Viết thư điện tử
+                            </span>
+                        </div>
+                        <p className="text-xs sm:text-sm text-[#64748b] mt-0.5">
+                            Đoạn email dưới đây có <strong>08 lỗi sai</strong> về danh từ đếm được, không đếm được và dịch từng chữ. Tìm và sửa lại cho đúng.
+                        </p>
+                    </div>
+                    {showResultsC && (
+                        <span className={`px-2.5 py-1 rounded-[6px] border text-xs font-bold ${
+                            scoreC === DT_ERRORS_C.length
+                                ? "bg-[#dcfce7] text-[#14532d] border-[#86efac]"
+                                : "bg-[#f0eee8] text-[#0f172a] border-[#d4d0c5]"
+                        }`}>
+                            Điểm: {scoreC}/{DT_ERRORS_C.length}
+                        </span>
+                    )}
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+                    <div
+                        className="rounded-[8px] border border-[#e6e3da] bg-[#f6f5f1] p-4 text-sm text-[#0f172a] leading-7"
+                        dangerouslySetInnerHTML={{ __html: getHighlightedParagraph() }}
+                    />
 
                     <div>
-                        {!showResultsC && (
-                            <div className="grid grid-cols-1 xl:grid-cols-2 gap-2.5 sm:gap-3 mb-4">
+                        {!showResultsC ? (
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                 {ansC.map((ans, idx) => (
-                                    <div key={idx} className="flex items-center gap-2 bg-slate-50 p-2 sm:p-2.5 border border-slate-200 rounded-lg">
-                                        <span className="w-5 text-center font-bold text-slate-400 shrink-0 text-sm">{idx + 1}.</span>
-                                        <input 
-                                            type="text" 
-                                            placeholder="" 
-                                            className="flex-1 min-w-0 border-2 border-slate-300 py-2 px-3 rounded-xl text-sm outline-none focus:border-blue-500" 
-                                            value={ans.wrong} 
+                                    <div key={idx} className="flex items-center gap-1.5 rounded-[7px] border border-[#e6e3da] bg-[#f6f5f1]/60 p-2">
+                                        <span className="w-5 text-center text-[11px] font-bold text-[#64748b] shrink-0">{idx + 1}</span>
+                                        <input
+                                            type="text"
+                                            placeholder="Từ sai"
+                                            aria-label={`Từ sai lỗi ${idx + 1}`}
+                                            className="flex-1 min-w-0 rounded-[6px] border border-[#d4d0c5] bg-white px-2.5 py-1.5 text-xs sm:text-sm text-[#0f172a] outline-none focus:border-[#2563eb]"
+                                            value={ans.wrong}
                                             onChange={e => handleAnsCChange(idx, 'wrong', e.target.value)}
                                         />
-                                        <span className="text-slate-400 shrink-0">→</span>
-                                        <input 
-                                            type="text" 
-                                            placeholder="" 
-                                            className="flex-1 min-w-0 border-2 border-slate-300 py-2 px-3 rounded-xl text-sm outline-none focus:border-blue-500" 
-                                            value={ans.correct} 
+                                        <span className="text-[#94a3b8] text-xs shrink-0">→</span>
+                                        <input
+                                            type="text"
+                                            placeholder="Sửa thành"
+                                            aria-label={`Sửa lỗi ${idx + 1}`}
+                                            className="flex-1 min-w-0 rounded-[6px] border border-[#d4d0c5] bg-white px-2.5 py-1.5 text-xs sm:text-sm text-[#0f172a] outline-none focus:border-[#2563eb]"
+                                            value={ans.correct}
                                             onChange={e => handleAnsCChange(idx, 'correct', e.target.value)}
                                         />
                                     </div>
                                 ))}
                             </div>
-                        )}
-
-                        {showResultsC && (
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4 animate-pop">
+                        ) : (
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                                 {DT_ERRORS_C.map((err, idx) => {
-                                    const userFoundIt = ansC.find(a => a.wrong.toLowerCase().trim() === err.wrong.toLowerCase() && a.correct.toLowerCase().trim() === err.correct.toLowerCase());
-                                    
+                                    const userFoundIt = ansC.some(
+                                        a => a.wrong.toLowerCase().trim() === err.wrong.toLowerCase() &&
+                                            a.correct.toLowerCase().trim() === err.correct.toLowerCase()
+                                    );
                                     return (
-                                        <div key={idx} className={`p-3 rounded-lg border ${userFoundIt ? 'bg-green-50 border-green-200' : 'bg-red-50 border-red-200'}`}>
-                                            <div className="flex flex-wrap items-center gap-2 font-bold mb-1 text-sm">
-                                                <span>{userFoundIt ? '✅' : '❌'}</span>
-                                                <span className="line-through text-red-500">{err.wrong}</span>
-                                                <span className="text-slate-500">→</span>
-                                                <span className="text-green-600">{err.correct}</span>
+                                        <div
+                                            key={idx}
+                                            className={`p-3 rounded-[8px] border text-xs leading-relaxed ${
+                                                userFoundIt
+                                                    ? 'bg-[#dcfce7]/30 border-[#86efac]'
+                                                    : 'bg-[#fee2e2]/20 border-[#fca5a5]'
+                                            }`}
+                                        >
+                                            <div className="flex flex-wrap items-center gap-1.5 font-semibold mb-1">
+                                                <span className={userFoundIt ? "text-[#15803d]" : "text-[#b91c1c]"}>
+                                                    {userFoundIt ? "Đúng" : "Thiếu"}
+                                                </span>
+                                                <span className="text-[#94a3b8]">·</span>
+                                                <span className="line-through text-[#b91c1c]">{err.wrong}</span>
+                                                <span className="text-[#94a3b8]">→</span>
+                                                <span className="text-[#14532d]">{err.correct}</span>
                                             </div>
-                                            <p className="text-xs text-slate-700 mt-1">{err.exp}</p>
+                                            <p className="text-[#475569]">{err.exp}</p>
                                         </div>
                                     );
                                 })}
                             </div>
                         )}
 
-                        <div className="flex flex-col sm:flex-row items-center gap-3">
+                        <div className="mt-4 pt-3 border-t border-[#e6e3da] flex flex-wrap items-center gap-2.5">
                             {!showResultsC ? (
-                                <button onClick={submitPartC} className="w-full sm:w-auto px-6 py-2.5 bg-blue-600 text-white rounded-lg text-sm font-semibold hover:bg-blue-700 transition-colors">Nộp bài Phần C</button>
+                                <button
+                                    type="button"
+                                    onClick={submitPartC}
+                                    className="px-4 py-1.5 rounded-[7px] bg-[#2563eb] text-white text-xs sm:text-sm font-medium hover:bg-[#1d4ed8] transition-colors"
+                                >
+                                    Nộp bài Phần C
+                                </button>
                             ) : (
-                                <button onClick={() => { setAnsC(createEmptyAnsC()); setShowResultsC(false); setPartCError(''); }} className="w-full sm:w-auto px-6 py-2.5 bg-slate-200 text-slate-700 rounded-lg text-sm font-semibold hover:bg-slate-300 transition-colors">Làm lại</button>
+                                <button
+                                    type="button"
+                                    onClick={() => { setAnsC(createEmptyAnsC()); setShowResultsC(false); setPartCError(''); }}
+                                    className="px-3.5 py-1.5 rounded-[7px] border border-[#d4d0c5] bg-[#fdfcfa] text-[#475569] hover:bg-[#f0eee8] text-xs sm:text-sm font-medium transition-colors"
+                                >
+                                    Làm lại
+                                </button>
                             )}
-                            {partCError && <span className="text-red-500 text-xs sm:text-sm font-medium text-center">{partCError}</span>}
+                            {partCError && <span className="text-xs text-[#b91c1c] font-medium">{partCError}</span>}
                         </div>
                     </div>
                 </div>
@@ -619,27 +901,40 @@ const DanhTuSectionExercises = () => {
     );
 };
 
+// --- COMPONENT CHÍNH ---
 const LessonDanhTu = () => {
     const [activeToken, setActiveToken] = useState(null);
 
     return (
-        <div className="animate-pop">
-            <div className="mb-8 sm:mb-12 border-l-4 border-blue-500 pl-4">
-                <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Danh Từ (Nouns)</h1>
-                <p className="text-sm sm:text-base text-slate-500 mt-2 font-medium">Hiểu rõ về danh từ, cách nhận biết và phân loại trong Tiếng Anh.</p>
-            </div>
-            
-            <section className="mb-12 sm:mb-16">
-                <div className="mb-6">
-                    <h2 className="text-xl sm:text-2xl font-bold text-slate-800 flex items-center gap-2">
-                        <span className="flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-800 text-white text-xs sm:text-sm shrink-0">1</span>
-                        Tại sao cần biết danh từ? (Vị trí)
-                    </h2>
-                    <p className="text-sm sm:text-base text-slate-500 mt-2">Nắm rõ cấu trúc để không dùng sai từ loại. Danh từ (in <strong className="text-red-600">đỏ</strong>) thường đứng ở vị trí Chủ ngữ (S) hoặc Tân ngữ (O). <strong className="text-blue-600">Bấm vào các thành phần cấu trúc (S, V, O...)</strong> để xem giải thích, và bấm vào từng ví dụ để xem giải nghĩa, lỗi sai.</p>
+        <div className="space-y-8 animate-pop w-full text-[#0f172a]">
+            <header className="rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-5 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.05)]">
+                <div className="flex items-center gap-2 mb-2">
+                    <span className="px-2 py-0.5 rounded-[6px] bg-[#0f172a] text-white text-[11px] font-bold uppercase tracking-wide">
+                        Từ &amp; Cụm từ
+                    </span>
+                    <span className="text-xs text-[#64748b] font-medium">
+                        Nền tảng cơ bản
+                    </span>
                 </div>
-                {DT_STRUCTURES.map((struct, idx) => <StructureRow key={idx} struct={struct} activeToken={activeToken} setActiveToken={setActiveToken} />)}
+                <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0f172a] tracking-tight leading-tight">
+                    Danh Từ (Nouns)
+                </h1>
+                <p className="mt-1.5 text-sm text-[#475569]">
+                    Vị trí trong câu, phân loại cụ thể – trừu tượng, hậu tố, đếm được / không đếm được và 3 bài tập thực hành.
+                </p>
+            </header>
+
+            <section>
+                <DanhTuHeading
+                    step="01"
+                    title="Vị trí danh từ trong câu"
+                    subtitle="Bấm vào thành phần (S, V, O...) để xem chức năng; bấm từng ví dụ để xem giải nghĩa và lỗi sai."
+                />
+                {DT_STRUCTURES.map((struct, idx) => (
+                    <StructureRow key={idx} struct={struct} activeToken={activeToken} setActiveToken={setActiveToken} />
+                ))}
             </section>
-            
+
             <DanhTuSectionDefinition />
             <DanhTuSectionSuffix />
             <DanhTuSectionCountable />

@@ -16,6 +16,11 @@ function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) 
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+// ==========================================
+// BÀI HỌC: DANH TỪ (NOUNS)
+// Thiết kế gọn phẳng theo phong cách Class Manager
+// ==========================================
+
 var DT_STRUCTURES = [{
   tokens: [{
     id: 's1',
@@ -170,7 +175,6 @@ var DT_STRUCTURES = [{
 }];
 var DT_CONCRETE_GROUPS = [{
   group: "Người",
-  icon: "👤",
   words: [{
     en: "student",
     vn: "học sinh"
@@ -186,7 +190,6 @@ var DT_CONCRETE_GROUPS = [{
   }]
 }, {
   group: "Sự vật",
-  icon: "📦",
   words: [{
     en: "bicycle",
     vn: "xe đạp"
@@ -202,7 +205,6 @@ var DT_CONCRETE_GROUPS = [{
   }]
 }, {
   group: "Địa điểm",
-  icon: "📍",
   words: [{
     en: "school",
     vn: "trường học"
@@ -218,7 +220,6 @@ var DT_CONCRETE_GROUPS = [{
   }]
 }, {
   group: "Hiện tượng",
-  icon: "⚡",
   words: [{
     en: "rain",
     vn: "cơn mưa"
@@ -235,7 +236,6 @@ var DT_CONCRETE_GROUPS = [{
 }];
 var DT_ABSTRACT_GROUPS = [{
   group: "Khái niệm",
-  icon: "💡",
   words: [{
     en: "health",
     vn: "sức khỏe"
@@ -251,7 +251,6 @@ var DT_ABSTRACT_GROUPS = [{
   }]
 }, {
   group: "Cảm xúc",
-  icon: "❤️",
   words: [{
     en: "happiness",
     vn: "hạnh phúc"
@@ -268,7 +267,6 @@ var DT_ABSTRACT_GROUPS = [{
 }, {
   group: "Hoạt động",
   note: "V-ing",
-  icon: "🏃",
   words: [{
     en: "travelling",
     vn: "việc du lịch"
@@ -283,93 +281,6 @@ var DT_ABSTRACT_GROUPS = [{
     vn: "tập thể dục"
   }]
 }];
-var DanhTuSectionDefinition = function DanhTuSectionDefinition() {
-  var _useState = useState({}),
-    _useState2 = _slicedToArray(_useState, 2),
-    revealed = _useState2[0],
-    setRevealed = _useState2[1];
-  var _useState3 = useState(false),
-    _useState4 = _slicedToArray(_useState3, 2),
-    showAll = _useState4[0],
-    setShowAll = _useState4[1];
-  var toggleWord = function toggleWord(key) {
-    setRevealed(function (prev) {
-      return _objectSpread(_objectSpread({}, prev), {}, _defineProperty({}, key, !prev[key]));
-    });
-  };
-  var renderRow = function renderRow(item, prefix, accentColor) {
-    return /*#__PURE__*/React.createElement("div", {
-      key: item.group,
-      className: "flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 py-3 border-b border-slate-100 last:border-b-0 last:pb-0 first:pt-0"
-    }, /*#__PURE__*/React.createElement("div", {
-      className: "w-36 shrink-0 flex items-center gap-2 font-bold text-slate-700 text-sm sm:text-base"
-    }, /*#__PURE__*/React.createElement("span", {
-      className: "text-lg"
-    }, item.icon), /*#__PURE__*/React.createElement("span", null, item.group), item.note && /*#__PURE__*/React.createElement("span", {
-      className: "text-[11px] font-semibold bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded"
-    }, item.note)), /*#__PURE__*/React.createElement("div", {
-      className: "flex flex-wrap gap-2 flex-1"
-    }, item.words.map(function (w, wIdx) {
-      var key = "".concat(prefix, "-").concat(wIdx);
-      var isOpen = showAll || revealed[key];
-      return /*#__PURE__*/React.createElement("button", {
-        key: wIdx,
-        onClick: function onClick() {
-          return toggleWord(key);
-        },
-        className: "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all border ".concat(isOpen ? accentColor : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-300 hover:bg-slate-100')
-      }, /*#__PURE__*/React.createElement("span", {
-        className: "font-semibold"
-      }, w.en), isOpen && /*#__PURE__*/React.createElement("span", {
-        className: "ml-1.5 opacity-90 font-normal"
-      }, "(", w.vn, ")"));
-    })));
-  };
-  return /*#__PURE__*/React.createElement("section", {
-    className: "mb-12 sm:mb-16"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3"
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", {
-    className: "text-xl sm:text-2xl font-bold text-slate-800 flex items-center gap-2"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-800 text-white text-xs sm:text-sm shrink-0"
-  }, "2"), "\u0110\u1ECBnh ngh\u0129a Danh t\u1EEB"), /*#__PURE__*/React.createElement("p", {
-    className: "text-sm sm:text-base text-slate-500 mt-2"
-  }, "Chia l\xE0m ", /*#__PURE__*/React.createElement("strong", null, "2 nh\xF3m ch\xEDnh"), ". B\u1EA5m v\xE0o t\u1EEBng t\u1EEB ti\u1EBFng Anh \u0111\u1EC3 xem ngh\u0129a ti\u1EBFng Vi\u1EC7t.")), /*#__PURE__*/React.createElement("button", {
-    onClick: function onClick() {
-      return setShowAll(!showAll);
-    },
-    className: "self-start sm:self-auto px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition-colors"
-  }, showAll ? "Ẩn nghĩa tiếng Việt" : "Hiện tất cả nghĩa")), /*#__PURE__*/React.createElement("div", {
-    className: "grid grid-cols-1 lg:grid-cols-2 gap-6"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center gap-2.5 pb-4 mb-4 border-b border-slate-100"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center font-bold"
-  }, "\uD83D\uDC40"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h3", {
-    className: "font-bold text-slate-800 text-base sm:text-lg"
-  }, "1. Nh\xF3m C\u1EE5 th\u1EC3 (Nh\xECn th\u1EA5y \u0111\u01B0\u1EE3c)"), /*#__PURE__*/React.createElement("p", {
-    className: "text-xs text-slate-500"
-  }, "Con ng\u01B0\u1EDDi, \u0111\u1ED3 v\u1EADt, n\u01A1i ch\u1ED1n, hi\u1EC7n t\u01B0\u1EE3ng xung quanh ta"))), /*#__PURE__*/React.createElement("div", null, DT_CONCRETE_GROUPS.map(function (g, i) {
-    return renderRow(g, "c-".concat(i), 'bg-blue-600 text-white border-blue-600');
-  }))), /*#__PURE__*/React.createElement("div", {
-    className: "bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between"
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center gap-2.5 pb-4 mb-4 border-b border-slate-100"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center font-bold"
-  }, "\uD83D\uDCAD"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h3", {
-    className: "font-bold text-slate-800 text-base sm:text-lg"
-  }, "2. Nh\xF3m Tr\u1EEBu t\u01B0\u1EE3ng (Kh\xF4ng ch\u1EA1m v\xE0o \u0111\u01B0\u1EE3c)"), /*#__PURE__*/React.createElement("p", {
-    className: "text-xs text-slate-500"
-  }, "Nh\u1EEFng th\u1EE9 ch\u1EC9 c\u1EA3m nh\u1EADn ho\u1EB7c g\u1ECDi t\xEAn \u2014 r\u1EA5t d\u1EC5 nh\u1EA7m v\u1EDBi T\xEDnh t\u1EEB / \u0110\u1ED9ng t\u1EEB"))), /*#__PURE__*/React.createElement("div", null, DT_ABSTRACT_GROUPS.map(function (g, i) {
-    return renderRow(g, "a-".concat(i), 'bg-amber-600 text-white border-amber-600');
-  }))), /*#__PURE__*/React.createElement("div", {
-    className: "mt-4 pt-3 border-t border-slate-100 text-xs sm:text-sm text-slate-600 bg-slate-50 px-3.5 py-2.5 rounded-xl"
-  }, "\uD83D\uDCA1 ", /*#__PURE__*/React.createElement("strong", null, "M\u1EB9o nh\u1EDB:"), " Khi n\xF3i v\u1EC1 ", /*#__PURE__*/React.createElement("em", null, "s\u1EE9c kh\u1ECFe (health)"), ", ", /*#__PURE__*/React.createElement("em", null, "ni\u1EC1m vui (happiness)"), " hay ", /*#__PURE__*/React.createElement("em", null, "vi\u1EC7c h\u1ECDc (learning)"), ", ch\xFAng \u0111\u1EC1u l\xE0 ", /*#__PURE__*/React.createElement("strong", null, "Danh t\u1EEB"), " v\xE0 \u0111\u1EE9ng l\xE0m Ch\u1EE7 ng\u1EEF / T\xE2n ng\u1EEF trong c\xE2u."))));
-};
 var DT_NOUN_SUFFIXES = [{
   category: "Người / Nghề nghiệp",
   items: [{
@@ -407,7 +318,7 @@ var DT_NOUN_SUFFIXES = [{
 }, {
   category: "Hành động / Kết quả",
   items: [{
-    suffix: "-tion/-sion",
+    suffix: "-tion / -sion",
     meaning: "Quá trình",
     examples: "education, decision"
   }, {
@@ -415,172 +326,40 @@ var DT_NOUN_SUFFIXES = [{
     meaning: "Kết quả HĐ",
     examples: "improvement, equipment"
   }, {
-    suffix: "-ance/-ence",
+    suffix: "-ance / -ence",
     meaning: "Trạng thái",
     examples: "importance, difference"
   }]
 }];
-var SuffixFlipCard = function SuffixFlipCard(_ref) {
-  var item = _ref.item;
-  var _useState5 = useState(false),
-    _useState6 = _slicedToArray(_useState5, 2),
-    isFlipped = _useState6[0],
-    setIsFlipped = _useState6[1];
-  return /*#__PURE__*/React.createElement("div", {
-    className: "flip-card h-24 sm:h-28 cursor-pointer ".concat(isFlipped ? 'flipped' : ''),
-    onClick: function onClick() {
-      return setIsFlipped(!isFlipped);
-    },
-    onMouseLeave: function onMouseLeave() {
-      return setIsFlipped(false);
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flip-card-inner relative w-full h-full"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flip-card-front absolute w-full h-full bg-white border border-slate-200 rounded-xl shadow-sm flex items-center justify-center"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "text-xl sm:text-2xl font-bold text-blue-600"
-  }, item.suffix)), /*#__PURE__*/React.createElement("div", {
-    className: "flip-card-back absolute w-full h-full bg-slate-800 rounded-xl shadow-sm p-2 sm:p-3 flex flex-col items-center justify-center text-center"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "text-blue-300 font-bold text-xs sm:text-sm mb-1"
-  }, item.meaning), /*#__PURE__*/React.createElement("span", {
-    className: "text-white text-[10px] sm:text-xs leading-tight"
-  }, item.examples))));
-};
-var DanhTuSectionSuffix = function DanhTuSectionSuffix() {
-  return /*#__PURE__*/React.createElement("section", {
-    className: "mb-12 sm:mb-16"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "mb-6"
-  }, /*#__PURE__*/React.createElement("h2", {
-    className: "text-xl sm:text-2xl font-bold text-slate-800 flex items-center gap-2"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-800 text-white text-xs sm:text-sm shrink-0"
-  }, "3"), "H\u1EADu t\u1ED1 Danh t\u1EEB"), /*#__PURE__*/React.createElement("p", {
-    className: "text-sm sm:text-base text-slate-500 mt-2"
-  }, "B\u1EA5m (ch\u1EA1m) v\xE0o th\u1EBB \u0111\u1EC3 l\u1EADt xem \xFD ngh\u0129a v\xE0 v\xED d\u1EE5.")), /*#__PURE__*/React.createElement("div", {
-    className: "space-y-6 sm:space-y-8"
-  }, DT_NOUN_SUFFIXES.map(function (cat, idx) {
-    return /*#__PURE__*/React.createElement("div", {
-      key: idx
-    }, /*#__PURE__*/React.createElement("h3", {
-      className: "text-xs sm:text-sm font-bold text-slate-400 uppercase tracking-wider mb-3 sm:mb-4 border-b border-slate-200 pb-2"
-    }, cat.category), /*#__PURE__*/React.createElement("div", {
-      className: "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"
-    }, cat.items.map(function (item, iIdx) {
-      return /*#__PURE__*/React.createElement(SuffixFlipCard, {
-        key: iIdx,
-        item: item
-      });
-    })));
-  })));
-};
 var DT_COUNTABLE_TRAITS = [{
   id: 'number',
   label: 'Hình thái (Số lượng)',
   c: 'Có hình thái số ít & số nhiều.',
   exC: 'a car, two cars',
-  u: 'Tâm bất biến (không phân biệt ít/nhiều).',
+  u: 'Không đổi hình thái (không phân biệt ít/nhiều).',
   exU: 'information'
 }, {
   id: 'article',
   label: 'Mạo từ (a/an)',
-  c: 'Số ít CÓ THỂ đi với a/an.',
+  c: 'Số ít có thể đi với a/an.',
   exC: 'an apple, a book',
-  u: 'KHÔNG đi với a/an.',
+  u: 'Không đi với a/an.',
   exU: 'some water (không dùng: a water)'
 }, {
   id: 'plural',
   label: 'Thêm s/es',
   c: 'Số nhiều được phép thêm s/es.',
   exC: 'chairs, boxes',
-  u: 'KHÔNG thêm s/es.',
+  u: 'Không thêm s/es.',
   exU: 'money (không dùng: moneys)'
 }, {
   id: 'counting',
-  label: 'Đếm bằng số (1,2...)',
+  label: 'Đếm bằng số (1, 2...)',
   c: 'Đếm trực tiếp được.',
   exC: 'one cat, three cats',
-  u: 'KHÔNG đếm trực tiếp được. (Phải mượn đơn vị đo)',
+  u: 'Không đếm trực tiếp (mượn đơn vị đo).',
   exU: 'a cup of coffee, two bottles of water'
 }];
-var DanhTuSectionCountable = function DanhTuSectionCountable() {
-  var _useState7 = useState('all'),
-    _useState8 = _slicedToArray(_useState7, 2),
-    activeNode = _useState8[0],
-    setActiveNode = _useState8[1];
-  return /*#__PURE__*/React.createElement("section", {
-    className: "mb-12 sm:mb-16"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "mb-6"
-  }, /*#__PURE__*/React.createElement("h2", {
-    className: "text-xl sm:text-2xl font-bold text-slate-800 flex items-center gap-2"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-800 text-white text-xs sm:text-sm shrink-0"
-  }, "4"), "\u0110\u1EBFm \u0111\u01B0\u1EE3c & Kh\xF4ng \u0111\u1EBFm \u0111\u01B0\u1EE3c"), /*#__PURE__*/React.createElement("p", {
-    className: "text-sm sm:text-base text-slate-500 mt-2"
-  }, "B\u1EA5m v\xE0o c\xE1c n\xFAt \u0110\u1EB6C \u0110I\u1EC2M \u1EDF gi\u1EEFa \u0111\u1EC3 so s\xE1nh v\xE0 xem v\xED d\u1EE5.")), /*#__PURE__*/React.createElement("div", {
-    className: "bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-col lg:flex-row gap-6 lg:gap-8 items-stretch"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "w-full lg:w-48 flex flex-row lg:flex-col flex-wrap lg:flex-nowrap gap-2 justify-center lg:py-4 order-1 lg:order-2"
-  }, /*#__PURE__*/React.createElement("h3", {
-    className: "w-full text-center font-bold text-slate-400 text-xs sm:text-sm tracking-widest mb-1 lg:mb-2 hidden lg:block"
-  }, "\u0110\u1EB6C \u0110I\u1EC2M"), /*#__PURE__*/React.createElement("button", {
-    onClick: function onClick() {
-      return setActiveNode('all');
-    },
-    className: "flex-1 min-w-[80px] lg:w-full py-2 px-2 sm:px-3 rounded-lg text-xs sm:text-sm font-semibold border transition-all ".concat(activeNode === 'all' ? 'bg-slate-800 text-white border-slate-800' : 'bg-white text-slate-600 border-slate-200 hover:border-slate-400')
-  }, "T\u1EA5t c\u1EA3"), DT_COUNTABLE_TRAITS.map(function (t) {
-    return /*#__PURE__*/React.createElement("button", {
-      key: "btn-".concat(t.id),
-      onClick: function onClick() {
-        return setActiveNode(t.id);
-      },
-      className: "flex-1 min-w-[120px] lg:w-full py-2 px-2 sm:px-3 rounded-lg text-xs sm:text-sm transition-all ".concat(activeNode === t.id ? 'bg-slate-200 text-slate-800 font-bold shadow-inner border border-slate-300' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50')
-    }, t.label);
-  })), /*#__PURE__*/React.createElement("div", {
-    className: "flex-1 bg-slate-50 rounded-xl p-4 sm:p-6 border border-slate-100 relative overflow-hidden order-2 lg:order-1"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "absolute top-0 left-0 w-full h-1 bg-blue-500"
-  }), /*#__PURE__*/React.createElement("h3", {
-    className: "font-bold text-base sm:text-lg text-slate-800 mb-1 text-center"
-  }, "COUNTABLE"), /*#__PURE__*/React.createElement("p", {
-    className: "text-xs sm:text-sm text-slate-500 mb-4 sm:mb-6 text-center"
-  }, "(\u0110\u1EBFm \u0111\u01B0\u1EE3c)"), /*#__PURE__*/React.createElement("div", {
-    className: "space-y-3"
-  }, DT_COUNTABLE_TRAITS.map(function (t) {
-    return /*#__PURE__*/React.createElement("div", {
-      key: "c-".concat(t.id),
-      className: "p-3 rounded-lg transition-all ".concat(activeNode === t.id || activeNode === 'all' ? 'bg-blue-50 border border-blue-200' : 'hidden')
-    }, /*#__PURE__*/React.createElement("span", {
-      className: "text-xs sm:text-sm font-semibold text-slate-800 block mb-1"
-    }, t.c), /*#__PURE__*/React.createElement("span", {
-      className: "text-[11px] sm:text-xs text-blue-700 bg-white px-2 py-1.5 rounded border border-blue-100 block mt-2"
-    }, "V\xED d\u1EE5: ", t.exC));
-  }))), /*#__PURE__*/React.createElement("div", {
-    className: "flex-1 bg-slate-50 rounded-xl p-4 sm:p-6 border border-slate-100 relative overflow-hidden order-3 lg:order-3"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "absolute top-0 left-0 w-full h-1 bg-slate-400"
-  }), /*#__PURE__*/React.createElement("h3", {
-    className: "font-bold text-base sm:text-lg text-slate-800 mb-1 text-center"
-  }, "UNCOUNTABLE"), /*#__PURE__*/React.createElement("p", {
-    className: "text-xs sm:text-sm text-slate-500 mb-4 sm:mb-6 text-center"
-  }, "(Kh\xF4ng \u0111\u1EBFm \u0111\u01B0\u1EE3c)"), /*#__PURE__*/React.createElement("div", {
-    className: "space-y-3"
-  }, DT_COUNTABLE_TRAITS.map(function (t) {
-    return /*#__PURE__*/React.createElement("div", {
-      key: "u-".concat(t.id),
-      className: "p-3 rounded-lg transition-all ".concat(activeNode === t.id || activeNode === 'all' ? 'bg-white border border-slate-200' : 'hidden')
-    }, /*#__PURE__*/React.createElement("span", {
-      className: "text-xs sm:text-sm font-semibold text-slate-800 block mb-1"
-    }, t.u), /*#__PURE__*/React.createElement("span", {
-      className: "text-[11px] sm:text-xs text-slate-600 bg-slate-100 px-2 py-1.5 rounded border border-slate-200 block mt-2"
-    }, "V\xED d\u1EE5: ", t.exU));
-  }))))));
-};
 
 // ================== DỮ LIỆU BÀI TẬP DANH TỪ ==================
 var DT_RAW_WORDS = [{
@@ -700,7 +479,7 @@ var DT_ERRORS_C = [{
   id: 1,
   wrong: "travel",
   correct: "trip",
-  exp: "Dịch word-by-word 'một chuyến du lịch'. 'Travel' thường là danh từ không đếm được (chỉ việc đi lại nói chung) hoặc động từ. Để đếm được (a...), phải dùng 'a trip'."
+  exp: "Dịch word-by-word 'một chuyến du lịch'. 'Travel' thường là danh từ không đếm được hoặc động từ. Để đếm được (a...), phải dùng 'a trip'."
 }, {
   id: 2,
   wrong: "works",
@@ -710,7 +489,7 @@ var DT_ERRORS_C = [{
   id: 3,
   wrong: "informations",
   correct: "information",
-  exp: "'Information' (thông tin) là danh từ không đếm được, không bao giờ thêm 's'."
+  exp: "'Information' (thông tin) là danh từ không đếm được, không thêm 's'."
 }, {
   id: 4,
   wrong: "advices",
@@ -747,24 +526,274 @@ var createEmptyAnsC = function createEmptyAnsC() {
     };
   });
 };
-var DanhTuSectionExercises = function DanhTuSectionExercises() {
-  // ================== PHẦN A ==================
-  var _useState9 = useState({}),
+
+// --- TIÊU ĐỀ SECTION GỌN ---
+var DanhTuHeading = function DanhTuHeading(_ref) {
+  var step = _ref.step,
+    title = _ref.title,
+    subtitle = _ref.subtitle,
+    action = _ref.action;
+  return /*#__PURE__*/React.createElement("div", {
+    className: "mb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-start gap-3"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "shrink-0 mt-0.5 inline-flex items-center justify-center h-7 px-2.5 rounded-[6px] bg-[#0f172a] text-white text-xs font-bold"
+  }, step), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", {
+    className: "text-xl sm:text-2xl font-extrabold text-[#0f172a] tracking-tight leading-snug"
+  }, title), subtitle && /*#__PURE__*/React.createElement("p", {
+    className: "text-[#475569] mt-0.5 text-sm"
+  }, subtitle))), action);
+};
+
+// --- PHẦN 2: ĐỊNH NGHĨA DANH TỪ ---
+var DanhTuSectionDefinition = function DanhTuSectionDefinition() {
+  var _useState = useState({}),
+    _useState2 = _slicedToArray(_useState, 2),
+    revealed = _useState2[0],
+    setRevealed = _useState2[1];
+  var _useState3 = useState(false),
+    _useState4 = _slicedToArray(_useState3, 2),
+    showAll = _useState4[0],
+    setShowAll = _useState4[1];
+  var toggleWord = function toggleWord(key) {
+    setRevealed(function (prev) {
+      return _objectSpread(_objectSpread({}, prev), {}, _defineProperty({}, key, !prev[key]));
+    });
+  };
+  var renderRow = function renderRow(item, prefix, openClass) {
+    return /*#__PURE__*/React.createElement("div", {
+      key: item.group,
+      className: "flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 py-2.5 border-b border-[#e6e3da] last:border-b-0 last:pb-0 first:pt-0"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "w-28 shrink-0 flex items-center gap-1.5 text-xs font-bold text-[#475569]"
+    }, /*#__PURE__*/React.createElement("span", null, item.group), item.note && /*#__PURE__*/React.createElement("span", {
+      className: "text-[10.5px] font-semibold bg-[#fef3c7] text-[#b45309] border border-[#fcd34d] px-1.5 py-0.5 rounded-[5px]"
+    }, item.note)), /*#__PURE__*/React.createElement("div", {
+      className: "flex flex-wrap gap-1.5 flex-1"
+    }, item.words.map(function (w, wIdx) {
+      var key = "".concat(prefix, "-").concat(wIdx);
+      var isOpen = showAll || revealed[key];
+      return /*#__PURE__*/React.createElement("button", {
+        key: wIdx,
+        type: "button",
+        onClick: function onClick() {
+          return toggleWord(key);
+        },
+        className: "px-2.5 py-1 rounded-[7px] text-xs sm:text-[13px] transition-colors border ".concat(isOpen ? openClass : 'bg-[#f6f5f1] text-[#0f172a] border-[#e6e3da] hover:bg-[#f0eee8] hover:border-[#d4d0c5]')
+      }, /*#__PURE__*/React.createElement("span", {
+        className: "font-semibold"
+      }, w.en), isOpen && /*#__PURE__*/React.createElement("span", {
+        className: "ml-1.5 opacity-90 font-normal"
+      }, "(", w.vn, ")"));
+    })));
+  };
+  return /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement(DanhTuHeading, {
+    step: "02",
+    title: "\u0110\u1ECBnh ngh\u0129a Danh t\u1EEB",
+    subtitle: "Chia l\xE0m 2 nh\xF3m ch\xEDnh. B\u1EA5m v\xE0o t\u1EEBng t\u1EEB ti\u1EBFng Anh \u0111\u1EC3 xem ngh\u0129a ti\u1EBFng Vi\u1EC7t.",
+    action: /*#__PURE__*/React.createElement("button", {
+      type: "button",
+      onClick: function onClick() {
+        return setShowAll(!showAll);
+      },
+      className: "self-start sm:self-auto px-3 py-1.5 rounded-[7px] text-xs font-medium border border-[#d4d0c5] bg-[#fdfcfa] text-[#475569] hover:bg-[#f0eee8] transition-colors"
+    }, showAll ? "Ẩn nghĩa tiếng Việt" : "Hiện tất cả nghĩa")
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-1 lg:grid-cols-2 gap-3"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-4 sm:p-5 shadow-[0_1px_2px_rgba(15,23,42,0.05)]"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "pb-3 mb-3 border-b border-[#e6e3da] flex items-center justify-between gap-2"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h3", {
+    className: "font-bold text-[#0f172a] text-[15px]"
+  }, "1. Nh\xF3m C\u1EE5 th\u1EC3"), /*#__PURE__*/React.createElement("p", {
+    className: "text-xs text-[#64748b]"
+  }, "Con ng\u01B0\u1EDDi, \u0111\u1ED3 v\u1EADt, n\u01A1i ch\u1ED1n, hi\u1EC7n t\u01B0\u1EE3ng quan s\xE1t \u0111\u01B0\u1EE3c")), /*#__PURE__*/React.createElement("span", {
+    className: "shrink-0 px-2 py-0.5 rounded-[5px] bg-[#eff6ff] border border-[#dbeafe] text-[#2563eb] text-[11px] font-semibold"
+  }, "C\u1EE5 th\u1EC3")), /*#__PURE__*/React.createElement("div", null, DT_CONCRETE_GROUPS.map(function (g, i) {
+    return renderRow(g, "c-".concat(i), 'bg-[#2563eb] text-white border-[#2563eb]');
+  }))), /*#__PURE__*/React.createElement("div", {
+    className: "rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-4 sm:p-5 shadow-[0_1px_2px_rgba(15,23,42,0.05)] flex flex-col justify-between"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    className: "pb-3 mb-3 border-b border-[#e6e3da] flex items-center justify-between gap-2"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h3", {
+    className: "font-bold text-[#0f172a] text-[15px]"
+  }, "2. Nh\xF3m Tr\u1EEBu t\u01B0\u1EE3ng"), /*#__PURE__*/React.createElement("p", {
+    className: "text-xs text-[#64748b]"
+  }, "D\u1EC5 nh\u1EA7m v\u1EDBi T\xEDnh t\u1EEB / \u0110\u1ED9ng t\u1EEB trong c\xE2u")), /*#__PURE__*/React.createElement("span", {
+    className: "shrink-0 px-2 py-0.5 rounded-[5px] bg-[#fef3c7] border border-[#fcd34d] text-[#b45309] text-[11px] font-semibold"
+  }, "Tr\u1EEBu t\u01B0\u1EE3ng")), /*#__PURE__*/React.createElement("div", null, DT_ABSTRACT_GROUPS.map(function (g, i) {
+    return renderRow(g, "a-".concat(i), 'bg-[#fef3c7] text-[#92400e] border-[#fcd34d]');
+  }))), /*#__PURE__*/React.createElement("div", {
+    className: "mt-4 pt-3 border-t border-[#e6e3da] text-xs text-[#475569] leading-relaxed"
+  }, /*#__PURE__*/React.createElement("strong", {
+    className: "text-[#0f172a]"
+  }, "M\u1EB9o nh\u1EDB:"), " Khi n\xF3i v\u1EC1 ", /*#__PURE__*/React.createElement("em", null, "s\u1EE9c kh\u1ECFe (health)"), ", ", /*#__PURE__*/React.createElement("em", null, "ni\u1EC1m vui (happiness)"), " hay ", /*#__PURE__*/React.createElement("em", null, "vi\u1EC7c h\u1ECDc (learning)"), ", ch\xFAng \u0111\u1EC1u l\xE0 danh t\u1EEB v\xE0 \u0111\u1EE9ng l\xE0m Ch\u1EE7 ng\u1EEF / T\xE2n ng\u1EEF."))));
+};
+
+// --- PHẦN 3: HẬU TỐ DANH TỪ (THẺ PHẲNG BẤM XEM) ---
+var DanhTuSectionSuffix = function DanhTuSectionSuffix() {
+  var _useState5 = useState({}),
+    _useState6 = _slicedToArray(_useState5, 2),
+    openMap = _useState6[0],
+    setOpenMap = _useState6[1];
+  var _useState7 = useState(false),
+    _useState8 = _slicedToArray(_useState7, 2),
+    showAll = _useState8[0],
+    setShowAll = _useState8[1];
+  var toggleItem = function toggleItem(key) {
+    setOpenMap(function (prev) {
+      return _objectSpread(_objectSpread({}, prev), {}, _defineProperty({}, key, !prev[key]));
+    });
+  };
+  return /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement(DanhTuHeading, {
+    step: "03",
+    title: "H\u1EADu t\u1ED1 Danh t\u1EEB",
+    subtitle: "B\u1EA5m v\xE0o t\u1EEBng h\u1EADu t\u1ED1 \u0111\u1EC3 xem \xFD ngh\u0129a v\xE0 v\xED d\u1EE5 nh\u1EADn di\u1EC7n.",
+    action: /*#__PURE__*/React.createElement("button", {
+      type: "button",
+      onClick: function onClick() {
+        return setShowAll(!showAll);
+      },
+      className: "self-start sm:self-auto px-3 py-1.5 rounded-[7px] text-xs font-medium border border-[#d4d0c5] bg-[#fdfcfa] text-[#475569] hover:bg-[#f0eee8] transition-colors"
+    }, showAll ? "Thu gọn tất cả" : "Hiện tất cả")
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "space-y-4"
+  }, DT_NOUN_SUFFIXES.map(function (cat, idx) {
+    return /*#__PURE__*/React.createElement("div", {
+      key: idx
+    }, /*#__PURE__*/React.createElement("h3", {
+      className: "text-xs font-bold text-[#64748b] uppercase tracking-wider mb-2"
+    }, cat.category), /*#__PURE__*/React.createElement("div", {
+      className: "grid grid-cols-2 lg:grid-cols-4 gap-2.5"
+    }, cat.items.map(function (item, iIdx) {
+      var key = "".concat(idx, "-").concat(iIdx);
+      var isOpen = showAll || openMap[key];
+      return /*#__PURE__*/React.createElement("button", {
+        key: key,
+        type: "button",
+        onClick: function onClick() {
+          return toggleItem(key);
+        },
+        className: "rounded-[10px] border p-3.5 text-left transition-colors shadow-[0_1px_2px_rgba(15,23,42,0.04)] flex flex-col justify-between min-h-[78px] ".concat(isOpen ? "border-[#bfdbfe] bg-[#eff6ff]" : "border-[#e6e3da] bg-[#fdfcfa] hover:bg-[#f0eee8]/60 hover:border-[#d4d0c5]")
+      }, /*#__PURE__*/React.createElement("div", {
+        className: "flex items-center justify-between gap-2"
+      }, /*#__PURE__*/React.createElement("span", {
+        className: "font-mono text-base sm:text-lg font-bold text-[#2563eb]"
+      }, item.suffix), /*#__PURE__*/React.createElement("span", {
+        className: "text-[11px] text-[#64748b]"
+      }, isOpen ? "Ẩn" : "Xem")), isOpen ? /*#__PURE__*/React.createElement("div", {
+        className: "mt-1.5 pt-1.5 border-t border-[#dbeafe]"
+      }, /*#__PURE__*/React.createElement("div", {
+        className: "text-xs font-semibold text-[#0f172a]"
+      }, item.meaning), /*#__PURE__*/React.createElement("div", {
+        className: "text-xs text-[#475569] mt-0.5"
+      }, item.examples)) : /*#__PURE__*/React.createElement("span", {
+        className: "text-[11px] text-[#94a3b8] mt-1"
+      }, "B\u1EA5m xem ngh\u0129a & v\xED d\u1EE5"));
+    })));
+  })));
+};
+
+// --- PHẦN 4: ĐẾM ĐƯỢC & KHÔNG ĐẾM ĐƯỢC ---
+var DanhTuSectionCountable = function DanhTuSectionCountable() {
+  var _useState9 = useState('all'),
     _useState0 = _slicedToArray(_useState9, 2),
-    classified = _useState0[0],
-    setClassified = _useState0[1];
-  var _useState1 = useState(false),
+    activeNode = _useState0[0],
+    setActiveNode = _useState0[1];
+  var visibleTraits = activeNode === 'all' ? DT_COUNTABLE_TRAITS : DT_COUNTABLE_TRAITS.filter(function (t) {
+    return t.id === activeNode;
+  });
+  return /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement(DanhTuHeading, {
+    step: "04",
+    title: "\u0110\u1EBFm \u0111\u01B0\u1EE3c & Kh\xF4ng \u0111\u1EBFm \u0111\u01B0\u1EE3c",
+    subtitle: "Ch\u1ECDn t\u1EEBng \u0111\u1EB7c \u0111i\u1EC3m \u0111\u1EC3 so s\xE1nh nhanh Countable v\xE0 Uncountable."
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-4 sm:p-5 shadow-[0_1px_2px_rgba(15,23,42,0.05)]"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-wrap gap-1.5 pb-4 mb-4 border-b border-[#e6e3da]"
+  }, /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: function onClick() {
+      return setActiveNode('all');
+    },
+    className: "px-3 py-1.5 rounded-[7px] text-xs font-medium border transition-colors ".concat(activeNode === 'all' ? 'bg-[#0f172a] text-white border-[#0f172a]' : 'bg-[#fdfcfa] text-[#475569] border-[#d4d0c5] hover:bg-[#f0eee8]')
+  }, "T\u1EA5t c\u1EA3"), DT_COUNTABLE_TRAITS.map(function (t) {
+    return /*#__PURE__*/React.createElement("button", {
+      key: t.id,
+      type: "button",
+      onClick: function onClick() {
+        return setActiveNode(t.id);
+      },
+      className: "px-3 py-1.5 rounded-[7px] text-xs font-medium border transition-colors ".concat(activeNode === t.id ? 'bg-[#eff6ff] text-[#2563eb] border-[#bfdbfe] font-semibold' : 'bg-[#fdfcfa] text-[#475569] border-[#d4d0c5] hover:bg-[#f0eee8]')
+    }, t.label);
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-1 md:grid-cols-2 gap-3"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "rounded-[8px] border border-[#e6e3da] bg-[#f6f5f1]/60 p-3.5"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-[#e6e3da]"
+  }, /*#__PURE__*/React.createElement("h3", {
+    className: "font-bold text-sm text-[#0f172a]"
+  }, "Countable"), /*#__PURE__*/React.createElement("span", {
+    className: "px-2 py-0.5 rounded-[5px] bg-[#eff6ff] border border-[#dbeafe] text-[#2563eb] text-[11px] font-semibold"
+  }, "\u0110\u1EBFm \u0111\u01B0\u1EE3c")), /*#__PURE__*/React.createElement("div", {
+    className: "space-y-2"
+  }, visibleTraits.map(function (t) {
+    return /*#__PURE__*/React.createElement("div", {
+      key: "c-".concat(t.id),
+      className: "rounded-[7px] border border-[#e6e3da] bg-[#fdfcfa] p-3"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "text-[11px] font-semibold text-[#64748b] uppercase tracking-wide mb-0.5"
+    }, t.label), /*#__PURE__*/React.createElement("div", {
+      className: "text-sm font-medium text-[#0f172a]"
+    }, t.c), /*#__PURE__*/React.createElement("div", {
+      className: "text-xs text-[#2563eb] mt-1 font-medium"
+    }, "VD: ", t.exC));
+  }))), /*#__PURE__*/React.createElement("div", {
+    className: "rounded-[8px] border border-[#e6e3da] bg-[#f6f5f1]/60 p-3.5"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-[#e6e3da]"
+  }, /*#__PURE__*/React.createElement("h3", {
+    className: "font-bold text-sm text-[#0f172a]"
+  }, "Uncountable"), /*#__PURE__*/React.createElement("span", {
+    className: "px-2 py-0.5 rounded-[5px] bg-[#f0eee8] border border-[#d4d0c5] text-[#475569] text-[11px] font-semibold"
+  }, "Kh\xF4ng \u0111\u1EBFm \u0111\u01B0\u1EE3c")), /*#__PURE__*/React.createElement("div", {
+    className: "space-y-2"
+  }, visibleTraits.map(function (t) {
+    return /*#__PURE__*/React.createElement("div", {
+      key: "u-".concat(t.id),
+      className: "rounded-[7px] border border-[#e6e3da] bg-[#fdfcfa] p-3"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "text-[11px] font-semibold text-[#64748b] uppercase tracking-wide mb-0.5"
+    }, t.label), /*#__PURE__*/React.createElement("div", {
+      className: "text-sm font-medium text-[#0f172a]"
+    }, t.u), /*#__PURE__*/React.createElement("div", {
+      className: "text-xs text-[#475569] mt-1"
+    }, "VD: ", t.exU));
+  }))))));
+};
+
+// --- PHẦN 5: BÀI TẬP THỰC HÀNH (A, B, C) ---
+var DanhTuSectionExercises = function DanhTuSectionExercises() {
+  // PHẦN A
+  var _useState1 = useState({}),
     _useState10 = _slicedToArray(_useState1, 2),
-    part1Done = _useState10[0],
-    setPart1Done = _useState10[1];
-  var _useState11 = useState(0),
+    classified = _useState10[0],
+    setClassified = _useState10[1];
+  var _useState11 = useState(false),
     _useState12 = _slicedToArray(_useState11, 2),
-    part1Score = _useState12[0],
-    setPart1Score = _useState12[1];
-  var _useState13 = useState(''),
+    part1Done = _useState12[0],
+    setPart1Done = _useState12[1];
+  var _useState13 = useState(0),
     _useState14 = _slicedToArray(_useState13, 2),
-    part1Error = _useState14[0],
-    setPart1Error = _useState14[1];
+    part1Score = _useState14[0],
+    setPart1Score = _useState14[1];
+  var _useState15 = useState(''),
+    _useState16 = _slicedToArray(_useState15, 2),
+    part1Error = _useState16[0],
+    setPart1Error = _useState16[1];
   var isPart1Complete = Object.keys(classified).length === DT_RAW_WORDS.length;
   var handleClassify = function handleClassify(word, selectedType) {
     setClassified(function (prev) {
@@ -774,7 +803,7 @@ var DanhTuSectionExercises = function DanhTuSectionExercises() {
   };
   var checkPart1 = function checkPart1() {
     if (!isPart1Complete) {
-      setPart1Error("B\u1EA1n m\u1EDBi ph\xE2n lo\u1EA1i ".concat(Object.keys(classified).length, "/").concat(DT_RAW_WORDS.length, " t\u1EEB. Vui l\xF2ng ch\u1ECDn h\u1EBFt tr\u01B0\u1EDBc khi n\u1ED9p!"));
+      setPart1Error("B\u1EA1n m\u1EDBi ph\xE2n lo\u1EA1i ".concat(Object.keys(classified).length, "/").concat(DT_RAW_WORDS.length, " t\u1EEB. Vui l\xF2ng ch\u1ECDn h\u1EBFt tr\u01B0\u1EDBc khi n\u1ED9p."));
       return;
     }
     var count = 0;
@@ -785,19 +814,19 @@ var DanhTuSectionExercises = function DanhTuSectionExercises() {
     setPart1Done(true);
   };
 
-  // ================== PHẦN B ==================
-  var _useState15 = useState({}),
-    _useState16 = _slicedToArray(_useState15, 2),
-    ansB = _useState16[0],
-    setAnsB = _useState16[1];
-  var _useState17 = useState(false),
+  // PHẦN B
+  var _useState17 = useState({}),
     _useState18 = _slicedToArray(_useState17, 2),
-    showResultsB = _useState18[0],
-    setShowResultsB = _useState18[1];
-  var _useState19 = useState(''),
+    ansB = _useState18[0],
+    setAnsB = _useState18[1];
+  var _useState19 = useState(false),
     _useState20 = _slicedToArray(_useState19, 2),
-    partBError = _useState20[0],
-    setPartBError = _useState20[1];
+    showResultsB = _useState20[0],
+    setShowResultsB = _useState20[1];
+  var _useState21 = useState(''),
+    _useState22 = _slicedToArray(_useState21, 2),
+    partBError = _useState22[0],
+    setPartBError = _useState22[1];
   var isPartBComplete = DT_SENTENCES_B.every(function (q) {
     var ans = ansB[q.id];
     if (!ans || ans.isCorrectStr === undefined) return false;
@@ -816,7 +845,7 @@ var DanhTuSectionExercises = function DanhTuSectionExercises() {
   };
   var submitPartB = function submitPartB() {
     if (!isPartBComplete) {
-      setPartBError("Vui lòng hoàn thành tất cả các câu (Chọn Đúng/Sai, nếu Sai phải điền từ sửa lỗi) trước khi nộp bài!");
+      setPartBError("Vui lòng hoàn thành tất cả các câu (chọn Đúng/Sai; nếu Sai điền từ sai và từ sửa) trước khi nộp.");
       return;
     }
     setPartBError('');
@@ -827,24 +856,27 @@ var DanhTuSectionExercises = function DanhTuSectionExercises() {
     if (q.isCorrectStr && userAns.isCorrectStr === true) return true;
     if (!q.isCorrectStr && userAns.isCorrectStr === false) {
       var _userAns$wrongW, _userAns$correctW;
-      if (((_userAns$wrongW = userAns.wrongW) === null || _userAns$wrongW === void 0 ? void 0 : _userAns$wrongW.trim().toLowerCase()) === q.wrongWord.toLowerCase() && ((_userAns$correctW = userAns.correctW) === null || _userAns$correctW === void 0 ? void 0 : _userAns$correctW.trim().toLowerCase()) === q.correctWord.toLowerCase()) return true;
+      return ((_userAns$wrongW = userAns.wrongW) === null || _userAns$wrongW === void 0 ? void 0 : _userAns$wrongW.trim().toLowerCase()) === q.wrongWord.toLowerCase() && ((_userAns$correctW = userAns.correctW) === null || _userAns$correctW === void 0 ? void 0 : _userAns$correctW.trim().toLowerCase()) === q.correctWord.toLowerCase();
     }
     return false;
   };
+  var scoreB = showResultsB ? DT_SENTENCES_B.filter(function (q) {
+    return checkAnsBIsFullyCorrect(q, ansB[q.id]);
+  }).length : 0;
 
-  // ================== PHẦN C ==================
-  var _useState21 = useState(createEmptyAnsC),
-    _useState22 = _slicedToArray(_useState21, 2),
-    ansC = _useState22[0],
-    setAnsC = _useState22[1];
-  var _useState23 = useState(false),
+  // PHẦN C
+  var _useState23 = useState(createEmptyAnsC),
     _useState24 = _slicedToArray(_useState23, 2),
-    showResultsC = _useState24[0],
-    setShowResultsC = _useState24[1];
-  var _useState25 = useState(''),
+    ansC = _useState24[0],
+    setAnsC = _useState24[1];
+  var _useState25 = useState(false),
     _useState26 = _slicedToArray(_useState25, 2),
-    partCError = _useState26[0],
-    setPartCError = _useState26[1];
+    showResultsC = _useState26[0],
+    setShowResultsC = _useState26[1];
+  var _useState27 = useState(''),
+    _useState28 = _slicedToArray(_useState27, 2),
+    partCError = _useState28[0],
+    setPartCError = _useState28[1];
   var isPartCComplete = ansC.every(function (ans) {
     return ans.wrong.trim() !== '' && ans.correct.trim() !== '';
   });
@@ -857,279 +889,297 @@ var DanhTuSectionExercises = function DanhTuSectionExercises() {
   };
   var submitPartC = function submitPartC() {
     if (!isPartCComplete) {
-      setPartCError("Vui lòng điền đầy đủ cả 8 cặp lỗi (Từ sai và Sửa thành) trước khi nộp bài!");
+      setPartCError("Vui lòng điền đủ cả 8 cặp lỗi (Từ sai và Sửa thành) trước khi nộp.");
       return;
     }
     setPartCError('');
     setShowResultsC(true);
   };
+  var scoreC = showResultsC ? DT_ERRORS_C.filter(function (err) {
+    return ansC.some(function (a) {
+      return a.wrong.toLowerCase().trim() === err.wrong.toLowerCase() && a.correct.toLowerCase().trim() === err.correct.toLowerCase();
+    });
+  }).length : 0;
   var getHighlightedParagraph = function getHighlightedParagraph() {
     var html = DT_PARAGRAPH_C.replace(/\n/g, '<br/>');
     if (showResultsC) {
       DT_ERRORS_C.forEach(function (err) {
         var regex = new RegExp("\\b".concat(err.wrong, "\\b"), 'g');
-        html = html.replace(regex, "<span class=\"bg-red-200 text-red-800 line-through px-1 rounded\">".concat(err.wrong, "</span> <span class=\"bg-green-200 text-green-800 font-bold px-1 rounded\">").concat(err.correct, "</span>"));
+        html = html.replace(regex, "<span class=\"bg-[#fee2e2] text-[#b91c1c] line-through px-1 rounded-[4px]\">".concat(err.wrong, "</span> <span class=\"bg-[#dcfce7] text-[#14532d] font-semibold px-1 rounded-[4px]\">").concat(err.correct, "</span>"));
       });
     }
     return html;
   };
   return /*#__PURE__*/React.createElement("section", {
-    className: "mb-12 sm:mb-16"
+    className: "space-y-4"
+  }, /*#__PURE__*/React.createElement(DanhTuHeading, {
+    step: "05",
+    title: "B\xE0i t\u1EADp th\u1EF1c h\xE0nh",
+    subtitle: "Ho\xE0n th\xE0nh \u0111\u1EE7 t\u1EEBng ph\u1EA7n tr\u01B0\u1EDBc khi b\u1EA5m ki\u1EC3m tra."
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-4 sm:p-5 shadow-[0_1px_2px_rgba(15,23,42,0.05)]"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "mb-6"
-  }, /*#__PURE__*/React.createElement("h2", {
-    className: "text-xl sm:text-2xl font-bold text-slate-800 flex items-center gap-2"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-800 text-white text-xs sm:text-sm shrink-0"
-  }, "5"), "B\xE0i t\u1EADp th\u1EF1c h\xE0nh")), /*#__PURE__*/React.createElement("div", {
-    className: "bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm mb-6 sm:mb-8"
-  }, /*#__PURE__*/React.createElement("h3", {
-    className: "font-bold text-slate-800 mb-2"
-  }, "A. Ph\xE2n lo\u1EA1i danh t\u1EEB"), /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-col sm:flex-row sm:justify-between sm:items-center mb-4 sm:mb-6 gap-2"
-  }, /*#__PURE__*/React.createElement("p", {
-    className: "text-sm text-slate-500"
-  }, "Ch\u1ECDn ph\xE2n lo\u1EA1i \u0111\xFAng cho c\xE1c t\u1EEB sau."), part1Done && /*#__PURE__*/React.createElement("span", {
-    className: "bg-green-100 text-green-700 px-3 py-1 rounded font-bold text-sm w-fit"
-  }, "\u0110i\u1EC3m: ", part1Score, "/10")), /*#__PURE__*/React.createElement("div", {
-    className: "grid grid-cols-2 lg:grid-cols-5 gap-3 mb-6"
+    className: "flex flex-wrap items-center justify-between gap-2 mb-3"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h3", {
+    className: "font-bold text-[#0f172a] text-[15.5px]"
+  }, "A. Ph\xE2n lo\u1EA1i danh t\u1EEB"), /*#__PURE__*/React.createElement("p", {
+    className: "text-xs sm:text-sm text-[#64748b]"
+  }, "Ch\u1ECDn \u0110\u1EBFm \u0111\u01B0\u1EE3c ho\u1EB7c Kh\xF4ng \u0111\u1EBFm \u0111\u01B0\u1EE3c cho 10 t\u1EEB sau.")), part1Done && /*#__PURE__*/React.createElement("span", {
+    className: "px-2.5 py-1 rounded-[6px] border text-xs font-bold ".concat(part1Score === DT_RAW_WORDS.length ? "bg-[#dcfce7] text-[#14532d] border-[#86efac]" : "bg-[#f0eee8] text-[#0f172a] border-[#d4d0c5]")
+  }, "\u0110i\u1EC3m: ", part1Score, "/", DT_RAW_WORDS.length)), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5"
   }, DT_RAW_WORDS.map(function (item, idx) {
     var currentStatus = classified[item.w];
     var isCorrect = part1Done && currentStatus === item.type;
     var isWrong = part1Done && currentStatus && currentStatus !== item.type;
     return /*#__PURE__*/React.createElement("div", {
       key: idx,
-      className: "p-3 rounded-lg border text-center flex flex-col gap-2 transition-all ".concat(isCorrect ? 'bg-green-50 border-green-300' : isWrong ? 'bg-red-50 border-red-300' : 'bg-slate-50 border-slate-200')
+      className: "p-3 rounded-[8px] border text-center flex flex-col gap-2 transition-colors ".concat(isCorrect ? 'bg-[#dcfce7]/30 border-[#86efac]' : isWrong ? 'bg-[#fee2e2]/25 border-[#fca5a5]' : 'bg-[#f6f5f1]/70 border-[#e6e3da]')
     }, /*#__PURE__*/React.createElement("span", {
-      className: "font-semibold text-slate-700 text-sm sm:text-base"
+      className: "font-semibold text-[#0f172a] text-sm"
     }, item.w), /*#__PURE__*/React.createElement("div", {
-      className: "flex flex-col sm:flex-row bg-slate-200 rounded-md p-1 gap-1"
+      className: "grid grid-cols-2 bg-[#f0eee8] rounded-[6px] p-0.5 gap-0.5"
     }, /*#__PURE__*/React.createElement("button", {
+      type: "button",
       onClick: function onClick() {
         return handleClassify(item.w, 'c');
       },
       disabled: part1Done,
-      className: "flex-1 text-[10px] sm:text-[11px] py-1.5 sm:py-1 rounded transition-colors ".concat(currentStatus === 'c' ? 'bg-blue-600 text-white font-bold' : 'hover:bg-slate-300 text-slate-600')
+      className: "text-[11px] py-1 rounded-[5px] transition-colors ".concat(currentStatus === 'c' ? 'bg-[#2563eb] text-white font-semibold' : 'text-[#475569] hover:bg-white/70')
     }, "\u0110\u1EBFm \u0111\u01B0\u1EE3c"), /*#__PURE__*/React.createElement("button", {
+      type: "button",
       onClick: function onClick() {
         return handleClassify(item.w, 'u');
       },
       disabled: part1Done,
-      className: "flex-1 text-[10px] sm:text-[11px] py-1.5 sm:py-1 rounded transition-colors ".concat(currentStatus === 'u' ? 'bg-slate-700 text-white font-bold' : 'hover:bg-slate-300 text-slate-600')
-    }, "Kh\xF4ng \u0111\u1EBFm \u0111\u01B0\u1EE3c")));
+      className: "text-[11px] py-1 rounded-[5px] transition-colors ".concat(currentStatus === 'u' ? 'bg-[#0f172a] text-white font-semibold' : 'text-[#475569] hover:bg-white/70')
+    }, "K. \u0111\u1EBFm")), isWrong && /*#__PURE__*/React.createElement("span", {
+      className: "text-[11px] font-medium text-[#b91c1c]"
+    }, "\u0110\xE1p \xE1n: ", item.type === 'c' ? 'Đếm được' : 'Không đếm được'));
   })), /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-col sm:flex-row items-center gap-3"
-  }, !part1Done && /*#__PURE__*/React.createElement("button", {
+    className: "mt-4 pt-3 border-t border-[#e6e3da] flex flex-wrap items-center gap-2.5"
+  }, !part1Done ? /*#__PURE__*/React.createElement("button", {
+    type: "button",
     onClick: checkPart1,
-    className: "w-full sm:w-auto px-6 py-2.5 bg-slate-800 text-white rounded-lg text-sm font-semibold hover:bg-slate-700"
-  }, "Ki\u1EC3m tra Ph\u1EA7n A"), part1Done && /*#__PURE__*/React.createElement("button", {
+    className: "px-4 py-1.5 rounded-[7px] bg-[#2563eb] text-white text-xs sm:text-sm font-medium hover:bg-[#1d4ed8] transition-colors"
+  }, "Ki\u1EC3m tra Ph\u1EA7n A") : /*#__PURE__*/React.createElement("button", {
+    type: "button",
     onClick: function onClick() {
       setPart1Done(false);
       setClassified({});
+      setPart1Error('');
     },
-    className: "w-full sm:w-auto px-6 py-2.5 bg-slate-200 text-slate-700 rounded-lg text-sm font-semibold hover:bg-slate-300"
+    className: "px-3.5 py-1.5 rounded-[7px] border border-[#d4d0c5] bg-[#fdfcfa] text-[#475569] hover:bg-[#f0eee8] text-xs sm:text-sm font-medium transition-colors"
   }, "L\xE0m l\u1EA1i"), part1Error && /*#__PURE__*/React.createElement("span", {
-    className: "text-red-500 text-xs sm:text-sm font-medium"
+    className: "text-xs text-[#b91c1c] font-medium"
   }, part1Error))), /*#__PURE__*/React.createElement("div", {
-    className: "bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm mb-6 sm:mb-8"
-  }, /*#__PURE__*/React.createElement("h3", {
-    className: "font-bold text-slate-800 mb-2"
+    className: "rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-4 sm:p-5 shadow-[0_1px_2px_rgba(15,23,42,0.05)]"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-wrap items-center justify-between gap-2 mb-4"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h3", {
+    className: "font-bold text-[#0f172a] text-[15.5px]"
   }, "B. Th\xE1m t\u1EED Ng\u1EEF ph\xE1p"), /*#__PURE__*/React.createElement("p", {
-    className: "text-sm text-slate-500 mb-6"
-  }, "X\xE1c \u0111\u1ECBnh c\xE2u sau \u0110\xFAng hay Sai. N\u1EBFu Sai, h\xE3y t\xECm t\u1EEB vi\u1EBFt sai v\xE0 s\u1EEDa l\u1EA1i cho \u0111\xFAng."), /*#__PURE__*/React.createElement("div", {
-    className: "grid grid-cols-1 lg:grid-cols-2 gap-4"
+    className: "text-xs sm:text-sm text-[#64748b]"
+  }, "X\xE1c \u0111\u1ECBnh c\xE2u \u0110\xFAng hay Sai. N\u1EBFu Sai, ghi t\u1EEB sai v\xE0 t\u1EEB s\u1EEDa l\u1EA1i.")), showResultsB && /*#__PURE__*/React.createElement("span", {
+    className: "px-2.5 py-1 rounded-[6px] border text-xs font-bold ".concat(scoreB === DT_SENTENCES_B.length ? "bg-[#dcfce7] text-[#14532d] border-[#86efac]" : "bg-[#f0eee8] text-[#0f172a] border-[#d4d0c5]")
+  }, "\u0110i\u1EC3m: ", scoreB, "/", DT_SENTENCES_B.length)), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-1 lg:grid-cols-2 gap-3"
   }, DT_SENTENCES_B.map(function (q, i) {
     var uAns = ansB[q.id] || {};
-    var isFinalCorrect = checkAnsBIsFullyCorrect(q, uAns);
-    return /*#__PURE__*/React.createElement("div", {
+    var isFinalCorrect = showResultsB && checkAnsBIsFullyCorrect(q, uAns);
+    var isFinalWrong = showResultsB && !isFinalCorrect;
+    return /*#__PURE__*/React.createElement("article", {
       key: q.id,
-      className: "p-3 sm:p-4 bg-slate-50 border border-slate-200 rounded-xl flex flex-col justify-between"
+      className: "rounded-[10px] border p-4 flex flex-col justify-between transition-colors ".concat(isFinalCorrect ? "border-[#86efac] bg-[#dcfce7]/25" : isFinalWrong ? "border-[#fca5a5] bg-[#fee2e2]/20" : "border-[#e6e3da] bg-[#f6f5f1]/50")
     }, /*#__PURE__*/React.createElement("div", {
-      className: "flex gap-2 text-slate-800 font-medium mb-3 text-sm sm:text-base"
-    }, /*#__PURE__*/React.createElement("span", null, i + 1, "."), /*#__PURE__*/React.createElement("p", null, q.text)), /*#__PURE__*/React.createElement("div", {
-      className: "flex flex-col gap-3 items-start text-sm"
+      className: "space-y-3"
     }, /*#__PURE__*/React.createElement("div", {
-      className: "flex w-full sm:w-auto gap-2"
-    }, /*#__PURE__*/React.createElement("label", {
-      className: "flex-1 sm:flex-none flex items-center justify-center gap-1 cursor-pointer"
-    }, /*#__PURE__*/React.createElement("input", {
-      type: "radio",
-      name: "q".concat(q.id),
-      checked: uAns.isCorrectStr === true,
-      onChange: function onChange() {
+      className: "flex items-start gap-2.5"
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "shrink-0 mt-0.5 inline-flex items-center justify-center h-5 px-1.5 rounded-[5px] text-[11px] font-bold ".concat(isFinalCorrect ? "bg-[#15803d] text-white" : "bg-[#f0eee8] text-[#475569]")
+    }, String(i + 1).padStart(2, "0")), /*#__PURE__*/React.createElement("p", {
+      className: "text-sm sm:text-[14.5px] font-medium text-[#0f172a] leading-relaxed"
+    }, q.text)), /*#__PURE__*/React.createElement("div", {
+      className: "flex items-center gap-2"
+    }, /*#__PURE__*/React.createElement("button", {
+      type: "button",
+      disabled: showResultsB,
+      onClick: function onClick() {
         return updateAnsB(q.id, 'isCorrectStr', true);
       },
-      disabled: showResultsB
-    }), /*#__PURE__*/React.createElement("span", {
-      className: "w-full sm:w-auto text-center px-3 py-1.5 bg-white border border-slate-300 rounded hover:bg-slate-100 peer-checked:bg-green-100 peer-checked:border-green-300 peer-checked:font-bold transition-all"
-    }, "C\xE2u \u0110\xFAng")), /*#__PURE__*/React.createElement("label", {
-      className: "flex-1 sm:flex-none flex items-center justify-center gap-1 cursor-pointer"
-    }, /*#__PURE__*/React.createElement("input", {
-      type: "radio",
-      name: "q".concat(q.id),
-      checked: uAns.isCorrectStr === false,
-      onChange: function onChange() {
+      className: "flex-1 sm:flex-none px-3 py-1.5 rounded-[7px] text-xs font-medium border transition-colors ".concat(uAns.isCorrectStr === true ? "bg-[#15803d] text-white border-[#15803d]" : "bg-[#fdfcfa] text-[#475569] border-[#d4d0c5] hover:bg-[#f0eee8]")
+    }, "C\xE2u \u0110\xFAng"), /*#__PURE__*/React.createElement("button", {
+      type: "button",
+      disabled: showResultsB,
+      onClick: function onClick() {
         return updateAnsB(q.id, 'isCorrectStr', false);
       },
-      disabled: showResultsB
-    }), /*#__PURE__*/React.createElement("span", {
-      className: "w-full sm:w-auto text-center px-3 py-1.5 bg-white border border-slate-300 rounded hover:bg-slate-100 peer-checked:bg-red-100 peer-checked:border-red-300 peer-checked:font-bold transition-all"
-    }, "C\xE2u Sai"))), uAns.isCorrectStr === false && /*#__PURE__*/React.createElement("div", {
-      className: "flex w-full items-center gap-2 animate-pop"
+      className: "flex-1 sm:flex-none px-3 py-1.5 rounded-[7px] text-xs font-medium border transition-colors ".concat(uAns.isCorrectStr === false ? "bg-[#b91c1c] text-white border-[#b91c1c]" : "bg-[#fdfcfa] text-[#475569] border-[#d4d0c5] hover:bg-[#f0eee8]")
+    }, "C\xE2u Sai")), uAns.isCorrectStr === false && /*#__PURE__*/React.createElement("div", {
+      className: "flex items-center gap-2"
     }, /*#__PURE__*/React.createElement("input", {
       type: "text",
-      placeholder: "",
-      className: "flex-1 min-w-0 border-2 border-slate-300 py-2.5 px-3 rounded-xl outline-none focus:border-blue-500",
+      placeholder: "T\u1EEB sai",
+      "aria-label": "T\u1EEB sai c\xE2u ".concat(i + 1),
+      className: "flex-1 min-w-0 rounded-[7px] border border-[#d4d0c5] bg-white px-3 py-1.5 text-xs sm:text-sm text-[#0f172a] outline-none focus:border-[#2563eb]",
       value: uAns.wrongW || '',
       onChange: function onChange(e) {
         return updateAnsB(q.id, 'wrongW', e.target.value);
       },
       disabled: showResultsB
     }), /*#__PURE__*/React.createElement("span", {
-      className: "shrink-0 text-slate-400"
+      className: "shrink-0 text-[#94a3b8] text-sm"
     }, "\u2192"), /*#__PURE__*/React.createElement("input", {
       type: "text",
-      placeholder: "",
-      className: "flex-1 min-w-0 border-2 border-slate-300 py-2.5 px-3 rounded-xl outline-none focus:border-blue-500",
+      placeholder: "S\u1EEDa th\xE0nh",
+      "aria-label": "T\u1EEB s\u1EEDa c\xE2u ".concat(i + 1),
+      className: "flex-1 min-w-0 rounded-[7px] border border-[#d4d0c5] bg-white px-3 py-1.5 text-xs sm:text-sm text-[#0f172a] outline-none focus:border-[#2563eb]",
       value: uAns.correctW || '',
       onChange: function onChange(e) {
         return updateAnsB(q.id, 'correctW', e.target.value);
       },
       disabled: showResultsB
     }))), showResultsB && /*#__PURE__*/React.createElement("div", {
-      className: "mt-4 p-3 rounded-lg border text-xs sm:text-sm ".concat(isFinalCorrect ? 'bg-green-50 border-green-200' : 'bg-red-50 border-red-200')
+      className: "mt-3 pt-2.5 border-t text-xs leading-relaxed ".concat(isFinalCorrect ? 'border-[#86efac] text-[#14532d]' : 'border-[#fca5a5] text-[#7f1d1d]')
     }, /*#__PURE__*/React.createElement("div", {
-      className: "font-bold flex items-center gap-2 mb-1"
-    }, isFinalCorrect ? /*#__PURE__*/React.createElement("span", {
-      className: "text-green-600"
-    }, "\u2705 Ch\xEDnh x\xE1c!") : /*#__PURE__*/React.createElement("span", {
-      className: "text-red-600"
-    }, "\u274C Ch\u01B0a \u0111\xFAng.")), /*#__PURE__*/React.createElement("p", {
-      className: "text-slate-700 italic mb-1"
-    }, "D\u1ECBch: ", q.vn), /*#__PURE__*/React.createElement("p", {
-      className: "text-slate-800"
-    }, /*#__PURE__*/React.createElement("strong", null, "Gi\u1EA3i th\xEDch:"), " ", q.exp)));
+      className: "font-bold mb-0.5"
+    }, isFinalCorrect ? "Chính xác" : "Chưa đúng", !isFinalCorrect && !q.isCorrectStr && " \xB7 S\u1EEDa \u0111\xFAng: ".concat(q.wrongWord, " \u2192 ").concat(q.correctWord)), /*#__PURE__*/React.createElement("div", {
+      className: "text-[#475569] italic mb-0.5"
+    }, "D\u1ECBch: ", q.vn), /*#__PURE__*/React.createElement("div", null, q.exp)));
   })), /*#__PURE__*/React.createElement("div", {
-    className: "mt-6 flex flex-col sm:flex-row items-center gap-3"
+    className: "mt-4 pt-3 border-t border-[#e6e3da] flex flex-wrap items-center gap-2.5"
   }, !showResultsB ? /*#__PURE__*/React.createElement("button", {
+    type: "button",
     onClick: submitPartB,
-    className: "w-full sm:w-auto px-6 py-2.5 bg-blue-600 text-white rounded-lg text-sm font-semibold hover:bg-blue-700 transition-colors"
+    className: "px-4 py-1.5 rounded-[7px] bg-[#2563eb] text-white text-xs sm:text-sm font-medium hover:bg-[#1d4ed8] transition-colors"
   }, "N\u1ED9p b\xE0i Ph\u1EA7n B") : /*#__PURE__*/React.createElement("button", {
+    type: "button",
     onClick: function onClick() {
       setAnsB({});
       setShowResultsB(false);
+      setPartBError('');
     },
-    className: "w-full sm:w-auto px-6 py-2.5 bg-slate-200 text-slate-700 rounded-lg text-sm font-semibold hover:bg-slate-300 transition-colors"
+    className: "px-3.5 py-1.5 rounded-[7px] border border-[#d4d0c5] bg-[#fdfcfa] text-[#475569] hover:bg-[#f0eee8] text-xs sm:text-sm font-medium transition-colors"
   }, "L\xE0m l\u1EA1i"), partBError && /*#__PURE__*/React.createElement("span", {
-    className: "text-red-500 text-xs sm:text-sm font-medium text-center"
+    className: "text-xs text-[#b91c1c] font-medium"
   }, partBError))), /*#__PURE__*/React.createElement("div", {
-    className: "bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm"
+    className: "rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-4 sm:p-5 shadow-[0_1px_2px_rgba(15,23,42,0.05)]"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 mb-2"
+    className: "flex flex-wrap items-center justify-between gap-2 mb-3"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-wrap items-center gap-2"
   }, /*#__PURE__*/React.createElement("h3", {
-    className: "font-bold text-slate-800"
-  }, "C. VSTEP WRITING TASK 1"), /*#__PURE__*/React.createElement("span", {
-    className: "bg-orange-100 text-orange-700 text-[10px] sm:text-xs font-bold px-2 py-1 rounded w-fit uppercase tracking-wide"
+    className: "font-bold text-[#0f172a] text-[15.5px]"
+  }, "C. VSTEP Writing Task 1"), /*#__PURE__*/React.createElement("span", {
+    className: "px-2 py-0.5 rounded-[5px] bg-[#f0eee8] border border-[#d4d0c5] text-[#475569] text-[11px] font-semibold"
   }, "Vi\u1EBFt th\u01B0 \u0111i\u1EC7n t\u1EED")), /*#__PURE__*/React.createElement("p", {
-    className: "text-sm text-slate-500 mb-4 sm:mb-6"
-  }, "\u0110o\u1EA1n email ph\u1EA3n h\u1ED3i cho m\u1ED9t ng\u01B0\u1EDDi b\u1EA1n d\u01B0\u1EDBi \u0111\xE2y c\xF3 ch\u1EE9a ", /*#__PURE__*/React.createElement("strong", null, "08 l\u1ED7i sai"), " v\u1EC1 danh t\u1EEB \u0111\u1EBFm \u0111\u01B0\u1EE3c, kh\xF4ng \u0111\u1EBFm \u0111\u01B0\u1EE3c v\xE0 d\u1ECBch word-by-word. H\xE3y t\xECm v\xE0 s\u1EEDa l\u1EA1i cho \u0111\xFAng."), /*#__PURE__*/React.createElement("div", {
-    className: "grid grid-cols-1 lg:grid-cols-2 gap-6 items-start"
+    className: "text-xs sm:text-sm text-[#64748b] mt-0.5"
+  }, "\u0110o\u1EA1n email d\u01B0\u1EDBi \u0111\xE2y c\xF3 ", /*#__PURE__*/React.createElement("strong", null, "08 l\u1ED7i sai"), " v\u1EC1 danh t\u1EEB \u0111\u1EBFm \u0111\u01B0\u1EE3c, kh\xF4ng \u0111\u1EBFm \u0111\u01B0\u1EE3c v\xE0 d\u1ECBch t\u1EEBng ch\u1EEF. T\xECm v\xE0 s\u1EEDa l\u1EA1i cho \u0111\xFAng.")), showResultsC && /*#__PURE__*/React.createElement("span", {
+    className: "px-2.5 py-1 rounded-[6px] border text-xs font-bold ".concat(scoreC === DT_ERRORS_C.length ? "bg-[#dcfce7] text-[#14532d] border-[#86efac]" : "bg-[#f0eee8] text-[#0f172a] border-[#d4d0c5]")
+  }, "\u0110i\u1EC3m: ", scoreC, "/", DT_ERRORS_C.length)), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-1 lg:grid-cols-2 gap-4 items-start"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "bg-amber-50 border border-amber-100 p-4 sm:p-5 rounded-xl font-medium text-slate-800 text-sm sm:text-base leading-relaxed sm:leading-loose",
+    className: "rounded-[8px] border border-[#e6e3da] bg-[#f6f5f1] p-4 text-sm text-[#0f172a] leading-7",
     dangerouslySetInnerHTML: {
       __html: getHighlightedParagraph()
     }
-  }), /*#__PURE__*/React.createElement("div", null, !showResultsC && /*#__PURE__*/React.createElement("div", {
-    className: "grid grid-cols-1 xl:grid-cols-2 gap-2.5 sm:gap-3 mb-4"
+  }), /*#__PURE__*/React.createElement("div", null, !showResultsC ? /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-1 sm:grid-cols-2 gap-2"
   }, ansC.map(function (ans, idx) {
     return /*#__PURE__*/React.createElement("div", {
       key: idx,
-      className: "flex items-center gap-2 bg-slate-50 p-2 sm:p-2.5 border border-slate-200 rounded-lg"
+      className: "flex items-center gap-1.5 rounded-[7px] border border-[#e6e3da] bg-[#f6f5f1]/60 p-2"
     }, /*#__PURE__*/React.createElement("span", {
-      className: "w-5 text-center font-bold text-slate-400 shrink-0 text-sm"
-    }, idx + 1, "."), /*#__PURE__*/React.createElement("input", {
+      className: "w-5 text-center text-[11px] font-bold text-[#64748b] shrink-0"
+    }, idx + 1), /*#__PURE__*/React.createElement("input", {
       type: "text",
-      placeholder: "",
-      className: "flex-1 min-w-0 border-2 border-slate-300 py-2 px-3 rounded-xl text-sm outline-none focus:border-blue-500",
+      placeholder: "T\u1EEB sai",
+      "aria-label": "T\u1EEB sai l\u1ED7i ".concat(idx + 1),
+      className: "flex-1 min-w-0 rounded-[6px] border border-[#d4d0c5] bg-white px-2.5 py-1.5 text-xs sm:text-sm text-[#0f172a] outline-none focus:border-[#2563eb]",
       value: ans.wrong,
       onChange: function onChange(e) {
         return handleAnsCChange(idx, 'wrong', e.target.value);
       }
     }), /*#__PURE__*/React.createElement("span", {
-      className: "text-slate-400 shrink-0"
+      className: "text-[#94a3b8] text-xs shrink-0"
     }, "\u2192"), /*#__PURE__*/React.createElement("input", {
       type: "text",
-      placeholder: "",
-      className: "flex-1 min-w-0 border-2 border-slate-300 py-2 px-3 rounded-xl text-sm outline-none focus:border-blue-500",
+      placeholder: "S\u1EEDa th\xE0nh",
+      "aria-label": "S\u1EEDa l\u1ED7i ".concat(idx + 1),
+      className: "flex-1 min-w-0 rounded-[6px] border border-[#d4d0c5] bg-white px-2.5 py-1.5 text-xs sm:text-sm text-[#0f172a] outline-none focus:border-[#2563eb]",
       value: ans.correct,
       onChange: function onChange(e) {
         return handleAnsCChange(idx, 'correct', e.target.value);
       }
     }));
-  })), showResultsC && /*#__PURE__*/React.createElement("div", {
-    className: "grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4 animate-pop"
+  })) : /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-1 sm:grid-cols-2 gap-2.5"
   }, DT_ERRORS_C.map(function (err, idx) {
-    var userFoundIt = ansC.find(function (a) {
+    var userFoundIt = ansC.some(function (a) {
       return a.wrong.toLowerCase().trim() === err.wrong.toLowerCase() && a.correct.toLowerCase().trim() === err.correct.toLowerCase();
     });
     return /*#__PURE__*/React.createElement("div", {
       key: idx,
-      className: "p-3 rounded-lg border ".concat(userFoundIt ? 'bg-green-50 border-green-200' : 'bg-red-50 border-red-200')
+      className: "p-3 rounded-[8px] border text-xs leading-relaxed ".concat(userFoundIt ? 'bg-[#dcfce7]/30 border-[#86efac]' : 'bg-[#fee2e2]/20 border-[#fca5a5]')
     }, /*#__PURE__*/React.createElement("div", {
-      className: "flex flex-wrap items-center gap-2 font-bold mb-1 text-sm"
-    }, /*#__PURE__*/React.createElement("span", null, userFoundIt ? '✅' : '❌'), /*#__PURE__*/React.createElement("span", {
-      className: "line-through text-red-500"
+      className: "flex flex-wrap items-center gap-1.5 font-semibold mb-1"
+    }, /*#__PURE__*/React.createElement("span", {
+      className: userFoundIt ? "text-[#15803d]" : "text-[#b91c1c]"
+    }, userFoundIt ? "Đúng" : "Thiếu"), /*#__PURE__*/React.createElement("span", {
+      className: "text-[#94a3b8]"
+    }, "\xB7"), /*#__PURE__*/React.createElement("span", {
+      className: "line-through text-[#b91c1c]"
     }, err.wrong), /*#__PURE__*/React.createElement("span", {
-      className: "text-slate-500"
+      className: "text-[#94a3b8]"
     }, "\u2192"), /*#__PURE__*/React.createElement("span", {
-      className: "text-green-600"
+      className: "text-[#14532d]"
     }, err.correct)), /*#__PURE__*/React.createElement("p", {
-      className: "text-xs text-slate-700 mt-1"
+      className: "text-[#475569]"
     }, err.exp));
   })), /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-col sm:flex-row items-center gap-3"
+    className: "mt-4 pt-3 border-t border-[#e6e3da] flex flex-wrap items-center gap-2.5"
   }, !showResultsC ? /*#__PURE__*/React.createElement("button", {
+    type: "button",
     onClick: submitPartC,
-    className: "w-full sm:w-auto px-6 py-2.5 bg-blue-600 text-white rounded-lg text-sm font-semibold hover:bg-blue-700 transition-colors"
+    className: "px-4 py-1.5 rounded-[7px] bg-[#2563eb] text-white text-xs sm:text-sm font-medium hover:bg-[#1d4ed8] transition-colors"
   }, "N\u1ED9p b\xE0i Ph\u1EA7n C") : /*#__PURE__*/React.createElement("button", {
+    type: "button",
     onClick: function onClick() {
       setAnsC(createEmptyAnsC());
       setShowResultsC(false);
       setPartCError('');
     },
-    className: "w-full sm:w-auto px-6 py-2.5 bg-slate-200 text-slate-700 rounded-lg text-sm font-semibold hover:bg-slate-300 transition-colors"
+    className: "px-3.5 py-1.5 rounded-[7px] border border-[#d4d0c5] bg-[#fdfcfa] text-[#475569] hover:bg-[#f0eee8] text-xs sm:text-sm font-medium transition-colors"
   }, "L\xE0m l\u1EA1i"), partCError && /*#__PURE__*/React.createElement("span", {
-    className: "text-red-500 text-xs sm:text-sm font-medium text-center"
+    className: "text-xs text-[#b91c1c] font-medium"
   }, partCError))))));
 };
+
+// --- COMPONENT CHÍNH ---
 var LessonDanhTu = function LessonDanhTu() {
-  var _useState27 = useState(null),
-    _useState28 = _slicedToArray(_useState27, 2),
-    activeToken = _useState28[0],
-    setActiveToken = _useState28[1];
+  var _useState29 = useState(null),
+    _useState30 = _slicedToArray(_useState29, 2),
+    activeToken = _useState30[0],
+    setActiveToken = _useState30[1];
   return /*#__PURE__*/React.createElement("div", {
-    className: "animate-pop"
+    className: "space-y-8 animate-pop w-full text-[#0f172a]"
+  }, /*#__PURE__*/React.createElement("header", {
+    className: "rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-5 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.05)]"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "mb-8 sm:mb-12 border-l-4 border-blue-500 pl-4"
-  }, /*#__PURE__*/React.createElement("h1", {
-    className: "text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight"
-  }, "Danh T\u1EEB (Nouns)"), /*#__PURE__*/React.createElement("p", {
-    className: "text-sm sm:text-base text-slate-500 mt-2 font-medium"
-  }, "Hi\u1EC3u r\xF5 v\u1EC1 danh t\u1EEB, c\xE1ch nh\u1EADn bi\u1EBFt v\xE0 ph\xE2n lo\u1EA1i trong Ti\u1EBFng Anh.")), /*#__PURE__*/React.createElement("section", {
-    className: "mb-12 sm:mb-16"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "mb-6"
-  }, /*#__PURE__*/React.createElement("h2", {
-    className: "text-xl sm:text-2xl font-bold text-slate-800 flex items-center gap-2"
+    className: "flex items-center gap-2 mb-2"
   }, /*#__PURE__*/React.createElement("span", {
-    className: "flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-slate-800 text-white text-xs sm:text-sm shrink-0"
-  }, "1"), "T\u1EA1i sao c\u1EA7n bi\u1EBFt danh t\u1EEB? (V\u1ECB tr\xED)"), /*#__PURE__*/React.createElement("p", {
-    className: "text-sm sm:text-base text-slate-500 mt-2"
-  }, "N\u1EAFm r\xF5 c\u1EA5u tr\xFAc \u0111\u1EC3 kh\xF4ng d\xF9ng sai t\u1EEB lo\u1EA1i. Danh t\u1EEB (in ", /*#__PURE__*/React.createElement("strong", {
-    className: "text-red-600"
-  }, "\u0111\u1ECF"), ") th\u01B0\u1EDDng \u0111\u1EE9ng \u1EDF v\u1ECB tr\xED Ch\u1EE7 ng\u1EEF (S) ho\u1EB7c T\xE2n ng\u1EEF (O). ", /*#__PURE__*/React.createElement("strong", {
-    className: "text-blue-600"
-  }, "B\u1EA5m v\xE0o c\xE1c th\xE0nh ph\u1EA7n c\u1EA5u tr\xFAc (S, V, O...)"), " \u0111\u1EC3 xem gi\u1EA3i th\xEDch, v\xE0 b\u1EA5m v\xE0o t\u1EEBng v\xED d\u1EE5 \u0111\u1EC3 xem gi\u1EA3i ngh\u0129a, l\u1ED7i sai.")), DT_STRUCTURES.map(function (struct, idx) {
+    className: "px-2 py-0.5 rounded-[6px] bg-[#0f172a] text-white text-[11px] font-bold uppercase tracking-wide"
+  }, "T\u1EEB & C\u1EE5m t\u1EEB"), /*#__PURE__*/React.createElement("span", {
+    className: "text-xs text-[#64748b] font-medium"
+  }, "N\u1EC1n t\u1EA3ng c\u01A1 b\u1EA3n")), /*#__PURE__*/React.createElement("h1", {
+    className: "text-2xl sm:text-3xl font-extrabold text-[#0f172a] tracking-tight leading-tight"
+  }, "Danh T\u1EEB (Nouns)"), /*#__PURE__*/React.createElement("p", {
+    className: "mt-1.5 text-sm text-[#475569]"
+  }, "V\u1ECB tr\xED trong c\xE2u, ph\xE2n lo\u1EA1i c\u1EE5 th\u1EC3 \u2013 tr\u1EEBu t\u01B0\u1EE3ng, h\u1EADu t\u1ED1, \u0111\u1EBFm \u0111\u01B0\u1EE3c / kh\xF4ng \u0111\u1EBFm \u0111\u01B0\u1EE3c v\xE0 3 b\xE0i t\u1EADp th\u1EF1c h\xE0nh.")), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement(DanhTuHeading, {
+    step: "01",
+    title: "V\u1ECB tr\xED danh t\u1EEB trong c\xE2u",
+    subtitle: "B\u1EA5m v\xE0o th\xE0nh ph\u1EA7n (S, V, O...) \u0111\u1EC3 xem ch\u1EE9c n\u0103ng; b\u1EA5m t\u1EEBng v\xED d\u1EE5 \u0111\u1EC3 xem gi\u1EA3i ngh\u0129a v\xE0 l\u1ED7i sai."
+  }), DT_STRUCTURES.map(function (struct, idx) {
     return /*#__PURE__*/React.createElement(StructureRow, {
       key: idx,
       struct: struct,
