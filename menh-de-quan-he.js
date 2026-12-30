@@ -1018,7 +1018,7 @@ const LessonMenhDeQuanHe = () => {
             </header>
 
             {/* PHẦN 1: 2 CÁCH MỞ RỘNG & 4 LƯU Ý */}
-            <section>
+            <section id="mdqh-rules" className="scroll-mt-20">
                 <MdqhHeading
                     step="01"
                     title="2 cách dùng và 4 lưu ý thường gặp"
@@ -1076,7 +1076,7 @@ const LessonMenhDeQuanHe = () => {
             </section>
 
             {/* PHẦN 2: 6 CẤU TRÚC THƯỜNG DÙNG */}
-            <section>
+            <section id="mdqh-patterns" className="scroll-mt-20">
                 <MdqhHeading
                     step="02"
                     title="6 cấu trúc thường dùng"
@@ -1107,7 +1107,7 @@ const LessonMenhDeQuanHe = () => {
             </section>
 
             {/* PHẦN 3: BƯỚC 1 — DỊCH 12 CỤM TỪ */}
-            <section>
+            <section id="mdqh-phrases" className="scroll-mt-20">
                 <MdqhHeading
                     step="03"
                     title="Luyện ghép cụm từ (12 cụm)"
@@ -1121,7 +1121,7 @@ const LessonMenhDeQuanHe = () => {
             </section>
 
             {/* PHẦN 4: BƯỚC 2 — DỊCH 20 CÂU HOÀN CHỈNH */}
-            <section>
+            <section id="mdqh-sentences" className="scroll-mt-20">
                 <MdqhHeading
                     step="04"
                     title="Luyện viết câu hoàn chỉnh (20 câu)"

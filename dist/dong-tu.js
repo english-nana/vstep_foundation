@@ -1,2076 +1,1683 @@
 "use strict";
 
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
+function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-function _toConsumableArray(r) { return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
-function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _iterableToArray(r) { if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r); }
-function _arrayWithoutHoles(r) { if (Array.isArray(r)) return _arrayLikeToArray(r); }
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
-var FormatVerb = function FormatVerb(_ref) {
+// ==========================================
+// BÀI HỌC: ĐỘNG TỪ (VERBS)
+// Thiết kế gọn phẳng theo phong cách Class Manager
+// ==========================================
+
+var VERB_TOKEN_DOCS = {
+  "S": "Chủ ngữ (Subject): người hoặc vật thực hiện hành động (I, you, we, they, he, she, it, my team...).",
+  "Vo": "Động từ nguyên mẫu không chia (go, check, send, work...).",
+  "Vo / Vs,es": "Giữ nguyên (Vo) với I/you/we/they/số nhiều; thêm -s/-es với he/she/it/số ít.",
+  "don't / doesn't": "Trợ động từ phủ định hiện tại (don't cho I/you/we/they; doesn't cho he/she/it).",
+  "V2/ed": "Động từ quá khứ (thêm -ed hoặc cột 2 bất quy tắc: went, met, sent...).",
+  "didn't": "Trợ động từ phủ định quá khứ, dùng chung cho mọi chủ ngữ (theo sau luôn là Vo).",
+  "will": "Trợ động từ tương lai (sẽ), dùng cho mọi chủ ngữ.",
+  "won't": "Phủ định của will (will not — sẽ không).",
+  "will be": "Dạng tương lai của tobe (sẽ thì / sẽ là / sẽ ở).",
+  "won't be": "Phủ định tương lai của tobe (sẽ không).",
+  "am / is / are": "Tobe ở hiện tại: I am · he/she/it is · you/we/they are.",
+  "am not / isn't / aren't": "Phủ định của tobe ở hiện tại.",
+  "was / were": "Tobe ở quá khứ: I/he/she/it was · you/we/they were.",
+  "wasn't / weren't": "Phủ định của tobe ở quá khứ.",
+  "V-ing": "Động từ thêm đuôi -ing (working, waiting, looking...).",
+  "have / has": "Trợ động từ hoàn thành (have cho I/you/we/they; has cho he/she/it).",
+  "haven't / hasn't": "Phủ định của have / has (chưa).",
+  "V3/ed": "Phân từ 2 (thêm -ed hoặc cột 3 bất quy tắc: been, done, sent, built...).",
+  "tobe": "Động từ tobe (am/is/are, was/were, will be... chia theo chủ ngữ và thì).",
+  "tobe (chia theo thì)": "Thay đổi tobe theo thì (is/are, was/were, will be, can be, should be...), còn V3/ed giữ nguyên.",
+  "Modal Verb": "Động từ khiếm khuyết (can, should, must, have to, will, may, might...).",
+  "Adj": "Tính từ: miêu tả cảm xúc, tính chất, tình trạng (busy, tired, helpful, expensive...).",
+  "Cụm danh từ": "Danh từ hoặc cụm danh từ: nghề nghiệp, vai trò, mối quan hệ, tên sự vật.",
+  "...": "Phần còn lại của câu (tính từ, danh từ, nơi chốn, thời gian...)."
+};
+var VerbFormat = function VerbFormat(_ref) {
   var text = _ref.text;
-  var subClass = "text-rose-500 font-extrabold text-[0.7em] align-sub ml-[1px]";
+  var subClass = "text-[#b45309] font-bold text-[0.72em] align-sub ml-[1px]";
   switch (text) {
-    case 'Vo':
+    case "Vo":
       return /*#__PURE__*/React.createElement(Fragment, null, "V", /*#__PURE__*/React.createElement("sub", {
         className: subClass
-      }, "o"));
-    case 'V2/ed':
+      }, "0"));
+    case "Vo / Vs,es":
+      return /*#__PURE__*/React.createElement(Fragment, null, "V", /*#__PURE__*/React.createElement("sub", {
+        className: subClass
+      }, "0"), " / V", /*#__PURE__*/React.createElement("sub", {
+        className: subClass
+      }, "s,es"));
+    case "V2/ed":
       return /*#__PURE__*/React.createElement(Fragment, null, "V", /*#__PURE__*/React.createElement("sub", {
         className: subClass
       }, "2/ed"));
-    case 'V3/ed':
+    case "V3/ed":
       return /*#__PURE__*/React.createElement(Fragment, null, "V", /*#__PURE__*/React.createElement("sub", {
         className: subClass
       }, "3/ed"));
-    case 'Ving':
+    case "V-ing":
       return /*#__PURE__*/React.createElement(Fragment, null, "V", /*#__PURE__*/React.createElement("sub", {
         className: subClass
       }, "ing"));
-    case 'Vo - Vs/es':
-      return /*#__PURE__*/React.createElement(Fragment, null, "V", /*#__PURE__*/React.createElement("sub", {
-        className: subClass
-      }, "o"), " - V", /*#__PURE__*/React.createElement("sub", {
-        className: subClass
-      }, "s/es"));
     default:
       return text;
   }
 };
-var InteractiveFormula = function InteractiveFormula(_ref2) {
-  var parts = _ref2.parts,
-    _ref2$color = _ref2.color,
-    color = _ref2$color === void 0 ? "blue" : _ref2$color,
-    _ref2$noPopup = _ref2.noPopup,
-    noPopup = _ref2$noPopup === void 0 ? false : _ref2$noPopup;
+var VerbHeading = function VerbHeading(_ref2) {
+  var step = _ref2.step,
+    title = _ref2.title,
+    subtitle = _ref2.subtitle,
+    action = _ref2.action;
+  return /*#__PURE__*/React.createElement("div", {
+    className: "mb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-start gap-3"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "shrink-0 mt-0.5 inline-flex items-center justify-center h-7 px-2.5 rounded-[6px] bg-[#0f172a] text-white text-xs font-bold"
+  }, step), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", {
+    className: "text-xl sm:text-2xl font-extrabold text-[#0f172a] tracking-tight leading-snug"
+  }, title), subtitle && /*#__PURE__*/React.createElement("p", {
+    className: "text-[#475569] mt-0.5 text-sm"
+  }, subtitle))), action);
+};
+var VerbFormulaStrip = function VerbFormulaStrip(_ref3) {
+  var parts = _ref3.parts,
+    _ref3$interactive = _ref3.interactive,
+    interactive = _ref3$interactive === void 0 ? true : _ref3$interactive,
+    _ref3$accent = _ref3.accent,
+    accent = _ref3$accent === void 0 ? "blue" : _ref3$accent,
+    _ref3$centered = _ref3.centered,
+    centered = _ref3$centered === void 0 ? false : _ref3$centered;
   var _useState = useState(null),
     _useState2 = _slicedToArray(_useState, 2),
     activePart = _useState2[0],
     setActivePart = _useState2[1];
-  var explanations = {
-    "S": "Chủ ngữ (Subject): Người/Vật thực hiện hành động.",
-    "Vo": "Động từ nguyên mẫu (không chia).",
-    "Vo - Vs/es": "Động từ nguyên mẫu (không chia) hoặc thêm s/es (đi với chủ ngữ số ít).",
-    "don't - doesn't": "Trợ động từ phủ định (do not / does not).",
-    "don't - doesn't have to": "Không cần thiết phải làm gì đó.",
-    "V2/ed": "Động từ quá khứ (V-ed hoặc Cột 2 bảng bất quy tắc).",
-    "didn't": "Trợ động từ phủ định quá khứ (did not).",
-    "will": "Sẽ (dùng cho mọi chủ ngữ).",
-    "won't": "Sẽ không (will not).",
-    "am - is - are": "Động từ tobe ở hiện tại.",
-    "am not - isn't - aren't": "Phủ định của tobe hiện tại.",
-    "Ving": "Động từ thêm đuôi -ing.",
-    "have - has": "Trợ động từ hoàn thành.",
-    "haven't - hasn't": "Trợ động từ hoàn thành (phủ định).",
-    "V3/ed": "Phân từ 2 (V-ed hoặc Cột 3 bảng bất quy tắc).",
-    "was - were": "Động từ tobe ở quá khứ.",
-    "wasn't - weren't": "Phủ định của tobe quá khứ.",
-    "Modal Verb": "Động từ khiếm khuyết (can, should, must...).",
-    "adj": "Tính từ (Adjective) - Dùng để miêu tả tính chất, trạng thái.",
-    "N - Noun Phr.": "Danh từ hoặc Cụm danh từ (Noun) - Chỉ người, vật, sự việc.",
-    "tobe": "Động từ tobe (am/is/are/was/were... chia theo thì).",
-    "...": "Phần còn lại của câu (Tân ngữ, trạng từ...)"
-  };
-  var colorClasses = {
-    blue: "bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-200",
-    emerald: "bg-emerald-100 text-emerald-800 border-emerald-200 hover:bg-emerald-200",
-    amber: "bg-amber-100 text-amber-800 border-amber-200 hover:bg-amber-200",
-    rose: "bg-rose-100 text-rose-800 border-rose-200 hover:bg-rose-200",
-    purple: "bg-purple-100 text-purple-800 border-purple-200 hover:bg-purple-200"
-  };
-  return /*#__PURE__*/React.createElement("div", {
-    className: "relative w-full flex flex-col items-center justify-center ".concat(noPopup ? '' : 'mb-2')
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center justify-start md:justify-center gap-1.5 sm:gap-3 flex-nowrap w-full ".concat(noPopup ? '' : 'overflow-x-auto hide-scrollbar pb-4 pt-1 px-2 sm:px-4')
-  }, parts.map(function (part, index) {
-    return /*#__PURE__*/React.createElement(Fragment, {
-      key: index
-    }, part === "+" ? /*#__PURE__*/React.createElement("span", {
-      className: "text-slate-300 font-black text-base sm:text-2xl shrink-0"
-    }, "+") : noPopup ? /*#__PURE__*/React.createElement("div", {
-      className: "px-2.5 py-1.5 sm:px-5 sm:py-2.5 rounded-xl font-bold text-sm sm:text-lg border-2 shadow-sm shrink-0 whitespace-nowrap flex items-center justify-center tracking-wide leading-none ".concat(colorClasses[color].replace('hover:bg', 'no-hover'))
-    }, /*#__PURE__*/React.createElement(FormatVerb, {
-      text: part
-    })) : /*#__PURE__*/React.createElement("div", {
-      className: "relative flex flex-col items-center"
-    }, /*#__PURE__*/React.createElement("button", {
-      onClick: function onClick() {
-        return setActivePart(activePart === part ? null : part);
-      },
-      className: "px-4 py-2.5 rounded-xl font-bold text-lg border-2 shadow-sm transition-all duration-200 shrink-0 whitespace-nowrap relative z-20 ".concat(colorClasses[color], " ").concat(activePart === part ? 'ring-4 ring-offset-2 ring-slate-300 scale-105 z-30' : '')
-    }, /*#__PURE__*/React.createElement(FormatVerb, {
-      text: part
-    })), activePart === part && explanations[activePart] && /*#__PURE__*/React.createElement("div", {
-      className: "absolute top-full left-1/2 -translate-x-1/2 mt-3 z-[100] w-[220px] pointer-events-none"
-    }, /*#__PURE__*/React.createElement("div", {
-      className: "bg-slate-800 text-white p-3 sm:p-4 text-sm rounded-xl shadow-xl animate-pop flex flex-col items-center relative pointer-events-auto text-center"
-    }, /*#__PURE__*/React.createElement("div", {
-      className: "absolute -top-[8px] left-1/2 -translate-x-1/2 w-0 h-0 border-l-[8px] border-r-[8px] border-b-[8px] border-l-transparent border-r-transparent border-b-slate-800"
-    }), /*#__PURE__*/React.createElement("div", {
-      className: "font-bold text-amber-400 mb-1 text-base"
-    }, activePart), /*#__PURE__*/React.createElement("p", {
-      className: "leading-relaxed text-slate-200 whitespace-normal"
-    }, explanations[activePart])))));
-  })));
-};
-var FormulaBox = function FormulaBox(_ref3) {
-  var parts = _ref3.parts,
-    _ref3$color = _ref3.color,
-    color = _ref3$color === void 0 ? "blue" : _ref3$color,
-    _ref3$align = _ref3.align,
-    align = _ref3$align === void 0 ? "center" : _ref3$align;
-  var borderColors = {
-    blue: "border-blue-200",
-    emerald: "border-emerald-200",
-    amber: "border-amber-200",
-    rose: "border-rose-200",
-    purple: "border-purple-200"
-  };
-  var alignClass = align === "left" ? "justify-start" : "justify-center";
-  return /*#__PURE__*/React.createElement("div", {
-    className: "w-full overflow-x-auto hide-scrollbar flex ".concat(alignClass, " py-1")
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "bg-white px-3 py-3 sm:px-6 sm:py-5 rounded-2xl shadow-sm border ".concat(borderColors[color], " flex items-center justify-center min-w-max")
-  }, /*#__PURE__*/React.createElement(InteractiveFormula, {
-    parts: parts,
-    color: color,
-    noPopup: true
-  })));
-};
-var TenseTimeline = function TenseTimeline(_ref4) {
-  var type = _ref4.type,
-    color = _ref4.color;
-  var hexColors = {
-    blue: "#2563eb",
-    emerald: "#059669",
-    amber: "#d97706",
-    rose: "#e11d48",
-    purple: "#7c3aed"
-  };
-  var c = hexColors[color] || "#64748b";
-  return /*#__PURE__*/React.createElement("div", {
-    className: "mb-6 bg-slate-50/50 p-4 rounded-xl border border-slate-200 shadow-inner"
-  }, /*#__PURE__*/React.createElement("p", {
-    className: "text-xs font-bold text-slate-400 uppercase tracking-widest mb-3 text-center"
-  }, "Tr\u1EE5c th\u1EDDi gian"), /*#__PURE__*/React.createElement("div", {
-    className: "w-full overflow-x-auto hide-scrollbar flex justify-center"
-  }, /*#__PURE__*/React.createElement("svg", {
-    viewBox: "0 0 400 120",
-    className: "w-[400px] h-[120px] max-w-full"
-  }, /*#__PURE__*/React.createElement("defs", null, /*#__PURE__*/React.createElement("marker", {
-    id: "arrowhead",
-    markerWidth: "10",
-    markerHeight: "7",
-    refX: "9",
-    refY: "3.5",
-    orient: "auto"
-  }, /*#__PURE__*/React.createElement("polygon", {
-    points: "0 0, 10 3.5, 0 7",
-    fill: "#cbd5e1"
-  })), /*#__PURE__*/React.createElement("marker", {
-    id: "arrow-".concat(color),
-    markerWidth: "10",
-    markerHeight: "7",
-    refX: "9",
-    refY: "3.5",
-    orient: "auto"
-  }, /*#__PURE__*/React.createElement("polygon", {
-    points: "0 0, 10 3.5, 0 7",
-    fill: c
-  }))), /*#__PURE__*/React.createElement("line", {
-    x1: "30",
-    y1: "80",
-    x2: "370",
-    y2: "80",
-    stroke: "#cbd5e1",
-    strokeWidth: "2.5",
-    markerEnd: "url(#arrowhead)"
-  }), /*#__PURE__*/React.createElement("line", {
-    x1: "100",
-    y1: "73",
-    x2: "100",
-    y2: "87",
-    stroke: "#94a3b8",
-    strokeWidth: "2"
-  }), /*#__PURE__*/React.createElement("text", {
-    x: "100",
-    y: "105",
-    textAnchor: "middle",
-    className: "text-[12px] fill-slate-500 font-medium"
-  }, "Qu\xE1 kh\u1EE9"), /*#__PURE__*/React.createElement("line", {
-    x1: "200",
-    y1: "70",
-    x2: "200",
-    y2: "90",
-    stroke: "#64748b",
-    strokeWidth: "2.5"
-  }), /*#__PURE__*/React.createElement("text", {
-    x: "200",
-    y: "108",
-    textAnchor: "middle",
-    className: "text-[13px] fill-slate-700 font-bold"
-  }, "Hi\u1EC7n t\u1EA1i"), /*#__PURE__*/React.createElement("line", {
-    x1: "300",
-    y1: "73",
-    x2: "300",
-    y2: "87",
-    stroke: "#94a3b8",
-    strokeWidth: "2"
-  }), /*#__PURE__*/React.createElement("text", {
-    x: "300",
-    y: "105",
-    textAnchor: "middle",
-    className: "text-[12px] fill-slate-500 font-medium"
-  }, "T\u01B0\u01A1ng lai"), type === 'present' && /*#__PURE__*/React.createElement("g", {
-    fill: c,
-    stroke: c
-  }, /*#__PURE__*/React.createElement("circle", {
-    cx: "120",
-    cy: "80",
-    r: "4.5"
-  }), /*#__PURE__*/React.createElement("circle", {
-    cx: "160",
-    cy: "80",
-    r: "4.5"
-  }), /*#__PURE__*/React.createElement("circle", {
-    cx: "200",
-    cy: "80",
-    r: "5.5"
-  }), /*#__PURE__*/React.createElement("circle", {
-    cx: "240",
-    cy: "80",
-    r: "4.5"
-  }), /*#__PURE__*/React.createElement("circle", {
-    cx: "280",
-    cy: "80",
-    r: "4.5"
-  }), /*#__PURE__*/React.createElement("text", {
-    x: "200",
-    y: "45",
-    textAnchor: "middle",
-    className: "text-[12px] font-bold",
-    stroke: "none"
-  }, "L\u1EB7p \u0111i l\u1EB7p l\u1EA1i / S\u1EF1 th\u1EADt"), /*#__PURE__*/React.createElement("path", {
-    d: "M 100 60 Q 200 35 300 60",
-    fill: "none",
-    strokeWidth: "1.5",
-    strokeDasharray: "4 3"
-  })), type === 'past' && /*#__PURE__*/React.createElement("g", {
-    fill: c,
-    stroke: c
-  }, /*#__PURE__*/React.createElement("circle", {
-    cx: "100",
-    cy: "80",
-    r: "6"
-  }), /*#__PURE__*/React.createElement("text", {
-    x: "100",
-    y: "45",
-    textAnchor: "middle",
-    className: "text-[12px] font-bold",
-    stroke: "none"
-  }, "\u0110\xE3 k\u1EBFt th\xFAc"), /*#__PURE__*/React.createElement("line", {
-    x1: "100",
-    y1: "50",
-    x2: "100",
-    y2: "70",
-    strokeWidth: "2.5",
-    markerEnd: "url(#arrow-".concat(color, ")")
-  })), type === 'future' && /*#__PURE__*/React.createElement("g", {
-    fill: c,
-    stroke: c
-  }, /*#__PURE__*/React.createElement("circle", {
-    cx: "300",
-    cy: "80",
-    r: "6"
-  }), /*#__PURE__*/React.createElement("text", {
-    x: "300",
-    y: "45",
-    textAnchor: "middle",
-    className: "text-[12px] font-bold",
-    stroke: "none"
-  }, "S\u1EBD x\u1EA3y ra"), /*#__PURE__*/React.createElement("line", {
-    x1: "300",
-    y1: "50",
-    x2: "300",
-    y2: "70",
-    strokeWidth: "2.5",
-    markerEnd: "url(#arrow-".concat(color, ")")
-  })), type === 'present-cont' && /*#__PURE__*/React.createElement("g", {
-    fill: c,
-    stroke: c
-  }, /*#__PURE__*/React.createElement("circle", {
-    cx: "200",
-    cy: "80",
-    r: "16",
-    opacity: "0.2",
-    stroke: "none"
-  }), /*#__PURE__*/React.createElement("circle", {
-    cx: "200",
-    cy: "80",
-    r: "10",
-    opacity: "0.4",
-    stroke: "none"
-  }), /*#__PURE__*/React.createElement("circle", {
-    cx: "200",
-    cy: "80",
-    r: "5",
-    stroke: "none"
-  }), /*#__PURE__*/React.createElement("text", {
-    x: "200",
-    y: "45",
-    textAnchor: "middle",
-    className: "text-[12px] font-bold",
-    stroke: "none"
-  }, "\u0110ang di\u1EC5n ra l\xFAc n\xF3i"), /*#__PURE__*/React.createElement("path", {
-    d: "M 160 80 Q 180 50 200 80 T 240 80",
-    fill: "none",
-    strokeWidth: "2.5"
-  })), type === 'present-perf' && /*#__PURE__*/React.createElement("g", {
-    fill: c,
-    stroke: c
-  }, /*#__PURE__*/React.createElement("circle", {
-    cx: "100",
-    cy: "80",
-    r: "5",
-    stroke: "none"
-  }), /*#__PURE__*/React.createElement("path", {
-    d: "M 100 75 Q 150 30 195 75",
-    fill: "none",
-    strokeWidth: "2.5",
-    markerEnd: "url(#arrow-".concat(color, ")")
-  }), /*#__PURE__*/React.createElement("text", {
-    x: "150",
-    y: "35",
-    textAnchor: "middle",
-    className: "text-[12px] font-bold",
-    stroke: "none"
-  }, "K\xE9o d\xE0i / H\u1EADu qu\u1EA3 \u0111\u1EBFn hi\u1EC7n t\u1EA1i"), /*#__PURE__*/React.createElement("rect", {
-    x: "198",
-    y: "70",
-    width: "4",
-    height: "20",
-    rx: "1",
-    stroke: "none"
-  })))));
-};
-var TenseBlock = function TenseBlock(_ref5) {
-  var title = _ref5.title,
-    forms = _ref5.forms,
-    usages = _ref5.usages,
-    _ref5$color = _ref5.color,
-    color = _ref5$color === void 0 ? "blue" : _ref5$color,
-    tenseType = _ref5.tenseType;
-  var _useState3 = useState(false),
-    _useState4 = _slicedToArray(_useState3, 2),
-    isOpen = _useState4[0],
-    setIsOpen = _useState4[1];
-  var _useState5 = useState('khangding'),
-    _useState6 = _slicedToArray(_useState5, 2),
-    activeFormType = _useState6[0],
-    setActiveFormType = _useState6[1];
-  var theme = {
+  var accentStyles = {
     blue: {
-      bg: "bg-blue-50",
-      border: "border-blue-200",
-      text: "text-blue-700",
-      toggleBtnOn: "bg-blue-600 text-white border-blue-600 shadow-md",
-      toggleBtnOff: "bg-white text-slate-500 border-slate-200 hover:bg-slate-50"
+      highlight: "bg-[#f0eee8] border-[#d4d0c5] text-[#0f172a]",
+      active: "bg-[#0f172a] border-[#0f172a] text-white",
+      note: "bg-[#f0eee8] border-[#d4d0c5] text-[#0f172a]"
     },
     emerald: {
-      bg: "bg-emerald-50",
-      border: "border-emerald-200",
-      text: "text-emerald-700",
-      toggleBtnOn: "bg-emerald-600 text-white border-emerald-600 shadow-md",
-      toggleBtnOff: "bg-white text-slate-500 border-slate-200 hover:bg-slate-50"
+      highlight: "bg-[#fef3c7]/80 border-[#fcd34d] text-[#92400e]",
+      active: "bg-[#92400e] border-[#92400e] text-white",
+      note: "bg-[#fef3c7]/70 border-[#fcd34d] text-[#78350f]"
+    },
+    amber: {
+      highlight: "bg-[#fef3c7]/80 border-[#fcd34d] text-[#92400e]",
+      active: "bg-[#b45309] border-[#b45309] text-white",
+      note: "bg-[#fef3c7]/80 border-[#fcd34d] text-[#78350f]"
+    },
+    slate: {
+      highlight: "bg-[#f0eee8] border-[#d4d0c5] text-[#0f172a]",
+      active: "bg-[#0f172a] border-[#0f172a] text-white",
+      note: "bg-[#f0eee8] border-[#d4d0c5] text-[#0f172a]"
     }
-  }[color];
-  var activeForm = forms.find(function (f) {
-    return f.type === activeFormType;
-  }) || forms[0];
+  }[accent] || {};
+  var isVerbToken = function isVerbToken(p) {
+    return p !== "S" && p !== "..." && p !== "+";
+  };
   return /*#__PURE__*/React.createElement("div", {
-    className: "mb-4 bg-white border ".concat(theme.border, " rounded-2xl shadow-sm transition-all duration-300 ").concat(isOpen ? 'ring-2 ring-' + color + '-400 relative z-40' : 'hover:border-slate-300 relative z-10')
+    className: "w-full"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-wrap items-center gap-1.5 sm:gap-2 ".concat(centered ? "justify-center" : "")
+  }, parts.map(function (part, idx) {
+    if (part === "+") {
+      return /*#__PURE__*/React.createElement("span", {
+        key: idx,
+        className: "text-[#94a3b8] font-bold text-sm px-0.5"
+      }, "+");
+    }
+    var selected = activePart === part;
+    var cls = selected ? accentStyles.active : isVerbToken(part) ? accentStyles.highlight : "bg-[#fdfcfa] border-[#d4d0c5] text-[#0f172a]";
+    if (!interactive || !VERB_TOKEN_DOCS[part]) {
+      return /*#__PURE__*/React.createElement("span", {
+        key: idx,
+        className: "inline-flex items-center px-2.5 py-1.5 rounded-[7px] border text-xs sm:text-sm font-bold whitespace-nowrap ".concat(cls)
+      }, /*#__PURE__*/React.createElement(VerbFormat, {
+        text: part
+      }));
+    }
+    return /*#__PURE__*/React.createElement("button", {
+      key: idx,
+      type: "button",
+      onClick: function onClick() {
+        return setActivePart(selected ? null : part);
+      },
+      title: "B\u1EA5m \u0111\u1EC3 xem gi\u1EA3i th\xEDch",
+      className: "inline-flex items-center px-2.5 py-1.5 rounded-[7px] border text-xs sm:text-sm font-bold whitespace-nowrap transition-colors ".concat(cls, " ").concat(selected ? "[&_sub]:text-white/85" : "hover:border-[#0f172a]/40")
+    }, /*#__PURE__*/React.createElement(VerbFormat, {
+      text: part
+    }));
+  })), interactive && activePart && VERB_TOKEN_DOCS[activePart] && /*#__PURE__*/React.createElement("div", {
+    className: "mt-2.5 rounded-[7px] border px-3 py-2 text-xs leading-relaxed animate-pop ".concat(accentStyles.note)
+  }, /*#__PURE__*/React.createElement("strong", null, activePart, ":"), " ", VERB_TOKEN_DOCS[activePart]));
+};
+var VerbTimeline = function VerbTimeline(_ref4) {
+  var type = _ref4.type,
+    _ref4$accent = _ref4.accent,
+    accent = _ref4$accent === void 0 ? "blue" : _ref4$accent;
+  var colorMap = {
+    blue: "#0f172a",
+    emerald: "#b45309"
+  };
+  var c = colorMap[accent] || "#2563eb";
+  var markerId = "vt-arrow-".concat(type, "-").concat(accent);
+  return /*#__PURE__*/React.createElement("div", {
+    className: "rounded-[8px] border border-[#e6e3da] bg-[#f6f5f1]/80 p-3.5 h-full flex flex-col justify-center"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "text-[11px] font-bold text-[#64748b] uppercase tracking-wider mb-1.5"
+  }, "Tr\u1EE5c th\u1EDDi gian"), /*#__PURE__*/React.createElement("svg", {
+    viewBox: "0 0 380 96",
+    className: "w-full h-auto max-w-[380px] mx-auto",
+    role: "img",
+    "aria-label": "Minh h\u1ECDa tr\u1EE5c th\u1EDDi gian"
+  }, /*#__PURE__*/React.createElement("defs", null, /*#__PURE__*/React.createElement("marker", {
+    id: "axis-".concat(markerId),
+    markerWidth: "8",
+    markerHeight: "6",
+    refX: "7",
+    refY: "3",
+    orient: "auto"
+  }, /*#__PURE__*/React.createElement("polygon", {
+    points: "0 0, 8 3, 0 6",
+    fill: "#cbd5e1"
+  })), /*#__PURE__*/React.createElement("marker", {
+    id: markerId,
+    markerWidth: "8",
+    markerHeight: "6",
+    refX: "7",
+    refY: "3",
+    orient: "auto"
+  }, /*#__PURE__*/React.createElement("polygon", {
+    points: "0 0, 8 3, 0 6",
+    fill: c
+  }))), /*#__PURE__*/React.createElement("line", {
+    x1: "22",
+    y1: "62",
+    x2: "358",
+    y2: "62",
+    stroke: "#cbd5e1",
+    strokeWidth: "2",
+    markerEnd: "url(#axis-".concat(markerId, ")")
+  }), /*#__PURE__*/React.createElement("line", {
+    x1: "90",
+    y1: "56",
+    x2: "90",
+    y2: "68",
+    stroke: "#94a3b8",
+    strokeWidth: "1.5"
+  }), /*#__PURE__*/React.createElement("text", {
+    x: "90",
+    y: "84",
+    textAnchor: "middle",
+    className: "text-[11px] fill-[#64748b]"
+  }, "Qu\xE1 kh\u1EE9"), /*#__PURE__*/React.createElement("line", {
+    x1: "190",
+    y1: "53",
+    x2: "190",
+    y2: "71",
+    stroke: "#0f172a",
+    strokeWidth: "2"
+  }), /*#__PURE__*/React.createElement("text", {
+    x: "190",
+    y: "85",
+    textAnchor: "middle",
+    className: "text-[11px] fill-[#0f172a] font-bold"
+  }, "Hi\u1EC7n t\u1EA1i"), /*#__PURE__*/React.createElement("line", {
+    x1: "290",
+    y1: "56",
+    x2: "290",
+    y2: "68",
+    stroke: "#94a3b8",
+    strokeWidth: "1.5"
+  }), /*#__PURE__*/React.createElement("text", {
+    x: "290",
+    y: "84",
+    textAnchor: "middle",
+    className: "text-[11px] fill-[#64748b]"
+  }, "T\u01B0\u01A1ng lai"), type === "present" && /*#__PURE__*/React.createElement("g", {
+    fill: c,
+    stroke: c
+  }, /*#__PURE__*/React.createElement("path", {
+    d: "M 90 48 Q 190 22 290 48",
+    fill: "none",
+    strokeWidth: "1.5",
+    strokeDasharray: "4 3",
+    opacity: "0.65"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: "110",
+    cy: "62",
+    r: "4"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: "150",
+    cy: "62",
+    r: "4"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: "190",
+    cy: "62",
+    r: "5"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: "230",
+    cy: "62",
+    r: "4"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: "270",
+    cy: "62",
+    r: "4"
+  }), /*#__PURE__*/React.createElement("text", {
+    x: "190",
+    y: "20",
+    textAnchor: "middle",
+    className: "text-[11px] font-bold",
+    stroke: "none"
+  }, "L\u1EB7p l\u1EA1i / s\u1EF1 th\u1EADt hi\u1EC7n t\u1EA1i")), type === "past" && /*#__PURE__*/React.createElement("g", {
+    fill: c,
+    stroke: c
+  }, /*#__PURE__*/React.createElement("circle", {
+    cx: "90",
+    cy: "62",
+    r: "5.5"
+  }), /*#__PURE__*/React.createElement("line", {
+    x1: "90",
+    y1: "30",
+    x2: "90",
+    y2: "51",
+    strokeWidth: "2",
+    markerEnd: "url(#".concat(markerId, ")")
+  }), /*#__PURE__*/React.createElement("text", {
+    x: "90",
+    y: "22",
+    textAnchor: "middle",
+    className: "text-[11px] font-bold",
+    stroke: "none"
+  }, "\u0110\xE3 k\u1EBFt th\xFAc")), type === "future" && /*#__PURE__*/React.createElement("g", {
+    fill: c,
+    stroke: c
+  }, /*#__PURE__*/React.createElement("circle", {
+    cx: "290",
+    cy: "62",
+    r: "5.5"
+  }), /*#__PURE__*/React.createElement("line", {
+    x1: "290",
+    y1: "30",
+    x2: "290",
+    y2: "51",
+    strokeWidth: "2",
+    markerEnd: "url(#".concat(markerId, ")")
+  }), /*#__PURE__*/React.createElement("text", {
+    x: "290",
+    y: "22",
+    textAnchor: "middle",
+    className: "text-[11px] font-bold",
+    stroke: "none"
+  }, "S\u1EBD x\u1EA3y ra")), type === "present-cont" && /*#__PURE__*/React.createElement("g", {
+    fill: c,
+    stroke: c
+  }, /*#__PURE__*/React.createElement("circle", {
+    cx: "190",
+    cy: "62",
+    r: "14",
+    opacity: "0.14",
+    stroke: "none"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: "190",
+    cy: "62",
+    r: "8",
+    opacity: "0.3",
+    stroke: "none"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: "190",
+    cy: "62",
+    r: "4.5",
+    stroke: "none"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M 148 62 Q 169 40 190 62 T 232 62",
+    fill: "none",
+    strokeWidth: "2"
+  }), /*#__PURE__*/React.createElement("text", {
+    x: "190",
+    y: "22",
+    textAnchor: "middle",
+    className: "text-[11px] font-bold",
+    stroke: "none"
+  }, "\u0110ang di\u1EC5n ra l\xFAc n\xF3i / d\u1EA1o n\xE0y")), type === "present-perf" && /*#__PURE__*/React.createElement("g", {
+    fill: c,
+    stroke: c
+  }, /*#__PURE__*/React.createElement("circle", {
+    cx: "90",
+    cy: "62",
+    r: "4.5",
+    stroke: "none"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M 94 59 Q 140 24 185 57",
+    fill: "none",
+    strokeWidth: "2",
+    markerEnd: "url(#".concat(markerId, ")")
+  }), /*#__PURE__*/React.createElement("rect", {
+    x: "188",
+    y: "54",
+    width: "4",
+    height: "16",
+    rx: "1",
+    stroke: "none"
+  }), /*#__PURE__*/React.createElement("text", {
+    x: "142",
+    y: "20",
+    textAnchor: "middle",
+    className: "text-[11px] font-bold",
+    stroke: "none"
+  }, "T\u1EEB qu\xE1 kh\u1EE9 k\xE9o t\u1EDBi hi\u1EC7n t\u1EA1i"))));
+};
+var VerbContextExample = function VerbContextExample(_ref5) {
+  var item = _ref5.item;
+  var _useState3 = useState(false),
+    _useState4 = _slicedToArray(_useState3, 2),
+    open = _useState4[0],
+    setOpen = _useState4[1];
+  return /*#__PURE__*/React.createElement("div", {
+    className: "py-2.5 border-b border-[#e6e3da] last:border-b-0 first:pt-0 last:pb-0"
   }, /*#__PURE__*/React.createElement("button", {
+    type: "button",
     onClick: function onClick() {
-      return setIsOpen(!isOpen);
+      return setOpen(function (v) {
+        return !v;
+      });
     },
-    className: "w-full px-5 py-4 flex items-center justify-between transition-colors ".concat(isOpen ? theme.bg + ' rounded-t-2xl' : 'bg-white rounded-2xl')
-  }, /*#__PURE__*/React.createElement("h4", {
-    className: "text-lg font-bold ".concat(isOpen ? theme.text : 'text-slate-800')
-  }, title), isOpen ? /*#__PURE__*/React.createElement(ChevronUp, {
-    className: theme.text
+    title: "B\u1EA5m \u0111\u1EC3 xem ho\u1EB7c \u1EA9n ngh\u0129a ti\u1EBFng Vi\u1EC7t",
+    className: "w-full text-left rounded-[7px] px-2 py-1.5 hover:bg-[#f0eee8]/70 transition-colors"
+  }, item.context && /*#__PURE__*/React.createElement("span", {
+    className: "inline-block text-[11px] font-semibold text-[#64748b] bg-[#f0eee8] border border-[#e6e3da] px-2 py-0.5 rounded-[5px] mb-1"
+  }, item.context), /*#__PURE__*/React.createElement("div", {
+    className: "text-sm text-[#0f172a] leading-relaxed",
+    dangerouslySetInnerHTML: {
+      __html: item.en
+    }
+  }), open && /*#__PURE__*/React.createElement("div", {
+    className: "mt-1.5 text-xs sm:text-[13px] text-[#475569] border-l-2 border-[#b45309] pl-2.5 animate-pop"
+  }, item.vn)));
+};
+var VerbTenseCard = function VerbTenseCard(_ref6) {
+  var tense = _ref6.tense,
+    isOpen = _ref6.isOpen,
+    onToggle = _ref6.onToggle,
+    _ref6$accent = _ref6.accent,
+    accent = _ref6$accent === void 0 ? "blue" : _ref6$accent;
+  var _useState5 = useState("pos"),
+    _useState6 = _slicedToArray(_useState5, 2),
+    mode = _useState6[0],
+    setMode = _useState6[1];
+  var activeForm = mode === "pos" ? tense.pos : tense.neg;
+  var accentBadge = accent === "emerald" ? "bg-[#fef3c7] text-[#92400e] border-[#fcd34d]" : "bg-[#f0eee8] text-[#475569] border-[#d4d0c5]";
+  var toggleActive = accent === "emerald" ? "bg-[#92400e] text-white border-[#92400e]" : "bg-[#0f172a] text-white border-[#0f172a]";
+  return /*#__PURE__*/React.createElement("div", {
+    className: "rounded-[10px] border bg-[#fdfcfa] shadow-[0_1px_2px_rgba(15,23,42,0.05)] overflow-hidden transition-colors ".concat(isOpen ? "border-[#d4d0c5]" : "border-[#e6e3da] hover:border-[#d4d0c5]")
+  }, /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: onToggle,
+    "aria-expanded": isOpen,
+    className: "w-full px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 text-left transition-colors ".concat(isOpen ? "bg-[#f6f5f1]/80 border-b border-[#e6e3da]" : "hover:bg-[#f6f5f1]/60")
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-wrap items-center gap-2 sm:gap-2.5 min-w-0"
+  }, /*#__PURE__*/React.createElement("h3", {
+    className: "text-[15.5px] sm:text-base font-bold text-[#0f172a]"
+  }, tense.title), tense.enName && /*#__PURE__*/React.createElement("span", {
+    className: "px-2 py-0.5 rounded-[5px] border text-[11px] font-semibold ".concat(accentBadge)
+  }, tense.enName), !isOpen && /*#__PURE__*/React.createElement("span", {
+    className: "hidden sm:inline text-xs text-[#64748b] font-mono"
+  }, tense.summary)), /*#__PURE__*/React.createElement("span", {
+    className: "shrink-0 text-[#64748b]"
+  }, isOpen ? /*#__PURE__*/React.createElement(ChevronUp, {
+    size: 18
   }) : /*#__PURE__*/React.createElement(ChevronDown, {
-    className: "text-slate-400"
-  })), isOpen && /*#__PURE__*/React.createElement("div", {
-    className: "p-5 border-t border-slate-100 animate-slide-down rounded-b-2xl"
+    size: 18
+  }))), isOpen && /*#__PURE__*/React.createElement("div", {
+    className: "p-4 sm:p-5 space-y-4 animate-pop"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "grid grid-cols-1 ".concat(tenseType ? 'lg:grid-cols-2 gap-6 items-start' : '', " mb-6")
+    className: "grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "bg-slate-50/80 p-5 rounded-2xl border border-slate-200 h-full flex flex-col justify-center"
+    className: "lg:col-span-7 rounded-[8px] border border-[#e6e3da] bg-[#f6f5f1]/60 p-4 flex flex-col justify-between gap-3"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5"
-  }, /*#__PURE__*/React.createElement("p", {
-    className: "text-sm font-bold text-slate-500 uppercase tracking-widest"
-  }, "C\xF4ng th\u1EE9c chia \u0111\u1ED9ng t\u1EEB"), /*#__PURE__*/React.createElement("div", {
-    className: "flex bg-slate-200/50 p-1 rounded-xl w-fit border border-slate-200 relative z-10"
+    className: "flex flex-wrap items-center justify-between gap-2"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "text-[11px] font-bold text-[#64748b] uppercase tracking-wider"
+  }, "C\xF4ng th\u1EE9c"), /*#__PURE__*/React.createElement("div", {
+    className: "inline-flex bg-[#f0eee8] p-0.5 rounded-[7px] border border-[#e6e3da]"
   }, /*#__PURE__*/React.createElement("button", {
+    type: "button",
     onClick: function onClick() {
-      return setActiveFormType('khangding');
+      return setMode("pos");
     },
-    className: "px-4 py-1.5 rounded-lg text-sm font-bold transition-all border ".concat(activeFormType === 'khangding' ? theme.toggleBtnOn : theme.toggleBtnOff)
-  }, "\uD83D\uDC4D C\xF3 nha"), /*#__PURE__*/React.createElement("button", {
+    className: "px-2.5 py-1 rounded-[5px] text-xs font-semibold border transition-colors ".concat(mode === "pos" ? toggleActive : "border-transparent text-[#475569] hover:text-[#0f172a]")
+  }, "+ Kh\u1EB3ng \u0111\u1ECBnh"), /*#__PURE__*/React.createElement("button", {
+    type: "button",
     onClick: function onClick() {
-      return setActiveFormType('phuding');
+      return setMode("neg");
     },
-    className: "px-4 py-1.5 rounded-lg text-sm font-bold transition-all border ml-1 ".concat(activeFormType === 'phuding' ? theme.toggleBtnOn : theme.toggleBtnOff)
-  }, "\uD83D\uDC4E Kh\xF4ng nha"))), /*#__PURE__*/React.createElement("div", {
-    className: "min-h-[60px] flex items-center justify-center w-full"
-  }, /*#__PURE__*/React.createElement(FormulaBox, {
-    parts: activeForm.parts,
-    color: color,
-    align: "center"
-  }))), tenseType && /*#__PURE__*/React.createElement("div", {
-    className: "[&>div]:mb-0"
-  }, /*#__PURE__*/React.createElement(TenseTimeline, {
-    type: tenseType,
-    color: color
-  }))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", {
-    className: "text-sm font-bold text-slate-500 uppercase tracking-widest mb-5"
-  }, "C\xE1ch d\xF9ng & V\xED d\u1EE5 (B\u1EA5m c\xE2u ti\u1EBFng Anh)"), /*#__PURE__*/React.createElement("div", {
-    className: "grid grid-cols-1 ".concat(usages.length > 1 ? 'lg:grid-cols-2' : '', " gap-5")
-  }, usages.map(function (u, i) {
-    var examples = activeFormType === 'khangding' ? u.pos : u.neg;
+    className: "px-2.5 py-1 rounded-[5px] text-xs font-semibold border transition-colors ".concat(mode === "neg" ? "bg-[#0f172a] text-white border-[#0f172a]" : "border-transparent text-[#475569] hover:text-[#0f172a]")
+  }, "\u2212 Ph\u1EE7 \u0111\u1ECBnh"))), /*#__PURE__*/React.createElement(VerbFormulaStrip, {
+    parts: activeForm,
+    accent: accent
+  }), tense.note && /*#__PURE__*/React.createElement("p", {
+    className: "text-xs text-[#475569] leading-relaxed border-t border-[#e6e3da] pt-2.5"
+  }, /*#__PURE__*/React.createElement("strong", {
+    className: "text-[#0f172a]"
+  }, "Ghi ch\xFA nhanh:"), " ", tense.note)), /*#__PURE__*/React.createElement("div", {
+    className: "lg:col-span-5"
+  }, /*#__PURE__*/React.createElement(VerbTimeline, {
+    type: tense.type,
+    accent: accent
+  }))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    className: "text-[11px] font-bold text-[#64748b] uppercase tracking-wider mb-2.5"
+  }, "C\xE1ch d\xF9ng & c\xE2u giao ti\u1EBFp theo ng\u1EEF c\u1EA3nh"), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-1 ".concat(tense.usages.length > 1 ? "md:grid-cols-2" : "", " ").concat(tense.usages.length === 3 ? "xl:grid-cols-3" : "", " gap-3")
+  }, tense.usages.map(function (u, idx) {
+    var list = mode === "pos" ? u.pos : u.neg;
     return /*#__PURE__*/React.createElement("div", {
-      key: i,
-      className: "pl-4 border-l-4 border-slate-200"
-    }, /*#__PURE__*/React.createElement("p", {
-      className: "font-semibold mb-3"
-    }, /*#__PURE__*/React.createElement("span", {
-      className: "inline-block bg-yellow-200/80 text-yellow-900 px-4 py-2 rounded-lg shadow-sm border border-yellow-300/50 leading-relaxed font-bold"
-    }, u.desc)), /*#__PURE__*/React.createElement("div", {
-      className: "bg-white border border-slate-200 rounded-xl p-3 shadow-sm"
-    }, examples.map(function (ex, j) {
-      return /*#__PURE__*/React.createElement(ClickableSentence, {
+      key: idx,
+      className: "rounded-[8px] border border-[#e6e3da] bg-[#f6f5f1]/45 p-3.5 flex flex-col"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "text-[13px] font-bold text-[#0f172a] pb-2 mb-2.5 border-b border-[#e6e3da] leading-snug"
+    }, u.desc), /*#__PURE__*/React.createElement("div", {
+      className: "flex-1"
+    }, list.map(function (ex, j) {
+      return /*#__PURE__*/React.createElement(VerbContextExample, {
         key: j,
-        en: ex.en,
-        vn: ex.vn
+        item: ex
       });
     })));
   })))));
 };
-var normalizeTranslation = function normalizeTranslation(text) {
-  return String(text || "").replace(/[‘’]/g, "'").replace(/\bI'm\b/gi, "i am").replace(/\bI'll\b/gi, "i will").replace(/\bI've\b/gi, "i have").replace(/\bwe've\b/gi, "we have").replace(/\bthey've\b/gi, "they have").replace(/\bwe're\b/gi, "we are").replace(/\bthey're\b/gi, "they are").replace(/\byou're\b/gi, "you are").replace(/\bit's\b/gi, "it is").replace(/\bshe's\b/gi, "she has").replace(/\bhe's\b/gi, "he has").replace(/\bdon't\b/gi, "do not").replace(/\bdoesn't\b/gi, "does not").replace(/\bdidn't\b/gi, "did not").replace(/\bwon't\b/gi, "will not").replace(/\bhaven't\b/gi, "have not").replace(/\bhasn't\b/gi, "has not").replace(/\baren't\b/gi, "are not").replace(/\bisn't\b/gi, "is not").replace(/\bwasn't\b/gi, "was not").replace(/\bweren't\b/gi, "were not").replace(/\bp\.m\.\b/gi, "pm").replace(/\ba\.m\.\b/gi, "am").toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
-};
-var VerbTranslationExercise = function VerbTranslationExercise(_ref6) {
-  var num = _ref6.num,
-    title = _ref6.title,
-    desc = _ref6.desc,
-    items = _ref6.items;
-  var _useState7 = useState(0),
+var VerbParagraphCard = function VerbParagraphCard(_ref7) {
+  var para = _ref7.para,
+    _ref7$hideHeader = _ref7.hideHeader,
+    hideHeader = _ref7$hideHeader === void 0 ? false : _ref7$hideHeader;
+  var _useState7 = useState(""),
     _useState8 = _slicedToArray(_useState7, 2),
-    resetKey = _useState8[0],
-    setResetKey = _useState8[1];
+    text = _useState8[0],
+    setText = _useState8[1];
+  var _useState9 = useState(false),
+    _useState0 = _slicedToArray(_useState9, 2),
+    submitted = _useState0[0],
+    setSubmitted = _useState0[1];
+  var handleSubmit = function handleSubmit() {
+    if (!text.trim()) return;
+    setSubmitted(true);
+  };
   return /*#__PURE__*/React.createElement("div", {
-    className: "mt-6 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm relative z-10"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-100"
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center gap-3 mb-1.5"
+    className: "rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-4 sm:p-5 shadow-[0_1px_2px_rgba(15,23,42,0.05)] space-y-3.5"
+  }, !hideHeader && /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-wrap items-center gap-2"
   }, /*#__PURE__*/React.createElement("span", {
-    className: "w-8 h-8 rounded-lg flex items-center justify-center font-bold text-white bg-slate-800 shadow-sm shrink-0"
-  }, num), /*#__PURE__*/React.createElement("h4", {
-    className: "text-base sm:text-lg font-bold text-slate-900"
-  }, title)), /*#__PURE__*/React.createElement("p", {
-    className: "text-xs sm:text-sm text-slate-500 sm:ml-11"
-  }, desc)), /*#__PURE__*/React.createElement("button", {
-    onClick: function onClick() {
-      return setResetKey(function (k) {
-        return k + 1;
-      });
+    className: "inline-flex items-center justify-center h-6 px-2 rounded-[5px] bg-[#0f172a] text-white text-[11px] font-bold"
+  }, para.code), /*#__PURE__*/React.createElement("h3", {
+    className: "font-bold text-[#0f172a] text-[15.5px]"
+  }, para.title), /*#__PURE__*/React.createElement("span", {
+    className: "text-xs text-[#64748b]"
+  }, "\xB7 ", para.count, " c\xE2u")), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-1 lg:grid-cols-2 gap-3 items-stretch"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "rounded-[8px] border border-[#e6e3da] bg-[#f6f5f1] p-4 flex flex-col justify-between gap-3"
+  }, /*#__PURE__*/React.createElement("p", {
+    className: "text-sm leading-7 text-[#0f172a]"
+  }, para.vn), /*#__PURE__*/React.createElement("p", {
+    className: "text-xs text-[#64748b] pt-2.5 border-t border-[#e6e3da] leading-relaxed"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "font-semibold text-[#475569]"
+  }, "T\u1EEB v\u1EF1ng:"), " ", para.vocab)), /*#__PURE__*/React.createElement("textarea", {
+    value: text,
+    onChange: function onChange(e) {
+      return setText(e.target.value);
     },
-    className: "self-start sm:self-auto inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 bg-slate-50 hover:bg-slate-100 border border-slate-200 transition-colors shrink-0"
-  }, /*#__PURE__*/React.createElement(Repeat, {
-    size: 14
-  }), "L\xE0m l\u1EA1i t\u1EA5t c\u1EA3")), /*#__PURE__*/React.createElement("div", {
-    className: "space-y-4"
-  }, items.map(function (item, idx) {
-    return /*#__PURE__*/React.createElement(VerbTranslationCard, {
-      key: "".concat(idx, "-").concat(resetKey),
-      item: item,
-      index: idx
-    });
+    disabled: submitted,
+    rows: para.count === 4 ? 5 : 7,
+    placeholder: "Vi\u1EBFt c\u1EA3 \u0111o\u1EA1n b\u1EB1ng ti\u1EBFng Anh t\u1EA1i \u0111\xE2y...",
+    "aria-label": "".concat(para.code, ": ").concat(para.title),
+    className: "w-full h-full min-h-[140px] resize-y rounded-[8px] border border-[#d4d0c5] bg-white p-3.5 text-sm leading-7 text-[#0f172a] outline-none focus:border-[#0f172a] disabled:bg-[#f6f5f1] disabled:text-[#475569] transition-colors"
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-wrap items-center gap-2"
+  }, !submitted ? /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: handleSubmit,
+    disabled: !text.trim(),
+    className: "px-4 py-1.5 rounded-[7px] bg-[#0f172a] text-white text-xs sm:text-sm font-medium hover:bg-[#1e293b] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+  }, "N\u1ED9p b\xE0i") : /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: function onClick() {
+      setText("");
+      setSubmitted(false);
+    },
+    className: "px-3.5 py-1.5 rounded-[7px] border border-[#d4d0c5] bg-[#fdfcfa] text-[#475569] text-xs sm:text-sm font-medium hover:bg-[#f0eee8] transition-colors"
+  }, "L\xE0m l\u1EA1i")), submitted && /*#__PURE__*/React.createElement("div", {
+    className: "rounded-[8px] border border-[#d4d0c5] bg-[#f6f5f1] p-4 animate-pop"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "text-[11px] font-bold text-[#475569] uppercase tracking-wider mb-1.5"
+  }, "B\xE0i vi\u1EBFt m\u1EABu"), /*#__PURE__*/React.createElement("p", {
+    className: "text-sm leading-7 text-[#0f172a]",
+    dangerouslySetInnerHTML: {
+      __html: para.enHtml
+    }
   })));
 };
-var VerbTranslationCard = function VerbTranslationCard(_ref7) {
-  var item = _ref7.item,
-    index = _ref7.index;
-  var _useState9 = useState(null),
-    _useState0 = _slicedToArray(_useState9, 2),
-    selectedSubj = _useState0[0],
-    setSelectedSubj = _useState0[1];
-  var _useState1 = useState(null),
-    _useState10 = _slicedToArray(_useState1, 2),
-    selectedVerb = _useState10[0],
-    setSelectedVerb = _useState10[1];
-  var _useState11 = useState(null),
-    _useState12 = _slicedToArray(_useState11, 2),
-    selectedTense = _useState12[0],
-    setSelectedTense = _useState12[1];
-  var _useState13 = useState(""),
-    _useState14 = _slicedToArray(_useState13, 2),
-    sentence = _useState14[0],
-    setSentence = _useState14[1];
-  var _useState15 = useState("idle"),
-    _useState16 = _slicedToArray(_useState15, 2),
-    checkStatus = _useState16[0],
-    setCheckStatus = _useState16[1]; // idle | correct | wrong | revealed
-
-  var isSubjCorrect = selectedSubj === item.subject;
-  var isVerbCorrect = selectedVerb === item.verb;
-  var isTenseCorrect = selectedTense === item.tense;
-  var isAnalysisComplete = isSubjCorrect && isVerbCorrect && isTenseCorrect;
-  var handleCheckSentence = function handleCheckSentence() {
-    if (!sentence.trim()) return;
-    var userNorm = normalizeTranslation(sentence);
-    var allAccepted = [item.en].concat(_toConsumableArray(item.accepted || []));
-    var matched = allAccepted.some(function (ans) {
-      return normalizeTranslation(ans) === userNorm;
-    });
-    setCheckStatus(matched ? "correct" : "wrong");
-  };
-  var handleReveal = function handleReveal() {
-    if (!sentence.trim()) return;
-    setSelectedSubj(item.subject);
-    setSelectedVerb(item.verb);
-    setSelectedTense(item.tense);
-    setSentence(item.en);
-    setCheckStatus("revealed");
-  };
-  var handleResetOne = function handleResetOne() {
-    setSelectedSubj(null);
-    setSelectedVerb(null);
-    setSelectedTense(null);
-    setSentence("");
-    setCheckStatus("idle");
-  };
-  var renderOptionBtn = function renderOptionBtn(opt, selectedVal, correctVal, onSelect) {
-    var isSelected = selectedVal === opt;
-    var isRight = opt === correctVal;
-    var cls = "px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border transition-all ";
-    if (!isSelected) {
-      cls += "bg-white text-slate-700 border-slate-200 hover:border-slate-400";
-    } else if (isRight) {
-      cls += "bg-slate-800 text-white border-slate-800 font-semibold shadow-sm";
-    } else {
-      cls += "bg-rose-50 text-rose-700 border-rose-300 font-semibold";
-    }
-    return /*#__PURE__*/React.createElement("button", {
-      key: opt,
-      type: "button",
-      onClick: function onClick() {
-        return onSelect(opt);
-      },
-      className: cls
-    }, opt, isSelected && !isRight && /*#__PURE__*/React.createElement("span", {
-      className: "ml-1 text-rose-500"
-    }, "\u2715"), isSelected && isRight && /*#__PURE__*/React.createElement("span", {
-      className: "ml-1 text-emerald-400"
-    }, "\u2713"));
-  };
-  return /*#__PURE__*/React.createElement("div", {
-    className: "rounded-xl border p-4 sm:p-5 transition-colors ".concat(checkStatus === "correct" ? "border-emerald-300 bg-emerald-50/20" : "border-slate-200 bg-slate-50/40")
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex items-start justify-between gap-3 mb-4"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex items-start gap-2.5"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "w-6 h-6 rounded-md bg-slate-200/80 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5"
-  }, index + 1), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", {
-    className: "font-bold text-slate-900 text-sm sm:text-base leading-snug"
-  }, item.vn), item.vocab && /*#__PURE__*/React.createElement("p", {
-    className: "text-xs text-slate-500 mt-1"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "font-semibold text-slate-600"
-  }, "T\u1EEB v\u1EF1ng:"), " ", item.vocab))), (selectedSubj || selectedVerb || selectedTense || sentence) && /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    onClick: handleResetOne,
-    className: "text-xs font-semibold text-slate-400 hover:text-slate-600 shrink-0"
-  }, "L\xE0m l\u1EA1i")), /*#__PURE__*/React.createElement("div", {
-    className: "grid grid-cols-1 md:grid-cols-3 gap-3 mb-4 bg-white p-3.5 rounded-xl border border-slate-200/80"
-  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center justify-between mb-2"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "text-xs font-bold text-slate-500 uppercase tracking-wider"
-  }, "1. Ch\u1EE7 ng\u1EEF (S)"), isSubjCorrect && /*#__PURE__*/React.createElement("span", {
-    className: "text-[11px] font-semibold text-emerald-600"
-  }, "\u0110\xFAng")), /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-wrap gap-1.5"
-  }, item.subjectOptions.map(function (opt) {
-    return renderOptionBtn(opt, selectedSubj, item.subject, setSelectedSubj);
-  }))), /*#__PURE__*/React.createElement("div", {
-    className: "md:border-l md:border-slate-100 md:pl-3"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center justify-between mb-2"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "text-xs font-bold text-slate-500 uppercase tracking-wider"
-  }, "2. \u0110\u1ED9ng t\u1EEB (V)"), isVerbCorrect && /*#__PURE__*/React.createElement("span", {
-    className: "text-[11px] font-semibold text-emerald-600"
-  }, "\u0110\xFAng")), /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-wrap gap-1.5"
-  }, item.verbOptions.map(function (opt) {
-    return renderOptionBtn(opt, selectedVerb, item.verb, setSelectedVerb);
-  }))), /*#__PURE__*/React.createElement("div", {
-    className: "md:border-l md:border-slate-100 md:pl-3"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center justify-between mb-2"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "text-xs font-bold text-slate-500 uppercase tracking-wider"
-  }, "3. Th\xEC c\u1EA7n chia"), isTenseCorrect && /*#__PURE__*/React.createElement("span", {
-    className: "text-[11px] font-semibold text-emerald-600"
-  }, "\u0110\xFAng")), /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-wrap gap-1.5"
-  }, item.tenseOptions.map(function (opt) {
-    return renderOptionBtn(opt, selectedTense, item.tense, setSelectedTense);
-  })))), isAnalysisComplete && /*#__PURE__*/React.createElement("div", {
-    className: "mb-3 px-3.5 py-2 rounded-lg bg-slate-100 border border-slate-200 text-xs sm:text-sm text-slate-700 flex flex-wrap items-center gap-x-2 gap-y-1 animate-pop"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "font-semibold text-slate-900"
-  }, "Khung chia \u0111\u1ED9ng t\u1EEB:"), /*#__PURE__*/React.createElement("span", {
-    className: "font-mono font-bold text-blue-700 bg-white px-2 py-0.5 rounded border border-slate-200"
-  }, item.conjugatedHint), /*#__PURE__*/React.createElement("span", {
-    className: "text-slate-500"
-  }, "\u2014 ", item.tenseReason)), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("label", {
-    className: "block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5"
-  }, "4. D\u1ECBch sang c\xE2u ti\u1EBFng Anh ho\xE0n ch\u1EC9nh"), /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-col sm:flex-row gap-2"
-  }, /*#__PURE__*/React.createElement("input", {
-    type: "text",
-    value: sentence,
-    onChange: function onChange(e) {
-      setSentence(e.target.value);
-      if (checkStatus === "wrong") setCheckStatus("idle");
-    },
-    onKeyDown: function onKeyDown(e) {
-      if (e.key === "Enter") handleCheckSentence();
-    },
-    disabled: checkStatus === "correct",
-    placeholder: "Nh\u1EADp c\xE2u ti\u1EBFng Anh c\u1EE7a b\u1EA1n v\xE0o \u0111\xE2y...",
-    className: "flex-1 rounded-xl border px-3.5 py-2.5 text-sm sm:text-base outline-none transition-all ".concat(checkStatus === "correct" ? "border-emerald-400 bg-emerald-50/40 text-emerald-900 font-semibold" : checkStatus === "wrong" ? "border-rose-300 bg-white text-slate-800" : "border-slate-200 bg-white text-slate-800 focus:border-slate-400")
-  }), /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center gap-2 shrink-0"
-  }, /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    onClick: handleCheckSentence,
-    disabled: checkStatus === "correct" || !sentence.trim(),
-    className: "px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-white hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-  }, checkStatus === "correct" ? "Chính xác ✓" : "Kiểm tra"), checkStatus !== "correct" && /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    onClick: handleReveal,
-    disabled: !sentence.trim(),
-    className: "px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 bg-white border border-slate-200 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-  }, "Xem \u0111\xE1p \xE1n"))), checkStatus === "wrong" && /*#__PURE__*/React.createElement("div", {
-    className: "mt-2.5 text-xs sm:text-sm text-rose-700 bg-rose-50/80 border border-rose-200 rounded-lg px-3.5 py-2.5"
-  }, "C\xE2u d\u1ECBch ch\u01B0a ch\xEDnh x\xE1c. H\xE3y ki\u1EC3m tra l\u1EA1i c\xE1ch chia \u0111\u1ED9ng t\u1EEB ", /*#__PURE__*/React.createElement("strong", null, item.conjugatedHint), " ho\u1EB7c ch\xEDnh t\u1EA3 c\xE1c t\u1EEB trong c\xE2u nh\xE9."), (checkStatus === "correct" || checkStatus === "revealed") && /*#__PURE__*/React.createElement("div", {
-    className: "mt-2.5 text-xs sm:text-sm bg-white border border-slate-200 rounded-lg px-3.5 py-2.5 text-slate-700"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "font-bold text-slate-900 mb-0.5"
-  }, "\u0110\xE1p \xE1n chu\u1EA9n: ", /*#__PURE__*/React.createElement("span", {
-    className: "text-emerald-700"
-  }, item.en)), /*#__PURE__*/React.createElement("div", {
-    className: "text-slate-500"
-  }, item.exp))));
-};
-var MiniQuiz = function MiniQuiz(_ref8) {
-  var title = _ref8.title,
-    num = _ref8.num,
+var VerbMiniQuiz = function VerbMiniQuiz(_ref8) {
+  var code = _ref8.code,
+    title = _ref8.title,
     desc = _ref8.desc,
-    questions = _ref8.questions,
-    _ref8$color = _ref8.color,
-    color = _ref8$color === void 0 ? "blue" : _ref8$color;
-  var _useState17 = useState({}),
-    _useState18 = _slicedToArray(_useState17, 2),
-    ans = _useState18[0],
-    setAns = _useState18[1];
-  var _useState19 = useState(false),
-    _useState20 = _slicedToArray(_useState19, 2),
-    showRes = _useState20[0],
-    setShowRes = _useState20[1];
-  var theme = {
-    blue: {
-      bgNum: "bg-blue-600",
-      text: "text-blue-800",
-      border: "border-blue-200",
-      btnOn: "bg-blue-600 text-white border-blue-600",
-      btnOff: "bg-white text-slate-600 border-slate-200 hover:border-blue-400"
-    },
-    emerald: {
-      bgNum: "bg-emerald-600",
-      text: "text-emerald-800",
-      border: "border-emerald-200",
-      btnOn: "bg-emerald-600 text-white border-emerald-600",
-      btnOff: "bg-white text-slate-600 border-slate-200 hover:border-emerald-400"
-    },
-    rose: {
-      bgNum: "bg-rose-600",
-      text: "text-rose-800",
-      border: "border-rose-200",
-      btnOn: "bg-rose-600 text-white border-rose-600",
-      btnOff: "bg-white text-slate-600 border-slate-200 hover:border-rose-400"
-    },
-    amber: {
-      bgNum: "bg-amber-500",
-      text: "text-amber-800",
-      border: "border-amber-200",
-      btnOn: "bg-amber-500 text-slate-900 border-amber-500",
-      btnOff: "bg-white text-slate-600 border-slate-200 hover:border-amber-400"
-    },
-    purple: {
-      bgNum: "bg-purple-600",
-      text: "text-purple-800",
-      border: "border-purple-200",
-      btnOn: "bg-purple-600 text-white border-purple-600",
-      btnOff: "bg-white text-slate-600 border-slate-200 hover:border-purple-400"
-    }
-  }[color];
-  var handleCheck = function handleCheck() {
-    return setShowRes(true);
-  };
-  var handleRetry = function handleRetry() {
-    setAns({});
-    setShowRes(false);
-  };
+    questions = _ref8.questions;
+  var _useState1 = useState({}),
+    _useState10 = _slicedToArray(_useState1, 2),
+    ans = _useState10[0],
+    setAns = _useState10[1];
+  var _useState11 = useState(false),
+    _useState12 = _slicedToArray(_useState11, 2),
+    showRes = _useState12[0],
+    setShowRes = _useState12[1];
+  var answeredCount = Object.keys(ans).length;
+  var score = showRes ? questions.filter(function (q, i) {
+    return ans[i] === q.correct;
+  }).length : 0;
   return /*#__PURE__*/React.createElement("div", {
-    className: "mt-6 bg-white p-5 sm:p-6 rounded-2xl border ".concat(theme.border, " shadow-sm relative z-10")
+    className: "rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-4 sm:p-5 shadow-[0_1px_2px_rgba(15,23,42,0.05)]"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center gap-3 mb-2"
+    className: "flex flex-wrap items-start justify-between gap-2 mb-4 pb-3 border-b border-[#e6e3da]"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-2"
   }, /*#__PURE__*/React.createElement("span", {
-    className: "w-8 h-8 rounded-lg flex items-center justify-center font-bold text-white shadow-sm shrink-0 ".concat(theme.bgNum)
-  }, num), /*#__PURE__*/React.createElement("h4", {
-    className: "text-base sm:text-lg font-bold ".concat(theme.text)
+    className: "inline-flex items-center justify-center h-6 px-2 rounded-[5px] bg-[#0f172a] text-white text-[11px] font-bold"
+  }, code), /*#__PURE__*/React.createElement("h3", {
+    className: "font-bold text-[#0f172a] text-[15.5px]"
   }, title)), /*#__PURE__*/React.createElement("p", {
-    className: "text-xs sm:text-sm text-slate-500 mb-5 ml-0 sm:ml-11"
-  }, desc), /*#__PURE__*/React.createElement("div", {
-    className: "grid grid-cols-1 lg:grid-cols-2 gap-4 ml-0 sm:ml-11"
+    className: "text-xs sm:text-sm text-[#64748b] mt-1"
+  }, desc)), showRes ? /*#__PURE__*/React.createElement("span", {
+    className: "px-2.5 py-1 rounded-[6px] border text-xs font-bold ".concat(score === questions.length ? "bg-[#dcfce7] text-[#14532d] border-[#86efac]" : "bg-[#f0eee8] text-[#0f172a] border-[#d4d0c5]")
+  }, "\u0110i\u1EC3m: ", score, "/", questions.length) : /*#__PURE__*/React.createElement("span", {
+    className: "px-2.5 py-1 rounded-[6px] border border-[#e6e3da] bg-[#f6f5f1] text-[11px] font-semibold text-[#64748b]"
+  }, "\u0110\xE3 ch\u1ECDn ", answeredCount, "/", questions.length)), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-1 lg:grid-cols-2 gap-3"
   }, questions.map(function (q, i) {
-    return /*#__PURE__*/React.createElement("div", {
+    var isRight = showRes && ans[i] === q.correct;
+    var isWrong = showRes && ans[i] !== q.correct;
+    return /*#__PURE__*/React.createElement("article", {
       key: i,
-      className: "p-4 bg-slate-50/80 rounded-xl border border-slate-200"
+      className: "rounded-[8px] border p-3.5 flex flex-col justify-between transition-colors ".concat(isRight ? "border-[#86efac] bg-[#dcfce7]/25" : isWrong ? "border-[#fca5a5] bg-[#fee2e2]/20" : "border-[#e6e3da] bg-[#f6f5f1]/50")
     }, /*#__PURE__*/React.createElement("div", {
-      className: "flex items-center justify-between mb-3 gap-2"
-    }, /*#__PURE__*/React.createElement("p", {
-      className: "font-medium text-slate-800 leading-relaxed",
+      className: "space-y-2.5"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "flex items-start gap-2"
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "shrink-0 mt-0.5 inline-flex items-center justify-center h-5 px-1.5 rounded-[5px] text-[11px] font-bold ".concat(isRight ? "bg-[#15803d] text-white" : "bg-[#f0eee8] text-[#475569]")
+    }, String(i + 1).padStart(2, "0")), /*#__PURE__*/React.createElement("div", {
+      className: "min-w-0 flex-1"
+    }, q.context && /*#__PURE__*/React.createElement("div", {
+      className: "flex flex-wrap items-center gap-1.5 mb-1"
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "text-[11px] font-semibold text-[#64748b] bg-[#fdfcfa] border border-[#e6e3da] px-2 py-0.5 rounded-[5px]"
+    }, q.context), q.level && /*#__PURE__*/React.createElement("span", {
+      className: "text-[10.5px] font-semibold text-[#b45309] bg-[#fef3c7] border border-[#fcd34d] px-1.5 py-0.5 rounded-[5px]"
+    }, q.level)), /*#__PURE__*/React.createElement("p", {
+      className: "text-sm font-medium text-[#0f172a] leading-relaxed",
       dangerouslySetInnerHTML: {
-        __html: "<span class=\"text-slate-400 mr-1 text-sm\">".concat(i + 1, ".</span> ") + q.text
+        __html: q.text
       }
-    }), i >= 5 && /*#__PURE__*/React.createElement("span", {
-      className: "bg-rose-100 text-rose-700 text-[10px] font-bold px-1.5 py-0.5 rounded border border-rose-200 shrink-0 uppercase tracking-wider shadow-sm"
-    }, "B2 VSTEP")), /*#__PURE__*/React.createElement("div", {
-      className: "flex flex-wrap gap-2"
-    }, q.options.map(function (opt, j) {
-      var isSelected = ans[i] === opt;
-      var isCorrect = opt === q.correct;
-      var isWrong = isSelected && !isCorrect;
-      var btnClass = "px-4 py-2 rounded-lg text-sm font-bold border transition-all duration-200 ";
+    }))), /*#__PURE__*/React.createElement("div", {
+      className: "flex flex-wrap gap-1.5 pl-7"
+    }, q.options.map(function (opt) {
+      var selected = ans[i] === opt;
+      var optCorrect = opt === q.correct;
+      var cls = "px-3 py-1.5 rounded-[7px] text-xs font-semibold border transition-colors ";
       if (!showRes) {
-        btnClass += isSelected ? theme.btnOn + " shadow-md scale-105" : theme.btnOff;
+        cls += selected ? "bg-[#0f172a] text-white border-[#0f172a]" : "bg-[#fdfcfa] text-[#475569] border-[#d4d0c5] hover:bg-[#f0eee8] hover:text-[#0f172a]";
+      } else if (optCorrect) {
+        cls += "bg-[#dcfce7] text-[#14532d] border-[#86efac]";
+      } else if (selected && !optCorrect) {
+        cls += "bg-[#fee2e2] text-[#b91c1c] border-[#fca5a5]";
       } else {
-        if (isCorrect) btnClass += "bg-emerald-100 text-emerald-700 border-emerald-500 shadow-sm";else if (isWrong) btnClass += "bg-rose-100 text-rose-700 border-rose-500 opacity-80";else btnClass += "bg-slate-100 text-slate-400 border-slate-200 opacity-50 cursor-not-allowed";
+        cls += "bg-[#f6f5f1] text-[#94a3b8] border-[#e6e3da]";
       }
       return /*#__PURE__*/React.createElement("button", {
-        key: j,
+        key: opt,
+        type: "button",
         disabled: showRes,
         onClick: function onClick() {
-          return setAns(_objectSpread(_objectSpread({}, ans), {}, _defineProperty({}, i, opt)));
+          return setAns(function (prev) {
+            return _objectSpread(_objectSpread({}, prev), {}, _defineProperty({}, i, opt));
+          });
         },
-        className: btnClass
+        className: cls
       }, opt);
-    }), showRes && /*#__PURE__*/React.createElement("div", {
-      className: "ml-auto flex items-center"
-    }, ans[i] === q.correct ? /*#__PURE__*/React.createElement("span", {
-      className: "text-emerald-600 font-bold flex items-center gap-1 text-sm bg-emerald-50 px-2 py-1 rounded shadow-sm"
-    }, /*#__PURE__*/React.createElement(CheckCircle2, {
-      size: 18
-    }), " \u0110\xFAng") : /*#__PURE__*/React.createElement("span", {
-      className: "text-rose-600 font-bold flex items-center gap-1 text-sm bg-rose-50 px-2 py-1 rounded shadow-sm"
-    }, /*#__PURE__*/React.createElement(XCircle, {
-      size: 18
-    }), " Sai"))), showRes && q.exp && /*#__PURE__*/React.createElement("div", {
-      className: "mt-3 text-sm text-slate-600 bg-white p-3.5 rounded-lg border border-slate-100 border-l-4 border-l-blue-400 shadow-sm animate-slide-down"
-    }, /*#__PURE__*/React.createElement("strong", {
-      className: "text-blue-700 mb-1 inline-block"
-    }, "Gi\u1EA3i th\xEDch:"), " ", /*#__PURE__*/React.createElement("br", null), q.exp));
+    }))), showRes && /*#__PURE__*/React.createElement("div", {
+      className: "mt-3 pt-2.5 border-t text-xs leading-relaxed ".concat(isRight ? "border-[#86efac] text-[#14532d]" : "border-[#fca5a5] text-[#7f1d1d]")
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "font-bold mb-0.5"
+    }, isRight ? "Chính xác" : "Ch\u01B0a \u0111\xFAng \xB7 \u0110\xE1p \xE1n: ".concat(q.correct)), q.vn && /*#__PURE__*/React.createElement("div", {
+      className: "text-[#475569] italic mb-0.5"
+    }, "D\u1ECBch: ", q.vn), /*#__PURE__*/React.createElement("div", {
+      className: "text-[#475569]"
+    }, q.exp)));
   })), /*#__PURE__*/React.createElement("div", {
-    className: "mt-5 flex gap-3 pt-5 border-t border-slate-100 ml-0 sm:ml-11"
+    className: "mt-4 pt-3 border-t border-[#e6e3da] flex flex-wrap items-center gap-2.5"
   }, !showRes ? /*#__PURE__*/React.createElement("button", {
-    onClick: handleCheck,
-    disabled: Object.keys(ans).length < questions.length,
-    className: "px-6 py-2.5 rounded-xl text-sm font-bold transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-sm ".concat(theme.btnOn)
+    type: "button",
+    onClick: function onClick() {
+      return setShowRes(true);
+    },
+    disabled: answeredCount < questions.length,
+    className: "px-4 py-1.5 rounded-[7px] bg-[#0f172a] text-white text-xs sm:text-sm font-medium hover:bg-[#1e293b] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
   }, "Ki\u1EC3m tra \u0111\xE1p \xE1n") : /*#__PURE__*/React.createElement("button", {
-    onClick: handleRetry,
-    className: "px-6 py-2.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 border border-slate-200 transition-colors"
+    type: "button",
+    onClick: function onClick() {
+      setAns({});
+      setShowRes(false);
+    },
+    className: "px-3.5 py-1.5 rounded-[7px] border border-[#d4d0c5] bg-[#fdfcfa] text-[#475569] hover:bg-[#f0eee8] text-xs sm:text-sm font-medium transition-colors"
   }, "L\xE0m l\u1EA1i")));
 };
 
 // ==========================================
-// KHỐI NỘI DUNG CHÍNH - MÔ ĐUN ĐỘNG TỪ
-// (Bạn có thể nhúng trực tiếp Component <VerbModule /> này vào trang web của bạn)
+// DỮ LIỆU BÀI HỌC: NGỮ CẢNH & GIAO TIẾP TỰ NHIÊN
 // ==========================================
 
-var VerbModule = function VerbModule() {
-  return /*#__PURE__*/React.createElement("div", {
-    className: "animate-pop w-full"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "mb-8 sm:mb-12 border-l-4 border-blue-600 pl-4 sm:pl-5"
-  }, /*#__PURE__*/React.createElement("h1", {
-    className: "text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight"
-  }, "\u0110\u1ED9ng T\u1EEB (Verbs)"), /*#__PURE__*/React.createElement("p", {
-    className: "text-base sm:text-lg text-slate-500 mt-2 font-medium"
-  }, "Tr\xE1i tim c\u1EE7a m\u1ECDi c\xE2u ti\u1EBFng Anh. Ph\xE2n bi\u1EC7t r\xF5 \u0110\u1ED9ng t\u1EEB th\u01B0\u1EDDng, tobe v\xE0 Modal Verbs.")), /*#__PURE__*/React.createElement(SectionIntro, null), /*#__PURE__*/React.createElement(SectionRegularVerbs, null), /*#__PURE__*/React.createElement(SectionToBeVerbs, null), /*#__PURE__*/React.createElement(SectionComparison, null), /*#__PURE__*/React.createElement(SectionModalVerbs, null), /*#__PURE__*/React.createElement(SectionPassiveVoice, null));
+var VERB_REGULAR_TENSES = [{
+  id: "reg-present",
+  type: "present",
+  title: "Hiện tại đơn",
+  enName: "Present Simple",
+  summary: "S + Vo / Vs,es",
+  pos: ["S", "+", "Vo / Vs,es"],
+  neg: ["S", "+", "don't / doesn't", "+", "Vo"],
+  note: "Với he / she / it và danh từ số ít, nhớ thêm -s/-es ở câu khẳng định và dùng doesn't + Vo ở câu phủ định.",
+  usages: [{
+    desc: "Thói quen, lịch trình lặp đi lặp lại",
+    pos: [{
+      context: "Kể về nếp sinh hoạt sáng",
+      en: "I usually <strong class='text-[#b45309]'>grab</strong> a coffee before I <strong class='text-[#b45309]'>head</strong> to work.",
+      vn: "Tôi thường mua một ly cà phê rồi mới đi làm."
+    }, {
+      context: "Chia sẻ lịch tập luyện",
+      en: "My sister <strong class='text-[#b45309]'>goes</strong> jogging with her friends every weekend.",
+      vn: "Chị gái tôi chạy bộ cùng bạn vào mỗi cuối tuần."
+    }],
+    neg: [{
+      context: "Từ chối cà phê buổi tối",
+      en: "I <strong class='text-[#b45309]'>don't drink</strong> coffee after 5 p.m. because it keeps me awake.",
+      vn: "Tôi không uống cà phê sau 5 giờ chiều vì sẽ bị mất ngủ."
+    }, {
+      context: "Nói về thói quen ăn uống",
+      en: "He <strong class='text-[#b45309]'>doesn't skip</strong> breakfast, even on busy days.",
+      vn: "Anh ấy không bao giờ bỏ bữa sáng, kể cả những ngày bận rộn."
+    }]
+  }, {
+    desc: "Thông tin cá nhân, sự thật ổn định",
+    pos: [{
+      context: "Giới thiệu khi mới quen",
+      en: "I <strong class='text-[#b45309]'>live</strong> in District 3, just ten minutes from the office.",
+      vn: "Tôi sống ở Quận 3, chỉ cách văn phòng chừng mười phút."
+    }, {
+      context: "Nói về công việc người thân",
+      en: "My brother <strong class='text-[#b45309]'>runs</strong> a small bakery near the station.",
+      vn: "Anh trai tôi mở một tiệm bánh nhỏ gần nhà ga."
+    }],
+    neg: [{
+      context: "Giải thích về giờ mở cửa",
+      en: "The café next door <strong class='text-[#b45309]'>doesn't open</strong> on Mondays.",
+      vn: "Quán cà phê kế bên không mở cửa vào thứ Hai."
+    }, {
+      context: "Nói về sở thích cá nhân",
+      en: "We <strong class='text-[#b45309]'>don't eat</strong> out much during the week to save money.",
+      vn: "Trong tuần chúng tôi ít ăn ngoài để tiết kiệm chi phí."
+    }]
+  }]
+}, {
+  id: "reg-past",
+  type: "past",
+  title: "Quá khứ đơn",
+  enName: "Past Simple",
+  summary: "S + V2/ed",
+  pos: ["S", "+", "V2/ed"],
+  neg: ["S", "+", "didn't", "+", "Vo"],
+  note: "Dùng khi có mốc thời gian đã qua rõ ràng (yesterday, last night, this morning, in 2022...). Ở câu phủ định, didn't luôn đi với Vo.",
+  usages: [{
+    desc: "Sự việc đã xảy ra và kết thúc trong quá khứ",
+    pos: [{
+      context: "Tám chuyện đầu giờ làm",
+      en: "I <strong class='text-[#b45309]'>missed</strong> the early bus this morning, so I got here late.",
+      vn: "Sáng nay tôi lỡ chuyến xe buýt sớm nên đến trễ."
+    }, {
+      context: "Kể lại buổi tối hôm qua",
+      en: "We <strong class='text-[#b45309]'>tried</strong> that new noodle place last night, and it was great.",
+      vn: "Tối qua bọn tôi ăn thử quán bún mới mở đó, ngon lắm."
+    }],
+    neg: [{
+      context: "Xin lỗi vì chưa nghe máy",
+      en: "Sorry, I <strong class='text-[#b45309]'>didn't hear</strong> your call because my phone was on silent.",
+      vn: "Xin lỗi nhé, mình không nghe thấy cuộc gọi vì điện thoại đang để im lặng."
+    }, {
+      context: "Báo tiến độ cho đồng nghiệp",
+      en: "She <strong class='text-[#b45309]'>didn't join</strong> the morning call since she had a client visit.",
+      vn: "Cô ấy không vào cuộc họp sáng nay vì phải đi gặp khách hàng."
+    }]
+  }]
+}, {
+  id: "reg-future",
+  type: "future",
+  title: "Tương lai đơn",
+  enName: "Future Simple",
+  summary: "S + will + Vo",
+  pos: ["S", "+", "will", "+", "Vo"],
+  neg: ["S", "+", "won't", "+", "Vo"],
+  note: "Trong giao tiếp thường nói tắt I'll, we'll, won't cho tự nhiên hơn.",
+  usages: [{
+    desc: "Dự đoán, ước lượng về tương lai",
+    pos: [{
+      context: "Nhắc bạn trước khi ra ngoài",
+      en: "Bring a jacket — I think it<strong class='text-[#b45309]'>'ll get</strong> chilly tonight.",
+      vn: "Mang theo áo khoác đi — mình nghĩ tối nay trời sẽ trở lạnh đó."
+    }, {
+      context: "Động viên bạn trước buổi phỏng vấn",
+      en: "Don't worry, you<strong class='text-[#b45309]'>'ll do</strong> great in the interview.",
+      vn: "Đừng lo, bạn sẽ làm tốt buổi phỏng vấn thôi."
+    }],
+    neg: [{
+      context: "Nhắn tin khi kẹt xe",
+      en: "Traffic is light now, so we <strong class='text-[#b45309]'>won't arrive</strong> too late.",
+      vn: "Đường giờ thông thoáng rồi nên tụi mình sẽ không đến quá trễ đâu."
+    }, {
+      context: "Nhận xét về tiến độ dự án",
+      en: "They <strong class='text-[#b45309]'>won't finish</strong> the website this week without extra help.",
+      vn: "Họ sẽ không làm xong website tuần này nếu không có thêm người phụ."
+    }]
+  }, {
+    desc: "Quyết định hoặc lời hứa ngay lúc nói",
+    pos: [{
+      context: "Kết thúc cuộc gọi với đồng nghiệp",
+      en: "I<strong class='text-[#b45309]'>'ll text</strong> you the address as soon as I leave home.",
+      vn: "Mình sẽ nhắn địa chỉ cho bạn ngay khi rời khỏi nhà."
+    }, {
+      context: "Phản ứng nhanh khi phòng nóng",
+      en: "It's pretty warm in here. I<strong class='text-[#b45309]'>'ll turn on</strong> the fan.",
+      vn: "Trong này hơi nóng nhỉ. Để mình bật quạt lên."
+    }],
+    neg: [{
+      context: "Cam kết giữ bí mật",
+      en: "Thanks for telling me — I <strong class='text-[#b45309]'>won't mention</strong> it to anyone.",
+      vn: "Cảm ơn đã chia sẻ — mình sẽ không nói với ai đâu."
+    }, {
+      context: "Từ chối lịch hẹn tối nay",
+      en: "I'm exhausted today, so I <strong class='text-[#b45309]'>won't stay</strong> out late tonight.",
+      vn: "Hôm nay mình mệt rã rời rồi, tối nay mình không đi chơi khuya đâu."
+    }]
+  }]
+}, {
+  id: "reg-pres-cont",
+  type: "present-cont",
+  title: "Hiện tại tiếp diễn",
+  enName: "Present Continuous",
+  summary: "S + am/is/are + V-ing",
+  pos: ["S", "+", "am / is / are", "+", "V-ing"],
+  neg: ["S", "+", "am not / isn't / aren't", "+", "V-ing"],
+  note: "Ngoài hành động ngay lúc nói, người bản xứ dùng thì này rất nhiều cho lịch hẹn chắc chắn trong tương lai gần.",
+  usages: [{
+    desc: "Đang xảy ra ngay lúc nói",
+    pos: [{
+      context: "Nghe điện thoại khi đang bận",
+      en: "Hold on, I<strong class='text-[#b45309]'>'m just finishing</strong> an email. Give me two minutes.",
+      vn: "Đợi mình chút, mình đang gửi nốt cái email. Cho mình hai phút nhé."
+    }, {
+      context: "Nhắn tin báo vị trí",
+      en: "We<strong class='text-[#b45309]'>'re waiting</strong> for you right outside the main gate.",
+      vn: "Tụi mình đang đợi bạn ngay ngoài cổng chính đây."
+    }],
+    neg: [{
+      context: "Giải thích khi chưa bắt đầu họp",
+      en: "I<strong class='text-[#b45309]'>'m not sharing</strong> my screen yet — wait a second.",
+      vn: "Mình chưa chia sẻ màn hình đâu — đợi mình một chút."
+    }, {
+      context: "Nhắc khéo trong lớp học",
+      en: "Hey, they <strong class='text-[#b45309]'>aren't paying</strong> attention to the instructions.",
+      vn: "Này, họ đang không để ý phần hướng dẫn kìa."
+    }]
+  }, {
+    desc: "Đang diễn ra dạo gần đây",
+    pos: [{
+      context: "Hỏi thăm cuộc sống bạn bè",
+      en: "I<strong class='text-[#b45309]'>'m looking</strong> for a quieter room closer to campus.",
+      vn: "Dạo này mình đang tìm một phòng trọ yên tĩnh hơn gần trường."
+    }, {
+      context: "Nói về kế hoạch tự học",
+      en: "She<strong class='text-[#b45309]'>'s practicing</strong> speaking every evening for her VSTEP test.",
+      vn: "Dạo này tối nào cô ấy cũng luyện nói để thi VSTEP."
+    }],
+    neg: [{
+      context: "Than phiền với bạn thân",
+      en: "I<strong class='text-[#b45309]'>'m not sleeping</strong> well lately because of the noisy street.",
+      vn: "Dạo gần đây mình ngủ không ngon vì ngoài đường ồn quá."
+    }, {
+      context: "Cập nhật tình hình công việc",
+      en: "Sales <strong class='text-[#b45309]'>aren't growing</strong> as fast as we hoped this month.",
+      vn: "Tháng này doanh số chưa tăng nhanh như bên mình kỳ vọng."
+    }]
+  }, {
+    desc: "Kế hoạch đã chốt lịch trong tương lai gần",
+    pos: [{
+      context: "Rủ nhau đi ăn nhưng bận lịch",
+      en: "Sorry, I<strong class='text-[#b45309]'>'m meeting</strong> my team lead for lunch tomorrow.",
+      vn: "Tiếc quá, trưa mai mình hẹn ăn trưa với trưởng nhóm rồi."
+    }, {
+      context: "Kể kế hoạch nghỉ phép",
+      en: "We<strong class='text-[#b45309]'>'re flying</strong> to Da Nang on Friday morning.",
+      vn: "Sáng thứ Sáu tụi mình bay ra Đà Nẵng."
+    }],
+    neg: [{
+      context: "Báo lại lịch trực cuối tuần",
+      en: "I<strong class='text-[#b45309]'>'m not coming</strong> to the office this Saturday.",
+      vn: "Thứ Bảy này mình không lên văn phòng đâu."
+    }, {
+      context: "Cập nhật danh sách tham dự",
+      en: "Minh <strong class='text-[#b45309]'>isn't joining</strong> tonight's dinner because he's out of town.",
+      vn: "Tối nay Minh không đi ăn cùng vì cậu ấy đang đi công tác rồi."
+    }]
+  }]
+}, {
+  id: "reg-pres-perf",
+  type: "present-perf",
+  title: "Hiện tại hoàn thành",
+  enName: "Present Perfect",
+  summary: "S + have/has + V3/ed",
+  pos: ["S", "+", "have / has", "+", "V3/ed"],
+  neg: ["S", "+", "haven't / hasn't", "+", "V3/ed"],
+  note: "Đừng kèm mốc thời gian đã đóng (như yesterday, last year) với thì này. Dùng for + khoảng thời gian, since + mốc bắt đầu.",
+  usages: [{
+    desc: "Trải nghiệm tính tới hiện tại (không nêu rõ lúc nào)",
+    pos: [{
+      context: "Bàn chuyện chọn quán ăn",
+      en: "I<strong class='text-[#b45309]'>'ve eaten</strong> there before, and the portions are huge.",
+      vn: "Mình từng ăn ở đó rồi, phần ăn đầy đặn lắm."
+    }, {
+      context: "Kể kinh nghiệm du lịch",
+      en: "She <strong class='text-[#b45309]'>has visited</strong> Hoi An twice and still loves it.",
+      vn: "Cô ấy đi Hội An hai lần rồi mà vẫn mê."
+    }],
+    neg: [{
+      context: "Hỏi bạn đã xem phim chưa",
+      en: "No spoilers please — I <strong class='text-[#b45309]'>haven't watched</strong> the final episode yet.",
+      vn: "Đừng kể trước nhé — mình chưa xem tập cuối đâu."
+    }, {
+      context: "Trao đổi với quản lý",
+      en: "He <strong class='text-[#b45309]'>hasn't used</strong> this software before, so let's show him around.",
+      vn: "Anh ấy chưa dùng phần mềm này bao giờ, tụi mình hướng dẫn giúp nhé."
+    }]
+  }, {
+    desc: "Bắt đầu từ quá khứ và vẫn tiếp diễn đến bây giờ",
+    pos: [{
+      context: "Hỏi thăm thâm niên công việc",
+      en: "I<strong class='text-[#b45309]'>'ve worked</strong> at this hospital for nearly four years.",
+      vn: "Tôi làm việc ở bệnh viện này gần bốn năm rồi."
+    }, {
+      context: "Nói về tình bạn lâu năm",
+      en: "They <strong class='text-[#b45309]'>have known</strong> each other since high school.",
+      vn: "Họ quen nhau từ hồi cấp ba đến giờ."
+    }],
+    neg: [{
+      context: "Gặp lại bạn cũ",
+      en: "Long time no see! We <strong class='text-[#b45309]'>haven't caught up</strong> in ages.",
+      vn: "Lâu quá không gặp! Bao lâu rồi tụi mình chưa ngồi trò chuyện."
+    }, {
+      context: "Kiểm tra đơn đặt hàng",
+      en: "I <strong class='text-[#b45309]'>haven't received</strong> any confirmation email since Monday.",
+      vn: "Từ thứ Hai đến giờ mình vẫn chưa nhận được email xác nhận nào."
+    }]
+  }]
+}];
+var VERB_TOBE_TENSES = [{
+  id: "be-present",
+  type: "present",
+  title: "Hiện tại đơn với tobe",
+  enName: "am / is / are",
+  summary: "S + am/is/are + ...",
+  pos: ["S", "+", "am / is / are", "+", "..."],
+  neg: ["S", "+", "am not / isn't / aren't", "+", "..."],
+  note: "Dùng tobe khi sau chủ ngữ là tính từ (busy, ready), danh từ (a designer) hoặc nơi chốn (at home).",
+  usages: [{
+    desc: "Tình trạng, đặc điểm, vai trò ở hiện tại",
+    pos: [{
+      context: "Trả lời đồng nghiệp qua tin nhắn",
+      en: "I<strong class='text-[#b45309]'>'m</strong> free after 3 p.m. if you want to chat.",
+      vn: "Sau 3 giờ chiều mình rảnh, nếu bạn muốn trao đổi nhé."
+    }, {
+      context: "Khen quán mới với bạn bè",
+      en: "The coffee here <strong class='text-[#b45309]'>is</strong> really good and the staff <strong class='text-[#b45309]'>are</strong> friendly.",
+      vn: "Cà phê ở đây rất ngon và nhân viên thân thiện."
+    }],
+    neg: [{
+      context: "Báo tin cho bạn khi xem giá",
+      en: "Don't worry, the ticket <strong class='text-[#b45309]'>isn't</strong> as expensive as I thought.",
+      vn: "Đừng lo, vé không đắt như mình tưởng đâu."
+    }, {
+      context: "Giải thích khi chưa sẵn sàng",
+      en: "We <strong class='text-[#b45309]'>aren't</strong> ready to launch the new page yet.",
+      vn: "Bên mình vẫn chưa sẵn sàng mở trang mới."
+    }]
+  }]
+}, {
+  id: "be-past",
+  type: "past",
+  title: "Quá khứ đơn với tobe",
+  enName: "was / were",
+  summary: "S + was/were + ...",
+  pos: ["S", "+", "was / were", "+", "..."],
+  neg: ["S", "+", "wasn't / weren't", "+", "..."],
+  note: "I / he / she / it / danh từ số ít → was. You / we / they / danh từ số nhiều → were.",
+  usages: [{
+    desc: "Trạng thái, nơi chốn đã qua trong quá khứ",
+    pos: [{
+      context: "Review chuyến đi với bạn bè",
+      en: "The trip to Da Lat <strong class='text-[#b45309]'>was</strong> exhausting, but totally worth it.",
+      vn: "Chuyến đi Đà Lạt hơi mệt nhưng thật sự rất đáng."
+    }, {
+      context: "Kể về thời sinh viên",
+      en: "Nam and I <strong class='text-[#b45309]'>were</strong> roommates during our first year.",
+      vn: "Nam và mình từng ở cùng phòng hồi năm nhất đại học."
+    }],
+    neg: [{
+      context: "Xin lỗi vì phản hồi chậm",
+      en: "Sorry, I <strong class='text-[#b45309]'>wasn't</strong> at my desk when you stopped by.",
+      vn: "Xin lỗi nhé, lúc bạn ghé qua mình không có ở bàn làm việc."
+    }, {
+      context: "Nhận xét sau buổi sự kiện",
+      en: "The sound system <strong class='text-[#b45309]'>wasn't</strong> clear, so people <strong class='text-[#b45309]'>weren't</strong> happy.",
+      vn: "Âm thanh không rõ nên mọi người không hài lòng lắm."
+    }]
+  }]
+}, {
+  id: "be-future",
+  type: "future",
+  title: "Tương lai đơn với tobe",
+  enName: "will be / won't be",
+  summary: "S + will be + ...",
+  pos: ["S", "+", "will be", "+", "..."],
+  neg: ["S", "+", "won't be", "+", "..."],
+  note: "Sau will / won't luôn là be nguyên mẫu (không dùng will is hay will are).",
+  usages: [{
+    desc: "Dự đoán trạng thái hoặc lịch có mặt sắp tới",
+    pos: [{
+      context: "Báo giờ quay lại cho đồng nghiệp",
+      en: "I<strong class='text-[#b45309]'>'ll be</strong> back in the office around 2 p.m.",
+      vn: "Khoảng 2 giờ chiều mình sẽ quay lại văn phòng."
+    }, {
+      context: "Tư vấn cho khách hàng",
+      en: "Friday mornings <strong class='text-[#b45309]'>will be</strong> much quieter if you want to drop by.",
+      vn: "Sáng thứ Sáu sẽ vắng hơn nhiều nếu bạn muốn ghé qua."
+    }],
+    neg: [{
+      context: "Xin đổi lịch hẹn",
+      en: "I <strong class='text-[#b45309]'>won't be</strong> available tomorrow morning — can we do 3 p.m.?",
+      vn: "Sáng mai mình không rảnh rồi — mình dời sang 3 giờ chiều được không?"
+    }, {
+      context: "Trấn an đồng đội trước buổi thuyết trình",
+      en: "Relax, it <strong class='text-[#b45309]'>won't be</strong> as tough as last week's pitch.",
+      vn: "Thư giãn đi, sẽ không căng như buổi trình bày tuần trước đâu."
+    }]
+  }]
+}];
+var VERB_PARAGRAPHS = [{
+  id: "para-1",
+  code: "Đoạn 1",
+  title: "Một ngày đi làm bình thường",
+  count: 4,
+  vn: "Tôi là nhân viên văn phòng và công ty tôi ở khá gần nhà. Mỗi sáng tôi thường đi bộ đi làm để tiết kiệm thời gian. Tối qua trời rất mát nên tôi đã ra công viên chạy bộ cùng bạn. Ngày mai tôi sẽ rảnh sớm hơn nên tôi sẽ nấu một bữa tối ngon ở nhà.",
+  vocab: "office worker · pretty close to · walk to work · save time · cool · go jogging · free · earlier · cook dinner",
+  enHtml: "<strong class='text-[#b45309]'>I'm</strong> an office worker, and my company <strong class='text-[#b45309]'>is</strong> pretty close to my home. Every morning, I usually <strong class='text-[#0f172a]'>walk</strong> to work to save time. Last night the weather <strong class='text-[#b45309]'>was</strong> really cool, so I <strong class='text-[#0f172a]'>went jogging</strong> in the park with a friend. Tomorrow <strong class='text-[#b45309]'>I'll be</strong> free earlier, so <strong class='text-[#0f172a]'>I'll cook</strong> a nice dinner at home."
+}, {
+  id: "para-2",
+  code: "Đoạn 2",
+  title: "Quán cà phê & hẹn bạn cuối tuần",
+  count: 6,
+  vn: "Cuối tuần này tôi khá bận nhưng chiều Chủ nhật tôi sẽ rảnh. Bạn thân của tôi đã sống ở thành phố này được ba năm rồi. Tuần trước chúng tôi đã thử một quán cà phê mới và đồ uống ở đó rất ngon. Tuy nhiên, quán hơi đông nên chúng tôi không ở lại lâu. Dạo này tôi đang tìm một quán yên tĩnh hơn để ngồi đọc sách. Nếu quán mới ổn, tôi sẽ nhắn bạn ngay và mọi người sẽ rất vui.",
+  vocab: "pretty busy · free · best friend · for three years · try · a new cafe · a bit crowded · stay long · look for · quieter · text you · right away",
+  enHtml: "<strong class='text-[#b45309]'>I'm</strong> pretty busy this weekend, but <strong class='text-[#b45309]'>I'll be</strong> free on Sunday afternoon. My best friend <strong class='text-[#0f172a]'>has lived</strong> in this city for three years. Last week we <strong class='text-[#0f172a]'>tried</strong> a new cafe, and the drinks there <strong class='text-[#b45309]'>were</strong> really good. However, the place <strong class='text-[#b45309]'>was</strong> a bit crowded, so we <strong class='text-[#0f172a]'>didn't stay</strong> long. These days <strong class='text-[#0f172a]'>I'm looking for</strong> a quieter place to read books. If the new place <strong class='text-[#b45309]'>is</strong> good, <strong class='text-[#0f172a]'>I'll text</strong> you right away, and everyone <strong class='text-[#b45309]'>will be</strong> really happy."
+}];
+var VERB_MODALS = [{
+  name: "can / can't",
+  meaning: "Có thể / không thể",
+  desc: "Khả năng, kỹ năng hoặc sự cho phép.",
+  examples: [{
+    en: "I <strong class='text-[#b45309]'>can pay</strong> by QR code, right?",
+    vn: "Mình thanh toán bằng mã QR được đúng không?"
+  }, {
+    en: "Sorry, I <strong class='text-[#b45309]'>can't open</strong> that file on my phone.",
+    vn: "Xin lỗi nhé, mình không mở được tệp đó trên điện thoại."
+  }]
+}, {
+  name: "should / shouldn't",
+  meaning: "Nên / không nên",
+  desc: "Lời khuyên hoặc gợi ý hợp lý.",
+  examples: [{
+    en: "You <strong class='text-[#b45309]'>should leave</strong> early to avoid traffic.",
+    vn: "Bạn nên đi sớm để tránh kẹt xe."
+  }, {
+    en: "You <strong class='text-[#b45309]'>shouldn't stay</strong> up late before the presentation.",
+    vn: "Bạn không nên thức khuya trước buổi thuyết trình."
+  }]
+}, {
+  name: "must / have to",
+  meaning: "Phải",
+  desc: "Bắt buộc hoặc quy định (he/she/it → has to).",
+  examples: [{
+    en: "I <strong class='text-[#b45309]'>have to finish</strong> this slide before noon.",
+    vn: "Mình phải làm xong slide này trước giờ trưa."
+  }, {
+    en: "Visitors <strong class='text-[#b45309]'>must sign in</strong> at the front desk.",
+    vn: "Khách phải đăng ký ở quầy lễ tân."
+  }]
+}, {
+  name: "will / won't",
+  meaning: "Sẽ / sẽ không",
+  desc: "Ý định, lời hứa hoặc dự đoán.",
+  examples: [{
+    en: "I<strong class='text-[#b45309]'>'ll meet</strong> you downstairs in five minutes.",
+    vn: "Năm phút nữa mình xuống sảnh gặp bạn nhé."
+  }, {
+    en: "We <strong class='text-[#b45309]'>won't charge</strong> extra for delivery.",
+    vn: "Bên mình sẽ không tính thêm phí giao hàng."
+  }]
+}, {
+  name: "may / might",
+  meaning: "Có thể (chưa chắc)",
+  desc: "Khả năng xảy ra, chưa chắc chắn.",
+  examples: [{
+    en: "Bring a raincoat — it <strong class='text-[#b45309]'>might rain</strong> later.",
+    vn: "Mang áo mưa đi — lát nữa có thể mưa đó."
+  }, {
+    en: "We <strong class='text-[#b45309]'>may need</strong> ten more minutes to wrap up.",
+    vn: "Bên mình có thể cần thêm mười phút để chốt."
+  }]
+}, {
+  name: "don't / doesn't have to",
+  meaning: "Không cần phải",
+  desc: "Không bắt buộc (khác mustn't là cấm làm).",
+  examples: [{
+    en: "You <strong class='text-[#b45309]'>don't have to pay</strong> now — split it later.",
+    vn: "Bạn không cần trả ngay đâu — lát nữa chia sau."
+  }, {
+    en: "She <strong class='text-[#b45309]'>doesn't have to commute</strong> on Fridays.",
+    vn: "Thứ Sáu cô ấy không cần lên công ty."
+  }]
+}];
+var VERB_MODAL_PARAGRAPHS = [{
+  id: "modal-para-1",
+  code: "Đoạn 1",
+  title: "Lời khuyên trước buổi phỏng vấn",
+  count: 4,
+  vn: "Bạn trông hơi căng thẳng vì buổi phỏng vấn ngày mai. Bạn nên đi ngủ sớm tối nay và không nên thức quá khuya. Bạn phải mang theo một bản CV in sẵn, nhưng bạn không cần phải mặc vest quá trang trọng đâu. Nếu bạn giữ bình tĩnh, bạn chắc chắn có thể trả lời tốt mọi câu hỏi.",
+  vocab: "nervous · interview · go to bed early · stay up late · printed copy of your CV · formal suit · stay calm · answer every question",
+  enHtml: "You look a bit nervous about tomorrow's interview. You <strong class='text-[#b45309]'>should go</strong> to bed early tonight and <strong class='text-[#b45309]'>shouldn't stay</strong> up too late. You <strong class='text-[#b45309]'>have to bring</strong> a printed copy of your CV, though you <strong class='text-[#b45309]'>don't have to wear</strong> a formal suit. If you stay calm, you <strong class='text-[#b45309]'>can answer</strong> every question well."
+}, {
+  id: "modal-para-2",
+  code: "Đoạn 2",
+  title: "Quy định & kế hoạch chuyến công tác",
+  count: 6,
+  vn: "Nhóm chúng tôi sẽ có một chuyến công tác ngắn vào thứ Năm tới. Mọi người phải có mặt ở sân bay trước 7 giờ sáng vì chuyến bay có thể khởi hành đúng giờ. Trưởng nhóm nói chúng tôi phải gửi tài liệu trước cho khách, nên tôi không thể về sớm tối nay. Tuy nhiên, bạn không cần phải mang theo laptop đâu vì phòng họp đã có sẵn máy tính rồi. Chúng ta cũng không được quên thẻ nhân viên khi vào tòa nhà. Tôi sẽ nhắn cho cả nhóm ngay khi xe tới.",
+  vocab: "business trip · next Thursday · airport · flight · leave on time · slides · leave early · laptop · meeting room · staff IDs · text the group",
+  enHtml: "Our team <strong class='text-[#b45309]'>will have</strong> a short business trip next Thursday. Everyone <strong class='text-[#b45309]'>has to arrive</strong> at the airport before 7 a.m. because the flight <strong class='text-[#b45309]'>might leave</strong> on time. Our lead says we <strong class='text-[#b45309]'>must send</strong> the slides to the client first, so I <strong class='text-[#b45309]'>can't leave</strong> early tonight. However, you <strong class='text-[#b45309]'>don't have to bring</strong> a laptop since the meeting room already has computers. We also <strong class='text-[#b45309]'>mustn't forget</strong> our staff IDs when we enter the building. <strong class='text-[#b45309]'>I'll text</strong> the group as soon as the car arrives."
+}];
+var VERB_PASSIVE_FORMS = [{
+  tense: "Hiện tại đơn",
+  tobe: "is / are",
+  v3: "sent",
+  en: "The report <strong class='text-[#b45309]'>is</strong> <strong class='text-[#0f172a]'>sent</strong> every Friday.",
+  vn: "Báo cáo được gửi vào mỗi thứ Sáu."
+}, {
+  tense: "Quá khứ đơn",
+  tobe: "was / were",
+  v3: "sent",
+  en: "The report <strong class='text-[#b45309]'>was</strong> <strong class='text-[#0f172a]'>sent</strong> yesterday.",
+  vn: "Báo cáo đã được gửi hôm qua."
+}, {
+  tense: "Tương lai đơn",
+  tobe: "will be",
+  v3: "sent",
+  en: "The report <strong class='text-[#b45309]'>will be</strong> <strong class='text-[#0f172a]'>sent</strong> tomorrow.",
+  vn: "Báo cáo sẽ được gửi ngày mai."
+}, {
+  tense: "Can (Modal)",
+  tobe: "can be",
+  v3: "sent",
+  en: "The report <strong class='text-[#b45309]'>can be</strong> <strong class='text-[#0f172a]'>sent</strong> by email.",
+  vn: "Báo cáo có thể được gửi qua email."
+}, {
+  tense: "Should (Modal)",
+  tobe: "should be",
+  v3: "sent",
+  en: "The report <strong class='text-[#b45309]'>should be</strong> <strong class='text-[#0f172a]'>sent</strong> before noon.",
+  vn: "Báo cáo nên được gửi trước giờ trưa."
+}];
+var VERB_PASSIVE_QUIZ_1 = [{
+  context: "Cập nhật khi lấy xe ở tiệm sửa",
+  text: "The brakes ________ this morning, so it's safe to drive now.",
+  options: ["fixed", "were fixed"],
+  correct: "were fixed",
+  vn: "Phanh xe đã được sửa xong sáng nay, giờ lái an toàn rồi.",
+  exp: "Phanh xe không tự sửa mà ĐƯỢC sửa (bị động quá khứ) → were fixed."
+}, {
+  context: "Kể kế hoạch của anh trai bạn",
+  text: "My brother ________ a small coffee shop next month.",
+  options: ["will open", "will be opened"],
+  correct: "will open",
+  vn: "Anh trai tôi sẽ mở một quán cà phê nhỏ vào tháng tới.",
+  exp: "Anh trai CHỦ ĐỘNG mở quán → will open."
+}, {
+  context: "Thông báo lịch vệ sinh văn phòng",
+  text: "The kitchen area ________ every Friday afternoon.",
+  options: ["cleans", "is cleaned"],
+  correct: "is cleaned",
+  vn: "Khu vực bếp được dọn dẹp vào mỗi chiều thứ Sáu.",
+  exp: "Khu bếp ĐƯỢC dọn (bị động hiện tại đơn) → is cleaned."
+}, {
+  context: "Nói về nguồn gốc một công cụ trong nhóm",
+  text: "Our team ________ this booking app in less than two months.",
+  options: ["built", "was built"],
+  correct: "built",
+  vn: "Nhóm chúng tôi đã xây dựng ứng dụng đặt lịch này trong chưa đầy hai tháng.",
+  exp: "Nhóm CHỦ ĐỘNG xây ứng dụng → built."
+}, {
+  context: "Nhắc khách về ngôn ngữ sử dụng tại quầy",
+  text: "English ________ at the front desk, so feel free to ask.",
+  options: ["speaks", "is spoken"],
+  correct: "is spoken",
+  vn: "Ở quầy lễ tân có thể nói tiếng Anh nên bạn cứ thoải mái hỏi nhé.",
+  exp: "Tiếng Anh ĐƯỢC nói → is spoken."
+}, {
+  context: "Giới thiệu tính năng mới của ứng dụng",
+  level: "B1–B2",
+  text: "The new feature ________ to cut down waiting time at checkout.",
+  options: ["designed", "was designed"],
+  correct: "was designed",
+  vn: "Tính năng mới được thiết kế để rút ngắn thời gian chờ thanh toán.",
+  exp: "Tính năng ĐƯỢC thiết kế → was designed."
+}, {
+  context: "Kết thúc buổi phỏng vấn với ứng viên",
+  level: "B1–B2",
+  text: "Final results ________ by email early next week.",
+  options: ["will send", "will be sent"],
+  correct: "will be sent",
+  vn: "Kết quả cuối cùng sẽ được gửi qua email vào đầu tuần tới.",
+  exp: "Kết quả SẼ ĐƯỢC gửi → will be sent."
+}];
+var VERB_PASSIVE_PARAGRAPH = {
+  id: "passive-para-1",
+  code: "BT 5B",
+  title: "Chuyện đặt hàng online",
+  count: 6,
+  vn: "Hôm qua tôi đã đặt một chiếc đèn bàn mới trên mạng. Ngay sau khi tôi thanh toán, một email xác nhận được gửi tới hộp thư của tôi. Ở cửa hàng này, mọi đơn hàng đều được đóng gói cẩn thận trong ngày. Hộp hàng của tôi đã được giao đến nhà vào sáng nay và tôi rất thích nó. Tuy nhiên, nếu sản phẩm bị hỏng, nó có thể được đổi miễn phí trong vòng bảy ngày. Lần tới tôi sẽ mua thêm vài món đồ nữa ở đó.",
+  vocab: "order · desk lamp · online · confirmation email · inbox · pack carefully · deliver · damaged · exchange · for free · within seven days",
+  enHtml: "Yesterday I <strong class='text-[#0f172a]'>ordered</strong> a new desk lamp online. Right after I <strong class='text-[#0f172a]'>paid</strong>, a confirmation email <strong class='text-[#b45309]'>was sent</strong> to my inbox. At this shop, all orders <strong class='text-[#b45309]'>are packed</strong> carefully on the same day. My package <strong class='text-[#b45309]'>was delivered</strong> this morning, and I really <strong class='text-[#0f172a]'>like</strong> it. However, if a product <strong class='text-[#b45309]'>is damaged</strong>, it <strong class='text-[#b45309]'>can be exchanged</strong> for free within seven days. Next time, <strong class='text-[#0f172a]'>I'll buy</strong> a few more things there."
 };
 
-// --- CÁC PHÂN ĐOẠN CỦA MÔ ĐUN ---
+// ==========================================
+// COMPONENT CHÍNH: VerbModule (được gọi từ main.js)
+// ==========================================
 
-function SectionIntro() {
-  var scrollToSection = function scrollToSection(id) {
-    var el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-      });
-    }
+var VerbSectionRegular = function VerbSectionRegular() {
+  var _useState13 = useState(["reg-present"]),
+    _useState14 = _slicedToArray(_useState13, 2),
+    openIds = _useState14[0],
+    setOpenIds = _useState14[1];
+  var allOpen = openIds.length === VERB_REGULAR_TENSES.length;
+  var toggleOne = function toggleOne(id) {
+    setOpenIds(function (prev) {
+      return prev.includes(id) ? prev.filter(function (x) {
+        return x !== id;
+      }) : [].concat(_toConsumableArray(prev), [id]);
+    });
   };
-  return /*#__PURE__*/React.createElement("div", {
-    className: "grid grid-cols-1 md:grid-cols-3 gap-4 mb-12"
-  }, /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    onClick: function onClick() {
-      return scrollToSection("section-regular-verbs");
-    },
-    className: "bg-blue-50 hover:bg-blue-100/80 border border-blue-200 hover:border-blue-300 p-5 rounded-2xl shadow-sm hover:shadow-md transition-all text-left cursor-pointer group"
-  }, /*#__PURE__*/React.createElement(Activity, {
-    className: "text-blue-600 mb-3 w-8 h-8 group-hover:scale-110 transition-transform"
-  }), /*#__PURE__*/React.createElement("h3", {
-    className: "font-bold text-blue-900 text-lg mb-1"
-  }, "1. \u0110\u1ED9ng t\u1EEB th\u01B0\u1EDDng"), /*#__PURE__*/React.createElement("p", {
-    className: "text-sm text-blue-700/80"
-  }, "Di\u1EC5n t\u1EA3 h\xE0nh \u0111\u1ED9ng (ch\u1EA1y, nh\u1EA3y, \u0103n, ng\u1EE7...).")), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    onClick: function onClick() {
-      return scrollToSection("section-tobe-verbs");
-    },
-    className: "bg-emerald-50 hover:bg-emerald-100/80 border border-emerald-200 hover:border-emerald-300 p-5 rounded-2xl shadow-sm hover:shadow-md transition-all text-left cursor-pointer group"
-  }, /*#__PURE__*/React.createElement(Layers, {
-    className: "text-emerald-600 mb-3 w-8 h-8 group-hover:scale-110 transition-transform"
-  }), /*#__PURE__*/React.createElement("h3", {
-    className: "font-bold text-emerald-900 text-lg mb-1"
-  }, "2. \u0110\u1ED9ng t\u1EEB tobe"), /*#__PURE__*/React.createElement("p", {
-    className: "text-sm text-emerald-700/80"
-  }, "Di\u1EC5n t\u1EA3 tr\u1EA1ng th\xE1i (th\xEC, l\xE0, \u1EDF).")), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    onClick: function onClick() {
-      return scrollToSection("section-modal-verbs");
-    },
-    className: "bg-amber-50 hover:bg-amber-100/80 border border-amber-200 hover:border-amber-300 p-5 rounded-2xl shadow-sm hover:shadow-md transition-all text-left cursor-pointer group"
-  }, /*#__PURE__*/React.createElement(Zap, {
-    className: "text-amber-600 mb-3 w-8 h-8 group-hover:scale-110 transition-transform"
-  }), /*#__PURE__*/React.createElement("h3", {
-    className: "font-bold text-amber-900 text-lg mb-1"
-  }, "3. Khi\u1EBFm khuy\u1EBFt"), /*#__PURE__*/React.createElement("p", {
-    className: "text-sm text-amber-700/80"
-  }, "Th\u1EC3 hi\u1EC7n kh\u1EA3 n\u0103ng, l\u1EDDi khuy\xEAn (can, should...).")));
-}
-function SectionRegularVerbs() {
   return /*#__PURE__*/React.createElement("section", {
-    id: "section-regular-verbs",
-    className: "mb-14 relative z-20 scroll-mt-20 md:scroll-mt-8"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "mb-6"
-  }, /*#__PURE__*/React.createElement("h2", {
-    className: "text-2xl sm:text-3xl font-extrabold text-slate-900 flex items-center gap-3"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "flex items-center justify-center w-10 h-10 rounded-full bg-blue-600 text-white text-lg shrink-0 shadow-md"
-  }, "1"), "\u0110\u1ED9ng T\u1EEB Th\u01B0\u1EDDng"), /*#__PURE__*/React.createElement("p", {
-    className: "text-slate-600 mt-3 text-lg"
-  }, "C\xE1ch chia \u0111\u1ED9ng t\u1EEB th\u01B0\u1EDDng theo 5 th\xEC quan tr\u1ECDng nh\u1EA5t.")), /*#__PURE__*/React.createElement(TenseBlock, {
-    color: "blue",
-    title: "Th\xEC Hi\u1EC7n t\u1EA1i \u0111\u01A1n (Present Simple)",
-    tenseType: "present",
-    forms: [{
-      type: 'khangding',
-      parts: ["S", "+", "Vo - Vs/es"]
-    }, {
-      type: 'phuding',
-      parts: ["S", "+", "don't - doesn't", "+", "Vo"]
-    }],
-    usages: [{
-      desc: "Nói về một hành động lặp đi lặp lại nhiều lần (Thói quen)",
-      pos: [{
-        en: "I usually <strong class='text-blue-600'>walk</strong> to the park on Fridays.",
-        vn: "Tôi thường đi bộ ra công viên vào thứ Sáu."
-      }, {
-        en: "We <strong class='text-blue-600'>take</strong> the bus to work every morning.",
-        vn: "Chúng tôi bắt xe buýt đi làm mỗi sáng."
-      }],
-      neg: [{
-        en: "I <strong class='text-blue-600'>don't like</strong> crowded places.",
-        vn: "Tôi không thích những nơi đông người."
-      }, {
-        en: "She <strong class='text-blue-600'>doesn't have</strong> much free time.",
-        vn: "Cô ấy không có nhiều thời gian rảnh."
-      }]
-    }, {
-      desc: "Nói về một sự thật hiển nhiên (thông tin cá nhân, sự việc luôn đúng)",
-      pos: [{
-        en: "I <strong class='text-blue-600'>come</strong> from Ca Mau.",
-        vn: "Tôi đến từ Cà Mau."
-      }, {
-        en: "My brother <strong class='text-blue-600'>works</strong> in a bank.",
-        vn: "Anh trai tôi làm việc ở ngân hàng."
-      }],
-      neg: [{
-        en: "I <strong class='text-blue-600'>don't drink</strong> coffee in the evening.",
-        vn: "Tôi không uống cà phê vào buổi tối."
-      }, {
-        en: "My family <strong class='text-blue-600'>doesn't watch</strong> TV during dinner.",
-        vn: "Gia đình tôi không xem TV trong lúc ăn tối."
-      }]
-    }]
-  }), /*#__PURE__*/React.createElement(TenseBlock, {
-    color: "blue",
-    title: "Th\xEC Qu\xE1 kh\u1EE9 \u0111\u01A1n (Past Simple)",
-    tenseType: "past",
-    forms: [{
-      type: 'khangding',
-      parts: ["S", "+", "V2/ed"]
-    }, {
-      type: 'phuding',
-      parts: ["S", "+", "didn't", "+", "Vo"]
-    }],
-    usages: [{
-      desc: "Kể lại một sự kiện đã xảy ra và đã kết thúc trong quá khứ",
-      pos: [{
-        en: "I <strong class='text-blue-600'>finished</strong> university in 2020.",
-        vn: "Tôi học xong đại học năm 2020."
-      }, {
-        en: "We <strong class='text-blue-600'>went</strong> to the beach yesterday.",
-        vn: "Hôm qua chúng tôi đi biển."
-      }],
-      neg: [{
-        en: "I <strong class='text-blue-600'>didn't go</strong> to the meeting this morning.",
-        vn: "Sáng nay tôi không đi họp."
-      }, {
-        en: "She <strong class='text-blue-600'>didn't pass</strong> the driving test.",
-        vn: "Cô ấy không đỗ bài thi bằng lái xe."
-      }]
-    }]
-  }), /*#__PURE__*/React.createElement(TenseBlock, {
-    color: "blue",
-    title: "Th\xEC T\u01B0\u01A1ng lai \u0111\u01A1n (Future Simple)",
-    tenseType: "future",
-    forms: [{
-      type: 'khangding',
-      parts: ["S", "+", "will", "+", "Vo"]
-    }, {
-      type: 'phuding',
-      parts: ["S", "+", "won't", "+", "Vo"]
-    }],
-    usages: [{
-      desc: "Nói về một kế hoạch, dự đoán trong tương lai (không chắc chắn)",
-      pos: [{
-        en: "I think it <strong class='text-blue-600'>will rain</strong> tomorrow.",
-        vn: "Tôi nghĩ ngày mai trời sẽ mưa."
-      }, {
-        en: "The trip <strong class='text-blue-600'>will be</strong> fun next week.",
-        vn: "Chuyến đi tuần tới sẽ rất vui."
-      }],
-      neg: [{
-        en: "They <strong class='text-blue-600'>won't finish</strong> the game on time.",
-        vn: "Họ sẽ không chơi xong trận đúng giờ."
-      }, {
-        en: "I <strong class='text-blue-600'>won't be</strong> late tomorrow.",
-        vn: "Ngày mai tôi sẽ không đến muộn đâu."
-      }]
-    }, {
-      desc: "Nói về một quyết định ngay tại thời điểm nói",
-      pos: [{
-        en: "I<strong class='text-blue-600'>'ll send</strong> you the money tonight.",
-        vn: "Tối nay tôi sẽ gửi tiền cho bạn."
-      }, {
-        en: "It's too loud. I<strong class='text-blue-600'>'ll close</strong> the door.",
-        vn: "Ồn quá. Tôi sẽ đóng cửa lại."
-      }],
-      neg: [{
-        en: "I'm busy, so I <strong class='text-blue-600'>won't go</strong> to the party.",
-        vn: "Tôi bận rồi nên sẽ không đi tiệc đâu."
-      }, {
-        en: "I <strong class='text-blue-600'>won't buy</strong> this shirt because it's too expensive.",
-        vn: "Tôi sẽ không mua chiếc áo này vì đắt quá."
-      }]
-    }]
-  }), /*#__PURE__*/React.createElement(TenseBlock, {
-    color: "blue",
-    title: "Th\xEC Hi\u1EC7n t\u1EA1i ti\u1EBFp di\u1EC5n (Present Continuous)",
-    tenseType: "present-cont",
-    forms: [{
-      type: 'khangding',
-      parts: ["S", "+", "am - is - are", "+", "Ving"]
-    }, {
-      type: 'phuding',
-      parts: ["S", "+", "am not - isn't - aren't", "+", "Ving"]
-    }],
-    usages: [{
-      desc: "Diễn đạt hành động đang xảy ra ngay tại thời điểm nói",
-      pos: [{
-        en: "I <strong class='text-blue-600'>am preparing</strong> for the VSTEP exam.",
-        vn: "Tôi đang chuẩn bị cho kỳ thi VSTEP."
-      }, {
-        en: "My dad <strong class='text-blue-600'>is talking</strong> to a friend.",
-        vn: "Bố tôi đang nói chuyện với một người bạn."
-      }],
-      neg: [{
-        en: "I <strong class='text-blue-600'>am not working</strong> right now.",
-        vn: "Bây giờ tôi đang không làm việc."
-      }, {
-        en: "They <strong class='text-blue-600'>aren't listening</strong> to the teacher.",
-        vn: "Họ đang không lắng nghe giáo viên."
-      }]
-    }, {
-      desc: "Diễn đạt hành động đang xảy ra xung quanh thời điểm nói (dạo này)",
-      pos: [{
-        en: "We <strong class='text-blue-600'>are looking</strong> for a new apartment.",
-        vn: "Dạo này chúng tôi đang tìm một căn hộ mới."
-      }, {
-        en: "She <strong class='text-blue-600'>is learning</strong> Chinese these days.",
-        vn: "Dạo này cô ấy đang học tiếng Trung."
-      }],
-      neg: [{
-        en: "I <strong class='text-blue-600'>am not sleeping</strong> well these days.",
-        vn: "Dạo này tôi ngủ không ngon."
-      }, {
-        en: "The weather <strong class='text-blue-600'>isn't getting</strong> better today.",
-        vn: "Hôm nay thời tiết vẫn chưa khá hơn."
-      }]
-    }, {
-      desc: "Một kế hoạch chắc chắn sẽ xảy ra trong tương lai gần (đã chốt lịch)",
-      pos: [{
-        en: "I<strong class='text-blue-600'>'m seeing</strong> the doctor tomorrow.",
-        vn: "Ngày mai tôi có lịch đi khám bác sĩ."
-      }, {
-        en: "We <strong class='text-blue-600'>are flying</strong> to Hanoi next Monday.",
-        vn: "Chúng tôi sẽ bay ra Hà Nội vào thứ Hai tới."
-      }],
-      neg: [{
-        en: "I <strong class='text-blue-600'>am not working</strong> this weekend.",
-        vn: "Cuối tuần này tôi không làm việc."
-      }, {
-        en: "She <strong class='text-blue-600'>isn't coming</strong> to the party tonight.",
-        vn: "Tối nay cô ấy sẽ không đến bữa tiệc."
-      }]
-    }]
-  }), /*#__PURE__*/React.createElement(TenseBlock, {
-    color: "blue",
-    title: "Th\xEC Hi\u1EC7n t\u1EA1i ho\xE0n th\xE0nh (Present Perfect)",
-    tenseType: "present-perf",
-    forms: [{
-      type: 'khangding',
-      parts: ["S", "+", "have - has", "+", "V3/ed"]
-    }, {
-      type: 'phuding',
-      parts: ["S", "+", "haven't - hasn't", "+", "V3/ed"]
-    }],
-    usages: [{
-      desc: "Nói về một trải nghiệm cá nhân (tính đến hiện tại)",
-      pos: [{
-        en: "I <strong class='text-blue-600'>have visited</strong> Dalat three times.",
-        vn: "Tôi đã đi Đà Lạt 3 lần rồi."
-      }, {
-        en: "We <strong class='text-blue-600'>have eaten</strong> at that restaurant.",
-        vn: "Chúng tôi đã từng ăn ở nhà hàng đó."
-      }],
-      neg: [{
-        en: "I <strong class='text-blue-600'>haven't tried</strong> sushi before.",
-        vn: "Tôi chưa từng ăn thử sushi trước đây."
-      }, {
-        en: "He <strong class='text-blue-600'>hasn't traveled</strong> abroad.",
-        vn: "Anh ấy chưa từng đi du lịch nước ngoài."
-      }]
-    }, {
-      desc: "Sự việc bắt đầu từ quá khứ và vẫn còn kéo dài đến hiện tại",
-      pos: [{
-        en: "I <strong class='text-blue-600'>have worked</strong> here for 5 years.",
-        vn: "Tôi đã làm việc ở đây được 5 năm rồi."
-      }, {
-        en: "She <strong class='text-blue-600'>has lived</strong> in Ho Chi Minh City since 2015.",
-        vn: "Cô ấy sống ở TP.HCM từ năm 2015."
-      }],
-      neg: [{
-        en: "We <strong class='text-blue-600'>haven't seen</strong> each other for a long time.",
-        vn: "Đã lâu rồi chúng tôi chưa gặp nhau."
-      }, {
-        en: "I <strong class='text-blue-600'>haven't gotten</strong> any messages since yesterday.",
-        vn: "Từ hôm qua đến giờ tôi chưa nhận được tin nhắn nào."
-      }]
-    }]
-  }), /*#__PURE__*/React.createElement(VerbTranslationExercise, {
-    num: "1",
-    title: "B\xE0i t\u1EADp: Di\u1EC5n \u0111\u1EA1t c\xE2u th\u1EF1c t\u1EBF sang ti\u1EBFng Anh",
-    desc: "V\u1EDBi m\u1ED7i c\xE2u ti\u1EBFng Vi\u1EC7t d\u01B0\u1EDBi \u0111\xE2y, h\xE3y x\xE1c \u0111\u1ECBnh Ch\u1EE7 ng\u1EEF, \u0110\u1ED9ng t\u1EEB ch\xEDnh, Th\xEC c\u1EA7n chia, sau \u0111\xF3 vi\u1EBFt c\xE2u ti\u1EBFng Anh ho\xE0n ch\u1EC9nh (7 c\xE2u).",
-    items: [{
-      vn: "Tôi thường kiểm tra email công việc vào mỗi buổi sáng.",
-      vocab: "usually (thường) · work emails (email công việc) · every morning (mỗi buổi sáng)",
-      subject: "I",
-      subjectOptions: ["I", "Work emails", "Every morning"],
-      verb: "check",
-      verbOptions: ["check", "send", "write"],
-      tense: "Hiện tại đơn",
-      tenseOptions: ["Hiện tại đơn", "Quá khứ đơn", "Tương lai đơn", "Hiện tại tiếp diễn", "Hiện tại hoàn thành"],
-      conjugatedHint: "I + check (nguyên mẫu)",
-      tenseReason: "Hành động lặp đi lặp lại theo thói quen",
-      en: "I usually check work emails every morning.",
-      accepted: ["I usually check my work emails every morning.", "I usually check work email every morning.", "Every morning I usually check work emails."],
-      exp: "Thói quen lặp đi lặp lại mỗi sáng → dùng Hiện tại đơn. Chủ ngữ 'I' đi với động từ nguyên mẫu 'check'."
-    }, {
-      vn: "Anh trai tôi làm việc tại một ngân hàng lớn.",
-      vocab: "my brother (anh trai tôi) · at a big bank (tại một ngân hàng lớn)",
-      subject: "My brother",
-      subjectOptions: ["My brother", "I", "A big bank"],
-      verb: "work",
-      verbOptions: ["work", "do", "stay"],
-      tense: "Hiện tại đơn",
-      tenseOptions: ["Hiện tại đơn", "Quá khứ đơn", "Tương lai đơn", "Hiện tại tiếp diễn", "Hiện tại hoàn thành"],
-      conjugatedHint: "My brother + works (thêm -s)",
-      tenseReason: "Thông tin cá nhân / sự thật ở hiện tại",
-      en: "My brother works at a big bank.",
-      accepted: ["My brother works in a big bank.", "My brother works at a large bank.", "My brother works in a large bank."],
-      exp: "Nói về thông tin thực tế ở hiện tại → dùng Hiện tại đơn. Chủ ngữ 'My brother' là số ít nên 'work' thêm -s thành 'works'."
-    }, {
-      vn: "Hôm qua chúng tôi đã ký hợp đồng với khách hàng mới.",
-      vocab: "the contract (hợp đồng) · with the new client (với khách hàng mới) · yesterday (hôm qua)",
-      subject: "We",
-      subjectOptions: ["We", "The contract", "The new client"],
-      verb: "sign",
-      verbOptions: ["sign", "buy", "make"],
-      tense: "Quá khứ đơn",
-      tenseOptions: ["Hiện tại đơn", "Quá khứ đơn", "Tương lai đơn", "Hiện tại tiếp diễn", "Hiện tại hoàn thành"],
-      conjugatedHint: "We + signed (V2/ed)",
-      tenseReason: "Sự việc đã xảy ra và kết thúc ngày hôm qua",
-      en: "We signed the contract with the new client yesterday.",
-      accepted: ["Yesterday we signed the contract with the new client.", "We signed a contract with the new client yesterday.", "We signed the contract with a new client yesterday."],
-      exp: "Sự kiện đã xảy ra và kết thúc trong quá khứ ('hôm qua') → dùng Quá khứ đơn. Động từ 'sign' thêm -ed thành 'signed'."
-    }, {
-      vn: "Sáng nay cô ấy đã không tham dự cuộc họp.",
-      vocab: "attend (tham dự) · the meeting (cuộc họp) · this morning (sáng nay)",
-      subject: "She",
-      subjectOptions: ["She", "The meeting", "This morning"],
-      verb: "attend",
-      verbOptions: ["attend", "speak", "open"],
-      tense: "Quá khứ đơn",
-      tenseOptions: ["Hiện tại đơn", "Quá khứ đơn", "Tương lai đơn", "Hiện tại tiếp diễn", "Hiện tại hoàn thành"],
-      conjugatedHint: "She + didn't attend (didn't + Vo)",
-      tenseReason: "Sự việc đã qua trong quá khứ ở thể phủ định",
-      en: "She didn't attend the meeting this morning.",
-      accepted: ["She did not attend the meeting this morning.", "This morning she didn't attend the meeting.", "This morning she did not attend the meeting."],
-      exp: "Việc không tham dự đã diễn ra vào sáng nay → Quá khứ đơn phủ định: mượn trợ động từ 'didn't' + động từ nguyên mẫu 'attend'."
-    }, {
-      vn: "Tôi sẽ gửi báo cáo cho bạn vào chiều nay.",
-      vocab: "the report (báo cáo) · to you (cho bạn) · this afternoon (chiều nay)",
-      subject: "I",
-      subjectOptions: ["I", "You", "The report"],
-      verb: "send",
-      verbOptions: ["send", "read", "keep"],
-      tense: "Tương lai đơn",
-      tenseOptions: ["Hiện tại đơn", "Quá khứ đơn", "Tương lai đơn", "Hiện tại tiếp diễn", "Hiện tại hoàn thành"],
-      conjugatedHint: "I + will send (will + Vo)",
-      tenseReason: "Quyết định hoặc lời hứa sẽ làm trong tương lai",
-      en: "I will send the report to you this afternoon.",
-      accepted: ["I'll send the report to you this afternoon.", "I will send you the report this afternoon.", "I'll send you the report this afternoon."],
-      exp: "Đưa ra lời hứa / quyết định sẽ làm → dùng Tương lai đơn: 'will + Vo' (will send)."
-    }, {
-      vn: "Dạo này chúng tôi đang tìm một căn hộ mới.",
-      vocab: "look for (tìm kiếm) · a new apartment (một căn hộ mới) · these days (dạo này)",
-      subject: "We",
-      subjectOptions: ["We", "A new apartment", "These days"],
-      verb: "look for",
-      verbOptions: ["look for", "live", "build"],
-      tense: "Hiện tại tiếp diễn",
-      tenseOptions: ["Hiện tại đơn", "Quá khứ đơn", "Tương lai đơn", "Hiện tại tiếp diễn", "Hiện tại hoàn thành"],
-      conjugatedHint: "We + are looking for (am/is/are + V-ing)",
-      tenseReason: "Hành động đang diễn ra xung quanh thời điểm nói ('dạo này')",
-      en: "We are looking for a new apartment these days.",
-      accepted: ["We're looking for a new apartment these days.", "These days we are looking for a new apartment.", "These days we're looking for a new apartment."],
-      exp: "Việc tìm nhà đang diễn ra trong giai đoạn hiện tại ('dạo này') → dùng Hiện tại tiếp diễn: 'are + V-ing' (are looking for)."
-    }, {
-      vn: "Tôi đã làm việc ở công ty này được 5 năm rồi.",
-      vocab: "at this company / for this company (ở công ty này) · for 5 years (được 5 năm)",
-      subject: "I",
-      subjectOptions: ["I", "This company", "5 years"],
-      verb: "work",
-      verbOptions: ["work", "start", "leave"],
-      tense: "Hiện tại hoàn thành",
-      tenseOptions: ["Hiện tại đơn", "Quá khứ đơn", "Tương lai đơn", "Hiện tại tiếp diễn", "Hiện tại hoàn thành"],
-      conjugatedHint: "I + have worked (have/has + V3/ed)",
-      tenseReason: "Sự việc bắt đầu trong quá khứ và vẫn kéo dài đến hiện tại",
-      en: "I have worked at this company for 5 years.",
-      accepted: ["I have worked for this company for 5 years.", "I have worked in this company for 5 years.", "I've worked at this company for 5 years.", "I've worked for this company for 5 years.", "I have worked at this company for five years.", "I have worked for this company for five years."],
-      exp: "Làm việc từ quá khứ và đến nay vẫn còn làm ('được 5 năm rồi') → dùng Hiện tại hoàn thành: 'have + V3/ed' (have worked)."
-    }]
-  }));
-}
-function SectionToBeVerbs() {
+    id: "verb-regular",
+    className: "space-y-4 scroll-mt-20"
+  }, /*#__PURE__*/React.createElement(VerbHeading, {
+    step: "01",
+    title: "\u0110\u1ED9ng t\u1EEB h\xE0nh \u0111\u1ED9ng",
+    subtitle: "B\u1EA5m v\xE0o \xF4 c\xF4ng th\u1EE9c \u0111\u1EC3 xem gi\u1EA3i th\xEDch; b\u1EA5m v\xE0o t\u1EEBng c\xE2u v\xED d\u1EE5 \u0111\u1EC3 xem ngh\u0129a ti\u1EBFng Vi\u1EC7t.",
+    action: /*#__PURE__*/React.createElement("button", {
+      type: "button",
+      onClick: function onClick() {
+        return setOpenIds(allOpen ? [] : VERB_REGULAR_TENSES.map(function (t) {
+          return t.id;
+        }));
+      },
+      className: "self-start sm:self-auto px-3 py-1.5 rounded-[7px] text-xs font-medium border border-[#d4d0c5] bg-[#fdfcfa] text-[#475569] hover:bg-[#f0eee8] transition-colors"
+    }, allOpen ? "Thu gọn tất cả" : "Mở tất cả 5 thì")
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "space-y-2.5"
+  }, VERB_REGULAR_TENSES.map(function (tense) {
+    return /*#__PURE__*/React.createElement(VerbTenseCard, {
+      key: tense.id,
+      tense: tense,
+      isOpen: openIds.includes(tense.id),
+      onToggle: function onToggle() {
+        return toggleOne(tense.id);
+      },
+      accent: "blue"
+    });
+  })));
+};
+var VerbSectionToBe = function VerbSectionToBe() {
+  var _useState15 = useState(["be-present"]),
+    _useState16 = _slicedToArray(_useState15, 2),
+    openIds = _useState16[0],
+    setOpenIds = _useState16[1];
+  var allOpen = openIds.length === VERB_TOBE_TENSES.length;
+  var toggleOne = function toggleOne(id) {
+    setOpenIds(function (prev) {
+      return prev.includes(id) ? prev.filter(function (x) {
+        return x !== id;
+      }) : [].concat(_toConsumableArray(prev), [id]);
+    });
+  };
   return /*#__PURE__*/React.createElement("section", {
-    id: "section-tobe-verbs",
-    className: "mb-14 relative z-20 scroll-mt-20 md:scroll-mt-8"
+    id: "verb-tobe",
+    className: "space-y-4 scroll-mt-20"
+  }, /*#__PURE__*/React.createElement(VerbHeading, {
+    step: "02",
+    title: "\u0110\u1ED9ng t\u1EEB tobe",
+    subtitle: "D\xF9ng \u0111\u1EC3 mi\xEAu t\u1EA3 t\xEDnh ch\u1EA5t, c\u1EA3m x\xFAc, vai tr\xF2 ho\u1EB7c v\u1ECB tr\xED (th\xEC, l\xE0, \u1EDF).",
+    action: /*#__PURE__*/React.createElement("button", {
+      type: "button",
+      onClick: function onClick() {
+        return setOpenIds(allOpen ? [] : VERB_TOBE_TENSES.map(function (t) {
+          return t.id;
+        }));
+      },
+      className: "self-start sm:self-auto px-3 py-1.5 rounded-[7px] text-xs font-medium border border-[#d4d0c5] bg-[#fdfcfa] text-[#475569] hover:bg-[#f0eee8] transition-colors"
+    }, allOpen ? "Thu gọn tất cả" : "Mở tất cả 3 thì")
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-1 lg:grid-cols-2 gap-3"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "mb-6"
-  }, /*#__PURE__*/React.createElement("h2", {
-    className: "text-2xl sm:text-3xl font-extrabold text-slate-900 flex items-center gap-3"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "flex items-center justify-center w-10 h-10 rounded-full bg-emerald-600 text-white text-lg shrink-0 shadow-md"
-  }, "2"), "\u0110\u1ED9ng T\u1EEB tobe"), /*#__PURE__*/React.createElement("p", {
-    className: "text-slate-600 mt-3 text-lg"
-  }, "\u0110\u1ED9ng t\u1EEB tobe m\xF4 t\u1EA3 b\u1EA3n ch\u1EA5t, tr\u1EA1ng th\xE1i, v\u1ECB tr\xED (ngh\u0129a l\xE0: th\xEC, l\xE0, \u1EDF).")), /*#__PURE__*/React.createElement("div", {
-    className: "mb-10"
-  }, /*#__PURE__*/React.createElement("h3", {
-    className: "text-xl font-bold text-emerald-900 mb-5 border-b-2 border-emerald-200 pb-2 inline-block"
-  }, "Khi n\xE0o s\u1EED d\u1EE5ng \u0110\u1ED9ng t\u1EEB tobe?"), /*#__PURE__*/React.createElement("div", {
-    className: "grid grid-cols-1 lg:grid-cols-2 gap-5"
+    className: "rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-4 shadow-[0_1px_2px_rgba(15,23,42,0.05)] flex flex-col gap-3"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "bg-emerald-50/50 p-5 rounded-2xl border border-emerald-200 shadow-sm flex flex-col h-full"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "mb-4"
-  }, /*#__PURE__*/React.createElement(FormulaBox, {
-    parts: ["S", "+", "tobe", "+", "adj"],
-    color: "emerald",
-    align: "left"
-  })), /*#__PURE__*/React.createElement("p", {
-    className: "text-sm text-slate-700 mb-5 font-medium flex-1"
-  }, "D\xF9ng \u0111\u1EC3 mi\xEAu t\u1EA3 ", /*#__PURE__*/React.createElement("strong", {
-    className: "text-rose-600 font-bold"
-  }, "c\u1EA3m x\xFAc, t\xECnh tr\u1EA1ng, t\xEDnh c\xE1ch"), " ho\u1EB7c ", /*#__PURE__*/React.createElement("strong", {
-    className: "text-rose-600 font-bold"
-  }, "\u0111\u1EB7c \u0111i\u1EC3m c\u1EE7a s\u1EF1 v\u1EADt"), "."), /*#__PURE__*/React.createElement("div", {
-    className: "bg-white p-3 rounded-xl border border-slate-100 shadow-sm space-y-3"
-  }, /*#__PURE__*/React.createElement(ClickableSentence, {
-    en: "<span class='text-[10px] font-bold text-emerald-600 border border-emerald-300 px-1.5 py-0.5 rounded mr-2 uppercase bg-emerald-100 tracking-wider shadow-sm'>C\u1EA3m x\xFAc / T\xECnh tr\u1EA1ng</span><br/><span class='mt-1.5 inline-block'>I <strong class='text-emerald-600'>am</strong> very busy today.</span>",
-    vn: "H\xF4m nay t\xF4i r\u1EA5t b\u1EADn."
-  }), /*#__PURE__*/React.createElement(ClickableSentence, {
-    en: "<span class='text-[10px] font-bold text-emerald-600 border border-emerald-300 px-1.5 py-0.5 rounded mr-2 uppercase bg-emerald-100 tracking-wider shadow-sm'>T\xEDnh c\xE1ch con ng\u01B0\u1EDDi</span><br/><span class='mt-1.5 inline-block'>My coworkers <strong class='text-emerald-600'>are</strong> very friendly.</span>",
-    vn: "\u0110\u1ED3ng nghi\u1EC7p c\u1EE7a t\xF4i r\u1EA5t th\xE2n thi\u1EC7n."
-  }), /*#__PURE__*/React.createElement(ClickableSentence, {
-    en: "<span class='text-[10px] font-bold text-emerald-600 border border-emerald-300 px-1.5 py-0.5 rounded mr-2 uppercase bg-emerald-100 tracking-wider shadow-sm'>\u0110\u1EB7c \u0111i\u1EC3m s\u1EF1 v\u1EADt</span><br/><span class='mt-1.5 inline-block'>This shirt <strong class='text-emerald-600'>is</strong> too expensive.</span>",
-    vn: "Chi\u1EBFc \xE1o n\xE0y \u0111\u1EAFt qu\xE1."
+    className: "space-y-1.5"
+  }, /*#__PURE__*/React.createElement(VerbFormulaStrip, {
+    parts: ["S", "+", "tobe", "+", "Adj"],
+    interactive: false,
+    accent: "emerald"
+  }), /*#__PURE__*/React.createElement("p", {
+    className: "text-xs text-[#475569] leading-relaxed"
+  }, /*#__PURE__*/React.createElement("strong", {
+    className: "text-[#0f172a]"
+  }, "Mi\xEAu t\u1EA3 cho ch\u1EE7 ng\u1EEF"), " (c\u1EA3m x\xFAc, t\xEDnh c\xE1ch, \u0111\u1EB7c \u0111i\u1EC3m...).")), /*#__PURE__*/React.createElement("div", {
+    className: "pt-2 border-t border-[#e6e3da] mt-auto"
+  }, /*#__PURE__*/React.createElement(VerbContextExample, {
+    item: {
+      en: "I<strong class='text-[#b45309]'>'m</strong> a bit swamped this morning.",
+      vn: "Sáng nay mình hơi ngập việc một chút."
+    }
+  }), /*#__PURE__*/React.createElement(VerbContextExample, {
+    item: {
+      en: "Everyone on this team <strong class='text-[#b45309]'>is</strong> easy to talk to.",
+      vn: "Ai trong nhóm này cũng dễ nói chuyện."
+    }
   }))), /*#__PURE__*/React.createElement("div", {
-    className: "bg-emerald-50/50 p-5 rounded-2xl border border-emerald-200 shadow-sm flex flex-col h-full"
+    className: "rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-4 shadow-[0_1px_2px_rgba(15,23,42,0.05)] flex flex-col gap-3"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "mb-4"
-  }, /*#__PURE__*/React.createElement(FormulaBox, {
-    parts: ["S", "+", "tobe", "+", "N - Noun Phr."],
-    color: "emerald",
-    align: "left"
+    className: "space-y-1.5"
+  }, /*#__PURE__*/React.createElement(VerbFormulaStrip, {
+    parts: ["S", "+", "tobe", "+", "Cụm danh từ"],
+    interactive: false,
+    accent: "emerald"
+  }), /*#__PURE__*/React.createElement("p", {
+    className: "text-xs text-[#475569] leading-relaxed"
+  }, /*#__PURE__*/React.createElement("strong", {
+    className: "text-[#0f172a]"
+  }, "Gi\u1EDBi thi\u1EC7u ch\u1EE7 ng\u1EEF \u2014 S l\xE0 ..."), " (ngh\u1EC1 nghi\u1EC7p, vai tr\xF2, m\u1ED1i quan h\u1EC7...).")), /*#__PURE__*/React.createElement("div", {
+    className: "pt-2 border-t border-[#e6e3da] mt-auto"
+  }, /*#__PURE__*/React.createElement(VerbContextExample, {
+    item: {
+      en: "Lan <strong class='text-[#b45309]'>is</strong> our account manager for this project.",
+      vn: "Lan là quản lý phụ trách dự án này bên mình."
+    }
+  }), /*#__PURE__*/React.createElement(VerbContextExample, {
+    item: {
+      en: "This <strong class='text-[#b45309]'>is</strong> my new work number.",
+      vn: "Đây là số điện thoại công việc mới của mình."
+    }
+  })))), /*#__PURE__*/React.createElement("div", {
+    className: "space-y-2.5"
+  }, VERB_TOBE_TENSES.map(function (tense) {
+    return /*#__PURE__*/React.createElement(VerbTenseCard, {
+      key: tense.id,
+      tense: tense,
+      isOpen: openIds.includes(tense.id),
+      onToggle: function onToggle() {
+        return toggleOne(tense.id);
+      },
+      accent: "emerald"
+    });
+  })));
+};
+var VerbSectionComparison = function VerbSectionComparison() {
+  return /*#__PURE__*/React.createElement("section", {
+    id: "verb-compare",
+    className: "space-y-4 scroll-mt-20"
+  }, /*#__PURE__*/React.createElement(VerbHeading, {
+    step: "03",
+    title: "L\u01B0u \xFD: Kh\xF4ng gh\xE9p tobe + \u0111\u1ED9ng t\u1EEB th\u01B0\u1EDDng",
+    subtitle: "M\u1ED9t c\xE2u \u0111\u01A1n ch\u1EC9 d\xF9ng m\u1ED9t \u0111\u1ED9ng t\u1EEB ch\xEDnh: ho\u1EB7c h\xE0nh \u0111\u1ED9ng, ho\u1EB7c tobe."
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-4 sm:p-5 shadow-[0_1px_2px_rgba(15,23,42,0.05)] space-y-4"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-1 md:grid-cols-2 gap-3"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "rounded-[8px] border border-[#e6e3da] bg-[#f6f5f1]/70 p-3.5"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "text-xs font-bold text-[#b45309] mb-1"
+  }, "Ngo\u1EA1i l\u1EC7 1 \xB7 Th\xEC ti\u1EBFp di\u1EC5n"), /*#__PURE__*/React.createElement("div", {
+    className: "font-mono text-sm font-bold text-[#0f172a] mb-1"
+  }, "S + tobe + ", /*#__PURE__*/React.createElement(VerbFormat, {
+    text: "V-ing"
   })), /*#__PURE__*/React.createElement("p", {
-    className: "text-sm text-slate-700 mb-5 font-medium flex-1"
-  }, "D\xF9ng \u0111\u1EC3 gi\u1EDBi thi\u1EC7u ", /*#__PURE__*/React.createElement("strong", {
-    className: "text-rose-600 font-bold"
-  }, "ngh\u1EC1 nghi\u1EC7p, m\u1ED1i quan h\u1EC7"), " ho\u1EB7c ", /*#__PURE__*/React.createElement("strong", {
-    className: "text-rose-600 font-bold"
-  }, "t\xEAn g\u1ECDi c\u1EE7a s\u1EF1 v\u1EADt"), "."), /*#__PURE__*/React.createElement("div", {
-    className: "bg-white p-3 rounded-xl border border-slate-100 shadow-sm space-y-3"
-  }, /*#__PURE__*/React.createElement(ClickableSentence, {
-    en: "<span class='text-[10px] font-bold text-emerald-600 border border-emerald-300 px-1.5 py-0.5 rounded mr-2 uppercase bg-emerald-100 tracking-wider shadow-sm'>Ngh\u1EC1 nghi\u1EC7p / Vai tr\xF2</span><br/><span class='mt-1.5 inline-block'>She <strong class='text-emerald-600'>is</strong> an accountant at my company.</span>",
-    vn: "C\xF4 \u1EA5y l\xE0 k\u1EBF to\xE1n \u1EDF c\xF4ng ty t\xF4i."
-  }), /*#__PURE__*/React.createElement(ClickableSentence, {
-    en: "<span class='text-[10px] font-bold text-emerald-600 border border-emerald-300 px-1.5 py-0.5 rounded mr-2 uppercase bg-emerald-100 tracking-wider shadow-sm'>M\u1ED1i quan h\u1EC7</span><br/><span class='mt-1.5 inline-block'>They <strong class='text-emerald-600'>are</strong> my close friends.</span>",
-    vn: "H\u1ECD l\xE0 nh\u1EEFng ng\u01B0\u1EDDi b\u1EA1n th\xE2n c\u1EE7a t\xF4i."
-  }), /*#__PURE__*/React.createElement(ClickableSentence, {
-    en: "<span class='text-[10px] font-bold text-emerald-600 border border-emerald-300 px-1.5 py-0.5 rounded mr-2 uppercase bg-emerald-100 tracking-wider shadow-sm'>Gi\u1EDBi thi\u1EC7u s\u1EF1 v\u1EADt</span><br/><span class='mt-1.5 inline-block'>This <strong class='text-emerald-600'>is</strong> my new phone number.</span>",
-    vn: "\u0110\xE2y l\xE0 s\u1ED1 \u0111i\u1EC7n tho\u1EA1i m\u1EDBi c\u1EE7a t\xF4i."
-  }))))), /*#__PURE__*/React.createElement(TenseBlock, {
-    color: "emerald",
-    title: "Hi\u1EC7n t\u1EA1i \u0111\u01A1n",
-    tenseType: "present",
-    forms: [{
-      type: 'khangding',
-      parts: ["S", "+", "am - is - are", "+", "..."]
-    }, {
-      type: 'phuding',
-      parts: ["S", "+", "am not - isn't - aren't", "+", "..."]
-    }],
-    usages: [{
-      desc: "Nói về một sự thật hiển nhiên, tình trạng hiện tại",
-      pos: [{
-        en: "I <strong class='text-emerald-600'>am</strong> an English student.",
-        vn: "Tôi là học viên tiếng Anh."
-      }, {
-        en: "This class <strong class='text-emerald-600'>is</strong> very fun.",
-        vn: "Lớp học này rất vui."
-      }],
-      neg: [{
-        en: "These shoes <strong class='text-emerald-600'>aren't</strong> expensive.",
-        vn: "Đôi giày này không đắt."
-      }, {
-        en: "I<strong class='text-emerald-600'>'m not</strong> happy with the food.",
-        vn: "Tôi không hài lòng với đồ ăn."
-      }]
-    }]
-  }), /*#__PURE__*/React.createElement(TenseBlock, {
-    color: "emerald",
-    title: "Qu\xE1 kh\u1EE9 \u0111\u01A1n",
-    tenseType: "past",
-    forms: [{
-      type: 'khangding',
-      parts: ["S", "+", "was - were", "+", "..."]
-    }, {
-      type: 'phuding',
-      parts: ["S", "+", "wasn't - weren't", "+", "..."]
-    }],
-    usages: [{
-      desc: "Nói về một sự thật đã từng đúng trong quá khứ",
-      pos: [{
-        en: "The trip <strong class='text-emerald-600'>was</strong> really fun.",
-        vn: "Chuyến đi đã rất vui."
-      }, {
-        en: "They <strong class='text-emerald-600'>were</strong> my university classmates.",
-        vn: "Họ từng là bạn học đại học của tôi."
-      }],
-      neg: [{
-        en: "The service <strong class='text-emerald-600'>wasn't</strong> very good.",
-        vn: "Dịch vụ không được tốt lắm."
-      }, {
-        en: "We <strong class='text-emerald-600'>weren't</strong> at the office yesterday.",
-        vn: "Hôm qua chúng tôi không có ở văn phòng."
-      }]
-    }]
-  }), /*#__PURE__*/React.createElement(TenseBlock, {
-    color: "emerald",
-    title: "T\u01B0\u01A1ng lai \u0111\u01A1n",
-    tenseType: "future",
-    forms: [{
-      type: 'khangding',
-      parts: ["S", "+", "will be", "+", "..."]
-    }, {
-      type: 'phuding',
-      parts: ["S", "+", "won't be", "+", "..."]
-    }],
-    usages: [{
-      desc: "Nói về một dự đoán trạng thái trong tương lai",
-      pos: [{
-        en: "The weather <strong class='text-emerald-600'>will be</strong> better tomorrow.",
-        vn: "Ngày mai thời tiết sẽ tốt hơn."
-      }, {
-        en: "Tomorrow <strong class='text-emerald-600'>will be</strong> a great day.",
-        vn: "Ngày mai sẽ là một ngày tuyệt vời."
-      }],
-      neg: [{
-        en: "The traffic <strong class='text-emerald-600'>won't be</strong> heavy at noon.",
-        vn: "Giao thông sẽ không bị kẹt xe vào buổi trưa đâu."
-      }, {
-        en: "I <strong class='text-emerald-600'>won't be</strong> free next week.",
-        vn: "Tuần sau tôi sẽ không rảnh."
-      }]
-    }]
-  }), /*#__PURE__*/React.createElement(VerbTranslationExercise, {
-    num: "1",
-    title: "B\xE0i t\u1EADp: Di\u1EC5n \u0111\u1EA1t c\xE2u v\u1EDBi \u0111\u1ED9ng t\u1EEB tobe sang ti\u1EBFng Anh",
-    desc: "V\u1EDBi m\u1ED7i c\xE2u ti\u1EBFng Vi\u1EC7t d\u01B0\u1EDBi \u0111\xE2y, h\xE3y x\xE1c \u0111\u1ECBnh Ch\u1EE7 ng\u1EEF, C\u1EE5m v\u1ECB ng\u1EEF (tobe + T\xEDnh t\u1EEB / Danh t\u1EEB), Th\xEC c\u1EA7n chia, sau \u0111\xF3 vi\u1EBFt c\xE2u ti\u1EBFng Anh ho\xE0n ch\u1EC9nh (7 c\xE2u).",
-    items: [{
-      vn: "Chính sách công ty này rất quan trọng.",
-      vocab: "this company policy (chính sách công ty này) · very (rất) · important (quan trọng - adj)",
-      subject: "This company policy",
-      subjectOptions: ["This company policy", "This company", "Very important"],
-      verb: "be + important",
-      verbOptions: ["be + important", "be + importance", "have + important"],
-      tense: "Hiện tại đơn",
-      tenseOptions: ["Hiện tại đơn", "Quá khứ đơn", "Tương lai đơn"],
-      conjugatedHint: "This company policy + is + very important",
-      tenseReason: "Miêu tả tính chất, sự thật ở hiện tại (S số ít + is + adj)",
-      en: "This company policy is very important.",
-      accepted: ["This company's policy is very important."],
-      exp: "Miêu tả đặc điểm ở hiện tại → dùng Hiện tại đơn. Chủ ngữ 'This company policy' là số ít nên đi với tobe 'is' + tính từ 'important'."
-    }, {
-      vn: "Cô ấy là một kế toán viên tận tâm ở công ty tôi.",
-      vocab: "a dedicated accountant (một kế toán viên tận tâm) · at my company (ở công ty tôi)",
-      subject: "She",
-      subjectOptions: ["She", "An accountant", "My company"],
-      verb: "be + a dedicated accountant",
-      verbOptions: ["be + a dedicated accountant", "be + dedicated", "work + accountant"],
-      tense: "Hiện tại đơn",
-      tenseOptions: ["Hiện tại đơn", "Quá khứ đơn", "Tương lai đơn"],
-      conjugatedHint: "She + is + a dedicated accountant",
-      tenseReason: "Giới thiệu nghề nghiệp ở hiện tại (S số ít + is + cụm danh từ)",
-      en: "She is a dedicated accountant at my company.",
-      accepted: ["She's a dedicated accountant at my company.", "She is a dedicated accountant in my company.", "She's a dedicated accountant in my company."],
-      exp: "Giới thiệu nghề nghiệp ở hiện tại → dùng Hiện tại đơn. Chủ ngữ 'She' đi với tobe 'is' + cụm danh từ 'a dedicated accountant'."
-    }, {
-      vn: "Đồng nghiệp của tôi rất thân thiện và nhiệt tình.",
-      vocab: "my coworkers (đồng nghiệp của tôi) · friendly (thân thiện) · enthusiastic (nhiệt tình)",
-      subject: "My coworkers",
-      subjectOptions: ["My coworkers", "I", "Friendly"],
-      verb: "be + friendly and enthusiastic",
-      verbOptions: ["be + friendly and enthusiastic", "be + friend", "do + friendly"],
-      tense: "Hiện tại đơn",
-      tenseOptions: ["Hiện tại đơn", "Quá khứ đơn", "Tương lai đơn"],
-      conjugatedHint: "My coworkers + are + very friendly and enthusiastic",
-      tenseReason: "Miêu tả tính cách ở hiện tại (S số nhiều + are + adj)",
-      en: "My coworkers are very friendly and enthusiastic.",
-      accepted: ["My colleagues are very friendly and enthusiastic.", "My co-workers are very friendly and enthusiastic."],
-      exp: "Chủ ngữ 'My coworkers' là danh từ số nhiều ở hiện tại → dùng tobe 'are' đi kèm tính từ chỉ tính cách."
-    }, {
-      vn: "Cách đây 5 năm, họ là bạn học đại học của tôi.",
-      vocab: "my university classmates (bạn học đại học của tôi) · 5 years ago (cách đây 5 năm)",
-      subject: "They",
-      subjectOptions: ["They", "My university", "5 years ago"],
-      verb: "be + my university classmates",
-      verbOptions: ["be + my university classmates", "be + university", "study + classmates"],
-      tense: "Quá khứ đơn",
-      tenseOptions: ["Hiện tại đơn", "Quá khứ đơn", "Tương lai đơn"],
-      conjugatedHint: "They + were + my university classmates",
-      tenseReason: "Mối quan hệ trong quá khứ ('5 years ago' → S số nhiều + were + N)",
-      en: "They were my university classmates 5 years ago.",
-      accepted: ["5 years ago they were my university classmates.", "They were my university classmates five years ago.", "Five years ago they were my university classmates.", "They were my college classmates 5 years ago."],
-      exp: "Có dấu hiệu '5 years ago' (5 năm trước) → dùng Quá khứ đơn. Chủ ngữ 'They' là số nhiều nên dùng tobe 'were'."
-    }, {
-      vn: "Cuối tuần trước thời tiết rất tệ.",
-      vocab: "the weather (thời tiết) · terrible (tệ / kinh khủng - adj) · last weekend (cuối tuần trước)",
-      subject: "The weather",
-      subjectOptions: ["The weather", "Last weekend", "Terrible"],
-      verb: "be + terrible",
-      verbOptions: ["be + terrible", "be + terribly", "make + terrible"],
-      tense: "Quá khứ đơn",
-      tenseOptions: ["Hiện tại đơn", "Quá khứ đơn", "Tương lai đơn"],
-      conjugatedHint: "The weather + was + terrible",
-      tenseReason: "Trạng thái đã qua ở quá khứ ('last weekend' → S số ít + was + adj)",
-      en: "The weather was terrible last weekend.",
-      accepted: ["The weather was very bad last weekend.", "Last weekend the weather was terrible.", "The weather was really terrible last weekend."],
-      exp: "Dấu hiệu 'last weekend' (cuối tuần trước) → dùng Quá khứ đơn. 'The weather' là chủ ngữ số ít nên đi với 'was'."
-    }, {
-      vn: "Hôm qua chúng tôi không có mặt ở văn phòng.",
-      vocab: "at the office (ở văn phòng) · yesterday (hôm qua)",
-      subject: "We",
-      subjectOptions: ["We", "The office", "Yesterday"],
-      verb: "not be + at the office",
-      verbOptions: ["not be + at the office", "didn't + at the office", "not stay + office"],
-      tense: "Quá khứ đơn",
-      tenseOptions: ["Hiện tại đơn", "Quá khứ đơn", "Tương lai đơn"],
-      conjugatedHint: "We + weren't + at the office",
-      tenseReason: "Vị trí/trạng thái phủ định trong quá khứ ('yesterday' → weren't)",
-      en: "We weren't at the office yesterday.",
-      accepted: ["We were not at the office yesterday.", "Yesterday we weren't at the office.", "Yesterday we were not at the office."],
-      exp: "Chỉ vị trí/sự có mặt ở quá khứ ('yesterday') dạng phủ định với chủ ngữ 'We' → dùng 'weren't' (were not)."
-    }, {
-      vn: "Sáng mai cô ấy sẽ không rảnh.",
-      vocab: "available / free (rảnh rỗi - adj) · tomorrow morning (sáng mai)",
-      subject: "She",
-      subjectOptions: ["She", "Tomorrow morning", "Available"],
-      verb: "not be + available",
-      verbOptions: ["not be + available", "not + available", "doesn't + available"],
-      tense: "Tương lai đơn",
-      tenseOptions: ["Hiện tại đơn", "Quá khứ đơn", "Tương lai đơn"],
-      conjugatedHint: "She + won't be + available",
-      tenseReason: "Trạng thái phủ định trong tương lai ('tomorrow morning' → won't be + adj)",
-      en: "She won't be available tomorrow morning.",
-      accepted: ["She will not be available tomorrow morning.", "She won't be free tomorrow morning.", "She will not be free tomorrow morning.", "Tomorrow morning she won't be available.", "Tomorrow morning she will not be available.", "Tomorrow morning she won't be free.", "Tomorrow morning she will not be free."],
-      exp: "Dấu hiệu 'tomorrow morning' (sáng mai) + tính từ 'available/free' ở thể phủ định → dùng Tương lai đơn của tobe là 'won't be'."
-    }]
-  }));
-}
-function SectionComparison() {
-  return /*#__PURE__*/React.createElement("div", {
-    className: "mb-14 relative z-20"
+    className: "text-xs text-[#475569]"
+  }, "I'm heading to the office now.")), /*#__PURE__*/React.createElement("div", {
+    className: "rounded-[8px] border border-[#e6e3da] bg-[#f6f5f1]/70 p-3.5"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "bg-rose-50 border-l-4 border-rose-500 p-5 sm:p-7 rounded-r-2xl shadow-sm relative overflow-hidden"
-  }, /*#__PURE__*/React.createElement(AlertTriangle, {
-    className: "absolute -bottom-4 -right-4 w-32 h-32 text-rose-500 opacity-10"
-  }), /*#__PURE__*/React.createElement("h3", {
-    className: "text-xl font-extrabold text-rose-800 mb-4 flex items-center gap-2"
-  }, /*#__PURE__*/React.createElement(ShieldAlert, {
-    className: "w-6 h-6"
-  }), "L\u01B0u \xFD: Kh\xF4ng \u0111\u1EE9ng c\u1EA1nh nhau"), /*#__PURE__*/React.createElement("div", {
-    className: "space-y-4 text-rose-900/90 text-sm sm:text-base leading-relaxed"
-  }, /*#__PURE__*/React.createElement("p", null, /*#__PURE__*/React.createElement("strong", {
-    className: "bg-rose-200 px-1 rounded text-rose-800"
-  }, "M\u1ED9t c\xE2u \u0111\u01A1n CH\u1EC8 C\xD3 01 \u0111\u1ED9ng t\u1EEB ch\xEDnh"), " (ho\u1EB7c l\xE0 \u0110\u1ED9ng t\u1EEB th\u01B0\u1EDDng, ho\u1EB7c l\xE0 \u0110\u1ED9ng t\u1EEB tobe). Kh\xF4ng gh\xE9p tr\u1EF1c ti\u1EBFp tobe v\u1EDBi \u0111\u1ED9ng t\u1EEB nguy\xEAn m\u1EABu (tr\u1EEB ti\u1EBFp di\u1EC5n V-ing v\xE0 b\u1ECB \u0111\u1ED9ng V3/ed)."), /*#__PURE__*/React.createElement("div", {
-    className: "bg-white/60 p-3 rounded-lg border border-rose-200 font-mono text-sm shadow-sm inline-block"
-  }, "\u274C ", /*#__PURE__*/React.createElement("span", {
-    className: "line-through opacity-70"
-  }, "I am go to school."), " (Sai v\xEC c\xF3 c\u1EA3 tobe \"am\" v\xE0 \u0110\u1ED9ng t\u1EEB th\u01B0\u1EDDng \"go\")", /*#__PURE__*/React.createElement("br", null), "\u2705 I ", /*#__PURE__*/React.createElement("strong", {
-    className: "font-black text-blue-700"
-  }, "go"), " to school. (\u0110\xFAng: Ch\u1EC9 d\xF9ng \u0110\u1ED9ng t\u1EEB th\u01B0\u1EDDng \u0111\u1EC3 ch\u1EC9 h\xE0nh \u0111\u1ED9ng)"), /*#__PURE__*/React.createElement("div", {
-    className: "bg-white p-4 rounded-xl border border-rose-200 mt-4 shadow-sm relative z-10"
-  }, /*#__PURE__*/React.createElement("p", {
-    className: "font-bold text-slate-800 mb-2"
-  }, "Ch\u1EC9 c\xF3 2 tr\u01B0\u1EDDng h\u1EE3p tobe v\xE0 \u0110\u1ED9ng t\u1EEB th\u01B0\u1EDDng \u0111\u1EE9ng k\u1EBF nhau (Nh\u01B0ng \u0111\u1ED9ng t\u1EEB th\u01B0\u1EDDng ph\u1EA3i bi\u1EBFn \u0111\u1ED5i):"), /*#__PURE__*/React.createElement("ul", {
-    className: "list-disc pl-5 space-y-2 text-slate-700"
-  }, /*#__PURE__*/React.createElement("li", null, /*#__PURE__*/React.createElement("strong", {
-    className: "text-blue-600"
-  }, "Th\xEC ti\u1EBFp di\u1EC5n:"), " S + tobe + ", /*#__PURE__*/React.createElement("strong", {
-    className: "bg-blue-100 text-blue-800 px-1 rounded"
-  }, /*#__PURE__*/React.createElement(FormatVerb, {
-    text: "Ving"
-  })), /*#__PURE__*/React.createElement("br", null), /*#__PURE__*/React.createElement("span", {
-    className: "text-sm text-slate-500"
-  }, "V\xED d\u1EE5: I am ", /*#__PURE__*/React.createElement("strong", {
-    className: "text-blue-600"
-  }, "going"), " to school.")), /*#__PURE__*/React.createElement("li", null, /*#__PURE__*/React.createElement("strong", {
-    className: "text-purple-600"
-  }, "C\xE2u b\u1ECB \u0111\u1ED9ng:"), " S + tobe + ", /*#__PURE__*/React.createElement("strong", {
-    className: "bg-purple-100 text-purple-800 px-1 rounded"
-  }, /*#__PURE__*/React.createElement(FormatVerb, {
+    className: "text-xs font-bold text-[#0f172a] mb-1"
+  }, "Ngo\u1EA1i l\u1EC7 2 \xB7 C\xE2u b\u1ECB \u0111\u1ED9ng"), /*#__PURE__*/React.createElement("div", {
+    className: "font-mono text-sm font-bold text-[#0f172a] mb-1"
+  }, "S + tobe + ", /*#__PURE__*/React.createElement(VerbFormat, {
     text: "V3/ed"
-  })), /*#__PURE__*/React.createElement("br", null), /*#__PURE__*/React.createElement("span", {
-    className: "text-sm text-slate-500"
-  }, "V\xED d\u1EE5: The car is ", /*#__PURE__*/React.createElement("strong", {
-    className: "text-purple-600"
-  }, "washed"), ".")))), /*#__PURE__*/React.createElement("p", {
-    className: "mt-2 text-sm italic text-rose-700"
-  }, "* N\u1EBFu mu\u1ED1n d\xF9ng 2 \u0111\u1ED9ng t\u1EEB ch\xEDnh trong 1 c\xE2u, b\u1EA1n ph\u1EA3i t\u1EA1o ", /*#__PURE__*/React.createElement("strong", null, "C\xE2u gh\xE9p"), " (gh\xE9p 2 c\xE2u \u0111\u01A1n l\u1EA1i b\u1EB1ng c\xE1c t\u1EEB n\u1ED1i nh\u01B0 and, but, so...)."))), /*#__PURE__*/React.createElement(MiniQuiz, {
-    color: "rose",
-    num: "1",
-    title: "B\xE0i t\u1EADp: S\u1EEDa l\u1ED7i tobe + \u0111\u1ED9ng t\u1EEB th\u01B0\u1EDDng",
-    desc: "T\xECm ra c\xE2u n\xF3i chu\u1EA9n x\xE1c c\u1EE7a ng\u01B0\u1EDDi b\u1EA3n x\u1EE9 (kh\xF4ng m\u1EAFc l\u1ED7i c\u01A1 b\u1EA3n nh\xE9t b\u1EEBa tobe - 7 c\xE2u).",
-    questions: [{
-      text: "Chọn câu giao tiếp ĐÚNG:",
-      options: ["I am agree with you.", "I agree with you."],
-      correct: "I agree with you.",
-      exp: "'Agree' (đồng ý) là Động từ thường mang ý nghĩa hành động nhận thức. Đã có động từ thường thì tuyệt đối không được nhét thêm tobe 'am' vào trước nó."
-    }, {
-      text: "Chọn câu giao tiếp ĐÚNG:",
-      options: ["He doesn't happy.", "He isn't happy."],
-      correct: "He isn't happy.",
-      exp: "'Happy' là Tính từ (vui vẻ). Đi với tính từ bắt buộc phải dùng động từ tobe, và dạng phủ định của nó là 'isn't'."
-    }, {
-      text: "Chọn câu giao tiếp ĐÚNG:",
-      options: ["She is go to work.", "She goes to work."],
-      correct: "She goes to work.",
-      exp: "Chỉ hành động 'đi làm' (go), ta dùng hoàn toàn động từ thường, chia theo chủ ngữ 'She' thành 'goes'. Không dùng 'is go'."
-    }, {
-      text: "Chọn câu giao tiếp ĐÚNG:",
-      options: ["Are you understand?", "Do you understand?"],
-      correct: "Do you understand?",
-      exp: "Câu hỏi với động từ thường (understand) phải mượn trợ động từ (Do/Does) đưa ra đầu câu. Không dùng 'Are' vì 'Are' là tobe."
-    }, {
-      text: "Chọn câu giao tiếp ĐÚNG:",
-      options: ["I didn't tired.", "I wasn't tired."],
-      correct: "I wasn't tired.",
-      exp: "'Tired' (mệt mỏi) là tính từ miêu tả trạng thái, phải dùng tobe ở quá khứ phủ định là 'wasn't'."
-    }, {
-      text: "Chọn câu giao tiếp ĐÚNG:",
-      options: ["The project is lack of funding.", "The project lacks funding."],
-      correct: "The project lacks funding.",
-      exp: "'Lack' có thể đóng vai trò làm Động từ thường mang nghĩa 'thiếu hụt'. Do đó không cần dùng 'is lack' sai cấu trúc."
-    }, {
-      text: "Chọn câu giao tiếp ĐÚNG:",
-      options: ["It is consist of three parts.", "It consists of three parts."],
-      correct: "It consists of three parts.",
-      exp: "'Consist of' là Động từ thường mang nghĩa bao gồm. Dùng động từ thường chia số ít (consists), không có 'is consist'."
-    }]
-  }), /*#__PURE__*/React.createElement(MiniQuiz, {
-    color: "rose",
-    num: "2",
-    title: "B\xE0i t\u1EADp: Ch\u1ECDn \u0111\u1ED9ng t\u1EEB th\u01B0\u1EDDng hay tobe",
-    desc: "C\xE2n nh\u1EAFc ph\xEDa sau l\xE0 H\xE0nh \u0111\u1ED9ng (V), T\xEDnh t\u1EEB (Adj) hay Danh t\u1EEB (Noun) \u0111\u1EC3 quy\u1EBFt \u0111\u1ECBnh d\xF9ng \u0110\u1ED9ng t\u1EEB th\u01B0\u1EDDng hay tobe (7 c\xE2u).",
-    questions: [{
-      text: "I ________ to the gym every morning.",
-      options: ["am go", "go", "am going"],
-      correct: "go",
-      exp: "Thói quen lặp lại mỗi sáng (hiện tại đơn), ta chỉ dùng động từ thường 'go'. Tuyệt đối không dùng 'am go' (lỗi thừa tobe)."
-    }, {
-      text: "She ________ very smart.",
-      options: ["is", "has", "does"],
-      correct: "is",
-      exp: "'smart' (thông minh) là Tính từ, do đó vị trí này cần động từ tobe 'is'."
-    }, {
-      text: "They ________ very hard on this project right now.",
-      options: ["are working", "are work", "work"],
-      correct: "are working",
-      exp: "Có 'right now' (ngay lúc này) → hành động đang diễn ra (tiếp diễn), nên dùng tobe + Ving (are working)."
-    }, {
-      text: "We ________ not fully aware of the consequences.",
-      options: ["are", "do", "have"],
-      correct: "are",
-      exp: "'aware of' là cụm Tính từ mang nghĩa 'nhận thức được'. Trước tính từ phải dùng động từ tobe."
-    }, {
-      text: "The company ________ to expand its market share.",
-      options: ["wants", "is want", "want"],
-      correct: "wants",
-      exp: "Động từ chỉ mong muốn (want) là động từ thường. Chia số ít theo chủ ngữ công ty thành 'wants'. (is want là sai)."
-    }, {
-      text: "This evidence ________ crucial for the investigation.",
-      options: ["is", "does", "has"],
-      correct: "is",
-      exp: "'crucial' (trọng yếu/vô cùng quan trọng) là Tính từ, vị trí này cần động từ tobe (is)."
-    }, {
-      text: "Many candidates ________ to meet the minimum requirements.",
-      options: ["fail", "are fail", "fails"],
-      correct: "fail",
-      exp: "Hành động 'thất bại' (fail) dùng động từ thường số nhiều do chủ ngữ 'candidates' là số nhiều. Không dùng 'are fail'."
-    }]
-  }));
-}
-function SectionModalVerbs() {
-  var modals = [{
-    name: "can - cannot",
-    meaning: "Có thể",
-    desc: "Diễn tả khả năng của chủ ngữ (ai đó có thể làm gì).",
-    pos: /*#__PURE__*/React.createElement(Fragment, null, "S + can + ", /*#__PURE__*/React.createElement(FormatVerb, {
-      text: "Vo"
-    })),
-    neg: /*#__PURE__*/React.createElement(Fragment, null, "S + cannot + ", /*#__PURE__*/React.createElement(FormatVerb, {
-      text: "Vo"
-    })),
-    ex: [{
-      en: "I <strong class='text-amber-600'>can speak</strong> basic English.",
-      vn: "Tôi có thể nói tiếng Anh cơ bản."
-    }, {
-      en: "You <strong class='text-amber-600'>can't pay</strong> in cash here.",
-      vn: "Bạn không thể trả bằng tiền mặt ở đây."
-    }]
-  }, {
-    name: "should",
-    meaning: "Nên",
-    desc: "Đưa ra một lời khuyên chân thành cho ai đó.",
-    pos: /*#__PURE__*/React.createElement(Fragment, null, "S + should + ", /*#__PURE__*/React.createElement(FormatVerb, {
-      text: "Vo"
-    })),
-    neg: /*#__PURE__*/React.createElement(Fragment, null, "S + shouldn't + ", /*#__PURE__*/React.createElement(FormatVerb, {
-      text: "Vo"
-    })),
-    ex: [{
-      en: "You <strong class='text-amber-600'>should check</strong> your bag again.",
-      vn: "Bạn nên kiểm tra lại túi của mình."
-    }, {
-      en: "We <strong class='text-amber-600'>shouldn't waste</strong> time on this.",
-      vn: "Chúng ta không nên lãng phí thời gian vào việc này."
-    }]
-  }, {
-    name: "must - have to",
-    meaning: "Phải",
-    desc: "Must: Bắt buộc từ bản thân. Have to: Luật lệ, quy định.",
-    pos: /*#__PURE__*/React.createElement(Fragment, null, "S + must - have to + ", /*#__PURE__*/React.createElement(FormatVerb, {
-      text: "Vo"
-    })),
-    neg: null,
-    ex: [{
-      en: "Students <strong class='text-amber-600'>must wear</strong> uniforms at school.",
-      vn: "Học sinh phải mặc đồng phục ở trường."
-    }, {
-      en: "I <strong class='text-amber-600'>have to finish</strong> this job today.",
-      vn: "Tôi phải làm xong việc này hôm nay."
-    }]
-  }, {
-    name: "will - won't",
-    meaning: "Sẽ",
-    desc: "Diễn tả một ý định, quyết định hoặc dự đoán.",
-    pos: /*#__PURE__*/React.createElement(Fragment, null, "S + will + ", /*#__PURE__*/React.createElement(FormatVerb, {
-      text: "Vo"
-    })),
-    neg: /*#__PURE__*/React.createElement(Fragment, null, "S + won't + ", /*#__PURE__*/React.createElement(FormatVerb, {
-      text: "Vo"
-    })),
-    ex: [{
-      en: "They <strong class='text-amber-600'>will open</strong> a new shop next month.",
-      vn: "Họ sẽ mở một cửa hàng mới tháng tới."
-    }, {
-      en: "I <strong class='text-amber-600'>won't give up</strong> easily.",
-      vn: "Tôi sẽ không bỏ cuộc dễ dàng đâu."
-    }]
-  }, {
-    name: "may - might",
-    meaning: "Có khả năng",
-    desc: "Khả năng xảy ra một việc gì đó (mức độ chắc chắn thấp).",
-    pos: /*#__PURE__*/React.createElement(Fragment, null, "S + may - might + ", /*#__PURE__*/React.createElement(FormatVerb, {
-      text: "Vo"
-    })),
-    neg: /*#__PURE__*/React.createElement(Fragment, null, "S + may - might not + ", /*#__PURE__*/React.createElement(FormatVerb, {
-      text: "Vo"
-    })),
-    ex: [{
-      en: "It <strong class='text-amber-600'>might rain</strong> a lot this afternoon.",
-      vn: "Chiều nay trời có thể mưa nhiều."
-    }, {
-      en: "We <strong class='text-amber-600'>may need</strong> more time to finish.",
-      vn: "Chúng tôi có thể cần thêm thời gian để hoàn thành."
-    }]
-  }, {
-    name: "don't - doesn't have to",
-    meaning: "Không cần phải",
-    desc: "Diễn tả sự không cần thiết (bạn không làm việc này cũng không sao).",
-    pos: /*#__PURE__*/React.createElement(Fragment, null, "S + don't - doesn't have to + ", /*#__PURE__*/React.createElement(FormatVerb, {
-      text: "Vo"
-    })),
-    neg: null,
-    ex: [{
-      en: "You <strong class='text-amber-600'>don't have to pay</strong> right now.",
-      vn: "Bạn không cần phải trả tiền ngay bây giờ."
-    }, {
-      en: "She <strong class='text-amber-600'>doesn't have to work</strong> on weekends.",
-      vn: "Cô ấy không cần phải làm việc vào cuối tuần."
-    }]
-  }];
-  return /*#__PURE__*/React.createElement("section", {
-    id: "section-modal-verbs",
-    className: "mb-14 relative z-20 scroll-mt-20 md:scroll-mt-8"
+  })), /*#__PURE__*/React.createElement("p", {
+    className: "text-xs text-[#475569]"
+  }, "The report is saved on the shared drive."))), /*#__PURE__*/React.createElement("div", {
+    className: "divide-y divide-[#e6e3da] rounded-[8px] border border-[#e6e3da] bg-[#f6f5f1]/40"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "mb-6"
-  }, /*#__PURE__*/React.createElement("h2", {
-    className: "text-2xl sm:text-3xl font-extrabold text-slate-900 flex items-center gap-3"
+    className: "px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-sm"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-wrap items-center gap-x-2.5 gap-y-1"
   }, /*#__PURE__*/React.createElement("span", {
-    className: "flex items-center justify-center w-10 h-10 rounded-full bg-amber-500 text-white text-lg shrink-0 shadow-md"
-  }, "3"), "\u0110\u1ED9ng T\u1EEB Khi\u1EBFm Khuy\u1EBFt (Modal Verbs)"), /*#__PURE__*/React.createElement("div", {
-    className: "mt-6 flex justify-center w-full pb-4"
-  }, /*#__PURE__*/React.createElement(FormulaBox, {
+    className: "text-[#b91c1c] line-through"
+  }, "I am agree with you."), /*#__PURE__*/React.createElement("span", {
+    className: "text-[#94a3b8]"
+  }, "\u2192"), /*#__PURE__*/React.createElement("span", {
+    className: "font-semibold text-[#14532d]"
+  }, "I agree with you.")), /*#__PURE__*/React.createElement("span", {
+    className: "text-xs text-[#64748b] shrink-0"
+  }, "b\u1ECF am tr\u01B0\u1EDBc \u0111\u1ED9ng t\u1EEB th\u01B0\u1EDDng")), /*#__PURE__*/React.createElement("div", {
+    className: "px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-sm"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-wrap items-center gap-x-2.5 gap-y-1"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "text-[#b91c1c] line-through"
+  }, "She isn't come today."), /*#__PURE__*/React.createElement("span", {
+    className: "text-[#94a3b8]"
+  }, "\u2192"), /*#__PURE__*/React.createElement("span", {
+    className: "font-semibold text-[#14532d]"
+  }, "She isn't coming. / She didn't come.")), /*#__PURE__*/React.createElement("span", {
+    className: "text-xs text-[#64748b] shrink-0"
+  }, "d\xF9ng V-ing ho\u1EB7c m\u01B0\u1EE3n didn't"))), /*#__PURE__*/React.createElement("p", {
+    className: "text-xs text-[#64748b]"
+  }, "Mu\u1ED1n n\xEAu 2 h\xE0nh \u0111\u1ED9ng trong m\u1ED9t c\xE2u, n\u1ED1i b\u1EB1ng t\u1EEB n\u1ED1i (", /*#__PURE__*/React.createElement("em", null, "and, but, so, because..."), ").")));
+};
+var VerbSectionParagraphs = function VerbSectionParagraphs() {
+  return /*#__PURE__*/React.createElement("section", {
+    id: "verb-paragraphs",
+    className: "space-y-4 scroll-mt-20"
+  }, /*#__PURE__*/React.createElement(VerbHeading, {
+    step: "BT",
+    title: "Di\u1EC5n \u0111\u1EA1t \u0111o\u1EA1n v\u0103n: \u0110\u1ED9ng t\u1EEB th\u01B0\u1EDDng & tobe",
+    subtitle: "Vi\u1EBFt c\u1EA3 \u0111o\u1EA1n sang ti\u1EBFng Anh r\u1ED3i b\u1EA5m N\u1ED9p b\xE0i \u0111\u1EC3 xem b\xE0i vi\u1EBFt m\u1EABu.",
+    action: /*#__PURE__*/React.createElement("div", {
+      className: "flex items-center gap-1.5 shrink-0"
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "px-2 py-0.5 rounded-[5px] bg-[#f0eee8] border border-[#d4d0c5] text-[#0f172a] text-[11px] font-semibold"
+    }, "\u0111\u1ED9ng t\u1EEB th\u01B0\u1EDDng"), /*#__PURE__*/React.createElement("span", {
+      className: "px-2 py-0.5 rounded-[5px] bg-[#fef3c7] border border-[#fcd34d] text-[#92400e] text-[11px] font-semibold"
+    }, "tobe"))
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "space-y-3"
+  }, VERB_PARAGRAPHS.map(function (para) {
+    return /*#__PURE__*/React.createElement(VerbParagraphCard, {
+      key: para.id,
+      para: para
+    });
+  })));
+};
+var VerbSectionModals = function VerbSectionModals() {
+  return /*#__PURE__*/React.createElement("section", {
+    id: "verb-modals",
+    className: "space-y-4 scroll-mt-20"
+  }, /*#__PURE__*/React.createElement(VerbHeading, {
+    step: "04",
+    title: "\u0110\u1ED9ng t\u1EEB khi\u1EBFm khuy\u1EBFt (Modal Verbs)",
+    subtitle: "Th\u1EC3 hi\u1EC7n kh\u1EA3 n\u0103ng, l\u1EDDi khuy\xEAn, quy \u0111\u1ECBnh ho\u1EB7c m\u1EE9c \u0111\u1ED9 ch\u1EAFc ch\u1EAFn."
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] px-4 py-5 shadow-[0_1px_2px_rgba(15,23,42,0.05)] text-center space-y-2.5"
+  }, /*#__PURE__*/React.createElement(VerbFormulaStrip, {
     parts: ["S", "+", "Modal Verb", "+", "Vo"],
-    color: "amber",
-    align: "center"
-  }))), /*#__PURE__*/React.createElement("div", {
-    className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
-  }, modals.map(function (m, i) {
+    accent: "amber",
+    centered: true
+  }), /*#__PURE__*/React.createElement("p", {
+    className: "text-xs text-[#64748b]"
+  }, "Lu\xF4n \u0111i v\u1EDBi ", /*#__PURE__*/React.createElement("strong", {
+    className: "text-[#0f172a]"
+  }, /*#__PURE__*/React.createElement(VerbFormat, {
+    text: "Vo"
+  }), " nguy\xEAn m\u1EABu"), " \u2014 kh\xF4ng th\xEAm ", /*#__PURE__*/React.createElement("em", null, "-s/-es"), ", ", /*#__PURE__*/React.createElement("em", null, "-ing"), " hay ", /*#__PURE__*/React.createElement("em", null, "to"), " sau Modal Verb.")), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"
+  }, VERB_MODALS.map(function (m) {
     return /*#__PURE__*/React.createElement("div", {
-      key: i,
-      className: "bg-white p-5 rounded-2xl border-2 border-slate-100 hover:border-amber-400 shadow-sm transition-all duration-300 hover:shadow-md group flex flex-col"
+      key: m.name,
+      className: "rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-4 shadow-[0_1px_2px_rgba(15,23,42,0.05)] flex flex-col gap-3"
     }, /*#__PURE__*/React.createElement("div", {
-      className: "text-2xl font-black text-amber-600 mb-2 group-hover:scale-105 transition-transform origin-left"
-    }, m.name), /*#__PURE__*/React.createElement("div", {
-      className: "bg-amber-100/80 text-amber-900 px-3 py-1 inline-block rounded-lg font-bold text-sm mb-3 w-fit"
+      className: "space-y-1.5"
+    }, /*#__PURE__*/React.createElement("h3", {
+      className: "text-[14.5px] font-extrabold text-[#0f172a] font-mono"
+    }, m.name), /*#__PURE__*/React.createElement("span", {
+      className: "inline-block px-2 py-0.5 rounded-[5px] bg-[#fef3c7] border border-[#fcd34d] text-[#92400e] text-[11px] font-semibold"
     }, m.meaning), /*#__PURE__*/React.createElement("p", {
-      className: "text-slate-600 text-sm mb-4 flex-1 leading-relaxed"
-    }, m.desc), /*#__PURE__*/React.createElement("div", {
-      className: "bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3 mb-4 font-mono text-sm shadow-inner overflow-x-auto hide-scrollbar"
-    }, /*#__PURE__*/React.createElement("div", {
-      className: "flex items-center gap-2 flex-nowrap whitespace-nowrap"
-    }, /*#__PURE__*/React.createElement("span", {
-      className: "text-emerald-600 shrink-0 text-lg"
-    }, "\uD83D\uDC4D"), /*#__PURE__*/React.createElement("span", {
-      className: "font-bold text-slate-700 min-w-max"
-    }, m.pos)), m.neg && /*#__PURE__*/React.createElement("div", {
-      className: "flex items-center gap-2 flex-nowrap whitespace-nowrap"
-    }, /*#__PURE__*/React.createElement("span", {
-      className: "text-rose-600 shrink-0 text-lg"
-    }, "\uD83D\uDC4E"), /*#__PURE__*/React.createElement("span", {
-      className: "font-bold text-slate-700 min-w-max"
-    }, m.neg))), /*#__PURE__*/React.createElement("div", {
-      className: "pt-3 border-t border-slate-100 mt-auto"
-    }, m.ex.map(function (example, idx) {
-      return /*#__PURE__*/React.createElement(ClickableSentence, {
-        key: idx,
-        en: example.en,
-        vn: example.vn
+      className: "text-xs text-[#475569] leading-relaxed"
+    }, m.desc)), /*#__PURE__*/React.createElement("div", {
+      className: "pt-2 border-t border-[#e6e3da] mt-auto"
+    }, m.examples.map(function (ex, i) {
+      return /*#__PURE__*/React.createElement(VerbContextExample, {
+        key: i,
+        item: ex
       });
     })));
-  })), /*#__PURE__*/React.createElement(MiniQuiz, {
-    color: "amber",
-    num: "1",
-    title: "B\xE0i t\u1EADp: Ch\u1ECDn \xFD ngh\u0129a Modal Verbs",
-    desc: "D\u1ECBch ngh\u0129a ng\u1EEF c\u1EA3nh \u0111\u1EC3 ch\u1ECDn t\u1EEB khuy\xEAn b\u1EA3o, kh\u1EA3 n\u0103ng hay b\u1EAFt bu\u1ED9c (7 c\xE2u).",
-    questions: [{
-      text: "You look really tired. You ________ go to bed early.",
-      options: ["can", "should", "will"],
-      correct: "should",
-      exp: "Đưa ra lời khuyên (bạn trông mệt mỏi, bạn NÊN đi ngủ sớm)."
-    }, {
-      text: "All passengers ________ wear seatbelts during takeoff.",
-      options: ["must", "can", "may"],
-      correct: "must",
-      exp: "Đây là quy định bắt buộc trên máy bay (hành khách PHẢI thắt dây an toàn)."
-    }, {
-      text: "Take an umbrella. It ________ rain a lot this afternoon.",
-      options: ["should", "might", "must"],
-      correct: "might",
-      exp: "Chỉ một dự đoán, khả năng có thể xảy ra (có khả năng mưa, không chắc chắn 100%)."
-    }, {
-      text: "I ________ speak basic English.",
-      options: ["can", "must", "should"],
-      correct: "can",
-      exp: "Thể hiện năng lực của bản thân (tôi CÓ THỂ nói tiếng Anh)."
-    }, {
-      text: "Tomorrow is Sunday, so I ________ wake up early.",
-      options: ["don't have to", "mustn't", "shouldn't"],
-      correct: "don't have to",
-      exp: "Chủ nhật thì 'không cần thiết phải' dậy sớm. Dùng 'don't have to'."
-    }, {
-      text: "Applicants ________ submit their CVs before the deadline to be considered.",
-      options: ["must", "may", "can"],
-      correct: "must",
-      exp: "Trong ngữ cảnh công việc/tuyển dụng, đây là luật lệ bắt buộc (PHẢI nộp trước hạn)."
-    }, {
-      text: "The economic situation ________ improve in the next quarter, but it remains uncertain.",
-      options: ["may", "must", "should"],
-      correct: "may",
-      exp: "Vế sau 'remains uncertain' (vẫn chưa chắc chắn) chứng tỏ đây chỉ là khả năng thấp (may - có khả năng)."
-    }]
-  }), /*#__PURE__*/React.createElement(MiniQuiz, {
-    color: "amber",
-    num: "2",
-    title: "B\xE0i t\u1EADp: C\u1EA5u tr\xFAc theo sau Modal",
-    desc: "Nh\u1EDB l\u1EA1i quy t\u1EAFc b\u1EA5t di b\u1EA5t d\u1ECBch c\u1EE7a Modal Verb (7 c\xE2u).",
-    questions: [{
-      text: "She can ________ three languages.",
-      options: ["speaks", "speak", "to speak"],
-      correct: "speak",
-      exp: "Sau Modal Verb luôn cộng với Động từ nguyên mẫu (Vo), không thêm s/es."
-    }, {
-      text: "We shouldn't ________ time on this small problem.",
-      options: ["waste", "wasting", "to waste"],
-      correct: "waste",
-      exp: "Sau Modal Verb (kể cả thể phủ định) luôn cộng với Động từ nguyên mẫu (Vo)."
-    }, {
-      text: "He will ________ his homework tomorrow.",
-      options: ["finish", "finishes", "finished"],
-      correct: "finish",
-      exp: "Will + Vo. Luôn giữ nguyên động từ."
-    }, {
-      text: "They must ________ the school rules.",
-      options: ["following", "to follow", "follow"],
-      correct: "follow",
-      exp: "Must + Vo. Cấm dùng 'to V'."
-    }, {
-      text: "You don't have to ________ early if you don't want to.",
-      options: ["arrive", "arrived", "arriving"],
-      correct: "arrive",
-      exp: "have to + Vo. (Arrive giữ nguyên)."
-    }, {
-      text: "The government should ________ stricter environmental regulations.",
-      options: ["implement", "implements", "implemented"],
-      correct: "implement",
-      exp: "Should + Vo. Không chia theo chủ ngữ số ít."
-    }, {
-      text: "Companies must not ________ customer data without explicit consent.",
-      options: ["exploits", "exploit", "exploiting"],
-      correct: "exploit",
-      exp: "Must not + Vo. Hành động khai thác dữ liệu phải giữ nguyên nguyên mẫu."
-    }]
-  }));
-}
-function SectionPassiveVoice() {
-  var passiveForms = [{
-    tense: "Hiện tại đơn",
-    tobe: "am - is - are",
-    ex: {
-      en: "The room <strong class='text-purple-600'>is cleaned</strong> every day.",
-      vn: "Căn phòng được dọn dẹp mỗi ngày."
-    }
-  }, {
-    tense: "Quá khứ đơn",
-    tobe: "was - were",
-    ex: {
-      en: "The house <strong class='text-purple-600'>was built</strong> in 1990.",
-      vn: "Ngôi nhà được xây năm 1990."
-    }
-  }, {
-    tense: "Tương lai đơn",
-    tobe: "will be",
-    ex: {
-      en: "The letter <strong class='text-purple-600'>will be sent</strong> tomorrow.",
-      vn: "Bức thư sẽ được gửi vào ngày mai."
-    }
-  }, {
-    tense: "Can (Modal)",
-    tobe: "can be",
-    ex: {
-      en: "This phone <strong class='text-purple-600'>can be used</strong> easily.",
-      vn: "Chiếc điện thoại này rất dễ dùng."
-    }
-  }, {
-    tense: "Should (Modal)",
-    tobe: "should be",
-    ex: {
-      en: "The room <strong class='text-purple-600'>should be cleaned</strong> today.",
-      vn: "Căn phòng nên được dọn dẹp hôm nay."
-    }
-  }];
-  return /*#__PURE__*/React.createElement("section", {
-    className: "mb-14 relative z-20"
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-4 shadow-[0_1px_2px_rgba(15,23,42,0.05)] space-y-3"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "mb-6"
-  }, /*#__PURE__*/React.createElement("h2", {
-    className: "text-2xl sm:text-3xl font-extrabold text-slate-900 flex items-center gap-3"
+    className: "text-xs font-bold text-[#0f172a] uppercase tracking-wide"
+  }, "Ph\xE2n bi\u1EC7t nhanh: must vs have to"), /*#__PURE__*/React.createElement("div", {
+    className: "grid grid-cols-1 md:grid-cols-2 gap-3 text-xs leading-relaxed"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "rounded-[8px] border border-[#e6e3da] bg-[#f6f5f1]/70 p-3 space-y-1"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "font-mono font-bold text-[#0f172a] text-sm"
+  }, "must"), /*#__PURE__*/React.createElement("p", {
+    className: "text-[#475569]"
+  }, "C\u1EA3m th\u1EA5y t\u1EF1 m\xECnh b\u1EAFt bu\u1ED9c, ho\u1EB7c nh\u1EA5n m\u1EA1nh quy \u0111\u1ECBnh nghi\xEAm."), /*#__PURE__*/React.createElement("p", {
+    className: "text-[#0f172a]"
+  }, /*#__PURE__*/React.createElement("em", null, "VD: I ", /*#__PURE__*/React.createElement("strong", {
+    className: "text-[#b45309]"
+  }, "must call"), " my mom tonight."), " (t\u1EF1 nh\u1EAFc m\xECnh)")), /*#__PURE__*/React.createElement("div", {
+    className: "rounded-[8px] border border-[#e6e3da] bg-[#f6f5f1]/70 p-3 space-y-1"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "font-mono font-bold text-[#0f172a] text-sm"
+  }, "have to / has to"), /*#__PURE__*/React.createElement("p", {
+    className: "text-[#475569]"
+  }, "Do ho\xE0n c\u1EA3nh, l\u1ECBch tr\xECnh ho\u1EB7c lu\u1EADt l\u1EC7 b\xEAn ngo\xE0i y\xEAu c\u1EA7u."), /*#__PURE__*/React.createElement("p", {
+    className: "text-[#0f172a]"
+  }, /*#__PURE__*/React.createElement("em", null, "VD: She ", /*#__PURE__*/React.createElement("strong", {
+    className: "text-[#b45309]"
+  }, "has to wear"), " a uniform at work."), " (quy \u0111\u1ECBnh c\xF4ng ty)"))), /*#__PURE__*/React.createElement("p", {
+    className: "text-xs text-[#64748b] pt-2 border-t border-[#e6e3da]"
+  }, "\u1EDE d\u1EA1ng ph\u1EE7 \u0111\u1ECBnh, ngh\u0129a kh\xE1c h\u1EB3n nhau: ", /*#__PURE__*/React.createElement("strong", {
+    className: "text-[#0f172a]"
+  }, "mustn't"), " = c\u1EA5m l\xE0m \xB7 ", /*#__PURE__*/React.createElement("strong", {
+    className: "text-[#0f172a]"
+  }, "don't / doesn't have to"), " = kh\xF4ng c\u1EA7n ph\u1EA3i l\xE0m.")), /*#__PURE__*/React.createElement("div", {
+    className: "space-y-3 pt-2"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-wrap items-end justify-between gap-2"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-2"
   }, /*#__PURE__*/React.createElement("span", {
-    className: "flex items-center justify-center w-10 h-10 rounded-full bg-purple-600 text-white text-lg shrink-0 shadow-md"
-  }, "4"), "C\xE2u B\u1ECB \u0110\u1ED9ng (Passive Voice)")), /*#__PURE__*/React.createElement("div", {
-    className: "grid grid-cols-1 md:grid-cols-2 gap-6 mb-8"
+    className: "inline-flex items-center justify-center h-6 px-2 rounded-[5px] bg-[#0f172a] text-white text-[11px] font-bold"
+  }, "BT"), /*#__PURE__*/React.createElement("h3", {
+    className: "text-base sm:text-lg font-extrabold text-[#0f172a]"
+  }, "Di\u1EC5n \u0111\u1EA1t \u0111o\u1EA1n v\u0103n: \u0110\u1ED9ng t\u1EEB khi\u1EBFm khuy\u1EBFt")), /*#__PURE__*/React.createElement("p", {
+    className: "text-xs sm:text-sm text-[#475569] mt-0.5"
+  }, "Vi\u1EBFt c\u1EA3 \u0111o\u1EA1n sang ti\u1EBFng Anh r\u1ED3i b\u1EA5m N\u1ED9p b\xE0i \u0111\u1EC3 xem b\xE0i vi\u1EBFt m\u1EABu.")), /*#__PURE__*/React.createElement("span", {
+    className: "px-2 py-0.5 rounded-[5px] bg-[#fef3c7] border border-[#fcd34d] text-[#92400e] text-[11px] font-semibold"
+  }, "modal verb + Vo")), VERB_MODAL_PARAGRAPHS.map(function (para) {
+    return /*#__PURE__*/React.createElement(VerbParagraphCard, {
+      key: para.id,
+      para: para
+    });
+  })));
+};
+var VerbSectionPassive = function VerbSectionPassive() {
+  return /*#__PURE__*/React.createElement("section", {
+    id: "verb-passive",
+    className: "space-y-4 scroll-mt-20"
+  }, /*#__PURE__*/React.createElement(VerbHeading, {
+    step: "05",
+    title: "C\xE2u b\u1ECB \u0111\u1ED9ng (Passive Voice)",
+    subtitle: "D\xF9ng khi mu\u1ED1n nh\u1EA5n m\u1EA1nh s\u1EF1 vi\u1EC7c ho\u1EB7c \u0111\u1ED1i t\u01B0\u1EE3ng nh\u1EADn t\xE1c \u0111\u1ED9ng h\u01A1n l\xE0 ai l\xE0m."
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] px-4 py-5 shadow-[0_1px_2px_rgba(15,23,42,0.05)] text-center space-y-2.5"
+  }, /*#__PURE__*/React.createElement(VerbFormulaStrip, {
+    parts: ["S", "+", "tobe (chia theo thì)", "+", "V3/ed"],
+    accent: "amber",
+    centered: true
+  }), /*#__PURE__*/React.createElement("p", {
+    className: "text-xs text-[#64748b]"
+  }, /*#__PURE__*/React.createElement("strong", {
+    className: "text-[#0f172a]"
+  }, /*#__PURE__*/React.createElement(VerbFormat, {
+    text: "V3/ed"
+  }), " lu\xF4n \u0111\u1EE9ng y\xEAn"), " \u2014 ch\u1EC9 c\u1EA7n \u0111\u1ED5i ", /*#__PURE__*/React.createElement("strong", null, "tobe"), " theo th\xEC c\u1EE7a c\xE2u.")), /*#__PURE__*/React.createElement("div", {
+    className: "rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-4 shadow-[0_1px_2px_rgba(15,23,42,0.05)] space-y-3"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "bg-white p-6 rounded-2xl border border-slate-200 shadow-sm"
+    className: "divide-y divide-[#e6e3da] rounded-[8px] border border-[#e6e3da] bg-[#f6f5f1]/50"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center gap-3 mb-4"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "bg-slate-100 p-2 rounded-lg"
-  }, /*#__PURE__*/React.createElement(Activity, {
-    className: "text-slate-600"
-  })), /*#__PURE__*/React.createElement("h3", {
-    className: "font-bold text-lg"
-  }, "Ch\u1EE7 \u0111\u1ED9ng (Active)")), /*#__PURE__*/React.createElement("p", {
-    className: "text-slate-600 text-sm mb-4"
-  }, "Ch\u1EE7 ng\u1EEF l\xE0 ng\u01B0\u1EDDi hay v\u1EADt ", /*#__PURE__*/React.createElement("strong", null, "t\u1EF1 t\u1EA1o ra"), " h\xE0nh \u0111\u1ED9ng."), /*#__PURE__*/React.createElement("div", {
-    className: "bg-slate-50 p-4 rounded-xl border border-slate-200 text-center overflow-x-auto hide-scrollbar"
-  }, /*#__PURE__*/React.createElement("p", {
-    className: "font-mono mb-2 whitespace-nowrap"
-  }, "S + V + O"), /*#__PURE__*/React.createElement(ClickableSentence, {
-    en: "My dad <strong class='text-blue-600'>baked</strong> a cake.",
-    vn: "B\u1ED1 t\xF4i \u0111\xE3 n\u01B0\u1EDBng m\u1ED9t c\xE1i b\xE1nh."
+    className: "px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-4"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "text-xs font-bold text-[#64748b] sm:w-32 shrink-0"
+  }, "Ch\u1EE7 \u0111\u1ED9ng \xB7 S t\u1EF1 l\xE0m"), /*#__PURE__*/React.createElement("div", {
+    className: "flex-1"
+  }, /*#__PURE__*/React.createElement(VerbContextExample, {
+    item: {
+      en: "Our team <strong class='text-[#0f172a]'>sent</strong> the proposal this morning.",
+      vn: "Sáng nay nhóm chúng tôi đã gửi bản đề xuất."
+    }
   }))), /*#__PURE__*/React.createElement("div", {
-    className: "bg-purple-50 p-6 rounded-2xl border border-purple-200 shadow-sm relative overflow-hidden"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center gap-3 mb-4 relative z-10"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "bg-purple-200 p-2 rounded-lg"
-  }, /*#__PURE__*/React.createElement(ArrowRight, {
-    className: "text-purple-700"
-  })), /*#__PURE__*/React.createElement("h3", {
-    className: "font-bold text-lg text-purple-900"
-  }, "B\u1ECB \u0111\u1ED9ng (Passive)")), /*#__PURE__*/React.createElement("p", {
-    className: "text-purple-800/80 text-sm mb-4 relative z-10"
-  }, "Ch\u1EE7 ng\u1EEF l\xE0 ng\u01B0\u1EDDi hay v\u1EADt ", /*#__PURE__*/React.createElement("strong", null, "ch\u1ECBu t\xE1c \u0111\u1ED9ng"), " c\u1EE7a h\xE0nh \u0111\u1ED9ng."), /*#__PURE__*/React.createElement("div", {
-    className: "bg-white p-4 rounded-xl border border-purple-200 text-center relative z-10 shadow-sm overflow-x-auto hide-scrollbar"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "mb-2 w-full flex justify-center"
-  }, /*#__PURE__*/React.createElement(FormulaBox, {
-    parts: ["S", "+", "tobe", "+", "V3/ed"],
-    color: "purple",
-    align: "center"
-  })), /*#__PURE__*/React.createElement(ClickableSentence, {
-    en: "The cake <strong class='text-purple-600'>was baked</strong> by my dad.",
-    vn: "C\xE1i b\xE1nh \u0111\u01B0\u1EE3c b\u1ED1 t\xF4i n\u01B0\u1EDBng."
+    className: "px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-4"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "text-xs font-bold text-[#92400e] sm:w-32 shrink-0"
+  }, "B\u1ECB \u0111\u1ED9ng \xB7 S nh\u1EADn"), /*#__PURE__*/React.createElement("div", {
+    className: "flex-1"
+  }, /*#__PURE__*/React.createElement(VerbContextExample, {
+    item: {
+      en: "The proposal <strong class='text-[#b45309]'>was sent</strong> this morning.",
+      vn: "Bản đề xuất đã được gửi sáng nay."
+    }
   })))), /*#__PURE__*/React.createElement("div", {
-    className: "bg-white border-2 border-purple-100 rounded-3xl p-5 sm:p-8 shadow-md overflow-hidden relative"
+    className: "overflow-x-auto"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "text-center mb-8 bg-purple-50/50 -mx-8 -mt-8 p-8 border-b border-purple-100"
-  }, /*#__PURE__*/React.createElement("h4", {
-    className: "text-base sm:text-lg font-bold text-slate-500 mb-4 uppercase tracking-widest"
-  }, "C\xF4ng th\u1EE9c g\u1ED1c xuy\xEAn su\u1ED1t"), /*#__PURE__*/React.createElement("div", {
-    className: "w-full overflow-x-auto hide-scrollbar pb-3"
+    className: "min-w-[600px]"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "inline-flex flex-nowrap justify-center items-center gap-1.5 sm:gap-3 bg-white px-3 py-3 sm:px-6 sm:py-5 rounded-2xl border-2 border-purple-200 shadow-sm min-w-max mx-auto"
+    className: "grid grid-cols-12 gap-2 px-2 pb-2 border-b border-[#e6e3da] text-[10.5px] font-bold uppercase tracking-wider items-end"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "px-2.5 py-1.5 sm:px-5 sm:py-2.5 rounded-xl font-bold text-sm sm:text-lg border-2 shadow-sm shrink-0 whitespace-nowrap flex items-center justify-center tracking-wide leading-none bg-purple-100 text-purple-800 border-purple-200"
-  }, "S"), /*#__PURE__*/React.createElement("span", {
-    className: "text-slate-300 font-black text-base sm:text-2xl shrink-0"
-  }, "+"), /*#__PURE__*/React.createElement("div", {
-    className: "px-2.5 py-1.5 sm:px-5 sm:py-2.5 rounded-xl font-bold text-sm sm:text-lg border-2 shadow-sm shrink-0 whitespace-nowrap flex items-center justify-center tracking-wide leading-none bg-purple-100 text-purple-800 border-purple-200"
-  }, "tobe ", /*#__PURE__*/React.createElement("span", {
-    className: "text-xs sm:text-sm font-semibold opacity-70 ml-1 sm:ml-2"
-  }, "(Chia theo th\xEC)")), /*#__PURE__*/React.createElement("span", {
-    className: "text-slate-300 font-black text-base sm:text-2xl shrink-0"
-  }, "+"), /*#__PURE__*/React.createElement("div", {
-    className: "px-2.5 py-1.5 sm:px-5 sm:py-2.5 rounded-xl font-bold text-sm sm:text-lg border-2 shadow-sm shrink-0 whitespace-nowrap flex items-center justify-center tracking-wide leading-none bg-purple-100 text-purple-800 border-purple-200"
-  }, /*#__PURE__*/React.createElement(FormatVerb, {
+    className: "col-span-2 text-[#64748b]"
+  }, "Th\xEC / D\u1EA1ng"), /*#__PURE__*/React.createElement("div", {
+    className: "col-span-2 text-center text-[#92400e]"
+  }, "tobe \xB7 \u0110\u1ED5i theo th\xEC"), /*#__PURE__*/React.createElement("div", {
+    className: "col-span-2 text-center text-[#475569]"
+  }, /*#__PURE__*/React.createElement(VerbFormat, {
     text: "V3/ed"
-  })))), /*#__PURE__*/React.createElement("p", {
-    className: "text-sm text-purple-700 mt-2 font-medium max-w-lg mx-auto leading-relaxed"
-  }, "Trong c\xE2u B\u1ECB \u0111\u1ED9ng, ", /*#__PURE__*/React.createElement("strong", null, /*#__PURE__*/React.createElement(FormatVerb, {
-    text: "V3/ed"
-  }), " lu\xF4n \u0111\u1EE9ng y\xEAn"), ". Ta ch\u1EC9 thay \u0111\u1ED5i \u0111\u1ED9ng t\u1EEB ", /*#__PURE__*/React.createElement("strong", null, "tobe"), " sao cho kh\u1EDBp v\u1EDBi th\xEC c\u1EE7a c\xE2u.")), /*#__PURE__*/React.createElement("div", {
-    className: "grid grid-cols-1 lg:grid-cols-2 gap-4"
-  }, passiveForms.map(function (f, i) {
+  }), " \xB7 Gi\u1EEF nguy\xEAn"), /*#__PURE__*/React.createElement("div", {
+    className: "col-span-6 text-[#64748b] pl-2"
+  }, "C\xF9ng 1 c\xE2u v\xED d\u1EE5 (ch\u1EC9 \u0111\u1ED5i tobe)")), /*#__PURE__*/React.createElement("div", {
+    className: "divide-y divide-[#e6e3da]"
+  }, VERB_PASSIVE_FORMS.map(function (f) {
     return /*#__PURE__*/React.createElement("div", {
-      key: i,
-      className: "bg-slate-50 hover:bg-purple-50 p-3 sm:p-4 rounded-xl border border-slate-200 transition-colors group"
+      key: f.tense,
+      className: "grid grid-cols-12 gap-2 px-2 py-2 items-center"
     }, /*#__PURE__*/React.createElement("div", {
-      className: "flex flex-col gap-2.5"
-    }, /*#__PURE__*/React.createElement("div", {
-      className: "flex items-center justify-between gap-2"
-    }, /*#__PURE__*/React.createElement("div", {
-      className: "font-bold text-slate-700 text-sm sm:text-base group-hover:text-purple-700 transition-colors"
+      className: "col-span-2 text-xs sm:text-[13px] font-semibold text-[#0f172a]"
     }, f.tense), /*#__PURE__*/React.createElement("div", {
-      className: "bg-purple-100 text-purple-800 px-3 py-1.5 rounded-lg font-bold text-xs sm:text-sm text-center border border-purple-200 shadow-sm relative overflow-hidden font-mono tracking-wide shrink-0"
+      className: "col-span-2 flex justify-center"
     }, /*#__PURE__*/React.createElement("span", {
-      className: "relative z-10"
-    }, f.tobe), /*#__PURE__*/React.createElement("div", {
-      className: "absolute inset-0 bg-white/40 transform -skew-x-12 -translate-x-full group-hover:animate-[slideRight_0.5s_ease-in-out]"
-    }))), /*#__PURE__*/React.createElement("div", {
-      className: "bg-white rounded-lg border border-slate-100 p-2.5 sm:p-3 shadow-sm flex items-center"
-    }, /*#__PURE__*/React.createElement(ClickableSentence, {
-      en: f.ex.en,
-      vn: f.ex.vn
-    }))));
-  }))), /*#__PURE__*/React.createElement(MiniQuiz, {
-    color: "purple",
-    num: "1",
-    title: "B\xE0i t\u1EADp: Nh\u1EADn di\u1EC7n B\u1ECB \u0111\u1ED9ng",
-    desc: "H\xE3y x\xE1c \u0111\u1ECBnh xem c\xE2u mang \xFD ngh\u0129a Ch\u1EE7 \u0111\u1ED9ng hay B\u1ECB \u0111\u1ED9ng (7 c\xE2u).",
-    questions: [{
-      text: "The room ________ by my mom yesterday.",
-      options: ["cleaned", "was cleaned"],
-      correct: "was cleaned",
-      exp: "Căn phòng không tự dọn được, nó ĐƯỢC dọn bởi mẹ (Bị động)."
-    }, {
-      text: "My brother ________ a new shop next month.",
-      options: ["will open", "will be opened"],
-      correct: "will open",
-      exp: "Anh trai CHỦ ĐỘNG mở cửa hàng mới."
-    }, {
-      text: "My car ________ every week.",
-      options: ["washes", "is washed"],
-      correct: "is washed",
-      exp: "Xe hơi BỊ/ĐƯỢC rửa (bởi con người), không tự rửa."
-    }, {
-      text: "They ________ the house in 1990.",
-      options: ["built", "were built"],
-      correct: "built",
-      exp: "Chủ ngữ 'Họ' là người tự thực hiện hành động xây dựng (Chủ động)."
-    }, {
-      text: "English ________ all over the world.",
-      options: ["speaks", "is spoken"],
-      correct: "is spoken",
-      exp: "Tiếng Anh ĐƯỢC nói trên toàn thế giới."
-    }, {
-      text: "The new policy ________ to reduce greenhouse gas emissions.",
-      options: ["designed", "was designed"],
-      correct: "was designed",
-      exp: "Chính sách ĐƯỢC thiết kế để giảm khí thải (Bị động)."
-    }, {
-      text: "The results of the study ________ in a reputable journal.",
-      options: ["will publish", "will be published"],
-      correct: "will be published",
-      exp: "Kết quả nghiên cứu SẼ ĐƯỢC xuất bản. Chủ thể tiếp nhận hành động."
-    }]
-  }), /*#__PURE__*/React.createElement(MiniQuiz, {
-    color: "purple",
-    num: "2",
-    title: "B\xE0i t\u1EADp: C\u1EA5u tr\xFAc g\u1ED1c B\u1ECB \u0111\u1ED9ng",
-    desc: "\u0110i\u1EC1n ph\u1EA7n c\xF2n thi\u1EBFu v\xE0o c\xF4ng th\u1EE9c B\u1ECB \u0111\u1ED9ng (7 c\xE2u).",
-    questions: [{
-      text: "Trong câu bị động, động từ chính luôn ở dạng: tobe + ________",
-      options: ["Vo", "Ving", "V3/ed"],
-      correct: "V3/ed",
-      exp: "Trong câu bị động, động từ chính luôn ở dạng V3/ed."
-    }, {
-      text: "The room is ________ every day.",
-      options: ["clean", "cleaned", "cleaning"],
-      correct: "cleaned",
-      exp: "Dựa vào công thức 'tobe + V3/ed', ta chọn 'cleaned'."
-    }, {
-      text: "The letter will be ________ tomorrow.",
-      options: ["send", "sending", "sent"],
-      correct: "sent",
-      exp: "'Sent' là V3 (bất quy tắc) của động từ 'send'."
-    }, {
-      text: "This phone can be ________ easily.",
-      options: ["use", "used", "using"],
-      correct: "used",
-      exp: "Câu bị động với Modal Verb (can be + V3/ed)."
-    }, {
-      text: "Mistakes should be ________ right away.",
-      options: ["fix", "fixing", "fixed"],
-      correct: "fixed",
-      exp: "Bị động với Should (should be + V3/ed)."
-    }, {
-      text: "The budget proposal must be ________ by the board of directors.",
-      options: ["approve", "approved", "approving"],
-      correct: "approved",
-      exp: "Must be + V3/ed (đề xuất ngân sách phải ĐƯỢC phê duyệt)."
-    }, {
-      text: "The ancient artifacts were carefully ________ by the archaeologists.",
-      options: ["preserve", "preserved", "preserving"],
-      correct: "preserved",
-      exp: "tobe ở quá khứ (were) + trạng từ + V3/ed (được bảo tồn cẩn thận)."
-    }]
-  }));
-}
+      className: "w-full text-center font-mono text-xs font-bold px-2 py-1 rounded-[6px] bg-[#fef3c7] border border-[#fcd34d] text-[#92400e]"
+    }, f.tobe)), /*#__PURE__*/React.createElement("div", {
+      className: "col-span-2 flex items-center gap-1.5"
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "text-[#94a3b8] text-xs font-bold"
+    }, "+"), /*#__PURE__*/React.createElement("span", {
+      className: "flex-1 text-center font-mono text-xs font-bold px-2 py-1 rounded-[6px] bg-[#f0eee8] border border-[#d4d0c5] text-[#0f172a]"
+    }, f.v3)), /*#__PURE__*/React.createElement("div", {
+      className: "col-span-6 pl-2"
+    }, /*#__PURE__*/React.createElement(VerbContextExample, {
+      item: {
+        en: f.en,
+        vn: f.vn
+      }
+    })));
+  }))))), /*#__PURE__*/React.createElement(VerbMiniQuiz, {
+    code: "BT 5A",
+    title: "Ph\xE2n bi\u1EC7t Ch\u1EE7 \u0111\u1ED9ng hay B\u1ECB \u0111\u1ED9ng",
+    desc: "X\xE9t xem ch\u1EE7 ng\u1EEF t\u1EF1 l\xE0m h\xE0nh \u0111\u1ED9ng hay nh\u1EADn t\xE1c \u0111\u1ED9ng c\u1EE7a h\xE0nh \u0111\u1ED9ng (7 c\xE2u).",
+    questions: VERB_PASSIVE_QUIZ_1
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "space-y-3 pt-2"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex flex-wrap items-end justify-between gap-2"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-2"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "inline-flex items-center justify-center h-6 px-2 rounded-[5px] bg-[#0f172a] text-white text-[11px] font-bold"
+  }, "BT 5B"), /*#__PURE__*/React.createElement("h3", {
+    className: "text-base sm:text-lg font-extrabold text-[#0f172a]"
+  }, "Di\u1EC5n \u0111\u1EA1t \u0111o\u1EA1n v\u0103n: Ch\u1EE7 \u0111\u1ED9ng & B\u1ECB \u0111\u1ED9ng")), /*#__PURE__*/React.createElement("p", {
+    className: "text-xs sm:text-sm text-[#475569] mt-0.5"
+  }, "Vi\u1EBFt c\u1EA3 \u0111o\u1EA1n sang ti\u1EBFng Anh r\u1ED3i b\u1EA5m N\u1ED9p b\xE0i \u0111\u1EC3 xem b\xE0i vi\u1EBFt m\u1EABu.")), /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-1.5 shrink-0"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "px-2 py-0.5 rounded-[5px] bg-[#f0eee8] border border-[#d4d0c5] text-[#0f172a] text-[11px] font-semibold"
+  }, "ch\u1EE7 \u0111\u1ED9ng"), /*#__PURE__*/React.createElement("span", {
+    className: "px-2 py-0.5 rounded-[5px] bg-[#fef3c7] border border-[#fcd34d] text-[#92400e] text-[11px] font-semibold"
+  }, "b\u1ECB \u0111\u1ED9ng"))), /*#__PURE__*/React.createElement(VerbParagraphCard, {
+    para: VERB_PASSIVE_PARAGRAPH,
+    hideHeader: true
+  })));
+};
+var VerbModule = function VerbModule() {
+  return /*#__PURE__*/React.createElement("div", {
+    className: "space-y-8 animate-pop w-full text-[#0f172a]"
+  }, /*#__PURE__*/React.createElement("header", {
+    className: "rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-5 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.05)]"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "flex items-center gap-2 mb-2"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "px-2 py-0.5 rounded-[6px] bg-[#0f172a] text-white text-[11px] font-bold uppercase tracking-wide"
+  }, "T\u1EEB & C\u1EE5m t\u1EEB"), /*#__PURE__*/React.createElement("span", {
+    className: "text-xs text-[#64748b] font-medium"
+  }, "N\u1EC1n t\u1EA3ng c\u1ED1t l\xF5i")), /*#__PURE__*/React.createElement("h1", {
+    className: "text-2xl sm:text-3xl font-extrabold text-[#0f172a] tracking-tight leading-tight"
+  }, "\u0110\u1ED9ng T\u1EEB (Verbs)"), /*#__PURE__*/React.createElement("p", {
+    className: "mt-1.5 text-sm text-[#475569]"
+  }, "C\xE1ch chia \u0111\u1ED9ng t\u1EEB th\u01B0\u1EDDng, \u0111\u1ED9ng t\u1EEB tobe, Modal Verbs v\xE0 c\xE2u b\u1ECB \u0111\u1ED9ng \u2014 k\xE8m v\xED d\u1EE5 giao ti\u1EBFp theo t\xECnh hu\u1ED1ng th\u1EF1c t\u1EBF v\xE0 b\xE0i t\u1EADp th\u1EF1c h\xE0nh.")), /*#__PURE__*/React.createElement(VerbSectionRegular, null), /*#__PURE__*/React.createElement(VerbSectionToBe, null), /*#__PURE__*/React.createElement(VerbSectionComparison, null), /*#__PURE__*/React.createElement(VerbSectionParagraphs, null), /*#__PURE__*/React.createElement(VerbSectionModals, null), /*#__PURE__*/React.createElement(VerbSectionPassive, null));
+};

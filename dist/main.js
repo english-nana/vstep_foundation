@@ -1,5 +1,6 @@
 "use strict";
 
+function _createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, u = !1; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = !0, o = r; }, f: function f() { try { a || null == t["return"] || t["return"](); } finally { if (u) throw o; } } }; }
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
@@ -61,26 +62,122 @@ var ComingSoon = function ComingSoon(_ref) {
     className: "text-sm text-[#475569] max-w-md"
   }, "N\u1ED9i dung \u0111ang \u0111\u01B0\u1EE3c bi\xEAn so\u1EA1n. Vui l\xF2ng ch\u1ECDn b\xE0i h\u1ECDc kh\xE1c trong danh m\u1EE5c."));
 };
+var LESSON_SECTIONS = {
+  "Danh từ": [{
+    id: "dt-position",
+    label: "Vị trí"
+  }, {
+    id: "dt-definition",
+    label: "Định nghĩa"
+  }, {
+    id: "dt-suffix",
+    label: "Hậu tố"
+  }, {
+    id: "dt-countable",
+    label: "Đếm được"
+  }, {
+    id: "dt-practice",
+    label: "Bài tập"
+  }],
+  "Động từ": [{
+    id: "verb-regular",
+    label: "Động từ hành động"
+  }, {
+    id: "verb-tobe",
+    label: "Động từ tobe"
+  }, {
+    id: "verb-modals",
+    label: "Động từ khiếm khuyết"
+  }, {
+    id: "verb-passive",
+    label: "Câu bị động"
+  }],
+  "Từ nối": [{
+    id: "tu-noi-coordinating",
+    label: "Kết hợp"
+  }, {
+    id: "tu-noi-subordinating",
+    label: "Phụ thuộc"
+  }, {
+    id: "tu-noi-correlative",
+    label: "Tương quan"
+  }, {
+    id: "tu-noi-linkers",
+    label: "Chuyển ý"
+  }, {
+    id: "tu-noi-practice",
+    label: "Bài tập"
+  }],
+  "Mệnh đề quan hệ": [{
+    id: "mdqh-rules",
+    label: "Cách dùng"
+  }, {
+    id: "mdqh-patterns",
+    label: "6 cấu trúc"
+  }, {
+    id: "mdqh-phrases",
+    label: "Ghép cụm"
+  }, {
+    id: "mdqh-sentences",
+    label: "Viết câu"
+  }]
+};
 var App = function App() {
   var _useState = useState("Danh từ"),
     _useState2 = _slicedToArray(_useState, 2),
     activeLesson = _useState2[0],
     setActiveLesson = _useState2[1];
+  var _useState3 = useState(""),
+    _useState4 = _slicedToArray(_useState3, 2),
+    activeSectionId = _useState4[0],
+    setActiveSectionId = _useState4[1];
   var ActiveComponent = LESSON_REGISTRY[activeLesson];
   var currentIdx = ALL_MENU_ITEMS.findIndex(function (item) {
     return item.name === activeLesson;
   });
-  var prevLesson = currentIdx > 0 ? ALL_MENU_ITEMS[currentIdx - 1].name : null;
-  var nextLesson = currentIdx >= 0 && currentIdx < ALL_MENU_ITEMS.length - 1 ? ALL_MENU_ITEMS[currentIdx + 1].name : null;
   var groupLabel = MENU_DATA.tuDon.some(function (item) {
     return item.name === activeLesson;
   }) ? "Từ & Cụm từ" : "Cấu trúc câu";
-  var goToLesson = function goToLesson(name) {
-    if (!name) return;
-    setActiveLesson(name);
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
+  var sectionItems = LESSON_SECTIONS[activeLesson] || [];
+  useEffect(function () {
+    if (sectionItems.length === 0) {
+      setActiveSectionId("");
+      return;
+    }
+    var updateActive = function updateActive() {
+      var current = sectionItems[0].id;
+      var _iterator = _createForOfIteratorHelper(sectionItems),
+        _step;
+      try {
+        for (_iterator.s(); !(_step = _iterator.n()).done;) {
+          var sec = _step.value;
+          var el = document.getElementById(sec.id);
+          if (el && el.getBoundingClientRect().top <= 140) {
+            current = sec.id;
+          }
+        }
+      } catch (err) {
+        _iterator.e(err);
+      } finally {
+        _iterator.f();
+      }
+      setActiveSectionId(current);
+    };
+    updateActive();
+    window.addEventListener("scroll", updateActive, {
+      passive: true
+    });
+    return function () {
+      return window.removeEventListener("scroll", updateActive);
+    };
+  }, [activeLesson]);
+  var jumpToSection = function jumpToSection(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    setActiveSectionId(id);
+    el.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
     });
   };
   return /*#__PURE__*/React.createElement("div", {
@@ -93,30 +190,27 @@ var App = function App() {
   }, /*#__PURE__*/React.createElement("div", {
     className: "hidden md:flex sticky top-0 z-20 h-[60px] bg-[#fdfcfa] border-b border-[#e6e3da] px-6 lg:px-8 items-center justify-between gap-4"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center gap-2.5 min-w-0"
+    className: "flex items-center gap-2.5 min-w-0 shrink-0"
   }, /*#__PURE__*/React.createElement("span", {
-    className: "px-2.5 py-1 rounded-[6px] bg-[#0f172a] text-white text-[11px] font-bold uppercase tracking-wide shrink-0"
+    className: "px-2.5 py-1 rounded-[6px] bg-[#f0eee8] border border-[#e6e3da] text-[#475569] text-[11px] font-bold uppercase tracking-wide shrink-0"
   }, groupLabel), /*#__PURE__*/React.createElement("span", {
     className: "font-bold text-[15px] text-[#0f172a] truncate"
   }, activeLesson), currentIdx >= 0 && /*#__PURE__*/React.createElement("span", {
     className: "text-xs text-[#64748b] shrink-0"
-  }, currentIdx + 1, "/", ALL_MENU_ITEMS.length)), /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center gap-2 shrink-0"
-  }, /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    onClick: function onClick() {
-      return goToLesson(prevLesson);
-    },
-    disabled: !prevLesson,
-    className: "px-3 py-1.5 rounded-[7px] border border-[#d4d0c5] bg-[#fdfcfa] text-[#0f172a] text-xs font-medium hover:bg-[#f0eee8] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-  }, "\u2190 B\xE0i tr\u01B0\u1EDBc"), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    onClick: function onClick() {
-      return goToLesson(nextLesson);
-    },
-    disabled: !nextLesson,
-    className: "px-3 py-1.5 rounded-[7px] border border-[#2563eb] bg-[#2563eb] text-white text-xs font-medium hover:bg-[#1d4ed8] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-  }, "B\xE0i ti\u1EBFp \u2192"))), /*#__PURE__*/React.createElement("main", {
+  }, currentIdx + 1, "/", ALL_MENU_ITEMS.length)), sectionItems.length > 0 && /*#__PURE__*/React.createElement("nav", {
+    "aria-label": "\u0110i\u1EC1u h\u01B0\u1EDBng nhanh c\xE1c m\u1EE5c",
+    className: "flex items-center gap-1 overflow-x-auto hide-scrollbar min-w-0 p-1 rounded-[8px] bg-[#f6f5f1] border border-[#e6e3da]"
+  }, sectionItems.map(function (sec) {
+    var isActive = activeSectionId === sec.id;
+    return /*#__PURE__*/React.createElement("button", {
+      key: sec.id,
+      type: "button",
+      onClick: function onClick() {
+        return jumpToSection(sec.id);
+      },
+      className: "shrink-0 px-2.5 py-1 rounded-[6px] text-xs font-medium whitespace-nowrap transition-colors ".concat(isActive ? "bg-[#0f172a] text-white font-semibold" : "text-[#475569] hover:bg-[#f0eee8] hover:text-[#0f172a]")
+    }, sec.label);
+  }))), /*#__PURE__*/React.createElement("main", {
     id: "app-main",
     className: "flex-1 min-w-0 w-full px-3 sm:px-6 lg:px-8 py-5 sm:py-6 pb-16 overflow-x-clip"
   }, /*#__PURE__*/React.createElement("div", {

@@ -219,7 +219,7 @@ const DanhTuSectionDefinition = () => {
     );
 
     return (
-        <section>
+        <section id="dt-definition" className="scroll-mt-20">
             <DanhTuHeading
                 step="02"
                 title="Định nghĩa Danh từ"
@@ -286,7 +286,7 @@ const DanhTuSectionSuffix = () => {
     };
 
     return (
-        <section>
+        <section id="dt-suffix" className="scroll-mt-20">
             <DanhTuHeading
                 step="03"
                 title="Hậu tố Danh từ"
@@ -358,7 +358,7 @@ const DanhTuSectionCountable = () => {
         : DT_COUNTABLE_TRAITS.filter(t => t.id === activeNode);
 
     return (
-        <section>
+        <section id="dt-countable" className="scroll-mt-20">
             <DanhTuHeading
                 step="04"
                 title="Đếm được & Không đếm được"
@@ -548,7 +548,7 @@ const DanhTuSectionExercises = () => {
     };
 
     return (
-        <section className="space-y-4">
+        <section id="dt-practice" className="space-y-4 scroll-mt-20">
             <DanhTuHeading
                 step="05"
                 title="Bài tập thực hành"
@@ -924,7 +924,7 @@ const LessonDanhTu = () => {
                 </p>
             </header>
 
-            <section>
+            <section id="dt-position" className="scroll-mt-20">
                 <DanhTuHeading
                     step="01"
                     title="Vị trí danh từ trong câu"

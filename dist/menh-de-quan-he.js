@@ -623,7 +623,10 @@ var LessonMenhDeQuanHe = function LessonMenhDeQuanHe() {
     className: "text-2xl sm:text-3xl font-extrabold text-[#0f172a] tracking-tight leading-tight"
   }, "M\u1EC7nh \u0110\u1EC1 Quan H\u1EC7 (Relative Clauses)"), /*#__PURE__*/React.createElement("p", {
     className: "mt-1.5 text-sm text-[#475569]"
-  }, "C\xE1ch d\xF9ng who, which, that, where, when, why v\xE0 \u201C, which\u201D; luy\u1EC7n qua 12 c\u1EE5m t\u1EEB v\xE0 20 c\xE2u th\u1EF1c t\u1EBF.")), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement(MdqhHeading, {
+  }, "C\xE1ch d\xF9ng who, which, that, where, when, why v\xE0 \u201C, which\u201D; luy\u1EC7n qua 12 c\u1EE5m t\u1EEB v\xE0 20 c\xE2u th\u1EF1c t\u1EBF.")), /*#__PURE__*/React.createElement("section", {
+    id: "mdqh-rules",
+    className: "scroll-mt-20"
+  }, /*#__PURE__*/React.createElement(MdqhHeading, {
     step: "01",
     title: "2 c\xE1ch d\xF9ng v\xE0 4 l\u01B0u \xFD th\u01B0\u1EDDng g\u1EB7p",
     subtitle: "B\u1ED5 sung ngh\u0129a cho danh t\u1EEB \u0111\u1EE9ng tr\u01B0\u1EDBc ho\u1EB7c nh\u1EADn x\xE9t cho c\u1EA3 m\u1EC7nh \u0111\u1EC1 ph\xEDa tr\u01B0\u1EDBc."
@@ -670,7 +673,10 @@ var LessonMenhDeQuanHe = function LessonMenhDeQuanHe() {
     }, item.wrong), /*#__PURE__*/React.createElement("div", {
       className: "text-[#14532d] font-medium"
     }, item.right)));
-  }))), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement(MdqhHeading, {
+  }))), /*#__PURE__*/React.createElement("section", {
+    id: "mdqh-patterns",
+    className: "scroll-mt-20"
+  }, /*#__PURE__*/React.createElement(MdqhHeading, {
     step: "02",
     title: "6 c\u1EA5u tr\xFAc th\u01B0\u1EDDng d\xF9ng",
     subtitle: "T\u1EADp gh\xE9p c\u1EE5m danh t\u1EEB tr\u01B0\u1EDBc r\u1ED3i m\u1EDBi \u0111\u01B0a v\xE0o c\u1EA3 c\xE2u."
@@ -697,7 +703,10 @@ var LessonMenhDeQuanHe = function LessonMenhDeQuanHe() {
     }, pat.phrase), /*#__PURE__*/React.createElement("div", {
       className: "text-[#0f172a]"
     }, pat.example)));
-  }))), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement(MdqhHeading, {
+  }))), /*#__PURE__*/React.createElement("section", {
+    id: "mdqh-phrases",
+    className: "scroll-mt-20"
+  }, /*#__PURE__*/React.createElement(MdqhHeading, {
     step: "03",
     title: "Luy\u1EC7n gh\xE9p c\u1EE5m t\u1EEB (12 c\u1EE5m)",
     subtitle: "Gh\xE9p \u0111\xFAng \u0111\u1EA1i t\u1EEB quan h\u1EC7 tr\u01B0\u1EDBc khi \u0111\u01B0a v\xE0o c\xE2u ho\xE0n ch\u1EC9nh."
@@ -710,7 +719,10 @@ var LessonMenhDeQuanHe = function LessonMenhDeQuanHe() {
       index: idx,
       isPhrase: true
     });
-  }))), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement(MdqhHeading, {
+  }))), /*#__PURE__*/React.createElement("section", {
+    id: "mdqh-sentences",
+    className: "scroll-mt-20"
+  }, /*#__PURE__*/React.createElement(MdqhHeading, {
     step: "04",
     title: "Luy\u1EC7n vi\u1EBFt c\xE2u ho\xE0n ch\u1EC9nh (20 c\xE2u)",
     subtitle: "T\u1EF1 d\u1ECBch tr\u01B0\u1EDBc; ch\u1EC9 b\u1EA5m G\u1EE3i \xFD khi qu\xEAn t\u1EEB v\u1EF1ng kh\xF3."

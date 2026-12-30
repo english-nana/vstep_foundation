@@ -32,19 +32,69 @@ const ComingSoon = ({ lesson }) => {
     );
 };
 
+const LESSON_SECTIONS = {
+    "Danh từ": [
+        { id: "dt-position", label: "Vị trí" },
+        { id: "dt-definition", label: "Định nghĩa" },
+        { id: "dt-suffix", label: "Hậu tố" },
+        { id: "dt-countable", label: "Đếm được" },
+        { id: "dt-practice", label: "Bài tập" }
+    ],
+    "Động từ": [
+        { id: "verb-regular", label: "Động từ hành động" },
+        { id: "verb-tobe", label: "Động từ tobe" },
+        { id: "verb-modals", label: "Động từ khiếm khuyết" },
+        { id: "verb-passive", label: "Câu bị động" }
+    ],
+    "Từ nối": [
+        { id: "tu-noi-coordinating", label: "Kết hợp" },
+        { id: "tu-noi-subordinating", label: "Phụ thuộc" },
+        { id: "tu-noi-correlative", label: "Tương quan" },
+        { id: "tu-noi-linkers", label: "Chuyển ý" },
+        { id: "tu-noi-practice", label: "Bài tập" }
+    ],
+    "Mệnh đề quan hệ": [
+        { id: "mdqh-rules", label: "Cách dùng" },
+        { id: "mdqh-patterns", label: "6 cấu trúc" },
+        { id: "mdqh-phrases", label: "Ghép cụm" },
+        { id: "mdqh-sentences", label: "Viết câu" }
+    ]
+};
+
 const App = () => {
     const [activeLesson, setActiveLesson] = useState("Danh từ");
+    const [activeSectionId, setActiveSectionId] = useState("");
     const ActiveComponent = LESSON_REGISTRY[activeLesson];
 
     const currentIdx = ALL_MENU_ITEMS.findIndex((item) => item.name === activeLesson);
-    const prevLesson = currentIdx > 0 ? ALL_MENU_ITEMS[currentIdx - 1].name : null;
-    const nextLesson = currentIdx >= 0 && currentIdx < ALL_MENU_ITEMS.length - 1 ? ALL_MENU_ITEMS[currentIdx + 1].name : null;
     const groupLabel = MENU_DATA.tuDon.some((item) => item.name === activeLesson) ? "Từ & Cụm từ" : "Cấu trúc câu";
+    const sectionItems = LESSON_SECTIONS[activeLesson] || [];
 
-    const goToLesson = (name) => {
-        if (!name) return;
-        setActiveLesson(name);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+    useEffect(() => {
+        if (sectionItems.length === 0) {
+            setActiveSectionId("");
+            return;
+        }
+        const updateActive = () => {
+            let current = sectionItems[0].id;
+            for (const sec of sectionItems) {
+                const el = document.getElementById(sec.id);
+                if (el && el.getBoundingClientRect().top <= 140) {
+                    current = sec.id;
+                }
+            }
+            setActiveSectionId(current);
+        };
+        updateActive();
+        window.addEventListener("scroll", updateActive, { passive: true });
+        return () => window.removeEventListener("scroll", updateActive);
+    }, [activeLesson]);
+
+    const jumpToSection = (id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        setActiveSectionId(id);
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
     };
 
     return (
@@ -55,8 +105,8 @@ const App = () => {
             {/* Khu vực nội dung chính kiểu Class Manager */}
             <div className="flex-1 min-w-0 flex flex-col">
                 <div className="hidden md:flex sticky top-0 z-20 h-[60px] bg-[#fdfcfa] border-b border-[#e6e3da] px-6 lg:px-8 items-center justify-between gap-4">
-                    <div className="flex items-center gap-2.5 min-w-0">
-                        <span className="px-2.5 py-1 rounded-[6px] bg-[#0f172a] text-white text-[11px] font-bold uppercase tracking-wide shrink-0">
+                    <div className="flex items-center gap-2.5 min-w-0 shrink-0">
+                        <span className="px-2.5 py-1 rounded-[6px] bg-[#f0eee8] border border-[#e6e3da] text-[#475569] text-[11px] font-bold uppercase tracking-wide shrink-0">
                             {groupLabel}
                         </span>
                         <span className="font-bold text-[15px] text-[#0f172a] truncate">{activeLesson}</span>
@@ -66,24 +116,27 @@ const App = () => {
                             </span>
                         )}
                     </div>
-                    <div className="flex items-center gap-2 shrink-0">
-                        <button
-                            type="button"
-                            onClick={() => goToLesson(prevLesson)}
-                            disabled={!prevLesson}
-                            className="px-3 py-1.5 rounded-[7px] border border-[#d4d0c5] bg-[#fdfcfa] text-[#0f172a] text-xs font-medium hover:bg-[#f0eee8] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-                        >
-                            ← Bài trước
-                        </button>
-                        <button
-                            type="button"
-                            onClick={() => goToLesson(nextLesson)}
-                            disabled={!nextLesson}
-                            className="px-3 py-1.5 rounded-[7px] border border-[#2563eb] bg-[#2563eb] text-white text-xs font-medium hover:bg-[#1d4ed8] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-                        >
-                            Bài tiếp →
-                        </button>
-                    </div>
+                    {sectionItems.length > 0 && (
+                        <nav aria-label="Điều hướng nhanh các mục" className="flex items-center gap-1 overflow-x-auto hide-scrollbar min-w-0 p-1 rounded-[8px] bg-[#f6f5f1] border border-[#e6e3da]">
+                            {sectionItems.map((sec) => {
+                                const isActive = activeSectionId === sec.id;
+                                return (
+                                    <button
+                                        key={sec.id}
+                                        type="button"
+                                        onClick={() => jumpToSection(sec.id)}
+                                        className={`shrink-0 px-2.5 py-1 rounded-[6px] text-xs font-medium whitespace-nowrap transition-colors ${
+                                            isActive
+                                                ? "bg-[#0f172a] text-white font-semibold"
+                                                : "text-[#475569] hover:bg-[#f0eee8] hover:text-[#0f172a]"
+                                        }`}
+                                    >
+                                        {sec.label}
+                                    </button>
+                                );
+                            })}
+                        </nav>
+                    )}
                 </div>
 
                 <main id="app-main" className="flex-1 min-w-0 w-full px-3 sm:px-6 lg:px-8 py-5 sm:py-6 pb-16 overflow-x-clip">

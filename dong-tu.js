@@ -1,1343 +1,1436 @@
-const FormatVerb = ({ text }) => {
-            const subClass = "text-rose-500 font-extrabold text-[0.7em] align-sub ml-[1px]";
-            switch(text) {
-                case 'Vo': return <Fragment>V<sub className={subClass}>o</sub></Fragment>;
-                case 'V2/ed': return <Fragment>V<sub className={subClass}>2/ed</sub></Fragment>;
-                case 'V3/ed': return <Fragment>V<sub className={subClass}>3/ed</sub></Fragment>;
-                case 'Ving': return <Fragment>V<sub className={subClass}>ing</sub></Fragment>;
-                case 'Vo - Vs/es': return <Fragment>V<sub className={subClass}>o</sub> - V<sub className={subClass}>s/es</sub></Fragment>;
-                default: return text;
-            }
-        };
+// ==========================================
+// BÀI HỌC: ĐỘNG TỪ (VERBS)
+// Thiết kế gọn phẳng theo phong cách Class Manager
+// ==========================================
 
+const VERB_TOKEN_DOCS = {
+    "S": "Chủ ngữ (Subject): người hoặc vật thực hiện hành động (I, you, we, they, he, she, it, my team...).",
+    "Vo": "Động từ nguyên mẫu không chia (go, check, send, work...).",
+    "Vo / Vs,es": "Giữ nguyên (Vo) với I/you/we/they/số nhiều; thêm -s/-es với he/she/it/số ít.",
+    "don't / doesn't": "Trợ động từ phủ định hiện tại (don't cho I/you/we/they; doesn't cho he/she/it).",
+    "V2/ed": "Động từ quá khứ (thêm -ed hoặc cột 2 bất quy tắc: went, met, sent...).",
+    "didn't": "Trợ động từ phủ định quá khứ, dùng chung cho mọi chủ ngữ (theo sau luôn là Vo).",
+    "will": "Trợ động từ tương lai (sẽ), dùng cho mọi chủ ngữ.",
+    "won't": "Phủ định của will (will not — sẽ không).",
+    "will be": "Dạng tương lai của tobe (sẽ thì / sẽ là / sẽ ở).",
+    "won't be": "Phủ định tương lai của tobe (sẽ không).",
+    "am / is / are": "Tobe ở hiện tại: I am · he/she/it is · you/we/they are.",
+    "am not / isn't / aren't": "Phủ định của tobe ở hiện tại.",
+    "was / were": "Tobe ở quá khứ: I/he/she/it was · you/we/they were.",
+    "wasn't / weren't": "Phủ định của tobe ở quá khứ.",
+    "V-ing": "Động từ thêm đuôi -ing (working, waiting, looking...).",
+    "have / has": "Trợ động từ hoàn thành (have cho I/you/we/they; has cho he/she/it).",
+    "haven't / hasn't": "Phủ định của have / has (chưa).",
+    "V3/ed": "Phân từ 2 (thêm -ed hoặc cột 3 bất quy tắc: been, done, sent, built...).",
+    "tobe": "Động từ tobe (am/is/are, was/were, will be... chia theo chủ ngữ và thì).",
+    "tobe (chia theo thì)": "Thay đổi tobe theo thì (is/are, was/were, will be, can be, should be...), còn V3/ed giữ nguyên.",
+    "Modal Verb": "Động từ khiếm khuyết (can, should, must, have to, will, may, might...).",
+    "Adj": "Tính từ: miêu tả cảm xúc, tính chất, tình trạng (busy, tired, helpful, expensive...).",
+    "Cụm danh từ": "Danh từ hoặc cụm danh từ: nghề nghiệp, vai trò, mối quan hệ, tên sự vật.",
+    "...": "Phần còn lại của câu (tính từ, danh từ, nơi chốn, thời gian...)."
+};
 
-    const InteractiveFormula = ({ parts, color = "blue", noPopup = false }) => {
-        const [activePart, setActivePart] = useState(null);
+const VerbFormat = ({ text }) => {
+    const subClass = "text-[#b45309] font-bold text-[0.72em] align-sub ml-[1px]";
+    switch (text) {
+        case "Vo": return <Fragment>V<sub className={subClass}>0</sub></Fragment>;
+        case "Vo / Vs,es": return <Fragment>V<sub className={subClass}>0</sub> / V<sub className={subClass}>s,es</sub></Fragment>;
+        case "V2/ed": return <Fragment>V<sub className={subClass}>2/ed</sub></Fragment>;
+        case "V3/ed": return <Fragment>V<sub className={subClass}>3/ed</sub></Fragment>;
+        case "V-ing": return <Fragment>V<sub className={subClass}>ing</sub></Fragment>;
+        default: return text;
+    }
+};
 
-        const explanations = {
-            "S": "Chủ ngữ (Subject): Người/Vật thực hiện hành động.",
-            "Vo": "Động từ nguyên mẫu (không chia).",
-            "Vo - Vs/es": "Động từ nguyên mẫu (không chia) hoặc thêm s/es (đi với chủ ngữ số ít).",
-            "don't - doesn't": "Trợ động từ phủ định (do not / does not).",
-            "don't - doesn't have to": "Không cần thiết phải làm gì đó.",
-            "V2/ed": "Động từ quá khứ (V-ed hoặc Cột 2 bảng bất quy tắc).",
-            "didn't": "Trợ động từ phủ định quá khứ (did not).",
-            "will": "Sẽ (dùng cho mọi chủ ngữ).",
-            "won't": "Sẽ không (will not).",
-            "am - is - are": "Động từ tobe ở hiện tại.",
-            "am not - isn't - aren't": "Phủ định của tobe hiện tại.",
-            "Ving": "Động từ thêm đuôi -ing.",
-            "have - has": "Trợ động từ hoàn thành.",
-            "haven't - hasn't": "Trợ động từ hoàn thành (phủ định).",
-            "V3/ed": "Phân từ 2 (V-ed hoặc Cột 3 bảng bất quy tắc).",
-            "was - were": "Động từ tobe ở quá khứ.",
-            "wasn't - weren't": "Phủ định của tobe quá khứ.",
-            "Modal Verb": "Động từ khiếm khuyết (can, should, must...).",
-            "adj": "Tính từ (Adjective) - Dùng để miêu tả tính chất, trạng thái.",
-            "N - Noun Phr.": "Danh từ hoặc Cụm danh từ (Noun) - Chỉ người, vật, sự việc.",
-            "tobe": "Động từ tobe (am/is/are/was/were... chia theo thì).",
-            "...": "Phần còn lại của câu (Tân ngữ, trạng từ...)"
-        };
-
-        const colorClasses = {
-            blue: "bg-blue-100 text-blue-800 border-blue-200 hover:bg-blue-200",
-            emerald: "bg-emerald-100 text-emerald-800 border-emerald-200 hover:bg-emerald-200",
-            amber: "bg-amber-100 text-amber-800 border-amber-200 hover:bg-amber-200",
-            rose: "bg-rose-100 text-rose-800 border-rose-200 hover:bg-rose-200",
-            purple: "bg-purple-100 text-purple-800 border-purple-200 hover:bg-purple-200"
-        };
-
-        return (
-            <div className={`relative w-full flex flex-col items-center justify-center ${noPopup ? '' : 'mb-2'}`}>
-                <div className={`flex items-center justify-start md:justify-center gap-1.5 sm:gap-3 flex-nowrap w-full ${noPopup ? '' : 'overflow-x-auto hide-scrollbar pb-4 pt-1 px-2 sm:px-4'}`}>
-                    {parts.map((part, index) => (
-                        <Fragment key={index}>
-                            {part === "+" ? (
-                                <span className="text-slate-300 font-black text-base sm:text-2xl shrink-0">+</span>
-                            ) : (
-                                noPopup ? (
-                                    <div className={`px-2.5 py-1.5 sm:px-5 sm:py-2.5 rounded-xl font-bold text-sm sm:text-lg border-2 shadow-sm shrink-0 whitespace-nowrap flex items-center justify-center tracking-wide leading-none ${colorClasses[color].replace('hover:bg', 'no-hover')}`}>
-                                        <FormatVerb text={part} />
-                                    </div>
-                                ) : (
-                                    <div className="relative flex flex-col items-center">
-                                        <button 
-                                            onClick={() => setActivePart(activePart === part ? null : part)}
-                                            className={`px-4 py-2.5 rounded-xl font-bold text-lg border-2 shadow-sm transition-all duration-200 shrink-0 whitespace-nowrap relative z-20 ${colorClasses[color]} ${activePart === part ? 'ring-4 ring-offset-2 ring-slate-300 scale-105 z-30' : ''}`}
-                                        >
-                                            <FormatVerb text={part} />
-                                        </button>
-
-                                        {/* FIX POPUP: Tách hộp vô hình định vị (absolute) ra khỏi hộp hiệu ứng (animate-pop) */}
-                                        {activePart === part && explanations[activePart] && (
-                                            <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 z-[100] w-[220px] pointer-events-none">
-                                                <div className="bg-slate-800 text-white p-3 sm:p-4 text-sm rounded-xl shadow-xl animate-pop flex flex-col items-center relative pointer-events-auto text-center">
-                                                    {/* Mũi tên */}
-                                                    <div className="absolute -top-[8px] left-1/2 -translate-x-1/2 w-0 h-0 border-l-[8px] border-r-[8px] border-b-[8px] border-l-transparent border-r-transparent border-b-slate-800"></div>
-                                                
-                                                    <div className="font-bold text-amber-400 mb-1 text-base">{activePart}</div>
-                                                    <p className="leading-relaxed text-slate-200 whitespace-normal">{explanations[activePart]}</p>
-                                                </div>
-                                            </div>
-                                        )}
-                                    </div>
-                                )
-                            )}
-                        </Fragment>
-                    ))}
-                </div>
+const VerbHeading = ({ step, title, subtitle, action }) => (
+    <div className="mb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5">
+        <div className="flex items-start gap-3">
+            <span className="shrink-0 mt-0.5 inline-flex items-center justify-center h-7 px-2.5 rounded-[6px] bg-[#0f172a] text-white text-xs font-bold">
+                {step}
+            </span>
+            <div>
+                <h2 className="text-xl sm:text-2xl font-extrabold text-[#0f172a] tracking-tight leading-snug">{title}</h2>
+                {subtitle && <p className="text-[#475569] mt-0.5 text-sm">{subtitle}</p>}
             </div>
-        );
-    };
+        </div>
+        {action}
+    </div>
+);
 
-        const FormulaBox = ({ parts, color = "blue", align = "center" }) => {
-            const borderColors = {
-                blue: "border-blue-200",
-                emerald: "border-emerald-200",
-                amber: "border-amber-200",
-                rose: "border-rose-200",
-                purple: "border-purple-200"
-            };
-            const alignClass = align === "left" ? "justify-start" : "justify-center";
+const VerbFormulaStrip = ({ parts, interactive = true, accent = "blue", centered = false }) => {
+    const [activePart, setActivePart] = useState(null);
 
-            return (
-                <div className={`w-full overflow-x-auto hide-scrollbar flex ${alignClass} py-1`}>
-                <div className={`bg-white px-3 py-3 sm:px-6 sm:py-5 rounded-2xl shadow-sm border ${borderColors[color]} flex items-center justify-center min-w-max`}>
-                    <InteractiveFormula parts={parts} color={color} noPopup={true} />
+    const accentStyles = {
+        blue: {
+            highlight: "bg-[#f0eee8] border-[#d4d0c5] text-[#0f172a]",
+            active: "bg-[#0f172a] border-[#0f172a] text-white",
+            note: "bg-[#f0eee8] border-[#d4d0c5] text-[#0f172a]"
+        },
+        emerald: {
+            highlight: "bg-[#fef3c7]/80 border-[#fcd34d] text-[#92400e]",
+            active: "bg-[#92400e] border-[#92400e] text-white",
+            note: "bg-[#fef3c7]/70 border-[#fcd34d] text-[#78350f]"
+        },
+        amber: {
+            highlight: "bg-[#fef3c7]/80 border-[#fcd34d] text-[#92400e]",
+            active: "bg-[#b45309] border-[#b45309] text-white",
+            note: "bg-[#fef3c7]/80 border-[#fcd34d] text-[#78350f]"
+        },
+        slate: {
+            highlight: "bg-[#f0eee8] border-[#d4d0c5] text-[#0f172a]",
+            active: "bg-[#0f172a] border-[#0f172a] text-white",
+            note: "bg-[#f0eee8] border-[#d4d0c5] text-[#0f172a]"
+        }
+    }[accent] || {};
+
+    const isVerbToken = (p) => p !== "S" && p !== "..." && p !== "+";
+
+    return (
+        <div className="w-full">
+            <div className={`flex flex-wrap items-center gap-1.5 sm:gap-2 ${centered ? "justify-center" : ""}`}>
+                {parts.map((part, idx) => {
+                    if (part === "+") {
+                        return <span key={idx} className="text-[#94a3b8] font-bold text-sm px-0.5">+</span>;
+                    }
+                    const selected = activePart === part;
+                    const cls = selected
+                        ? accentStyles.active
+                        : isVerbToken(part)
+                        ? accentStyles.highlight
+                        : "bg-[#fdfcfa] border-[#d4d0c5] text-[#0f172a]";
+
+                    if (!interactive || !VERB_TOKEN_DOCS[part]) {
+                        return (
+                            <span
+                                key={idx}
+                                className={`inline-flex items-center px-2.5 py-1.5 rounded-[7px] border text-xs sm:text-sm font-bold whitespace-nowrap ${cls}`}
+                            >
+                                <VerbFormat text={part} />
+                            </span>
+                        );
+                    }
+
+                    return (
+                        <button
+                            key={idx}
+                            type="button"
+                            onClick={() => setActivePart(selected ? null : part)}
+                            title="Bấm để xem giải thích"
+                            className={`inline-flex items-center px-2.5 py-1.5 rounded-[7px] border text-xs sm:text-sm font-bold whitespace-nowrap transition-colors ${cls} ${selected ? "[&_sub]:text-white/85" : "hover:border-[#0f172a]/40"}`}
+                        >
+                            <VerbFormat text={part} />
+                        </button>
+                    );
+                })}
+            </div>
+            {interactive && activePart && VERB_TOKEN_DOCS[activePart] && (
+                <div className={`mt-2.5 rounded-[7px] border px-3 py-2 text-xs leading-relaxed animate-pop ${accentStyles.note}`}>
+                    <strong>{activePart}:</strong> {VERB_TOKEN_DOCS[activePart]}
                 </div>
-                </div>
-            );
-        };
+            )}
+        </div>
+    );
+};
 
-        const TenseTimeline = ({ type, color }) => {
-            const hexColors = {
-                blue: "#2563eb",
-                emerald: "#059669",
-                amber: "#d97706",
-                rose: "#e11d48",
-                purple: "#7c3aed"
-            };
-            const c = hexColors[color] || "#64748b";
+const VerbTimeline = ({ type, accent = "blue" }) => {
+    const colorMap = { blue: "#0f172a", emerald: "#b45309" };
+    const c = colorMap[accent] || "#2563eb";
+    const markerId = `vt-arrow-${type}-${accent}`;
 
-            return (
-                <div className="mb-6 bg-slate-50/50 p-4 rounded-xl border border-slate-200 shadow-inner">
-                <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3 text-center">Trục thời gian</p>
-                <div className="w-full overflow-x-auto hide-scrollbar flex justify-center">
-                    <svg viewBox="0 0 400 120" className="w-[400px] h-[120px] max-w-full">
-                    <defs>
-                        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-                        <polygon points="0 0, 10 3.5, 0 7" fill="#cbd5e1" />
-                        </marker>
-                        <marker id={`arrow-${color}`} markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-                        <polygon points="0 0, 10 3.5, 0 7" fill={c} />
-                        </marker>
-                    </defs>
+    return (
+        <div className="rounded-[8px] border border-[#e6e3da] bg-[#f6f5f1]/80 p-3.5 h-full flex flex-col justify-center">
+            <div className="text-[11px] font-bold text-[#64748b] uppercase tracking-wider mb-1.5">
+                Trục thời gian
+            </div>
+            <svg viewBox="0 0 380 96" className="w-full h-auto max-w-[380px] mx-auto" role="img" aria-label="Minh họa trục thời gian">
+                <defs>
+                    <marker id={`axis-${markerId}`} markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                        <polygon points="0 0, 8 3, 0 6" fill="#cbd5e1" />
+                    </marker>
+                    <marker id={markerId} markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                        <polygon points="0 0, 8 3, 0 6" fill={c} />
+                    </marker>
+                </defs>
 
-                    <line x1="30" y1="80" x2="370" y2="80" stroke="#cbd5e1" strokeWidth="2.5" markerEnd="url(#arrowhead)" />
+                <line x1="22" y1="62" x2="358" y2="62" stroke="#cbd5e1" strokeWidth="2" markerEnd={`url(#axis-${markerId})`} />
 
-                    <line x1="100" y1="73" x2="100" y2="87" stroke="#94a3b8" strokeWidth="2" />
-                    <text x="100" y="105" textAnchor="middle" className="text-[12px] fill-slate-500 font-medium">Quá khứ</text>
+                <line x1="90" y1="56" x2="90" y2="68" stroke="#94a3b8" strokeWidth="1.5" />
+                <text x="90" y="84" textAnchor="middle" className="text-[11px] fill-[#64748b]">Quá khứ</text>
 
-                    <line x1="200" y1="70" x2="200" y2="90" stroke="#64748b" strokeWidth="2.5" />
-                    <text x="200" y="108" textAnchor="middle" className="text-[13px] fill-slate-700 font-bold">Hiện tại</text>
+                <line x1="190" y1="53" x2="190" y2="71" stroke="#0f172a" strokeWidth="2" />
+                <text x="190" y="85" textAnchor="middle" className="text-[11px] fill-[#0f172a] font-bold">Hiện tại</text>
 
-                    <line x1="300" y1="73" x2="300" y2="87" stroke="#94a3b8" strokeWidth="2" />
-                    <text x="300" y="105" textAnchor="middle" className="text-[12px] fill-slate-500 font-medium">Tương lai</text>
+                <line x1="290" y1="56" x2="290" y2="68" stroke="#94a3b8" strokeWidth="1.5" />
+                <text x="290" y="84" textAnchor="middle" className="text-[11px] fill-[#64748b]">Tương lai</text>
 
-                    {type === 'present' && (
-                        <g fill={c} stroke={c}>
-                        <circle cx="120" cy="80" r="4.5" />
-                        <circle cx="160" cy="80" r="4.5" />
-                        <circle cx="200" cy="80" r="5.5" />
-                        <circle cx="240" cy="80" r="4.5" />
-                        <circle cx="280" cy="80" r="4.5" />
-                        <text x="200" y="45" textAnchor="middle" className="text-[12px] font-bold" stroke="none">Lặp đi lặp lại / Sự thật</text>
-                        <path d="M 100 60 Q 200 35 300 60" fill="none" strokeWidth="1.5" strokeDasharray="4 3" />
-                        </g>
-                    )}
+                {type === "present" && (
+                    <g fill={c} stroke={c}>
+                        <path d="M 90 48 Q 190 22 290 48" fill="none" strokeWidth="1.5" strokeDasharray="4 3" opacity="0.65" />
+                        <circle cx="110" cy="62" r="4" />
+                        <circle cx="150" cy="62" r="4" />
+                        <circle cx="190" cy="62" r="5" />
+                        <circle cx="230" cy="62" r="4" />
+                        <circle cx="270" cy="62" r="4" />
+                        <text x="190" y="20" textAnchor="middle" className="text-[11px] font-bold" stroke="none">Lặp lại / sự thật hiện tại</text>
+                    </g>
+                )}
 
-                    {type === 'past' && (
-                        <g fill={c} stroke={c}>
-                        <circle cx="100" cy="80" r="6" />
-                        <text x="100" y="45" textAnchor="middle" className="text-[12px] font-bold" stroke="none">Đã kết thúc</text>
-                        <line x1="100" y1="50" x2="100" y2="70" strokeWidth="2.5" markerEnd={`url(#arrow-${color})`} />
-                        </g>
-                    )}
+                {type === "past" && (
+                    <g fill={c} stroke={c}>
+                        <circle cx="90" cy="62" r="5.5" />
+                        <line x1="90" y1="30" x2="90" y2="51" strokeWidth="2" markerEnd={`url(#${markerId})`} />
+                        <text x="90" y="22" textAnchor="middle" className="text-[11px] font-bold" stroke="none">Đã kết thúc</text>
+                    </g>
+                )}
 
-                    {type === 'future' && (
-                        <g fill={c} stroke={c}>
-                        <circle cx="300" cy="80" r="6" />
-                        <text x="300" y="45" textAnchor="middle" className="text-[12px] font-bold" stroke="none">Sẽ xảy ra</text>
-                        <line x1="300" y1="50" x2="300" y2="70" strokeWidth="2.5" markerEnd={`url(#arrow-${color})`} />
-                        </g>
-                    )}
+                {type === "future" && (
+                    <g fill={c} stroke={c}>
+                        <circle cx="290" cy="62" r="5.5" />
+                        <line x1="290" y1="30" x2="290" y2="51" strokeWidth="2" markerEnd={`url(#${markerId})`} />
+                        <text x="290" y="22" textAnchor="middle" className="text-[11px] font-bold" stroke="none">Sẽ xảy ra</text>
+                    </g>
+                )}
 
-                    {type === 'present-cont' && (
-                        <g fill={c} stroke={c}>
-                        <circle cx="200" cy="80" r="16" opacity="0.2" stroke="none" />
-                        <circle cx="200" cy="80" r="10" opacity="0.4" stroke="none" />
-                        <circle cx="200" cy="80" r="5" stroke="none" />
-                        <text x="200" y="45" textAnchor="middle" className="text-[12px] font-bold" stroke="none">Đang diễn ra lúc nói</text>
-                        <path d="M 160 80 Q 180 50 200 80 T 240 80" fill="none" strokeWidth="2.5" />
-                        </g>
-                    )}
+                {type === "present-cont" && (
+                    <g fill={c} stroke={c}>
+                        <circle cx="190" cy="62" r="14" opacity="0.14" stroke="none" />
+                        <circle cx="190" cy="62" r="8" opacity="0.3" stroke="none" />
+                        <circle cx="190" cy="62" r="4.5" stroke="none" />
+                        <path d="M 148 62 Q 169 40 190 62 T 232 62" fill="none" strokeWidth="2" />
+                        <text x="190" y="22" textAnchor="middle" className="text-[11px] font-bold" stroke="none">Đang diễn ra lúc nói / dạo này</text>
+                    </g>
+                )}
 
-                    {type === 'present-perf' && (
-                        <g fill={c} stroke={c}>
-                        <circle cx="100" cy="80" r="5" stroke="none" />
-                        <path d="M 100 75 Q 150 30 195 75" fill="none" strokeWidth="2.5" markerEnd={`url(#arrow-${color})`} />
-                        <text x="150" y="35" textAnchor="middle" className="text-[12px] font-bold" stroke="none">Kéo dài / Hậu quả đến hiện tại</text>
-                        <rect x="198" y="70" width="4" height="20" rx="1" stroke="none" />
-                        </g>
-                    )}
+                {type === "present-perf" && (
+                    <g fill={c} stroke={c}>
+                        <circle cx="90" cy="62" r="4.5" stroke="none" />
+                        <path d="M 94 59 Q 140 24 185 57" fill="none" strokeWidth="2" markerEnd={`url(#${markerId})`} />
+                        <rect x="188" y="54" width="4" height="16" rx="1" stroke="none" />
+                        <text x="142" y="20" textAnchor="middle" className="text-[11px] font-bold" stroke="none">Từ quá khứ kéo tới hiện tại</text>
+                    </g>
+                )}
+            </svg>
+        </div>
+    );
+};
 
-                    </svg>
-                </div>
-                </div>
-            );
-        };
+const VerbContextExample = ({ item }) => {
+    const [open, setOpen] = useState(false);
 
-        const TenseBlock = ({ title, forms, usages, color = "blue", tenseType }) => {
-            const [isOpen, setIsOpen] = useState(false);
-            const [activeFormType, setActiveFormType] = useState('khangding');
-
-            const theme = {
-                blue: { bg: "bg-blue-50", border: "border-blue-200", text: "text-blue-700", toggleBtnOn: "bg-blue-600 text-white border-blue-600 shadow-md", toggleBtnOff: "bg-white text-slate-500 border-slate-200 hover:bg-slate-50" },
-                emerald: { bg: "bg-emerald-50", border: "border-emerald-200", text: "text-emerald-700", toggleBtnOn: "bg-emerald-600 text-white border-emerald-600 shadow-md", toggleBtnOff: "bg-white text-slate-500 border-slate-200 hover:bg-slate-50" }
-            }[color];
-
-            const activeForm = forms.find(f => f.type === activeFormType) || forms[0];
-
-            return (
-                <div className={`mb-4 bg-white border ${theme.border} rounded-2xl shadow-sm transition-all duration-300 ${isOpen ? 'ring-2 ring-' + color + '-400 relative z-40' : 'hover:border-slate-300 relative z-10'}`}>
-                <button 
-                    onClick={() => setIsOpen(!isOpen)}
-                    className={`w-full px-5 py-4 flex items-center justify-between transition-colors ${isOpen ? theme.bg + ' rounded-t-2xl' : 'bg-white rounded-2xl'}`}
-                >
-                    <h4 className={`text-lg font-bold ${isOpen ? theme.text : 'text-slate-800'}`}>{title}</h4>
-                    {isOpen ? <ChevronUp className={theme.text} /> : <ChevronDown className="text-slate-400" />}
-                </button>
-
-                {isOpen && (
-                    <div className="p-5 border-t border-slate-100 animate-slide-down rounded-b-2xl">
-                    <div className={`grid grid-cols-1 ${tenseType ? 'lg:grid-cols-2 gap-6 items-start' : ''} mb-6`}>
-                    <div className="bg-slate-50/80 p-5 rounded-2xl border border-slate-200 h-full flex flex-col justify-center">
-                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
-                        <p className="text-sm font-bold text-slate-500 uppercase tracking-widest">Công thức chia động từ</p>
-                        <div className="flex bg-slate-200/50 p-1 rounded-xl w-fit border border-slate-200 relative z-10">
-                            <button onClick={() => setActiveFormType('khangding')} className={`px-4 py-1.5 rounded-lg text-sm font-bold transition-all border ${activeFormType === 'khangding' ? theme.toggleBtnOn : theme.toggleBtnOff}`}>👍 Có nha</button>
-                            <button onClick={() => setActiveFormType('phuding')} className={`px-4 py-1.5 rounded-lg text-sm font-bold transition-all border ml-1 ${activeFormType === 'phuding' ? theme.toggleBtnOn : theme.toggleBtnOff}`}>👎 Không nha</button>
-                        </div>
-                        </div>
-                        <div className="min-h-[60px] flex items-center justify-center w-full">
-                        <FormulaBox parts={activeForm.parts} color={color} align="center" />
-                        </div>
-                    </div>
-
-                    {tenseType && <div className="[&>div]:mb-0"><TenseTimeline type={tenseType} color={color} /></div>}
-                    </div>
-
-                    <div>
-                        <p className="text-sm font-bold text-slate-500 uppercase tracking-widest mb-5">Cách dùng & Ví dụ (Bấm câu tiếng Anh)</p>
-                        <div className={`grid grid-cols-1 ${usages.length > 1 ? 'lg:grid-cols-2' : ''} gap-5`}>
-                        {usages.map((u, i) => {
-                            const examples = activeFormType === 'khangding' ? u.pos : u.neg;
-                            return (
-                            <div key={i} className="pl-4 border-l-4 border-slate-200">
-                                <p className="font-semibold mb-3">
-                                <span className="inline-block bg-yellow-200/80 text-yellow-900 px-4 py-2 rounded-lg shadow-sm border border-yellow-300/50 leading-relaxed font-bold">{u.desc}</span>
-                                </p>
-                                <div className="bg-white border border-slate-200 rounded-xl p-3 shadow-sm">
-                                {examples.map((ex, j) => (
-                                    <ClickableSentence key={j} en={ex.en} vn={ex.vn} />
-                                ))}
-                                </div>
-                            </div>
-                            )
-                        })}
-                        </div>
-                    </div>
+    return (
+        <div className="py-2.5 border-b border-[#e6e3da] last:border-b-0 first:pt-0 last:pb-0">
+            <button
+                type="button"
+                onClick={() => setOpen((v) => !v)}
+                title="Bấm để xem hoặc ẩn nghĩa tiếng Việt"
+                className="w-full text-left rounded-[7px] px-2 py-1.5 hover:bg-[#f0eee8]/70 transition-colors"
+            >
+                {item.context && (
+                    <span className="inline-block text-[11px] font-semibold text-[#64748b] bg-[#f0eee8] border border-[#e6e3da] px-2 py-0.5 rounded-[5px] mb-1">
+                        {item.context}
+                    </span>
+                )}
+                <div
+                    className="text-sm text-[#0f172a] leading-relaxed"
+                    dangerouslySetInnerHTML={{ __html: item.en }}
+                />
+                {open && (
+                    <div className="mt-1.5 text-xs sm:text-[13px] text-[#475569] border-l-2 border-[#b45309] pl-2.5 animate-pop">
+                        {item.vn}
                     </div>
                 )}
-                </div>
-            );
-        };
+            </button>
+        </div>
+    );
+};
 
-        const normalizeTranslation = (text) => String(text || "")
-            .replace(/[‘’]/g, "'")
-            .replace(/\bI'm\b/gi, "i am")
-            .replace(/\bI'll\b/gi, "i will")
-            .replace(/\bI've\b/gi, "i have")
-            .replace(/\bwe've\b/gi, "we have")
-            .replace(/\bthey've\b/gi, "they have")
-            .replace(/\bwe're\b/gi, "we are")
-            .replace(/\bthey're\b/gi, "they are")
-            .replace(/\byou're\b/gi, "you are")
-            .replace(/\bit's\b/gi, "it is")
-            .replace(/\bshe's\b/gi, "she has")
-            .replace(/\bhe's\b/gi, "he has")
-            .replace(/\bdon't\b/gi, "do not")
-            .replace(/\bdoesn't\b/gi, "does not")
-            .replace(/\bdidn't\b/gi, "did not")
-            .replace(/\bwon't\b/gi, "will not")
-            .replace(/\bhaven't\b/gi, "have not")
-            .replace(/\bhasn't\b/gi, "has not")
-            .replace(/\baren't\b/gi, "are not")
-            .replace(/\bisn't\b/gi, "is not")
-            .replace(/\bwasn't\b/gi, "was not")
-            .replace(/\bweren't\b/gi, "were not")
-            .replace(/\bp\.m\.\b/gi, "pm")
-            .replace(/\ba\.m\.\b/gi, "am")
-            .toLowerCase()
-            .replace(/[^a-z0-9\s]/g, " ")
-            .replace(/\s+/g, " ")
-            .trim();
+const VerbTenseCard = ({ tense, isOpen, onToggle, accent = "blue" }) => {
+    const [mode, setMode] = useState("pos");
 
-        const VerbTranslationExercise = ({ num, title, desc, items }) => {
-            const [resetKey, setResetKey] = useState(0);
+    const activeForm = mode === "pos" ? tense.pos : tense.neg;
+    const accentBadge = accent === "emerald"
+        ? "bg-[#fef3c7] text-[#92400e] border-[#fcd34d]"
+        : "bg-[#f0eee8] text-[#475569] border-[#d4d0c5]";
+    const toggleActive = accent === "emerald"
+        ? "bg-[#92400e] text-white border-[#92400e]"
+        : "bg-[#0f172a] text-white border-[#0f172a]";
 
-            return (
-                <div className="mt-6 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm relative z-10">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-100">
-                        <div>
-                            <div className="flex items-center gap-3 mb-1.5">
-                                <span className="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-white bg-slate-800 shadow-sm shrink-0">{num}</span>
-                                <h4 className="text-base sm:text-lg font-bold text-slate-900">{title}</h4>
-                            </div>
-                            <p className="text-xs sm:text-sm text-slate-500 sm:ml-11">{desc}</p>
-                        </div>
-                        <button
-                            onClick={() => setResetKey(k => k + 1)}
-                            className="self-start sm:self-auto inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 bg-slate-50 hover:bg-slate-100 border border-slate-200 transition-colors shrink-0"
-                        >
-                            <Repeat size={14} />
-                            Làm lại tất cả
-                        </button>
-                    </div>
-
-                    <div className="space-y-4">
-                        {items.map((item, idx) => (
-                            <VerbTranslationCard key={`${idx}-${resetKey}`} item={item} index={idx} />
-                        ))}
-                    </div>
-                </div>
-            );
-        };
-
-        const VerbTranslationCard = ({ item, index }) => {
-            const [selectedSubj, setSelectedSubj] = useState(null);
-            const [selectedVerb, setSelectedVerb] = useState(null);
-            const [selectedTense, setSelectedTense] = useState(null);
-            const [sentence, setSentence] = useState("");
-            const [checkStatus, setCheckStatus] = useState("idle"); // idle | correct | wrong | revealed
-
-            const isSubjCorrect = selectedSubj === item.subject;
-            const isVerbCorrect = selectedVerb === item.verb;
-            const isTenseCorrect = selectedTense === item.tense;
-            const isAnalysisComplete = isSubjCorrect && isVerbCorrect && isTenseCorrect;
-
-            const handleCheckSentence = () => {
-                if (!sentence.trim()) return;
-                const userNorm = normalizeTranslation(sentence);
-                const allAccepted = [item.en, ...(item.accepted || [])];
-                const matched = allAccepted.some(ans => normalizeTranslation(ans) === userNorm);
-                setCheckStatus(matched ? "correct" : "wrong");
-            };
-
-            const handleReveal = () => {
-                if (!sentence.trim()) return;
-                setSelectedSubj(item.subject);
-                setSelectedVerb(item.verb);
-                setSelectedTense(item.tense);
-                setSentence(item.en);
-                setCheckStatus("revealed");
-            };
-
-            const handleResetOne = () => {
-                setSelectedSubj(null);
-                setSelectedVerb(null);
-                setSelectedTense(null);
-                setSentence("");
-                setCheckStatus("idle");
-            };
-
-            const renderOptionBtn = (opt, selectedVal, correctVal, onSelect) => {
-                const isSelected = selectedVal === opt;
-                const isRight = opt === correctVal;
-
-                let cls = "px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border transition-all ";
-                if (!isSelected) {
-                    cls += "bg-white text-slate-700 border-slate-200 hover:border-slate-400";
-                } else if (isRight) {
-                    cls += "bg-slate-800 text-white border-slate-800 font-semibold shadow-sm";
-                } else {
-                    cls += "bg-rose-50 text-rose-700 border-rose-300 font-semibold";
-                }
-
-                return (
-                    <button
-                        key={opt}
-                        type="button"
-                        onClick={() => onSelect(opt)}
-                        className={cls}
-                    >
-                        {opt}
-                        {isSelected && !isRight && <span className="ml-1 text-rose-500">✕</span>}
-                        {isSelected && isRight && <span className="ml-1 text-emerald-400">✓</span>}
-                    </button>
-                );
-            };
-
-            return (
-                <div className={`rounded-xl border p-4 sm:p-5 transition-colors ${checkStatus === "correct" ? "border-emerald-300 bg-emerald-50/20" : "border-slate-200 bg-slate-50/40"}`}>
-                    {/* Câu tiếng Việt */}
-                    <div className="flex items-start justify-between gap-3 mb-4">
-                        <div className="flex items-start gap-2.5">
-                            <span className="w-6 h-6 rounded-md bg-slate-200/80 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
-                                {index + 1}
-                            </span>
-                            <div>
-                                <p className="font-bold text-slate-900 text-sm sm:text-base leading-snug">{item.vn}</p>
-                                {item.vocab && (
-                                    <p className="text-xs text-slate-500 mt-1">
-                                        <span className="font-semibold text-slate-600">Từ vựng:</span> {item.vocab}
-                                    </p>
-                                )}
-                            </div>
-                        </div>
-                        {(selectedSubj || selectedVerb || selectedTense || sentence) && (
-                            <button
-                                type="button"
-                                onClick={handleResetOne}
-                                className="text-xs font-semibold text-slate-400 hover:text-slate-600 shrink-0"
-                            >
-                                Làm lại
-                            </button>
-                        )}
-                    </div>
-
-                    {/* Bước 1: Xác định Chủ ngữ - Động từ - Thì */}
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4 bg-white p-3.5 rounded-xl border border-slate-200/80">
-                        <div>
-                            <div className="flex items-center justify-between mb-2">
-                                <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">1. Chủ ngữ (S)</span>
-                                {isSubjCorrect && <span className="text-[11px] font-semibold text-emerald-600">Đúng</span>}
-                            </div>
-                            <div className="flex flex-wrap gap-1.5">
-                                {item.subjectOptions.map(opt => renderOptionBtn(opt, selectedSubj, item.subject, setSelectedSubj))}
-                            </div>
-                        </div>
-
-                        <div className="md:border-l md:border-slate-100 md:pl-3">
-                            <div className="flex items-center justify-between mb-2">
-                                <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">2. Động từ (V)</span>
-                                {isVerbCorrect && <span className="text-[11px] font-semibold text-emerald-600">Đúng</span>}
-                            </div>
-                            <div className="flex flex-wrap gap-1.5">
-                                {item.verbOptions.map(opt => renderOptionBtn(opt, selectedVerb, item.verb, setSelectedVerb))}
-                            </div>
-                        </div>
-
-                        <div className="md:border-l md:border-slate-100 md:pl-3">
-                            <div className="flex items-center justify-between mb-2">
-                                <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">3. Thì cần chia</span>
-                                {isTenseCorrect && <span className="text-[11px] font-semibold text-emerald-600">Đúng</span>}
-                            </div>
-                            <div className="flex flex-wrap gap-1.5">
-                                {item.tenseOptions.map(opt => renderOptionBtn(opt, selectedTense, item.tense, setSelectedTense))}
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Gợi ý công thức khi đã xác định đúng 3 yếu tố */}
-                    {isAnalysisComplete && (
-                        <div className="mb-3 px-3.5 py-2 rounded-lg bg-slate-100 border border-slate-200 text-xs sm:text-sm text-slate-700 flex flex-wrap items-center gap-x-2 gap-y-1 animate-pop">
-                            <span className="font-semibold text-slate-900">Khung chia động từ:</span>
-                            <span className="font-mono font-bold text-blue-700 bg-white px-2 py-0.5 rounded border border-slate-200">{item.conjugatedHint}</span>
-                            <span className="text-slate-500">— {item.tenseReason}</span>
-                        </div>
+    return (
+        <div className={`rounded-[10px] border bg-[#fdfcfa] shadow-[0_1px_2px_rgba(15,23,42,0.05)] overflow-hidden transition-colors ${isOpen ? "border-[#d4d0c5]" : "border-[#e6e3da] hover:border-[#d4d0c5]"}`}>
+            <button
+                type="button"
+                onClick={onToggle}
+                aria-expanded={isOpen}
+                className={`w-full px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 text-left transition-colors ${isOpen ? "bg-[#f6f5f1]/80 border-b border-[#e6e3da]" : "hover:bg-[#f6f5f1]/60"}`}
+            >
+                <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 min-w-0">
+                    <h3 className="text-[15.5px] sm:text-base font-bold text-[#0f172a]">{tense.title}</h3>
+                    {tense.enName && (
+                        <span className={`px-2 py-0.5 rounded-[5px] border text-[11px] font-semibold ${accentBadge}`}>
+                            {tense.enName}
+                        </span>
                     )}
+                    {!isOpen && (
+                        <span className="hidden sm:inline text-xs text-[#64748b] font-mono">
+                            {tense.summary}
+                        </span>
+                    )}
+                </div>
+                <span className="shrink-0 text-[#64748b]">
+                    {isOpen ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
+                </span>
+            </button>
 
-                    {/* Bước 2: Dịch câu sang tiếng Anh */}
-                    <div>
-                        <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">
-                            4. Dịch sang câu tiếng Anh hoàn chỉnh
-                        </label>
-                        <div className="flex flex-col sm:flex-row gap-2">
-                            <input
-                                type="text"
-                                value={sentence}
-                                onChange={(e) => {
-                                    setSentence(e.target.value);
-                                    if (checkStatus === "wrong") setCheckStatus("idle");
-                                }}
-                                onKeyDown={(e) => {
-                                    if (e.key === "Enter") handleCheckSentence();
-                                }}
-                                disabled={checkStatus === "correct"}
-                                placeholder="Nhập câu tiếng Anh của bạn vào đây..."
-                                className={`flex-1 rounded-xl border px-3.5 py-2.5 text-sm sm:text-base outline-none transition-all ${
-                                    checkStatus === "correct"
-                                        ? "border-emerald-400 bg-emerald-50/40 text-emerald-900 font-semibold"
-                                        : checkStatus === "wrong"
-                                        ? "border-rose-300 bg-white text-slate-800"
-                                        : "border-slate-200 bg-white text-slate-800 focus:border-slate-400"
-                                }`}
-                            />
-                            <div className="flex items-center gap-2 shrink-0">
-                                <button
-                                    type="button"
-                                    onClick={handleCheckSentence}
-                                    disabled={checkStatus === "correct" || !sentence.trim()}
-                                    className="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-white hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-                                >
-                                    {checkStatus === "correct" ? "Chính xác ✓" : "Kiểm tra"}
-                                </button>
-                                {checkStatus !== "correct" && (
+            {isOpen && (
+                <div className="p-4 sm:p-5 space-y-4 animate-pop">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch">
+                        <div className="lg:col-span-7 rounded-[8px] border border-[#e6e3da] bg-[#f6f5f1]/60 p-4 flex flex-col justify-between gap-3">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                                <span className="text-[11px] font-bold text-[#64748b] uppercase tracking-wider">
+                                    Công thức
+                                </span>
+                                <div className="inline-flex bg-[#f0eee8] p-0.5 rounded-[7px] border border-[#e6e3da]">
                                     <button
                                         type="button"
-                                        onClick={handleReveal}
-                                        disabled={!sentence.trim()}
-                                        className="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 bg-white border border-slate-200 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                                        onClick={() => setMode("pos")}
+                                        className={`px-2.5 py-1 rounded-[5px] text-xs font-semibold border transition-colors ${mode === "pos" ? toggleActive : "border-transparent text-[#475569] hover:text-[#0f172a]"}`}
                                     >
-                                        Xem đáp án
+                                        + Khẳng định
                                     </button>
-                                )}
-                            </div>
-                        </div>
-
-                        {checkStatus === "wrong" && (
-                            <div className="mt-2.5 text-xs sm:text-sm text-rose-700 bg-rose-50/80 border border-rose-200 rounded-lg px-3.5 py-2.5">
-                                Câu dịch chưa chính xác. Hãy kiểm tra lại cách chia động từ <strong>{item.conjugatedHint}</strong> hoặc chính tả các từ trong câu nhé.
-                            </div>
-                        )}
-
-                        {(checkStatus === "correct" || checkStatus === "revealed") && (
-                            <div className="mt-2.5 text-xs sm:text-sm bg-white border border-slate-200 rounded-lg px-3.5 py-2.5 text-slate-700">
-                                <div className="font-bold text-slate-900 mb-0.5">
-                                    Đáp án chuẩn: <span className="text-emerald-700">{item.en}</span>
+                                    <button
+                                        type="button"
+                                        onClick={() => setMode("neg")}
+                                        className={`px-2.5 py-1 rounded-[5px] text-xs font-semibold border transition-colors ${mode === "neg" ? "bg-[#0f172a] text-white border-[#0f172a]" : "border-transparent text-[#475569] hover:text-[#0f172a]"}`}
+                                    >
+                                        − Phủ định
+                                    </button>
                                 </div>
-                                <div className="text-slate-500">{item.exp}</div>
                             </div>
-                        )}
+                            <VerbFormulaStrip parts={activeForm} accent={accent} />
+                            {tense.note && (
+                                <p className="text-xs text-[#475569] leading-relaxed border-t border-[#e6e3da] pt-2.5">
+                                    <strong className="text-[#0f172a]">Ghi chú nhanh:</strong> {tense.note}
+                                </p>
+                            )}
+                        </div>
+                        <div className="lg:col-span-5">
+                            <VerbTimeline type={tense.type} accent={accent} />
+                        </div>
+                    </div>
+
+                    <div>
+                        <div className="text-[11px] font-bold text-[#64748b] uppercase tracking-wider mb-2.5">
+                            Cách dùng &amp; câu giao tiếp theo ngữ cảnh
+                        </div>
+
+                        <div className={`grid grid-cols-1 ${tense.usages.length > 1 ? "md:grid-cols-2" : ""} ${tense.usages.length === 3 ? "xl:grid-cols-3" : ""} gap-3`}>
+                            {tense.usages.map((u, idx) => {
+                                const list = mode === "pos" ? u.pos : u.neg;
+                                return (
+                                    <div key={idx} className="rounded-[8px] border border-[#e6e3da] bg-[#f6f5f1]/45 p-3.5 flex flex-col">
+                                        <div className="text-[13px] font-bold text-[#0f172a] pb-2 mb-2.5 border-b border-[#e6e3da] leading-snug">
+                                            {u.desc}
+                                        </div>
+                                        <div className="flex-1">
+                                            {list.map((ex, j) => (
+                                                <VerbContextExample key={j} item={ex} />
+                                            ))}
+                                        </div>
+                                    </div>
+                                );
+                            })}
+                        </div>
                     </div>
                 </div>
-            );
-        };
+            )}
+        </div>
+    );
+};
 
-        const MiniQuiz = ({ title, num, desc, questions, color = "blue" }) => {
-            const [ans, setAns] = useState({});
-            const [showRes, setShowRes] = useState(false);
+const VerbParagraphCard = ({ para, hideHeader = false }) => {
+    const [text, setText] = useState("");
+    const [submitted, setSubmitted] = useState(false);
 
-            const theme = {
-                blue: { bgNum: "bg-blue-600", text: "text-blue-800", border: "border-blue-200", btnOn: "bg-blue-600 text-white border-blue-600", btnOff: "bg-white text-slate-600 border-slate-200 hover:border-blue-400" },
-                emerald: { bgNum: "bg-emerald-600", text: "text-emerald-800", border: "border-emerald-200", btnOn: "bg-emerald-600 text-white border-emerald-600", btnOff: "bg-white text-slate-600 border-slate-200 hover:border-emerald-400" },
-                rose: { bgNum: "bg-rose-600", text: "text-rose-800", border: "border-rose-200", btnOn: "bg-rose-600 text-white border-rose-600", btnOff: "bg-white text-slate-600 border-slate-200 hover:border-rose-400" },
-                amber: { bgNum: "bg-amber-500", text: "text-amber-800", border: "border-amber-200", btnOn: "bg-amber-500 text-slate-900 border-amber-500", btnOff: "bg-white text-slate-600 border-slate-200 hover:border-amber-400" },
-                purple: { bgNum: "bg-purple-600", text: "text-purple-800", border: "border-purple-200", btnOn: "bg-purple-600 text-white border-purple-600", btnOff: "bg-white text-slate-600 border-slate-200 hover:border-purple-400" }
-            }[color];
+    const handleSubmit = () => {
+        if (!text.trim()) return;
+        setSubmitted(true);
+    };
 
-            const handleCheck = () => setShowRes(true);
-            const handleRetry = () => { setAns({}); setShowRes(false); };
-
-            return (
-                <div className={`mt-6 bg-white p-5 sm:p-6 rounded-2xl border ${theme.border} shadow-sm relative z-10`}>
-                <div className="flex items-center gap-3 mb-2">
-                    <span className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-white shadow-sm shrink-0 ${theme.bgNum}`}>{num}</span>
-                    <h4 className={`text-base sm:text-lg font-bold ${theme.text}`}>{title}</h4>
+    return (
+        <div className="rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-4 sm:p-5 shadow-[0_1px_2px_rgba(15,23,42,0.05)] space-y-3.5">
+            {!hideHeader && (
+                <div className="flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center justify-center h-6 px-2 rounded-[5px] bg-[#0f172a] text-white text-[11px] font-bold">
+                        {para.code}
+                    </span>
+                    <h3 className="font-bold text-[#0f172a] text-[15.5px]">{para.title}</h3>
+                    <span className="text-xs text-[#64748b]">· {para.count} câu</span>
                 </div>
-                <p className="text-xs sm:text-sm text-slate-500 mb-5 ml-0 sm:ml-11">{desc}</p>
+            )}
 
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 ml-0 sm:ml-11">
-                    {questions.map((q, i) => (
-                    <div key={i} className="p-4 bg-slate-50/80 rounded-xl border border-slate-200">
-                        <div className="flex items-center justify-between mb-3 gap-2">
-                        <p className="font-medium text-slate-800 leading-relaxed" dangerouslySetInnerHTML={{__html: `<span class="text-slate-400 mr-1 text-sm">${i+1}.</span> ` + q.text}}></p>
-                        {i >= 5 && <span className="bg-rose-100 text-rose-700 text-[10px] font-bold px-1.5 py-0.5 rounded border border-rose-200 shrink-0 uppercase tracking-wider shadow-sm">B2 VSTEP</span>}
-                        </div>
-                        <div className="flex flex-wrap gap-2">
-                        {q.options.map((opt, j) => {
-                            const isSelected = ans[i] === opt;
-                            const isCorrect = opt === q.correct;
-                            const isWrong = isSelected && !isCorrect;
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 items-stretch">
+                <div className="rounded-[8px] border border-[#e6e3da] bg-[#f6f5f1] p-4 flex flex-col justify-between gap-3">
+                    <p className="text-sm leading-7 text-[#0f172a]">{para.vn}</p>
+                    <p className="text-xs text-[#64748b] pt-2.5 border-t border-[#e6e3da] leading-relaxed">
+                        <span className="font-semibold text-[#475569]">Từ vựng:</span> {para.vocab}
+                    </p>
+                </div>
 
-                            let btnClass = "px-4 py-2 rounded-lg text-sm font-bold border transition-all duration-200 ";
-                            if (!showRes) {
-                                btnClass += isSelected ? theme.btnOn + " shadow-md scale-105" : theme.btnOff;
-                            } else {
-                                if (isCorrect) btnClass += "bg-emerald-100 text-emerald-700 border-emerald-500 shadow-sm";
-                                else if (isWrong) btnClass += "bg-rose-100 text-rose-700 border-rose-500 opacity-80";
-                                else btnClass += "bg-slate-100 text-slate-400 border-slate-200 opacity-50 cursor-not-allowed";
-                            }
+                <textarea
+                    value={text}
+                    onChange={(e) => setText(e.target.value)}
+                    disabled={submitted}
+                    rows={para.count === 4 ? 5 : 7}
+                    placeholder="Viết cả đoạn bằng tiếng Anh tại đây..."
+                    aria-label={`${para.code}: ${para.title}`}
+                    className="w-full h-full min-h-[140px] resize-y rounded-[8px] border border-[#d4d0c5] bg-white p-3.5 text-sm leading-7 text-[#0f172a] outline-none focus:border-[#0f172a] disabled:bg-[#f6f5f1] disabled:text-[#475569] transition-colors"
+                />
+            </div>
 
-                            return (
-                            <button key={j} disabled={showRes} onClick={() => setAns({...ans, [i]: opt})} className={btnClass}>{opt}</button>
-                            );
-                        })}
-                        {showRes && (
-                            <div className="ml-auto flex items-center">
-                                {ans[i] === q.correct ? <span className="text-emerald-600 font-bold flex items-center gap-1 text-sm bg-emerald-50 px-2 py-1 rounded shadow-sm"><CheckCircle2 size={18}/> Đúng</span> : <span className="text-rose-600 font-bold flex items-center gap-1 text-sm bg-rose-50 px-2 py-1 rounded shadow-sm"><XCircle size={18}/> Sai</span>}
+            <div className="flex flex-wrap items-center gap-2">
+                {!submitted ? (
+                    <button
+                        type="button"
+                        onClick={handleSubmit}
+                        disabled={!text.trim()}
+                        className="px-4 py-1.5 rounded-[7px] bg-[#0f172a] text-white text-xs sm:text-sm font-medium hover:bg-[#1e293b] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                    >
+                        Nộp bài
+                    </button>
+                ) : (
+                    <button
+                        type="button"
+                        onClick={() => { setText(""); setSubmitted(false); }}
+                        className="px-3.5 py-1.5 rounded-[7px] border border-[#d4d0c5] bg-[#fdfcfa] text-[#475569] text-xs sm:text-sm font-medium hover:bg-[#f0eee8] transition-colors"
+                    >
+                        Làm lại
+                    </button>
+                )}
+            </div>
+
+            {submitted && (
+                <div className="rounded-[8px] border border-[#d4d0c5] bg-[#f6f5f1] p-4 animate-pop">
+                    <div className="text-[11px] font-bold text-[#475569] uppercase tracking-wider mb-1.5">
+                        Bài viết mẫu
+                    </div>
+                    <p
+                        className="text-sm leading-7 text-[#0f172a]"
+                        dangerouslySetInnerHTML={{ __html: para.enHtml }}
+                    />
+                </div>
+            )}
+        </div>
+    );
+};
+
+const VerbMiniQuiz = ({ code, title, desc, questions }) => {
+    const [ans, setAns] = useState({});
+    const [showRes, setShowRes] = useState(false);
+
+    const answeredCount = Object.keys(ans).length;
+    const score = showRes ? questions.filter((q, i) => ans[i] === q.correct).length : 0;
+
+    return (
+        <div className="rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-4 sm:p-5 shadow-[0_1px_2px_rgba(15,23,42,0.05)]">
+            <div className="flex flex-wrap items-start justify-between gap-2 mb-4 pb-3 border-b border-[#e6e3da]">
+                <div>
+                    <div className="flex items-center gap-2">
+                        <span className="inline-flex items-center justify-center h-6 px-2 rounded-[5px] bg-[#0f172a] text-white text-[11px] font-bold">
+                            {code}
+                        </span>
+                        <h3 className="font-bold text-[#0f172a] text-[15.5px]">{title}</h3>
+                    </div>
+                    <p className="text-xs sm:text-sm text-[#64748b] mt-1">{desc}</p>
+                </div>
+                {showRes ? (
+                    <span className={`px-2.5 py-1 rounded-[6px] border text-xs font-bold ${
+                        score === questions.length
+                            ? "bg-[#dcfce7] text-[#14532d] border-[#86efac]"
+                            : "bg-[#f0eee8] text-[#0f172a] border-[#d4d0c5]"
+                    }`}>
+                        Điểm: {score}/{questions.length}
+                    </span>
+                ) : (
+                    <span className="px-2.5 py-1 rounded-[6px] border border-[#e6e3da] bg-[#f6f5f1] text-[11px] font-semibold text-[#64748b]">
+                        Đã chọn {answeredCount}/{questions.length}
+                    </span>
+                )}
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                {questions.map((q, i) => {
+                    const isRight = showRes && ans[i] === q.correct;
+                    const isWrong = showRes && ans[i] !== q.correct;
+                    return (
+                        <article
+                            key={i}
+                            className={`rounded-[8px] border p-3.5 flex flex-col justify-between transition-colors ${
+                                isRight
+                                    ? "border-[#86efac] bg-[#dcfce7]/25"
+                                    : isWrong
+                                    ? "border-[#fca5a5] bg-[#fee2e2]/20"
+                                    : "border-[#e6e3da] bg-[#f6f5f1]/50"
+                            }`}
+                        >
+                            <div className="space-y-2.5">
+                                <div className="flex items-start gap-2">
+                                    <span className={`shrink-0 mt-0.5 inline-flex items-center justify-center h-5 px-1.5 rounded-[5px] text-[11px] font-bold ${
+                                        isRight ? "bg-[#15803d] text-white" : "bg-[#f0eee8] text-[#475569]"
+                                    }`}>
+                                        {String(i + 1).padStart(2, "0")}
+                                    </span>
+                                    <div className="min-w-0 flex-1">
+                                        {q.context && (
+                                            <div className="flex flex-wrap items-center gap-1.5 mb-1">
+                                                <span className="text-[11px] font-semibold text-[#64748b] bg-[#fdfcfa] border border-[#e6e3da] px-2 py-0.5 rounded-[5px]">
+                                                    {q.context}
+                                                </span>
+                                                {q.level && (
+                                                    <span className="text-[10.5px] font-semibold text-[#b45309] bg-[#fef3c7] border border-[#fcd34d] px-1.5 py-0.5 rounded-[5px]">
+                                                        {q.level}
+                                                    </span>
+                                                )}
+                                            </div>
+                                        )}
+                                        <p
+                                            className="text-sm font-medium text-[#0f172a] leading-relaxed"
+                                            dangerouslySetInnerHTML={{ __html: q.text }}
+                                        />
+                                    </div>
+                                </div>
+
+                                <div className="flex flex-wrap gap-1.5 pl-7">
+                                    {q.options.map((opt) => {
+                                        const selected = ans[i] === opt;
+                                        const optCorrect = opt === q.correct;
+                                        let cls = "px-3 py-1.5 rounded-[7px] text-xs font-semibold border transition-colors ";
+                                        if (!showRes) {
+                                            cls += selected
+                                                ? "bg-[#0f172a] text-white border-[#0f172a]"
+                                                : "bg-[#fdfcfa] text-[#475569] border-[#d4d0c5] hover:bg-[#f0eee8] hover:text-[#0f172a]";
+                                        } else if (optCorrect) {
+                                            cls += "bg-[#dcfce7] text-[#14532d] border-[#86efac]";
+                                        } else if (selected && !optCorrect) {
+                                            cls += "bg-[#fee2e2] text-[#b91c1c] border-[#fca5a5]";
+                                        } else {
+                                            cls += "bg-[#f6f5f1] text-[#94a3b8] border-[#e6e3da]";
+                                        }
+                                        return (
+                                            <button
+                                                key={opt}
+                                                type="button"
+                                                disabled={showRes}
+                                                onClick={() => setAns((prev) => ({ ...prev, [i]: opt }))}
+                                                className={cls}
+                                            >
+                                                {opt}
+                                            </button>
+                                        );
+                                    })}
+                                </div>
                             </div>
-                        )}
-                        </div>
-                        {showRes && q.exp && (
-                        <div className="mt-3 text-sm text-slate-600 bg-white p-3.5 rounded-lg border border-slate-100 border-l-4 border-l-blue-400 shadow-sm animate-slide-down">
-                            <strong className="text-blue-700 mb-1 inline-block">Giải thích:</strong> <br/>{q.exp}
-                        </div>
-                        )}
-                    </div>
-                    ))}
-                </div>
 
-                <div className="mt-5 flex gap-3 pt-5 border-t border-slate-100 ml-0 sm:ml-11">
-                    {!showRes ? (
-                    <button onClick={handleCheck} disabled={Object.keys(ans).length < questions.length} className={`px-6 py-2.5 rounded-xl text-sm font-bold transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-sm ${theme.btnOn}`}>Kiểm tra đáp án</button>
-                    ) : (
-                    <button onClick={handleRetry} className="px-6 py-2.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 border border-slate-200 transition-colors">Làm lại</button>
-                    )}
-                </div>
-                </div>
-            )
-        };
+                            {showRes && (
+                                <div className={`mt-3 pt-2.5 border-t text-xs leading-relaxed ${
+                                    isRight ? "border-[#86efac] text-[#14532d]" : "border-[#fca5a5] text-[#7f1d1d]"
+                                }`}>
+                                    <div className="font-bold mb-0.5">
+                                        {isRight ? "Chính xác" : `Chưa đúng · Đáp án: ${q.correct}`}
+                                    </div>
+                                    {q.vn && <div className="text-[#475569] italic mb-0.5">Dịch: {q.vn}</div>}
+                                    <div className="text-[#475569]">{q.exp}</div>
+                                </div>
+                            )}
+                        </article>
+                    );
+                })}
+            </div>
 
-        // ==========================================
-        // KHỐI NỘI DUNG CHÍNH - MÔ ĐUN ĐỘNG TỪ
-        // (Bạn có thể nhúng trực tiếp Component <VerbModule /> này vào trang web của bạn)
-        // ==========================================
+            <div className="mt-4 pt-3 border-t border-[#e6e3da] flex flex-wrap items-center gap-2.5">
+                {!showRes ? (
+                    <button
+                        type="button"
+                        onClick={() => setShowRes(true)}
+                        disabled={answeredCount < questions.length}
+                        className="px-4 py-1.5 rounded-[7px] bg-[#0f172a] text-white text-xs sm:text-sm font-medium hover:bg-[#1e293b] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                    >
+                        Kiểm tra đáp án
+                    </button>
+                ) : (
+                    <button
+                        type="button"
+                        onClick={() => { setAns({}); setShowRes(false); }}
+                        className="px-3.5 py-1.5 rounded-[7px] border border-[#d4d0c5] bg-[#fdfcfa] text-[#475569] hover:bg-[#f0eee8] text-xs sm:text-sm font-medium transition-colors"
+                    >
+                        Làm lại
+                    </button>
+                )}
+            </div>
+        </div>
+    );
+};
 
-        const VerbModule = () => {
-            return (
-                <div className="animate-pop w-full">
-                    {/* HERO SECTION */}
-                    <div className="mb-8 sm:mb-12 border-l-4 border-blue-600 pl-4 sm:pl-5">
-                        <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">Động Từ (Verbs)</h1>
-                        <p className="text-base sm:text-lg text-slate-500 mt-2 font-medium">Trái tim của mọi câu tiếng Anh. Phân biệt rõ Động từ thường, tobe và Modal Verbs.</p>
-                    </div>
+// ==========================================
+// DỮ LIỆU BÀI HỌC: NGỮ CẢNH & GIAO TIẾP TỰ NHIÊN
+// ==========================================
 
-                    <SectionIntro />
-                    <SectionRegularVerbs />
-                    <SectionToBeVerbs />
-                    <SectionComparison />
-                    <SectionModalVerbs />
-                    <SectionPassiveVoice />
-                </div>
-            );
-        };
+const VERB_REGULAR_TENSES = [
+    {
+        id: "reg-present",
+        type: "present",
+        title: "Hiện tại đơn",
+        enName: "Present Simple",
+        summary: "S + Vo / Vs,es",
+        pos: ["S", "+", "Vo / Vs,es"],
+        neg: ["S", "+", "don't / doesn't", "+", "Vo"],
+        note: "Với he / she / it và danh từ số ít, nhớ thêm -s/-es ở câu khẳng định và dùng doesn't + Vo ở câu phủ định.",
+        usages: [
+            {
+                desc: "Thói quen, lịch trình lặp đi lặp lại",
+                pos: [
+                    { context: "Kể về nếp sinh hoạt sáng", en: "I usually <strong class='text-[#b45309]'>grab</strong> a coffee before I <strong class='text-[#b45309]'>head</strong> to work.", vn: "Tôi thường mua một ly cà phê rồi mới đi làm." },
+                    { context: "Chia sẻ lịch tập luyện", en: "My sister <strong class='text-[#b45309]'>goes</strong> jogging with her friends every weekend.", vn: "Chị gái tôi chạy bộ cùng bạn vào mỗi cuối tuần." }
+                ],
+                neg: [
+                    { context: "Từ chối cà phê buổi tối", en: "I <strong class='text-[#b45309]'>don't drink</strong> coffee after 5 p.m. because it keeps me awake.", vn: "Tôi không uống cà phê sau 5 giờ chiều vì sẽ bị mất ngủ." },
+                    { context: "Nói về thói quen ăn uống", en: "He <strong class='text-[#b45309]'>doesn't skip</strong> breakfast, even on busy days.", vn: "Anh ấy không bao giờ bỏ bữa sáng, kể cả những ngày bận rộn." }
+                ]
+            },
+            {
+                desc: "Thông tin cá nhân, sự thật ổn định",
+                pos: [
+                    { context: "Giới thiệu khi mới quen", en: "I <strong class='text-[#b45309]'>live</strong> in District 3, just ten minutes from the office.", vn: "Tôi sống ở Quận 3, chỉ cách văn phòng chừng mười phút." },
+                    { context: "Nói về công việc người thân", en: "My brother <strong class='text-[#b45309]'>runs</strong> a small bakery near the station.", vn: "Anh trai tôi mở một tiệm bánh nhỏ gần nhà ga." }
+                ],
+                neg: [
+                    { context: "Giải thích về giờ mở cửa", en: "The café next door <strong class='text-[#b45309]'>doesn't open</strong> on Mondays.", vn: "Quán cà phê kế bên không mở cửa vào thứ Hai." },
+                    { context: "Nói về sở thích cá nhân", en: "We <strong class='text-[#b45309]'>don't eat</strong> out much during the week to save money.", vn: "Trong tuần chúng tôi ít ăn ngoài để tiết kiệm chi phí." }
+                ]
+            }
+        ]
+    },
+    {
+        id: "reg-past",
+        type: "past",
+        title: "Quá khứ đơn",
+        enName: "Past Simple",
+        summary: "S + V2/ed",
+        pos: ["S", "+", "V2/ed"],
+        neg: ["S", "+", "didn't", "+", "Vo"],
+        note: "Dùng khi có mốc thời gian đã qua rõ ràng (yesterday, last night, this morning, in 2022...). Ở câu phủ định, didn't luôn đi với Vo.",
+        usages: [
+            {
+                desc: "Sự việc đã xảy ra và kết thúc trong quá khứ",
+                pos: [
+                    { context: "Tám chuyện đầu giờ làm", en: "I <strong class='text-[#b45309]'>missed</strong> the early bus this morning, so I got here late.", vn: "Sáng nay tôi lỡ chuyến xe buýt sớm nên đến trễ." },
+                    { context: "Kể lại buổi tối hôm qua", en: "We <strong class='text-[#b45309]'>tried</strong> that new noodle place last night, and it was great.", vn: "Tối qua bọn tôi ăn thử quán bún mới mở đó, ngon lắm." }
+                ],
+                neg: [
+                    { context: "Xin lỗi vì chưa nghe máy", en: "Sorry, I <strong class='text-[#b45309]'>didn't hear</strong> your call because my phone was on silent.", vn: "Xin lỗi nhé, mình không nghe thấy cuộc gọi vì điện thoại đang để im lặng." },
+                    { context: "Báo tiến độ cho đồng nghiệp", en: "She <strong class='text-[#b45309]'>didn't join</strong> the morning call since she had a client visit.", vn: "Cô ấy không vào cuộc họp sáng nay vì phải đi gặp khách hàng." }
+                ]
+            }
+        ]
+    },
+    {
+        id: "reg-future",
+        type: "future",
+        title: "Tương lai đơn",
+        enName: "Future Simple",
+        summary: "S + will + Vo",
+        pos: ["S", "+", "will", "+", "Vo"],
+        neg: ["S", "+", "won't", "+", "Vo"],
+        note: "Trong giao tiếp thường nói tắt I'll, we'll, won't cho tự nhiên hơn.",
+        usages: [
+            {
+                desc: "Dự đoán, ước lượng về tương lai",
+                pos: [
+                    { context: "Nhắc bạn trước khi ra ngoài", en: "Bring a jacket — I think it<strong class='text-[#b45309]'>'ll get</strong> chilly tonight.", vn: "Mang theo áo khoác đi — mình nghĩ tối nay trời sẽ trở lạnh đó." },
+                    { context: "Động viên bạn trước buổi phỏng vấn", en: "Don't worry, you<strong class='text-[#b45309]'>'ll do</strong> great in the interview.", vn: "Đừng lo, bạn sẽ làm tốt buổi phỏng vấn thôi." }
+                ],
+                neg: [
+                    { context: "Nhắn tin khi kẹt xe", en: "Traffic is light now, so we <strong class='text-[#b45309]'>won't arrive</strong> too late.", vn: "Đường giờ thông thoáng rồi nên tụi mình sẽ không đến quá trễ đâu." },
+                    { context: "Nhận xét về tiến độ dự án", en: "They <strong class='text-[#b45309]'>won't finish</strong> the website this week without extra help.", vn: "Họ sẽ không làm xong website tuần này nếu không có thêm người phụ." }
+                ]
+            },
+            {
+                desc: "Quyết định hoặc lời hứa ngay lúc nói",
+                pos: [
+                    { context: "Kết thúc cuộc gọi với đồng nghiệp", en: "I<strong class='text-[#b45309]'>'ll text</strong> you the address as soon as I leave home.", vn: "Mình sẽ nhắn địa chỉ cho bạn ngay khi rời khỏi nhà." },
+                    { context: "Phản ứng nhanh khi phòng nóng", en: "It's pretty warm in here. I<strong class='text-[#b45309]'>'ll turn on</strong> the fan.", vn: "Trong này hơi nóng nhỉ. Để mình bật quạt lên." }
+                ],
+                neg: [
+                    { context: "Cam kết giữ bí mật", en: "Thanks for telling me — I <strong class='text-[#b45309]'>won't mention</strong> it to anyone.", vn: "Cảm ơn đã chia sẻ — mình sẽ không nói với ai đâu." },
+                    { context: "Từ chối lịch hẹn tối nay", en: "I'm exhausted today, so I <strong class='text-[#b45309]'>won't stay</strong> out late tonight.", vn: "Hôm nay mình mệt rã rời rồi, tối nay mình không đi chơi khuya đâu." }
+                ]
+            }
+        ]
+    },
+    {
+        id: "reg-pres-cont",
+        type: "present-cont",
+        title: "Hiện tại tiếp diễn",
+        enName: "Present Continuous",
+        summary: "S + am/is/are + V-ing",
+        pos: ["S", "+", "am / is / are", "+", "V-ing"],
+        neg: ["S", "+", "am not / isn't / aren't", "+", "V-ing"],
+        note: "Ngoài hành động ngay lúc nói, người bản xứ dùng thì này rất nhiều cho lịch hẹn chắc chắn trong tương lai gần.",
+        usages: [
+            {
+                desc: "Đang xảy ra ngay lúc nói",
+                pos: [
+                    { context: "Nghe điện thoại khi đang bận", en: "Hold on, I<strong class='text-[#b45309]'>'m just finishing</strong> an email. Give me two minutes.", vn: "Đợi mình chút, mình đang gửi nốt cái email. Cho mình hai phút nhé." },
+                    { context: "Nhắn tin báo vị trí", en: "We<strong class='text-[#b45309]'>'re waiting</strong> for you right outside the main gate.", vn: "Tụi mình đang đợi bạn ngay ngoài cổng chính đây." }
+                ],
+                neg: [
+                    { context: "Giải thích khi chưa bắt đầu họp", en: "I<strong class='text-[#b45309]'>'m not sharing</strong> my screen yet — wait a second.", vn: "Mình chưa chia sẻ màn hình đâu — đợi mình một chút." },
+                    { context: "Nhắc khéo trong lớp học", en: "Hey, they <strong class='text-[#b45309]'>aren't paying</strong> attention to the instructions.", vn: "Này, họ đang không để ý phần hướng dẫn kìa." }
+                ]
+            },
+            {
+                desc: "Đang diễn ra dạo gần đây",
+                pos: [
+                    { context: "Hỏi thăm cuộc sống bạn bè", en: "I<strong class='text-[#b45309]'>'m looking</strong> for a quieter room closer to campus.", vn: "Dạo này mình đang tìm một phòng trọ yên tĩnh hơn gần trường." },
+                    { context: "Nói về kế hoạch tự học", en: "She<strong class='text-[#b45309]'>'s practicing</strong> speaking every evening for her VSTEP test.", vn: "Dạo này tối nào cô ấy cũng luyện nói để thi VSTEP." }
+                ],
+                neg: [
+                    { context: "Than phiền với bạn thân", en: "I<strong class='text-[#b45309]'>'m not sleeping</strong> well lately because of the noisy street.", vn: "Dạo gần đây mình ngủ không ngon vì ngoài đường ồn quá." },
+                    { context: "Cập nhật tình hình công việc", en: "Sales <strong class='text-[#b45309]'>aren't growing</strong> as fast as we hoped this month.", vn: "Tháng này doanh số chưa tăng nhanh như bên mình kỳ vọng." }
+                ]
+            },
+            {
+                desc: "Kế hoạch đã chốt lịch trong tương lai gần",
+                pos: [
+                    { context: "Rủ nhau đi ăn nhưng bận lịch", en: "Sorry, I<strong class='text-[#b45309]'>'m meeting</strong> my team lead for lunch tomorrow.", vn: "Tiếc quá, trưa mai mình hẹn ăn trưa với trưởng nhóm rồi." },
+                    { context: "Kể kế hoạch nghỉ phép", en: "We<strong class='text-[#b45309]'>'re flying</strong> to Da Nang on Friday morning.", vn: "Sáng thứ Sáu tụi mình bay ra Đà Nẵng." }
+                ],
+                neg: [
+                    { context: "Báo lại lịch trực cuối tuần", en: "I<strong class='text-[#b45309]'>'m not coming</strong> to the office this Saturday.", vn: "Thứ Bảy này mình không lên văn phòng đâu." },
+                    { context: "Cập nhật danh sách tham dự", en: "Minh <strong class='text-[#b45309]'>isn't joining</strong> tonight's dinner because he's out of town.", vn: "Tối nay Minh không đi ăn cùng vì cậu ấy đang đi công tác rồi." }
+                ]
+            }
+        ]
+    },
+    {
+        id: "reg-pres-perf",
+        type: "present-perf",
+        title: "Hiện tại hoàn thành",
+        enName: "Present Perfect",
+        summary: "S + have/has + V3/ed",
+        pos: ["S", "+", "have / has", "+", "V3/ed"],
+        neg: ["S", "+", "haven't / hasn't", "+", "V3/ed"],
+        note: "Đừng kèm mốc thời gian đã đóng (như yesterday, last year) với thì này. Dùng for + khoảng thời gian, since + mốc bắt đầu.",
+        usages: [
+            {
+                desc: "Trải nghiệm tính tới hiện tại (không nêu rõ lúc nào)",
+                pos: [
+                    { context: "Bàn chuyện chọn quán ăn", en: "I<strong class='text-[#b45309]'>'ve eaten</strong> there before, and the portions are huge.", vn: "Mình từng ăn ở đó rồi, phần ăn đầy đặn lắm." },
+                    { context: "Kể kinh nghiệm du lịch", en: "She <strong class='text-[#b45309]'>has visited</strong> Hoi An twice and still loves it.", vn: "Cô ấy đi Hội An hai lần rồi mà vẫn mê." }
+                ],
+                neg: [
+                    { context: "Hỏi bạn đã xem phim chưa", en: "No spoilers please — I <strong class='text-[#b45309]'>haven't watched</strong> the final episode yet.", vn: "Đừng kể trước nhé — mình chưa xem tập cuối đâu." },
+                    { context: "Trao đổi với quản lý", en: "He <strong class='text-[#b45309]'>hasn't used</strong> this software before, so let's show him around.", vn: "Anh ấy chưa dùng phần mềm này bao giờ, tụi mình hướng dẫn giúp nhé." }
+                ]
+            },
+            {
+                desc: "Bắt đầu từ quá khứ và vẫn tiếp diễn đến bây giờ",
+                pos: [
+                    { context: "Hỏi thăm thâm niên công việc", en: "I<strong class='text-[#b45309]'>'ve worked</strong> at this hospital for nearly four years.", vn: "Tôi làm việc ở bệnh viện này gần bốn năm rồi." },
+                    { context: "Nói về tình bạn lâu năm", en: "They <strong class='text-[#b45309]'>have known</strong> each other since high school.", vn: "Họ quen nhau từ hồi cấp ba đến giờ." }
+                ],
+                neg: [
+                    { context: "Gặp lại bạn cũ", en: "Long time no see! We <strong class='text-[#b45309]'>haven't caught up</strong> in ages.", vn: "Lâu quá không gặp! Bao lâu rồi tụi mình chưa ngồi trò chuyện." },
+                    { context: "Kiểm tra đơn đặt hàng", en: "I <strong class='text-[#b45309]'>haven't received</strong> any confirmation email since Monday.", vn: "Từ thứ Hai đến giờ mình vẫn chưa nhận được email xác nhận nào." }
+                ]
+            }
+        ]
+    }
+];
 
-        // --- CÁC PHÂN ĐOẠN CỦA MÔ ĐUN ---
+const VERB_TOBE_TENSES = [
+    {
+        id: "be-present",
+        type: "present",
+        title: "Hiện tại đơn với tobe",
+        enName: "am / is / are",
+        summary: "S + am/is/are + ...",
+        pos: ["S", "+", "am / is / are", "+", "..."],
+        neg: ["S", "+", "am not / isn't / aren't", "+", "..."],
+        note: "Dùng tobe khi sau chủ ngữ là tính từ (busy, ready), danh từ (a designer) hoặc nơi chốn (at home).",
+        usages: [
+            {
+                desc: "Tình trạng, đặc điểm, vai trò ở hiện tại",
+                pos: [
+                    { context: "Trả lời đồng nghiệp qua tin nhắn", en: "I<strong class='text-[#b45309]'>'m</strong> free after 3 p.m. if you want to chat.", vn: "Sau 3 giờ chiều mình rảnh, nếu bạn muốn trao đổi nhé." },
+                    { context: "Khen quán mới với bạn bè", en: "The coffee here <strong class='text-[#b45309]'>is</strong> really good and the staff <strong class='text-[#b45309]'>are</strong> friendly.", vn: "Cà phê ở đây rất ngon và nhân viên thân thiện." }
+                ],
+                neg: [
+                    { context: "Báo tin cho bạn khi xem giá", en: "Don't worry, the ticket <strong class='text-[#b45309]'>isn't</strong> as expensive as I thought.", vn: "Đừng lo, vé không đắt như mình tưởng đâu." },
+                    { context: "Giải thích khi chưa sẵn sàng", en: "We <strong class='text-[#b45309]'>aren't</strong> ready to launch the new page yet.", vn: "Bên mình vẫn chưa sẵn sàng mở trang mới." }
+                ]
+            }
+        ]
+    },
+    {
+        id: "be-past",
+        type: "past",
+        title: "Quá khứ đơn với tobe",
+        enName: "was / were",
+        summary: "S + was/were + ...",
+        pos: ["S", "+", "was / were", "+", "..."],
+        neg: ["S", "+", "wasn't / weren't", "+", "..."],
+        note: "I / he / she / it / danh từ số ít → was. You / we / they / danh từ số nhiều → were.",
+        usages: [
+            {
+                desc: "Trạng thái, nơi chốn đã qua trong quá khứ",
+                pos: [
+                    { context: "Review chuyến đi với bạn bè", en: "The trip to Da Lat <strong class='text-[#b45309]'>was</strong> exhausting, but totally worth it.", vn: "Chuyến đi Đà Lạt hơi mệt nhưng thật sự rất đáng." },
+                    { context: "Kể về thời sinh viên", en: "Nam and I <strong class='text-[#b45309]'>were</strong> roommates during our first year.", vn: "Nam và mình từng ở cùng phòng hồi năm nhất đại học." }
+                ],
+                neg: [
+                    { context: "Xin lỗi vì phản hồi chậm", en: "Sorry, I <strong class='text-[#b45309]'>wasn't</strong> at my desk when you stopped by.", vn: "Xin lỗi nhé, lúc bạn ghé qua mình không có ở bàn làm việc." },
+                    { context: "Nhận xét sau buổi sự kiện", en: "The sound system <strong class='text-[#b45309]'>wasn't</strong> clear, so people <strong class='text-[#b45309]'>weren't</strong> happy.", vn: "Âm thanh không rõ nên mọi người không hài lòng lắm." }
+                ]
+            }
+        ]
+    },
+    {
+        id: "be-future",
+        type: "future",
+        title: "Tương lai đơn với tobe",
+        enName: "will be / won't be",
+        summary: "S + will be + ...",
+        pos: ["S", "+", "will be", "+", "..."],
+        neg: ["S", "+", "won't be", "+", "..."],
+        note: "Sau will / won't luôn là be nguyên mẫu (không dùng will is hay will are).",
+        usages: [
+            {
+                desc: "Dự đoán trạng thái hoặc lịch có mặt sắp tới",
+                pos: [
+                    { context: "Báo giờ quay lại cho đồng nghiệp", en: "I<strong class='text-[#b45309]'>'ll be</strong> back in the office around 2 p.m.", vn: "Khoảng 2 giờ chiều mình sẽ quay lại văn phòng." },
+                    { context: "Tư vấn cho khách hàng", en: "Friday mornings <strong class='text-[#b45309]'>will be</strong> much quieter if you want to drop by.", vn: "Sáng thứ Sáu sẽ vắng hơn nhiều nếu bạn muốn ghé qua." }
+                ],
+                neg: [
+                    { context: "Xin đổi lịch hẹn", en: "I <strong class='text-[#b45309]'>won't be</strong> available tomorrow morning — can we do 3 p.m.?", vn: "Sáng mai mình không rảnh rồi — mình dời sang 3 giờ chiều được không?" },
+                    { context: "Trấn an đồng đội trước buổi thuyết trình", en: "Relax, it <strong class='text-[#b45309]'>won't be</strong> as tough as last week's pitch.", vn: "Thư giãn đi, sẽ không căng như buổi trình bày tuần trước đâu." }
+                ]
+            }
+        ]
+    }
+];
 
-        function SectionIntro() {
-            const scrollToSection = (id) => {
-                const el = document.getElementById(id);
-                if (el) {
-                    el.scrollIntoView({ behavior: "smooth", block: "start" });
+const VERB_PARAGRAPHS = [
+    {
+        id: "para-1",
+        code: "Đoạn 1",
+        title: "Một ngày đi làm bình thường",
+        count: 4,
+        vn: "Tôi là nhân viên văn phòng và công ty tôi ở khá gần nhà. Mỗi sáng tôi thường đi bộ đi làm để tiết kiệm thời gian. Tối qua trời rất mát nên tôi đã ra công viên chạy bộ cùng bạn. Ngày mai tôi sẽ rảnh sớm hơn nên tôi sẽ nấu một bữa tối ngon ở nhà.",
+        vocab: "office worker · pretty close to · walk to work · save time · cool · go jogging · free · earlier · cook dinner",
+        enHtml: "<strong class='text-[#b45309]'>I'm</strong> an office worker, and my company <strong class='text-[#b45309]'>is</strong> pretty close to my home. Every morning, I usually <strong class='text-[#0f172a]'>walk</strong> to work to save time. Last night the weather <strong class='text-[#b45309]'>was</strong> really cool, so I <strong class='text-[#0f172a]'>went jogging</strong> in the park with a friend. Tomorrow <strong class='text-[#b45309]'>I'll be</strong> free earlier, so <strong class='text-[#0f172a]'>I'll cook</strong> a nice dinner at home."
+    },
+    {
+        id: "para-2",
+        code: "Đoạn 2",
+        title: "Quán cà phê & hẹn bạn cuối tuần",
+        count: 6,
+        vn: "Cuối tuần này tôi khá bận nhưng chiều Chủ nhật tôi sẽ rảnh. Bạn thân của tôi đã sống ở thành phố này được ba năm rồi. Tuần trước chúng tôi đã thử một quán cà phê mới và đồ uống ở đó rất ngon. Tuy nhiên, quán hơi đông nên chúng tôi không ở lại lâu. Dạo này tôi đang tìm một quán yên tĩnh hơn để ngồi đọc sách. Nếu quán mới ổn, tôi sẽ nhắn bạn ngay và mọi người sẽ rất vui.",
+        vocab: "pretty busy · free · best friend · for three years · try · a new cafe · a bit crowded · stay long · look for · quieter · text you · right away",
+        enHtml: "<strong class='text-[#b45309]'>I'm</strong> pretty busy this weekend, but <strong class='text-[#b45309]'>I'll be</strong> free on Sunday afternoon. My best friend <strong class='text-[#0f172a]'>has lived</strong> in this city for three years. Last week we <strong class='text-[#0f172a]'>tried</strong> a new cafe, and the drinks there <strong class='text-[#b45309]'>were</strong> really good. However, the place <strong class='text-[#b45309]'>was</strong> a bit crowded, so we <strong class='text-[#0f172a]'>didn't stay</strong> long. These days <strong class='text-[#0f172a]'>I'm looking for</strong> a quieter place to read books. If the new place <strong class='text-[#b45309]'>is</strong> good, <strong class='text-[#0f172a]'>I'll text</strong> you right away, and everyone <strong class='text-[#b45309]'>will be</strong> really happy."
+    }
+];
+
+const VERB_MODALS = [
+    {
+        name: "can / can't",
+        meaning: "Có thể / không thể",
+        desc: "Khả năng, kỹ năng hoặc sự cho phép.",
+        examples: [
+            { en: "I <strong class='text-[#b45309]'>can pay</strong> by QR code, right?", vn: "Mình thanh toán bằng mã QR được đúng không?" },
+            { en: "Sorry, I <strong class='text-[#b45309]'>can't open</strong> that file on my phone.", vn: "Xin lỗi nhé, mình không mở được tệp đó trên điện thoại." }
+        ]
+    },
+    {
+        name: "should / shouldn't",
+        meaning: "Nên / không nên",
+        desc: "Lời khuyên hoặc gợi ý hợp lý.",
+        examples: [
+            { en: "You <strong class='text-[#b45309]'>should leave</strong> early to avoid traffic.", vn: "Bạn nên đi sớm để tránh kẹt xe." },
+            { en: "You <strong class='text-[#b45309]'>shouldn't stay</strong> up late before the presentation.", vn: "Bạn không nên thức khuya trước buổi thuyết trình." }
+        ]
+    },
+    {
+        name: "must / have to",
+        meaning: "Phải",
+        desc: "Bắt buộc hoặc quy định (he/she/it → has to).",
+        examples: [
+            { en: "I <strong class='text-[#b45309]'>have to finish</strong> this slide before noon.", vn: "Mình phải làm xong slide này trước giờ trưa." },
+            { en: "Visitors <strong class='text-[#b45309]'>must sign in</strong> at the front desk.", vn: "Khách phải đăng ký ở quầy lễ tân." }
+        ]
+    },
+    {
+        name: "will / won't",
+        meaning: "Sẽ / sẽ không",
+        desc: "Ý định, lời hứa hoặc dự đoán.",
+        examples: [
+            { en: "I<strong class='text-[#b45309]'>'ll meet</strong> you downstairs in five minutes.", vn: "Năm phút nữa mình xuống sảnh gặp bạn nhé." },
+            { en: "We <strong class='text-[#b45309]'>won't charge</strong> extra for delivery.", vn: "Bên mình sẽ không tính thêm phí giao hàng." }
+        ]
+    },
+    {
+        name: "may / might",
+        meaning: "Có thể (chưa chắc)",
+        desc: "Khả năng xảy ra, chưa chắc chắn.",
+        examples: [
+            { en: "Bring a raincoat — it <strong class='text-[#b45309]'>might rain</strong> later.", vn: "Mang áo mưa đi — lát nữa có thể mưa đó." },
+            { en: "We <strong class='text-[#b45309]'>may need</strong> ten more minutes to wrap up.", vn: "Bên mình có thể cần thêm mười phút để chốt." }
+        ]
+    },
+    {
+        name: "don't / doesn't have to",
+        meaning: "Không cần phải",
+        desc: "Không bắt buộc (khác mustn't là cấm làm).",
+        examples: [
+            { en: "You <strong class='text-[#b45309]'>don't have to pay</strong> now — split it later.", vn: "Bạn không cần trả ngay đâu — lát nữa chia sau." },
+            { en: "She <strong class='text-[#b45309]'>doesn't have to commute</strong> on Fridays.", vn: "Thứ Sáu cô ấy không cần lên công ty." }
+        ]
+    }
+];
+
+const VERB_MODAL_PARAGRAPHS = [
+    {
+        id: "modal-para-1",
+        code: "Đoạn 1",
+        title: "Lời khuyên trước buổi phỏng vấn",
+        count: 4,
+        vn: "Bạn trông hơi căng thẳng vì buổi phỏng vấn ngày mai. Bạn nên đi ngủ sớm tối nay và không nên thức quá khuya. Bạn phải mang theo một bản CV in sẵn, nhưng bạn không cần phải mặc vest quá trang trọng đâu. Nếu bạn giữ bình tĩnh, bạn chắc chắn có thể trả lời tốt mọi câu hỏi.",
+        vocab: "nervous · interview · go to bed early · stay up late · printed copy of your CV · formal suit · stay calm · answer every question",
+        enHtml: "You look a bit nervous about tomorrow's interview. You <strong class='text-[#b45309]'>should go</strong> to bed early tonight and <strong class='text-[#b45309]'>shouldn't stay</strong> up too late. You <strong class='text-[#b45309]'>have to bring</strong> a printed copy of your CV, though you <strong class='text-[#b45309]'>don't have to wear</strong> a formal suit. If you stay calm, you <strong class='text-[#b45309]'>can answer</strong> every question well."
+    },
+    {
+        id: "modal-para-2",
+        code: "Đoạn 2",
+        title: "Quy định & kế hoạch chuyến công tác",
+        count: 6,
+        vn: "Nhóm chúng tôi sẽ có một chuyến công tác ngắn vào thứ Năm tới. Mọi người phải có mặt ở sân bay trước 7 giờ sáng vì chuyến bay có thể khởi hành đúng giờ. Trưởng nhóm nói chúng tôi phải gửi tài liệu trước cho khách, nên tôi không thể về sớm tối nay. Tuy nhiên, bạn không cần phải mang theo laptop đâu vì phòng họp đã có sẵn máy tính rồi. Chúng ta cũng không được quên thẻ nhân viên khi vào tòa nhà. Tôi sẽ nhắn cho cả nhóm ngay khi xe tới.",
+        vocab: "business trip · next Thursday · airport · flight · leave on time · slides · leave early · laptop · meeting room · staff IDs · text the group",
+        enHtml: "Our team <strong class='text-[#b45309]'>will have</strong> a short business trip next Thursday. Everyone <strong class='text-[#b45309]'>has to arrive</strong> at the airport before 7 a.m. because the flight <strong class='text-[#b45309]'>might leave</strong> on time. Our lead says we <strong class='text-[#b45309]'>must send</strong> the slides to the client first, so I <strong class='text-[#b45309]'>can't leave</strong> early tonight. However, you <strong class='text-[#b45309]'>don't have to bring</strong> a laptop since the meeting room already has computers. We also <strong class='text-[#b45309]'>mustn't forget</strong> our staff IDs when we enter the building. <strong class='text-[#b45309]'>I'll text</strong> the group as soon as the car arrives."
+    }
+];
+
+const VERB_PASSIVE_FORMS = [
+    {
+        tense: "Hiện tại đơn",
+        tobe: "is / are",
+        v3: "sent",
+        en: "The report <strong class='text-[#b45309]'>is</strong> <strong class='text-[#0f172a]'>sent</strong> every Friday.",
+        vn: "Báo cáo được gửi vào mỗi thứ Sáu."
+    },
+    {
+        tense: "Quá khứ đơn",
+        tobe: "was / were",
+        v3: "sent",
+        en: "The report <strong class='text-[#b45309]'>was</strong> <strong class='text-[#0f172a]'>sent</strong> yesterday.",
+        vn: "Báo cáo đã được gửi hôm qua."
+    },
+    {
+        tense: "Tương lai đơn",
+        tobe: "will be",
+        v3: "sent",
+        en: "The report <strong class='text-[#b45309]'>will be</strong> <strong class='text-[#0f172a]'>sent</strong> tomorrow.",
+        vn: "Báo cáo sẽ được gửi ngày mai."
+    },
+    {
+        tense: "Can (Modal)",
+        tobe: "can be",
+        v3: "sent",
+        en: "The report <strong class='text-[#b45309]'>can be</strong> <strong class='text-[#0f172a]'>sent</strong> by email.",
+        vn: "Báo cáo có thể được gửi qua email."
+    },
+    {
+        tense: "Should (Modal)",
+        tobe: "should be",
+        v3: "sent",
+        en: "The report <strong class='text-[#b45309]'>should be</strong> <strong class='text-[#0f172a]'>sent</strong> before noon.",
+        vn: "Báo cáo nên được gửi trước giờ trưa."
+    }
+];
+
+const VERB_PASSIVE_QUIZ_1 = [
+    {
+        context: "Cập nhật khi lấy xe ở tiệm sửa",
+        text: "The brakes ________ this morning, so it's safe to drive now.",
+        options: ["fixed", "were fixed"],
+        correct: "were fixed",
+        vn: "Phanh xe đã được sửa xong sáng nay, giờ lái an toàn rồi.",
+        exp: "Phanh xe không tự sửa mà ĐƯỢC sửa (bị động quá khứ) → were fixed."
+    },
+    {
+        context: "Kể kế hoạch của anh trai bạn",
+        text: "My brother ________ a small coffee shop next month.",
+        options: ["will open", "will be opened"],
+        correct: "will open",
+        vn: "Anh trai tôi sẽ mở một quán cà phê nhỏ vào tháng tới.",
+        exp: "Anh trai CHỦ ĐỘNG mở quán → will open."
+    },
+    {
+        context: "Thông báo lịch vệ sinh văn phòng",
+        text: "The kitchen area ________ every Friday afternoon.",
+        options: ["cleans", "is cleaned"],
+        correct: "is cleaned",
+        vn: "Khu vực bếp được dọn dẹp vào mỗi chiều thứ Sáu.",
+        exp: "Khu bếp ĐƯỢC dọn (bị động hiện tại đơn) → is cleaned."
+    },
+    {
+        context: "Nói về nguồn gốc một công cụ trong nhóm",
+        text: "Our team ________ this booking app in less than two months.",
+        options: ["built", "was built"],
+        correct: "built",
+        vn: "Nhóm chúng tôi đã xây dựng ứng dụng đặt lịch này trong chưa đầy hai tháng.",
+        exp: "Nhóm CHỦ ĐỘNG xây ứng dụng → built."
+    },
+    {
+        context: "Nhắc khách về ngôn ngữ sử dụng tại quầy",
+        text: "English ________ at the front desk, so feel free to ask.",
+        options: ["speaks", "is spoken"],
+        correct: "is spoken",
+        vn: "Ở quầy lễ tân có thể nói tiếng Anh nên bạn cứ thoải mái hỏi nhé.",
+        exp: "Tiếng Anh ĐƯỢC nói → is spoken."
+    },
+    {
+        context: "Giới thiệu tính năng mới của ứng dụng",
+        level: "B1–B2",
+        text: "The new feature ________ to cut down waiting time at checkout.",
+        options: ["designed", "was designed"],
+        correct: "was designed",
+        vn: "Tính năng mới được thiết kế để rút ngắn thời gian chờ thanh toán.",
+        exp: "Tính năng ĐƯỢC thiết kế → was designed."
+    },
+    {
+        context: "Kết thúc buổi phỏng vấn với ứng viên",
+        level: "B1–B2",
+        text: "Final results ________ by email early next week.",
+        options: ["will send", "will be sent"],
+        correct: "will be sent",
+        vn: "Kết quả cuối cùng sẽ được gửi qua email vào đầu tuần tới.",
+        exp: "Kết quả SẼ ĐƯỢC gửi → will be sent."
+    }
+];
+
+const VERB_PASSIVE_PARAGRAPH = {
+    id: "passive-para-1",
+    code: "BT 5B",
+    title: "Chuyện đặt hàng online",
+    count: 6,
+    vn: "Hôm qua tôi đã đặt một chiếc đèn bàn mới trên mạng. Ngay sau khi tôi thanh toán, một email xác nhận được gửi tới hộp thư của tôi. Ở cửa hàng này, mọi đơn hàng đều được đóng gói cẩn thận trong ngày. Hộp hàng của tôi đã được giao đến nhà vào sáng nay và tôi rất thích nó. Tuy nhiên, nếu sản phẩm bị hỏng, nó có thể được đổi miễn phí trong vòng bảy ngày. Lần tới tôi sẽ mua thêm vài món đồ nữa ở đó.",
+    vocab: "order · desk lamp · online · confirmation email · inbox · pack carefully · deliver · damaged · exchange · for free · within seven days",
+    enHtml: "Yesterday I <strong class='text-[#0f172a]'>ordered</strong> a new desk lamp online. Right after I <strong class='text-[#0f172a]'>paid</strong>, a confirmation email <strong class='text-[#b45309]'>was sent</strong> to my inbox. At this shop, all orders <strong class='text-[#b45309]'>are packed</strong> carefully on the same day. My package <strong class='text-[#b45309]'>was delivered</strong> this morning, and I really <strong class='text-[#0f172a]'>like</strong> it. However, if a product <strong class='text-[#b45309]'>is damaged</strong>, it <strong class='text-[#b45309]'>can be exchanged</strong> for free within seven days. Next time, <strong class='text-[#0f172a]'>I'll buy</strong> a few more things there."
+};
+
+// ==========================================
+// COMPONENT CHÍNH: VerbModule (được gọi từ main.js)
+// ==========================================
+
+const VerbSectionRegular = () => {
+    const [openIds, setOpenIds] = useState(["reg-present"]);
+    const allOpen = openIds.length === VERB_REGULAR_TENSES.length;
+
+    const toggleOne = (id) => {
+        setOpenIds((prev) => prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]);
+    };
+
+    return (
+        <section id="verb-regular" className="space-y-4 scroll-mt-20">
+            <VerbHeading
+                step="01"
+                title="Động từ hành động"
+                subtitle="Bấm vào ô công thức để xem giải thích; bấm vào từng câu ví dụ để xem nghĩa tiếng Việt."
+                action={
+                    <button
+                        type="button"
+                        onClick={() => setOpenIds(allOpen ? [] : VERB_REGULAR_TENSES.map((t) => t.id))}
+                        className="self-start sm:self-auto px-3 py-1.5 rounded-[7px] text-xs font-medium border border-[#d4d0c5] bg-[#fdfcfa] text-[#475569] hover:bg-[#f0eee8] transition-colors"
+                    >
+                        {allOpen ? "Thu gọn tất cả" : "Mở tất cả 5 thì"}
+                    </button>
                 }
-            };
+            />
 
-            return (
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-12">
-                <button
-                    type="button"
-                    onClick={() => scrollToSection("section-regular-verbs")}
-                    className="bg-blue-50 hover:bg-blue-100/80 border border-blue-200 hover:border-blue-300 p-5 rounded-2xl shadow-sm hover:shadow-md transition-all text-left cursor-pointer group"
-                >
-                    <Activity className="text-blue-600 mb-3 w-8 h-8 group-hover:scale-110 transition-transform" />
-                    <h3 className="font-bold text-blue-900 text-lg mb-1">1. Động từ thường</h3>
-                    <p className="text-sm text-blue-700/80">Diễn tả hành động (chạy, nhảy, ăn, ngủ...).</p>
-                </button>
-                <button
-                    type="button"
-                    onClick={() => scrollToSection("section-tobe-verbs")}
-                    className="bg-emerald-50 hover:bg-emerald-100/80 border border-emerald-200 hover:border-emerald-300 p-5 rounded-2xl shadow-sm hover:shadow-md transition-all text-left cursor-pointer group"
-                >
-                    <Layers className="text-emerald-600 mb-3 w-8 h-8 group-hover:scale-110 transition-transform" />
-                    <h3 className="font-bold text-emerald-900 text-lg mb-1">2. Động từ tobe</h3>
-                    <p className="text-sm text-emerald-700/80">Diễn tả trạng thái (thì, là, ở).</p>
-                </button>
-                <button
-                    type="button"
-                    onClick={() => scrollToSection("section-modal-verbs")}
-                    className="bg-amber-50 hover:bg-amber-100/80 border border-amber-200 hover:border-amber-300 p-5 rounded-2xl shadow-sm hover:shadow-md transition-all text-left cursor-pointer group"
-                >
-                    <Zap className="text-amber-600 mb-3 w-8 h-8 group-hover:scale-110 transition-transform" />
-                    <h3 className="font-bold text-amber-900 text-lg mb-1">3. Khiếm khuyết</h3>
-                    <p className="text-sm text-amber-700/80">Thể hiện khả năng, lời khuyên (can, should...).</p>
-                </button>
-                </div>
-            );
-        }
+            <div className="space-y-2.5">
+                {VERB_REGULAR_TENSES.map((tense) => (
+                    <VerbTenseCard
+                        key={tense.id}
+                        tense={tense}
+                        isOpen={openIds.includes(tense.id)}
+                        onToggle={() => toggleOne(tense.id)}
+                        accent="blue"
+                    />
+                ))}
+            </div>
 
-        function SectionRegularVerbs() {
-            return (
-                <section id="section-regular-verbs" className="mb-14 relative z-20 scroll-mt-20 md:scroll-mt-8">
-                <div className="mb-6">
-                    <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 flex items-center gap-3">
-                    <span className="flex items-center justify-center w-10 h-10 rounded-full bg-blue-600 text-white text-lg shrink-0 shadow-md">1</span>
-                    Động Từ Thường
-                    </h2>
-                    <p className="text-slate-600 mt-3 text-lg">Cách chia động từ thường theo 5 thì quan trọng nhất.</p>
-                </div>
+        </section>
+    );
+};
 
-                <TenseBlock 
-                    color="blue" title="Thì Hiện tại đơn (Present Simple)" tenseType="present"
-                    forms={[
-                    { type: 'khangding', parts: ["S", "+", "Vo - Vs/es"] },
-                    { type: 'phuding', parts: ["S", "+", "don't - doesn't", "+", "Vo"] }
-                    ]}
-                    usages={[
-                    { desc: "Nói về một hành động lặp đi lặp lại nhiều lần (Thói quen)", pos: [ { en: "I usually <strong class='text-blue-600'>walk</strong> to the park on Fridays.", vn: "Tôi thường đi bộ ra công viên vào thứ Sáu." }, { en: "We <strong class='text-blue-600'>take</strong> the bus to work every morning.", vn: "Chúng tôi bắt xe buýt đi làm mỗi sáng." } ], neg: [ { en: "I <strong class='text-blue-600'>don't like</strong> crowded places.", vn: "Tôi không thích những nơi đông người." }, { en: "She <strong class='text-blue-600'>doesn't have</strong> much free time.", vn: "Cô ấy không có nhiều thời gian rảnh." } ] },
-                    { desc: "Nói về một sự thật hiển nhiên (thông tin cá nhân, sự việc luôn đúng)", pos: [ { en: "I <strong class='text-blue-600'>come</strong> from Ca Mau.", vn: "Tôi đến từ Cà Mau." }, { en: "My brother <strong class='text-blue-600'>works</strong> in a bank.", vn: "Anh trai tôi làm việc ở ngân hàng." } ], neg: [ { en: "I <strong class='text-blue-600'>don't drink</strong> coffee in the evening.", vn: "Tôi không uống cà phê vào buổi tối." }, { en: "My family <strong class='text-blue-600'>doesn't watch</strong> TV during dinner.", vn: "Gia đình tôi không xem TV trong lúc ăn tối." } ] }
-                    ]}
-                />
+const VerbSectionToBe = () => {
+    const [openIds, setOpenIds] = useState(["be-present"]);
+    const allOpen = openIds.length === VERB_TOBE_TENSES.length;
 
-                <TenseBlock 
-                    color="blue" title="Thì Quá khứ đơn (Past Simple)" tenseType="past"
-                    forms={[
-                    { type: 'khangding', parts: ["S", "+", "V2/ed"] },
-                    { type: 'phuding', parts: ["S", "+", "didn't", "+", "Vo"] }
-                    ]}
-                    usages={[
-                    { desc: "Kể lại một sự kiện đã xảy ra và đã kết thúc trong quá khứ", pos: [ { en: "I <strong class='text-blue-600'>finished</strong> university in 2020.", vn: "Tôi học xong đại học năm 2020." }, { en: "We <strong class='text-blue-600'>went</strong> to the beach yesterday.", vn: "Hôm qua chúng tôi đi biển." } ], neg: [ { en: "I <strong class='text-blue-600'>didn't go</strong> to the meeting this morning.", vn: "Sáng nay tôi không đi họp." }, { en: "She <strong class='text-blue-600'>didn't pass</strong> the driving test.", vn: "Cô ấy không đỗ bài thi bằng lái xe." } ] }
-                    ]}
-                />
+    const toggleOne = (id) => {
+        setOpenIds((prev) => prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]);
+    };
 
-                <TenseBlock 
-                    color="blue" title="Thì Tương lai đơn (Future Simple)" tenseType="future"
-                    forms={[
-                    { type: 'khangding', parts: ["S", "+", "will", "+", "Vo"] },
-                    { type: 'phuding', parts: ["S", "+", "won't", "+", "Vo"] }
-                    ]}
-                    usages={[
-                    { desc: "Nói về một kế hoạch, dự đoán trong tương lai (không chắc chắn)", pos: [ { en: "I think it <strong class='text-blue-600'>will rain</strong> tomorrow.", vn: "Tôi nghĩ ngày mai trời sẽ mưa." }, { en: "The trip <strong class='text-blue-600'>will be</strong> fun next week.", vn: "Chuyến đi tuần tới sẽ rất vui." } ], neg: [ { en: "They <strong class='text-blue-600'>won't finish</strong> the game on time.", vn: "Họ sẽ không chơi xong trận đúng giờ." }, { en: "I <strong class='text-blue-600'>won't be</strong> late tomorrow.", vn: "Ngày mai tôi sẽ không đến muộn đâu." } ] },
-                    { desc: "Nói về một quyết định ngay tại thời điểm nói", pos: [ { en: "I<strong class='text-blue-600'>'ll send</strong> you the money tonight.", vn: "Tối nay tôi sẽ gửi tiền cho bạn." }, { en: "It's too loud. I<strong class='text-blue-600'>'ll close</strong> the door.", vn: "Ồn quá. Tôi sẽ đóng cửa lại." } ], neg: [ { en: "I'm busy, so I <strong class='text-blue-600'>won't go</strong> to the party.", vn: "Tôi bận rồi nên sẽ không đi tiệc đâu." }, { en: "I <strong class='text-blue-600'>won't buy</strong> this shirt because it's too expensive.", vn: "Tôi sẽ không mua chiếc áo này vì đắt quá." } ] }
-                    ]}
-                />
+    return (
+        <section id="verb-tobe" className="space-y-4 scroll-mt-20">
+            <VerbHeading
+                step="02"
+                title="Động từ tobe"
+                subtitle="Dùng để miêu tả tính chất, cảm xúc, vai trò hoặc vị trí (thì, là, ở)."
+                action={
+                    <button
+                        type="button"
+                        onClick={() => setOpenIds(allOpen ? [] : VERB_TOBE_TENSES.map((t) => t.id))}
+                        className="self-start sm:self-auto px-3 py-1.5 rounded-[7px] text-xs font-medium border border-[#d4d0c5] bg-[#fdfcfa] text-[#475569] hover:bg-[#f0eee8] transition-colors"
+                    >
+                        {allOpen ? "Thu gọn tất cả" : "Mở tất cả 3 thì"}
+                    </button>
+                }
+            />
 
-                <TenseBlock 
-                    color="blue" title="Thì Hiện tại tiếp diễn (Present Continuous)" tenseType="present-cont"
-                    forms={[
-                    { type: 'khangding', parts: ["S", "+", "am - is - are", "+", "Ving"] },
-                    { type: 'phuding', parts: ["S", "+", "am not - isn't - aren't", "+", "Ving"] }
-                    ]}
-                    usages={[
-                    { desc: "Diễn đạt hành động đang xảy ra ngay tại thời điểm nói", pos: [ { en: "I <strong class='text-blue-600'>am preparing</strong> for the VSTEP exam.", vn: "Tôi đang chuẩn bị cho kỳ thi VSTEP." }, { en: "My dad <strong class='text-blue-600'>is talking</strong> to a friend.", vn: "Bố tôi đang nói chuyện với một người bạn." } ], neg: [ { en: "I <strong class='text-blue-600'>am not working</strong> right now.", vn: "Bây giờ tôi đang không làm việc." }, { en: "They <strong class='text-blue-600'>aren't listening</strong> to the teacher.", vn: "Họ đang không lắng nghe giáo viên." } ] },
-                    { desc: "Diễn đạt hành động đang xảy ra xung quanh thời điểm nói (dạo này)", pos: [ { en: "We <strong class='text-blue-600'>are looking</strong> for a new apartment.", vn: "Dạo này chúng tôi đang tìm một căn hộ mới." }, { en: "She <strong class='text-blue-600'>is learning</strong> Chinese these days.", vn: "Dạo này cô ấy đang học tiếng Trung." } ], neg: [ { en: "I <strong class='text-blue-600'>am not sleeping</strong> well these days.", vn: "Dạo này tôi ngủ không ngon." }, { en: "The weather <strong class='text-blue-600'>isn't getting</strong> better today.", vn: "Hôm nay thời tiết vẫn chưa khá hơn." } ] },
-                    { desc: "Một kế hoạch chắc chắn sẽ xảy ra trong tương lai gần (đã chốt lịch)", pos: [ { en: "I<strong class='text-blue-600'>'m seeing</strong> the doctor tomorrow.", vn: "Ngày mai tôi có lịch đi khám bác sĩ." }, { en: "We <strong class='text-blue-600'>are flying</strong> to Hanoi next Monday.", vn: "Chúng tôi sẽ bay ra Hà Nội vào thứ Hai tới." } ], neg: [ { en: "I <strong class='text-blue-600'>am not working</strong> this weekend.", vn: "Cuối tuần này tôi không làm việc." }, { en: "She <strong class='text-blue-600'>isn't coming</strong> to the party tonight.", vn: "Tối nay cô ấy sẽ không đến bữa tiệc." } ] }
-                    ]}
-                />
-
-                <TenseBlock 
-                    color="blue" title="Thì Hiện tại hoàn thành (Present Perfect)" tenseType="present-perf"
-                    forms={[
-                    { type: 'khangding', parts: ["S", "+", "have - has", "+", "V3/ed"] },
-                    { type: 'phuding', parts: ["S", "+", "haven't - hasn't", "+", "V3/ed"] }
-                    ]}
-                    usages={[
-                    { desc: "Nói về một trải nghiệm cá nhân (tính đến hiện tại)", pos: [ { en: "I <strong class='text-blue-600'>have visited</strong> Dalat three times.", vn: "Tôi đã đi Đà Lạt 3 lần rồi." }, { en: "We <strong class='text-blue-600'>have eaten</strong> at that restaurant.", vn: "Chúng tôi đã từng ăn ở nhà hàng đó." } ], neg: [ { en: "I <strong class='text-blue-600'>haven't tried</strong> sushi before.", vn: "Tôi chưa từng ăn thử sushi trước đây." }, { en: "He <strong class='text-blue-600'>hasn't traveled</strong> abroad.", vn: "Anh ấy chưa từng đi du lịch nước ngoài." } ] },
-                    { desc: "Sự việc bắt đầu từ quá khứ và vẫn còn kéo dài đến hiện tại", pos: [ { en: "I <strong class='text-blue-600'>have worked</strong> here for 5 years.", vn: "Tôi đã làm việc ở đây được 5 năm rồi." }, { en: "She <strong class='text-blue-600'>has lived</strong> in Ho Chi Minh City since 2015.", vn: "Cô ấy sống ở TP.HCM từ năm 2015." } ], neg: [ { en: "We <strong class='text-blue-600'>haven't seen</strong> each other for a long time.", vn: "Đã lâu rồi chúng tôi chưa gặp nhau." }, { en: "I <strong class='text-blue-600'>haven't gotten</strong> any messages since yesterday.", vn: "Từ hôm qua đến giờ tôi chưa nhận được tin nhắn nào." } ] }
-                    ]}
-                />
-
-                <VerbTranslationExercise
-                    num="1"
-                    title="Bài tập: Diễn đạt câu thực tế sang tiếng Anh"
-                    desc="Với mỗi câu tiếng Việt dưới đây, hãy xác định Chủ ngữ, Động từ chính, Thì cần chia, sau đó viết câu tiếng Anh hoàn chỉnh (7 câu)."
-                    items={[
-                        {
-                            vn: "Tôi thường kiểm tra email công việc vào mỗi buổi sáng.",
-                            vocab: "usually (thường) · work emails (email công việc) · every morning (mỗi buổi sáng)",
-                            subject: "I",
-                            subjectOptions: ["I", "Work emails", "Every morning"],
-                            verb: "check",
-                            verbOptions: ["check", "send", "write"],
-                            tense: "Hiện tại đơn",
-                            tenseOptions: ["Hiện tại đơn", "Quá khứ đơn", "Tương lai đơn", "Hiện tại tiếp diễn", "Hiện tại hoàn thành"],
-                            conjugatedHint: "I + check (nguyên mẫu)",
-                            tenseReason: "Hành động lặp đi lặp lại theo thói quen",
-                            en: "I usually check work emails every morning.",
-                            accepted: [
-                                "I usually check my work emails every morning.",
-                                "I usually check work email every morning.",
-                                "Every morning I usually check work emails."
-                            ],
-                            exp: "Thói quen lặp đi lặp lại mỗi sáng → dùng Hiện tại đơn. Chủ ngữ 'I' đi với động từ nguyên mẫu 'check'."
-                        },
-                        {
-                            vn: "Anh trai tôi làm việc tại một ngân hàng lớn.",
-                            vocab: "my brother (anh trai tôi) · at a big bank (tại một ngân hàng lớn)",
-                            subject: "My brother",
-                            subjectOptions: ["My brother", "I", "A big bank"],
-                            verb: "work",
-                            verbOptions: ["work", "do", "stay"],
-                            tense: "Hiện tại đơn",
-                            tenseOptions: ["Hiện tại đơn", "Quá khứ đơn", "Tương lai đơn", "Hiện tại tiếp diễn", "Hiện tại hoàn thành"],
-                            conjugatedHint: "My brother + works (thêm -s)",
-                            tenseReason: "Thông tin cá nhân / sự thật ở hiện tại",
-                            en: "My brother works at a big bank.",
-                            accepted: [
-                                "My brother works in a big bank.",
-                                "My brother works at a large bank.",
-                                "My brother works in a large bank."
-                            ],
-                            exp: "Nói về thông tin thực tế ở hiện tại → dùng Hiện tại đơn. Chủ ngữ 'My brother' là số ít nên 'work' thêm -s thành 'works'."
-                        },
-                        {
-                            vn: "Hôm qua chúng tôi đã ký hợp đồng với khách hàng mới.",
-                            vocab: "the contract (hợp đồng) · with the new client (với khách hàng mới) · yesterday (hôm qua)",
-                            subject: "We",
-                            subjectOptions: ["We", "The contract", "The new client"],
-                            verb: "sign",
-                            verbOptions: ["sign", "buy", "make"],
-                            tense: "Quá khứ đơn",
-                            tenseOptions: ["Hiện tại đơn", "Quá khứ đơn", "Tương lai đơn", "Hiện tại tiếp diễn", "Hiện tại hoàn thành"],
-                            conjugatedHint: "We + signed (V2/ed)",
-                            tenseReason: "Sự việc đã xảy ra và kết thúc ngày hôm qua",
-                            en: "We signed the contract with the new client yesterday.",
-                            accepted: [
-                                "Yesterday we signed the contract with the new client.",
-                                "We signed a contract with the new client yesterday.",
-                                "We signed the contract with a new client yesterday."
-                            ],
-                            exp: "Sự kiện đã xảy ra và kết thúc trong quá khứ ('hôm qua') → dùng Quá khứ đơn. Động từ 'sign' thêm -ed thành 'signed'."
-                        },
-                        {
-                            vn: "Sáng nay cô ấy đã không tham dự cuộc họp.",
-                            vocab: "attend (tham dự) · the meeting (cuộc họp) · this morning (sáng nay)",
-                            subject: "She",
-                            subjectOptions: ["She", "The meeting", "This morning"],
-                            verb: "attend",
-                            verbOptions: ["attend", "speak", "open"],
-                            tense: "Quá khứ đơn",
-                            tenseOptions: ["Hiện tại đơn", "Quá khứ đơn", "Tương lai đơn", "Hiện tại tiếp diễn", "Hiện tại hoàn thành"],
-                            conjugatedHint: "She + didn't attend (didn't + Vo)",
-                            tenseReason: "Sự việc đã qua trong quá khứ ở thể phủ định",
-                            en: "She didn't attend the meeting this morning.",
-                            accepted: [
-                                "She did not attend the meeting this morning.",
-                                "This morning she didn't attend the meeting.",
-                                "This morning she did not attend the meeting."
-                            ],
-                            exp: "Việc không tham dự đã diễn ra vào sáng nay → Quá khứ đơn phủ định: mượn trợ động từ 'didn't' + động từ nguyên mẫu 'attend'."
-                        },
-                        {
-                            vn: "Tôi sẽ gửi báo cáo cho bạn vào chiều nay.",
-                            vocab: "the report (báo cáo) · to you (cho bạn) · this afternoon (chiều nay)",
-                            subject: "I",
-                            subjectOptions: ["I", "You", "The report"],
-                            verb: "send",
-                            verbOptions: ["send", "read", "keep"],
-                            tense: "Tương lai đơn",
-                            tenseOptions: ["Hiện tại đơn", "Quá khứ đơn", "Tương lai đơn", "Hiện tại tiếp diễn", "Hiện tại hoàn thành"],
-                            conjugatedHint: "I + will send (will + Vo)",
-                            tenseReason: "Quyết định hoặc lời hứa sẽ làm trong tương lai",
-                            en: "I will send the report to you this afternoon.",
-                            accepted: [
-                                "I'll send the report to you this afternoon.",
-                                "I will send you the report this afternoon.",
-                                "I'll send you the report this afternoon."
-                            ],
-                            exp: "Đưa ra lời hứa / quyết định sẽ làm → dùng Tương lai đơn: 'will + Vo' (will send)."
-                        },
-                        {
-                            vn: "Dạo này chúng tôi đang tìm một căn hộ mới.",
-                            vocab: "look for (tìm kiếm) · a new apartment (một căn hộ mới) · these days (dạo này)",
-                            subject: "We",
-                            subjectOptions: ["We", "A new apartment", "These days"],
-                            verb: "look for",
-                            verbOptions: ["look for", "live", "build"],
-                            tense: "Hiện tại tiếp diễn",
-                            tenseOptions: ["Hiện tại đơn", "Quá khứ đơn", "Tương lai đơn", "Hiện tại tiếp diễn", "Hiện tại hoàn thành"],
-                            conjugatedHint: "We + are looking for (am/is/are + V-ing)",
-                            tenseReason: "Hành động đang diễn ra xung quanh thời điểm nói ('dạo này')",
-                            en: "We are looking for a new apartment these days.",
-                            accepted: [
-                                "We're looking for a new apartment these days.",
-                                "These days we are looking for a new apartment.",
-                                "These days we're looking for a new apartment."
-                            ],
-                            exp: "Việc tìm nhà đang diễn ra trong giai đoạn hiện tại ('dạo này') → dùng Hiện tại tiếp diễn: 'are + V-ing' (are looking for)."
-                        },
-                        {
-                            vn: "Tôi đã làm việc ở công ty này được 5 năm rồi.",
-                            vocab: "at this company / for this company (ở công ty này) · for 5 years (được 5 năm)",
-                            subject: "I",
-                            subjectOptions: ["I", "This company", "5 years"],
-                            verb: "work",
-                            verbOptions: ["work", "start", "leave"],
-                            tense: "Hiện tại hoàn thành",
-                            tenseOptions: ["Hiện tại đơn", "Quá khứ đơn", "Tương lai đơn", "Hiện tại tiếp diễn", "Hiện tại hoàn thành"],
-                            conjugatedHint: "I + have worked (have/has + V3/ed)",
-                            tenseReason: "Sự việc bắt đầu trong quá khứ và vẫn kéo dài đến hiện tại",
-                            en: "I have worked at this company for 5 years.",
-                            accepted: [
-                                "I have worked for this company for 5 years.",
-                                "I have worked in this company for 5 years.",
-                                "I've worked at this company for 5 years.",
-                                "I've worked for this company for 5 years.",
-                                "I have worked at this company for five years.",
-                                "I have worked for this company for five years."
-                            ],
-                            exp: "Làm việc từ quá khứ và đến nay vẫn còn làm ('được 5 năm rồi') → dùng Hiện tại hoàn thành: 'have + V3/ed' (have worked)."
-                        }
-                    ]}
-                />
-                </section>
-            );
-        }
-
-        function SectionToBeVerbs() {
-            return (
-                <section id="section-tobe-verbs" className="mb-14 relative z-20 scroll-mt-20 md:scroll-mt-8">
-                <div className="mb-6">
-                    <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 flex items-center gap-3">
-                    <span className="flex items-center justify-center w-10 h-10 rounded-full bg-emerald-600 text-white text-lg shrink-0 shadow-md">2</span>
-                    Động Từ tobe
-                    </h2>
-                    <p className="text-slate-600 mt-3 text-lg">Động từ tobe mô tả bản chất, trạng thái, vị trí (nghĩa là: thì, là, ở).</p>
-                </div>
-
-                <div className="mb-10">
-                    <h3 className="text-xl font-bold text-emerald-900 mb-5 border-b-2 border-emerald-200 pb-2 inline-block">Khi nào sử dụng Động từ tobe?</h3>
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-                        <div className="bg-emerald-50/50 p-5 rounded-2xl border border-emerald-200 shadow-sm flex flex-col h-full">
-                        <div className="mb-4">
-                            <FormulaBox parts={["S", "+", "tobe", "+", "adj"]} color="emerald" align="left" />
-                        </div>
-                        <p className="text-sm text-slate-700 mb-5 font-medium flex-1">
-                            Dùng để miêu tả <strong className="text-rose-600 font-bold">cảm xúc, tình trạng, tính cách</strong> hoặc <strong className="text-rose-600 font-bold">đặc điểm của sự vật</strong>.
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                <div className="rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-4 shadow-[0_1px_2px_rgba(15,23,42,0.05)] flex flex-col gap-3">
+                    <div className="space-y-1.5">
+                        <VerbFormulaStrip parts={["S", "+", "tobe", "+", "Adj"]} interactive={false} accent="emerald" />
+                        <p className="text-xs text-[#475569] leading-relaxed">
+                            <strong className="text-[#0f172a]">Miêu tả cho chủ ngữ</strong> (cảm xúc, tính cách, đặc điểm...).
                         </p>
-                        <div className="bg-white p-3 rounded-xl border border-slate-100 shadow-sm space-y-3">
-                            <ClickableSentence en="<span class='text-[10px] font-bold text-emerald-600 border border-emerald-300 px-1.5 py-0.5 rounded mr-2 uppercase bg-emerald-100 tracking-wider shadow-sm'>Cảm xúc / Tình trạng</span><br/><span class='mt-1.5 inline-block'>I <strong class='text-emerald-600'>am</strong> very busy today.</span>" vn="Hôm nay tôi rất bận." />
-                            <ClickableSentence en="<span class='text-[10px] font-bold text-emerald-600 border border-emerald-300 px-1.5 py-0.5 rounded mr-2 uppercase bg-emerald-100 tracking-wider shadow-sm'>Tính cách con người</span><br/><span class='mt-1.5 inline-block'>My coworkers <strong class='text-emerald-600'>are</strong> very friendly.</span>" vn="Đồng nghiệp của tôi rất thân thiện." />
-                            <ClickableSentence en="<span class='text-[10px] font-bold text-emerald-600 border border-emerald-300 px-1.5 py-0.5 rounded mr-2 uppercase bg-emerald-100 tracking-wider shadow-sm'>Đặc điểm sự vật</span><br/><span class='mt-1.5 inline-block'>This shirt <strong class='text-emerald-600'>is</strong> too expensive.</span>" vn="Chiếc áo này đắt quá." />
-                        </div>
-                        </div>
-                        
-                        <div className="bg-emerald-50/50 p-5 rounded-2xl border border-emerald-200 shadow-sm flex flex-col h-full">
-                        <div className="mb-4">
-                            <FormulaBox parts={["S", "+", "tobe", "+", "N - Noun Phr."]} color="emerald" align="left" />
-                        </div>
-                        <p className="text-sm text-slate-700 mb-5 font-medium flex-1">
-                            Dùng để giới thiệu <strong className="text-rose-600 font-bold">nghề nghiệp, mối quan hệ</strong> hoặc <strong className="text-rose-600 font-bold">tên gọi của sự vật</strong>.
+                    </div>
+                    <div className="pt-2 border-t border-[#e6e3da] mt-auto">
+                        <VerbContextExample item={{ en: "I<strong class='text-[#b45309]'>'m</strong> a bit swamped this morning.", vn: "Sáng nay mình hơi ngập việc một chút." }} />
+                        <VerbContextExample item={{ en: "Everyone on this team <strong class='text-[#b45309]'>is</strong> easy to talk to.", vn: "Ai trong nhóm này cũng dễ nói chuyện." }} />
+                    </div>
+                </div>
+
+                <div className="rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-4 shadow-[0_1px_2px_rgba(15,23,42,0.05)] flex flex-col gap-3">
+                    <div className="space-y-1.5">
+                        <VerbFormulaStrip parts={["S", "+", "tobe", "+", "Cụm danh từ"]} interactive={false} accent="emerald" />
+                        <p className="text-xs text-[#475569] leading-relaxed">
+                            <strong className="text-[#0f172a]">Giới thiệu chủ ngữ — S là ...</strong> (nghề nghiệp, vai trò, mối quan hệ...).
                         </p>
-                        <div className="bg-white p-3 rounded-xl border border-slate-100 shadow-sm space-y-3">
-                            <ClickableSentence en="<span class='text-[10px] font-bold text-emerald-600 border border-emerald-300 px-1.5 py-0.5 rounded mr-2 uppercase bg-emerald-100 tracking-wider shadow-sm'>Nghề nghiệp / Vai trò</span><br/><span class='mt-1.5 inline-block'>She <strong class='text-emerald-600'>is</strong> an accountant at my company.</span>" vn="Cô ấy là kế toán ở công ty tôi." />
-                            <ClickableSentence en="<span class='text-[10px] font-bold text-emerald-600 border border-emerald-300 px-1.5 py-0.5 rounded mr-2 uppercase bg-emerald-100 tracking-wider shadow-sm'>Mối quan hệ</span><br/><span class='mt-1.5 inline-block'>They <strong class='text-emerald-600'>are</strong> my close friends.</span>" vn="Họ là những người bạn thân của tôi." />
-                            <ClickableSentence en="<span class='text-[10px] font-bold text-emerald-600 border border-emerald-300 px-1.5 py-0.5 rounded mr-2 uppercase bg-emerald-100 tracking-wider shadow-sm'>Giới thiệu sự vật</span><br/><span class='mt-1.5 inline-block'>This <strong class='text-emerald-600'>is</strong> my new phone number.</span>" vn="Đây là số điện thoại mới của tôi." />
-                        </div>
-                        </div>
+                    </div>
+                    <div className="pt-2 border-t border-[#e6e3da] mt-auto">
+                        <VerbContextExample item={{ en: "Lan <strong class='text-[#b45309]'>is</strong> our account manager for this project.", vn: "Lan là quản lý phụ trách dự án này bên mình." }} />
+                        <VerbContextExample item={{ en: "This <strong class='text-[#b45309]'>is</strong> my new work number.", vn: "Đây là số điện thoại công việc mới của mình." }} />
                     </div>
                 </div>
+            </div>
 
-                <TenseBlock 
-                    color="emerald" title="Hiện tại đơn" tenseType="present"
-                    forms={[ { type: 'khangding', parts: ["S", "+", "am - is - are", "+", "..."] }, { type: 'phuding', parts: ["S", "+", "am not - isn't - aren't", "+", "..."] } ]}
-                    usages={[ { desc: "Nói về một sự thật hiển nhiên, tình trạng hiện tại", pos: [ { en: "I <strong class='text-emerald-600'>am</strong> an English student.", vn: "Tôi là học viên tiếng Anh." }, { en: "This class <strong class='text-emerald-600'>is</strong> very fun.", vn: "Lớp học này rất vui." } ], neg: [ { en: "These shoes <strong class='text-emerald-600'>aren't</strong> expensive.", vn: "Đôi giày này không đắt." }, { en: "I<strong class='text-emerald-600'>'m not</strong> happy with the food.", vn: "Tôi không hài lòng với đồ ăn." } ] } ]}
-                />
-                <TenseBlock 
-                    color="emerald" title="Quá khứ đơn" tenseType="past"
-                    forms={[ { type: 'khangding', parts: ["S", "+", "was - were", "+", "..."] }, { type: 'phuding', parts: ["S", "+", "wasn't - weren't", "+", "..."] } ]}
-                    usages={[ { desc: "Nói về một sự thật đã từng đúng trong quá khứ", pos: [ { en: "The trip <strong class='text-emerald-600'>was</strong> really fun.", vn: "Chuyến đi đã rất vui." }, { en: "They <strong class='text-emerald-600'>were</strong> my university classmates.", vn: "Họ từng là bạn học đại học của tôi." } ], neg: [ { en: "The service <strong class='text-emerald-600'>wasn't</strong> very good.", vn: "Dịch vụ không được tốt lắm." }, { en: "We <strong class='text-emerald-600'>weren't</strong> at the office yesterday.", vn: "Hôm qua chúng tôi không có ở văn phòng." } ] } ]}
-                />
-                <TenseBlock 
-                    color="emerald" title="Tương lai đơn" tenseType="future"
-                    forms={[ { type: 'khangding', parts: ["S", "+", "will be", "+", "..."] }, { type: 'phuding', parts: ["S", "+", "won't be", "+", "..."] } ]}
-                    usages={[ { desc: "Nói về một dự đoán trạng thái trong tương lai", pos: [ { en: "The weather <strong class='text-emerald-600'>will be</strong> better tomorrow.", vn: "Ngày mai thời tiết sẽ tốt hơn." }, { en: "Tomorrow <strong class='text-emerald-600'>will be</strong> a great day.", vn: "Ngày mai sẽ là một ngày tuyệt vời." } ], neg: [ { en: "The traffic <strong class='text-emerald-600'>won't be</strong> heavy at noon.", vn: "Giao thông sẽ không bị kẹt xe vào buổi trưa đâu." }, { en: "I <strong class='text-emerald-600'>won't be</strong> free next week.", vn: "Tuần sau tôi sẽ không rảnh." } ] } ]}
-                />
+            <div className="space-y-2.5">
+                {VERB_TOBE_TENSES.map((tense) => (
+                    <VerbTenseCard
+                        key={tense.id}
+                        tense={tense}
+                        isOpen={openIds.includes(tense.id)}
+                        onToggle={() => toggleOne(tense.id)}
+                        accent="emerald"
+                    />
+                ))}
+            </div>
 
-                <VerbTranslationExercise
-                    num="1"
-                    title="Bài tập: Diễn đạt câu với động từ tobe sang tiếng Anh"
-                    desc="Với mỗi câu tiếng Việt dưới đây, hãy xác định Chủ ngữ, Cụm vị ngữ (tobe + Tính từ / Danh từ), Thì cần chia, sau đó viết câu tiếng Anh hoàn chỉnh (7 câu)."
-                    items={[
-                        {
-                            vn: "Chính sách công ty này rất quan trọng.",
-                            vocab: "this company policy (chính sách công ty này) · very (rất) · important (quan trọng - adj)",
-                            subject: "This company policy",
-                            subjectOptions: ["This company policy", "This company", "Very important"],
-                            verb: "be + important",
-                            verbOptions: ["be + important", "be + importance", "have + important"],
-                            tense: "Hiện tại đơn",
-                            tenseOptions: ["Hiện tại đơn", "Quá khứ đơn", "Tương lai đơn"],
-                            conjugatedHint: "This company policy + is + very important",
-                            tenseReason: "Miêu tả tính chất, sự thật ở hiện tại (S số ít + is + adj)",
-                            en: "This company policy is very important.",
-                            accepted: [
-                                "This company's policy is very important."
-                            ],
-                            exp: "Miêu tả đặc điểm ở hiện tại → dùng Hiện tại đơn. Chủ ngữ 'This company policy' là số ít nên đi với tobe 'is' + tính từ 'important'."
-                        },
-                        {
-                            vn: "Cô ấy là một kế toán viên tận tâm ở công ty tôi.",
-                            vocab: "a dedicated accountant (một kế toán viên tận tâm) · at my company (ở công ty tôi)",
-                            subject: "She",
-                            subjectOptions: ["She", "An accountant", "My company"],
-                            verb: "be + a dedicated accountant",
-                            verbOptions: ["be + a dedicated accountant", "be + dedicated", "work + accountant"],
-                            tense: "Hiện tại đơn",
-                            tenseOptions: ["Hiện tại đơn", "Quá khứ đơn", "Tương lai đơn"],
-                            conjugatedHint: "She + is + a dedicated accountant",
-                            tenseReason: "Giới thiệu nghề nghiệp ở hiện tại (S số ít + is + cụm danh từ)",
-                            en: "She is a dedicated accountant at my company.",
-                            accepted: [
-                                "She's a dedicated accountant at my company.",
-                                "She is a dedicated accountant in my company.",
-                                "She's a dedicated accountant in my company."
-                            ],
-                            exp: "Giới thiệu nghề nghiệp ở hiện tại → dùng Hiện tại đơn. Chủ ngữ 'She' đi với tobe 'is' + cụm danh từ 'a dedicated accountant'."
-                        },
-                        {
-                            vn: "Đồng nghiệp của tôi rất thân thiện và nhiệt tình.",
-                            vocab: "my coworkers (đồng nghiệp của tôi) · friendly (thân thiện) · enthusiastic (nhiệt tình)",
-                            subject: "My coworkers",
-                            subjectOptions: ["My coworkers", "I", "Friendly"],
-                            verb: "be + friendly and enthusiastic",
-                            verbOptions: ["be + friendly and enthusiastic", "be + friend", "do + friendly"],
-                            tense: "Hiện tại đơn",
-                            tenseOptions: ["Hiện tại đơn", "Quá khứ đơn", "Tương lai đơn"],
-                            conjugatedHint: "My coworkers + are + very friendly and enthusiastic",
-                            tenseReason: "Miêu tả tính cách ở hiện tại (S số nhiều + are + adj)",
-                            en: "My coworkers are very friendly and enthusiastic.",
-                            accepted: [
-                                "My colleagues are very friendly and enthusiastic.",
-                                "My co-workers are very friendly and enthusiastic."
-                            ],
-                            exp: "Chủ ngữ 'My coworkers' là danh từ số nhiều ở hiện tại → dùng tobe 'are' đi kèm tính từ chỉ tính cách."
-                        },
-                        {
-                            vn: "Cách đây 5 năm, họ là bạn học đại học của tôi.",
-                            vocab: "my university classmates (bạn học đại học của tôi) · 5 years ago (cách đây 5 năm)",
-                            subject: "They",
-                            subjectOptions: ["They", "My university", "5 years ago"],
-                            verb: "be + my university classmates",
-                            verbOptions: ["be + my university classmates", "be + university", "study + classmates"],
-                            tense: "Quá khứ đơn",
-                            tenseOptions: ["Hiện tại đơn", "Quá khứ đơn", "Tương lai đơn"],
-                            conjugatedHint: "They + were + my university classmates",
-                            tenseReason: "Mối quan hệ trong quá khứ ('5 years ago' → S số nhiều + were + N)",
-                            en: "They were my university classmates 5 years ago.",
-                            accepted: [
-                                "5 years ago they were my university classmates.",
-                                "They were my university classmates five years ago.",
-                                "Five years ago they were my university classmates.",
-                                "They were my college classmates 5 years ago."
-                            ],
-                            exp: "Có dấu hiệu '5 years ago' (5 năm trước) → dùng Quá khứ đơn. Chủ ngữ 'They' là số nhiều nên dùng tobe 'were'."
-                        },
-                        {
-                            vn: "Cuối tuần trước thời tiết rất tệ.",
-                            vocab: "the weather (thời tiết) · terrible (tệ / kinh khủng - adj) · last weekend (cuối tuần trước)",
-                            subject: "The weather",
-                            subjectOptions: ["The weather", "Last weekend", "Terrible"],
-                            verb: "be + terrible",
-                            verbOptions: ["be + terrible", "be + terribly", "make + terrible"],
-                            tense: "Quá khứ đơn",
-                            tenseOptions: ["Hiện tại đơn", "Quá khứ đơn", "Tương lai đơn"],
-                            conjugatedHint: "The weather + was + terrible",
-                            tenseReason: "Trạng thái đã qua ở quá khứ ('last weekend' → S số ít + was + adj)",
-                            en: "The weather was terrible last weekend.",
-                            accepted: [
-                                "The weather was very bad last weekend.",
-                                "Last weekend the weather was terrible.",
-                                "The weather was really terrible last weekend."
-                            ],
-                            exp: "Dấu hiệu 'last weekend' (cuối tuần trước) → dùng Quá khứ đơn. 'The weather' là chủ ngữ số ít nên đi với 'was'."
-                        },
-                        {
-                            vn: "Hôm qua chúng tôi không có mặt ở văn phòng.",
-                            vocab: "at the office (ở văn phòng) · yesterday (hôm qua)",
-                            subject: "We",
-                            subjectOptions: ["We", "The office", "Yesterday"],
-                            verb: "not be + at the office",
-                            verbOptions: ["not be + at the office", "didn't + at the office", "not stay + office"],
-                            tense: "Quá khứ đơn",
-                            tenseOptions: ["Hiện tại đơn", "Quá khứ đơn", "Tương lai đơn"],
-                            conjugatedHint: "We + weren't + at the office",
-                            tenseReason: "Vị trí/trạng thái phủ định trong quá khứ ('yesterday' → weren't)",
-                            en: "We weren't at the office yesterday.",
-                            accepted: [
-                                "We were not at the office yesterday.",
-                                "Yesterday we weren't at the office.",
-                                "Yesterday we were not at the office."
-                            ],
-                            exp: "Chỉ vị trí/sự có mặt ở quá khứ ('yesterday') dạng phủ định với chủ ngữ 'We' → dùng 'weren't' (were not)."
-                        },
-                        {
-                            vn: "Sáng mai cô ấy sẽ không rảnh.",
-                            vocab: "available / free (rảnh rỗi - adj) · tomorrow morning (sáng mai)",
-                            subject: "She",
-                            subjectOptions: ["She", "Tomorrow morning", "Available"],
-                            verb: "not be + available",
-                            verbOptions: ["not be + available", "not + available", "doesn't + available"],
-                            tense: "Tương lai đơn",
-                            tenseOptions: ["Hiện tại đơn", "Quá khứ đơn", "Tương lai đơn"],
-                            conjugatedHint: "She + won't be + available",
-                            tenseReason: "Trạng thái phủ định trong tương lai ('tomorrow morning' → won't be + adj)",
-                            en: "She won't be available tomorrow morning.",
-                            accepted: [
-                                "She will not be available tomorrow morning.",
-                                "She won't be free tomorrow morning.",
-                                "She will not be free tomorrow morning.",
-                                "Tomorrow morning she won't be available.",
-                                "Tomorrow morning she will not be available.",
-                                "Tomorrow morning she won't be free.",
-                                "Tomorrow morning she will not be free."
-                            ],
-                            exp: "Dấu hiệu 'tomorrow morning' (sáng mai) + tính từ 'available/free' ở thể phủ định → dùng Tương lai đơn của tobe là 'won't be'."
-                        }
-                    ]}
-                />
-                </section>
-            );
-        }
+        </section>
+    );
+};
 
-        function SectionComparison() {
-            return (
-                <div className="mb-14 relative z-20">
-                <div className="bg-rose-50 border-l-4 border-rose-500 p-5 sm:p-7 rounded-r-2xl shadow-sm relative overflow-hidden">
-                    <AlertTriangle className="absolute -bottom-4 -right-4 w-32 h-32 text-rose-500 opacity-10" />
-                    <h3 className="text-xl font-extrabold text-rose-800 mb-4 flex items-center gap-2">
-                    <ShieldAlert className="w-6 h-6" />
-                    Lưu ý: Không đứng cạnh nhau
-                    </h3>
-                    <div className="space-y-4 text-rose-900/90 text-sm sm:text-base leading-relaxed">
-                    <p>
-                        <strong className="bg-rose-200 px-1 rounded text-rose-800">Một câu đơn CHỈ CÓ 01 động từ chính</strong> (hoặc là Động từ thường, hoặc là Động từ tobe). 
-                        Không ghép trực tiếp tobe với động từ nguyên mẫu (trừ tiếp diễn V-ing và bị động V3/ed).
-                    </p>
-                    <div className="bg-white/60 p-3 rounded-lg border border-rose-200 font-mono text-sm shadow-sm inline-block">
-                        ❌ <span className="line-through opacity-70">I am go to school.</span> (Sai vì có cả tobe "am" và Động từ thường "go")<br/>
-                        ✅ I <strong className="font-black text-blue-700">go</strong> to school. (Đúng: Chỉ dùng Động từ thường để chỉ hành động)
+const VerbSectionComparison = () => (
+    <section id="verb-compare" className="space-y-4 scroll-mt-20">
+        <VerbHeading
+            step="03"
+            title="Lưu ý: Không ghép tobe + động từ thường"
+            subtitle="Một câu đơn chỉ dùng một động từ chính: hoặc hành động, hoặc tobe."
+        />
+
+        <div className="rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-4 sm:p-5 shadow-[0_1px_2px_rgba(15,23,42,0.05)] space-y-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div className="rounded-[8px] border border-[#e6e3da] bg-[#f6f5f1]/70 p-3.5">
+                    <div className="text-xs font-bold text-[#b45309] mb-1">Ngoại lệ 1 · Thì tiếp diễn</div>
+                    <div className="font-mono text-sm font-bold text-[#0f172a] mb-1">
+                        S + tobe + <VerbFormat text="V-ing" />
                     </div>
-                    
-                    <div className="bg-white p-4 rounded-xl border border-rose-200 mt-4 shadow-sm relative z-10">
-                        <p className="font-bold text-slate-800 mb-2">Chỉ có 2 trường hợp tobe và Động từ thường đứng kế nhau (Nhưng động từ thường phải biến đổi):</p>
-                        <ul className="list-disc pl-5 space-y-2 text-slate-700">
-                        <li><strong className="text-blue-600">Thì tiếp diễn:</strong> S + tobe + <strong className="bg-blue-100 text-blue-800 px-1 rounded"><FormatVerb text="Ving" /></strong><br/><span className="text-sm text-slate-500">Ví dụ: I am <strong className="text-blue-600">going</strong> to school.</span></li>
-                        <li><strong className="text-purple-600">Câu bị động:</strong> S + tobe + <strong className="bg-purple-100 text-purple-800 px-1 rounded"><FormatVerb text="V3/ed" /></strong><br/><span className="text-sm text-slate-500">Ví dụ: The car is <strong className="text-purple-600">washed</strong>.</span></li>
-                        </ul>
-                    </div>
-                    <p className="mt-2 text-sm italic text-rose-700">* Nếu muốn dùng 2 động từ chính trong 1 câu, bạn phải tạo <strong>Câu ghép</strong> (ghép 2 câu đơn lại bằng các từ nối như and, but, so...).</p>
-                    </div>
+                    <p className="text-xs text-[#475569]">I'm heading to the office now.</p>
                 </div>
-
-                <MiniQuiz 
-                    color="rose" num="1" title="Bài tập: Sửa lỗi tobe + động từ thường" desc="Tìm ra câu nói chuẩn xác của người bản xứ (không mắc lỗi cơ bản nhét bừa tobe - 7 câu)."
-                    questions={[
-                    { text: "Chọn câu giao tiếp ĐÚNG:", options: ["I am agree with you.", "I agree with you."], correct: "I agree with you.", exp: "'Agree' (đồng ý) là Động từ thường mang ý nghĩa hành động nhận thức. Đã có động từ thường thì tuyệt đối không được nhét thêm tobe 'am' vào trước nó." },
-                    { text: "Chọn câu giao tiếp ĐÚNG:", options: ["He doesn't happy.", "He isn't happy."], correct: "He isn't happy.", exp: "'Happy' là Tính từ (vui vẻ). Đi với tính từ bắt buộc phải dùng động từ tobe, và dạng phủ định của nó là 'isn't'." },
-                    { text: "Chọn câu giao tiếp ĐÚNG:", options: ["She is go to work.", "She goes to work."], correct: "She goes to work.", exp: "Chỉ hành động 'đi làm' (go), ta dùng hoàn toàn động từ thường, chia theo chủ ngữ 'She' thành 'goes'. Không dùng 'is go'." },
-                    { text: "Chọn câu giao tiếp ĐÚNG:", options: ["Are you understand?", "Do you understand?"], correct: "Do you understand?", exp: "Câu hỏi với động từ thường (understand) phải mượn trợ động từ (Do/Does) đưa ra đầu câu. Không dùng 'Are' vì 'Are' là tobe." },
-                    { text: "Chọn câu giao tiếp ĐÚNG:", options: ["I didn't tired.", "I wasn't tired."], correct: "I wasn't tired.", exp: "'Tired' (mệt mỏi) là tính từ miêu tả trạng thái, phải dùng tobe ở quá khứ phủ định là 'wasn't'." },
-                    { text: "Chọn câu giao tiếp ĐÚNG:", options: ["The project is lack of funding.", "The project lacks funding."], correct: "The project lacks funding.", exp: "'Lack' có thể đóng vai trò làm Động từ thường mang nghĩa 'thiếu hụt'. Do đó không cần dùng 'is lack' sai cấu trúc." },
-                    { text: "Chọn câu giao tiếp ĐÚNG:", options: ["It is consist of three parts.", "It consists of three parts."], correct: "It consists of three parts.", exp: "'Consist of' là Động từ thường mang nghĩa bao gồm. Dùng động từ thường chia số ít (consists), không có 'is consist'." }
-                    ]}
-                />
-                <MiniQuiz 
-                    color="rose" num="2" title="Bài tập: Chọn động từ thường hay tobe" desc="Cân nhắc phía sau là Hành động (V), Tính từ (Adj) hay Danh từ (Noun) để quyết định dùng Động từ thường hay tobe (7 câu)."
-                    questions={[
-                    { text: "I ________ to the gym every morning.", options: ["am go", "go", "am going"], correct: "go", exp: "Thói quen lặp lại mỗi sáng (hiện tại đơn), ta chỉ dùng động từ thường 'go'. Tuyệt đối không dùng 'am go' (lỗi thừa tobe)." },
-                    { text: "She ________ very smart.", options: ["is", "has", "does"], correct: "is", exp: "'smart' (thông minh) là Tính từ, do đó vị trí này cần động từ tobe 'is'." },
-                    { text: "They ________ very hard on this project right now.", options: ["are working", "are work", "work"], correct: "are working", exp: "Có 'right now' (ngay lúc này) → hành động đang diễn ra (tiếp diễn), nên dùng tobe + Ving (are working)." },
-                    { text: "We ________ not fully aware of the consequences.", options: ["are", "do", "have"], correct: "are", exp: "'aware of' là cụm Tính từ mang nghĩa 'nhận thức được'. Trước tính từ phải dùng động từ tobe." },
-                    { text: "The company ________ to expand its market share.", options: ["wants", "is want", "want"], correct: "wants", exp: "Động từ chỉ mong muốn (want) là động từ thường. Chia số ít theo chủ ngữ công ty thành 'wants'. (is want là sai)." },
-                    { text: "This evidence ________ crucial for the investigation.", options: ["is", "does", "has"], correct: "is", exp: "'crucial' (trọng yếu/vô cùng quan trọng) là Tính từ, vị trí này cần động từ tobe (is)." },
-                    { text: "Many candidates ________ to meet the minimum requirements.", options: ["fail", "are fail", "fails"], correct: "fail", exp: "Hành động 'thất bại' (fail) dùng động từ thường số nhiều do chủ ngữ 'candidates' là số nhiều. Không dùng 'are fail'." }
-                    ]}
-                />
-                </div>
-            );
-        }
-
-        function SectionModalVerbs() {
-            const modals = [
-                { name: "can - cannot", meaning: "Có thể", desc: "Diễn tả khả năng của chủ ngữ (ai đó có thể làm gì).", pos: <Fragment>S + can + <FormatVerb text="Vo" /></Fragment>, neg: <Fragment>S + cannot + <FormatVerb text="Vo" /></Fragment>, ex: [ { en: "I <strong class='text-amber-600'>can speak</strong> basic English.", vn: "Tôi có thể nói tiếng Anh cơ bản." }, { en: "You <strong class='text-amber-600'>can't pay</strong> in cash here.", vn: "Bạn không thể trả bằng tiền mặt ở đây." } ] },
-                { name: "should", meaning: "Nên", desc: "Đưa ra một lời khuyên chân thành cho ai đó.", pos: <Fragment>S + should + <FormatVerb text="Vo" /></Fragment>, neg: <Fragment>S + shouldn't + <FormatVerb text="Vo" /></Fragment>, ex: [ { en: "You <strong class='text-amber-600'>should check</strong> your bag again.", vn: "Bạn nên kiểm tra lại túi của mình." }, { en: "We <strong class='text-amber-600'>shouldn't waste</strong> time on this.", vn: "Chúng ta không nên lãng phí thời gian vào việc này." } ] },
-                { name: "must - have to", meaning: "Phải", desc: "Must: Bắt buộc từ bản thân. Have to: Luật lệ, quy định.", pos: <Fragment>S + must - have to + <FormatVerb text="Vo" /></Fragment>, neg: null, ex: [ { en: "Students <strong class='text-amber-600'>must wear</strong> uniforms at school.", vn: "Học sinh phải mặc đồng phục ở trường." }, { en: "I <strong class='text-amber-600'>have to finish</strong> this job today.", vn: "Tôi phải làm xong việc này hôm nay." } ] },
-                { name: "will - won't", meaning: "Sẽ", desc: "Diễn tả một ý định, quyết định hoặc dự đoán.", pos: <Fragment>S + will + <FormatVerb text="Vo" /></Fragment>, neg: <Fragment>S + won't + <FormatVerb text="Vo" /></Fragment>, ex: [ { en: "They <strong class='text-amber-600'>will open</strong> a new shop next month.", vn: "Họ sẽ mở một cửa hàng mới tháng tới." }, { en: "I <strong class='text-amber-600'>won't give up</strong> easily.", vn: "Tôi sẽ không bỏ cuộc dễ dàng đâu." } ] },
-                { name: "may - might", meaning: "Có khả năng", desc: "Khả năng xảy ra một việc gì đó (mức độ chắc chắn thấp).", pos: <Fragment>S + may - might + <FormatVerb text="Vo" /></Fragment>, neg: <Fragment>S + may - might not + <FormatVerb text="Vo" /></Fragment>, ex: [ { en: "It <strong class='text-amber-600'>might rain</strong> a lot this afternoon.", vn: "Chiều nay trời có thể mưa nhiều." }, { en: "We <strong class='text-amber-600'>may need</strong> more time to finish.", vn: "Chúng tôi có thể cần thêm thời gian để hoàn thành." } ] },
-                { name: "don't - doesn't have to", meaning: "Không cần phải", desc: "Diễn tả sự không cần thiết (bạn không làm việc này cũng không sao).", pos: <Fragment>S + don't - doesn't have to + <FormatVerb text="Vo" /></Fragment>, neg: null, ex: [ { en: "You <strong class='text-amber-600'>don't have to pay</strong> right now.", vn: "Bạn không cần phải trả tiền ngay bây giờ." }, { en: "She <strong class='text-amber-600'>doesn't have to work</strong> on weekends.", vn: "Cô ấy không cần phải làm việc vào cuối tuần." } ] }
-            ];
-
-            return (
-                <section id="section-modal-verbs" className="mb-14 relative z-20 scroll-mt-20 md:scroll-mt-8">
-                <div className="mb-6">
-                    <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 flex items-center gap-3">
-                    <span className="flex items-center justify-center w-10 h-10 rounded-full bg-amber-500 text-white text-lg shrink-0 shadow-md">3</span>
-                    Động Từ Khiếm Khuyết (Modal Verbs)
-                    </h2>
-                    <div className="mt-6 flex justify-center w-full pb-4">
-                    <FormulaBox parts={["S", "+", "Modal Verb", "+", "Vo"]} color="amber" align="center" />
+                <div className="rounded-[8px] border border-[#e6e3da] bg-[#f6f5f1]/70 p-3.5">
+                    <div className="text-xs font-bold text-[#0f172a] mb-1">Ngoại lệ 2 · Câu bị động</div>
+                    <div className="font-mono text-sm font-bold text-[#0f172a] mb-1">
+                        S + tobe + <VerbFormat text="V3/ed" />
                     </div>
+                    <p className="text-xs text-[#475569]">The report is saved on the shared drive.</p>
                 </div>
+            </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                    {modals.map((m, i) => (
-                    <div key={i} className="bg-white p-5 rounded-2xl border-2 border-slate-100 hover:border-amber-400 shadow-sm transition-all duration-300 hover:shadow-md group flex flex-col">
-                        <div className="text-2xl font-black text-amber-600 mb-2 group-hover:scale-105 transition-transform origin-left">{m.name}</div>
-                        <div className="bg-amber-100/80 text-amber-900 px-3 py-1 inline-block rounded-lg font-bold text-sm mb-3 w-fit">{m.meaning}</div>
-                        <p className="text-slate-600 text-sm mb-4 flex-1 leading-relaxed">{m.desc}</p>
-                        
-                        <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3 mb-4 font-mono text-sm shadow-inner overflow-x-auto hide-scrollbar">
-                        <div className="flex items-center gap-2 flex-nowrap whitespace-nowrap">
-                            <span className="text-emerald-600 shrink-0 text-lg">👍</span> 
-                            <span className="font-bold text-slate-700 min-w-max">{m.pos}</span>
-                        </div>
-                        {m.neg && (
-                            <div className="flex items-center gap-2 flex-nowrap whitespace-nowrap">
-                            <span className="text-rose-600 shrink-0 text-lg">👎</span> 
-                            <span className="font-bold text-slate-700 min-w-max">{m.neg}</span>
-                            </div>
-                        )}
-                        </div>
-                        
-                        <div className="pt-3 border-t border-slate-100 mt-auto">
-                        {m.ex.map((example, idx) => (
-                            <ClickableSentence key={idx} en={example.en} vn={example.vn} />
+            <div className="divide-y divide-[#e6e3da] rounded-[8px] border border-[#e6e3da] bg-[#f6f5f1]/40">
+                <div className="px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-sm">
+                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                        <span className="text-[#b91c1c] line-through">I am agree with you.</span>
+                        <span className="text-[#94a3b8]">→</span>
+                        <span className="font-semibold text-[#14532d]">I agree with you.</span>
+                    </div>
+                    <span className="text-xs text-[#64748b] shrink-0">bỏ am trước động từ thường</span>
+                </div>
+                <div className="px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-sm">
+                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                        <span className="text-[#b91c1c] line-through">She isn't come today.</span>
+                        <span className="text-[#94a3b8]">→</span>
+                        <span className="font-semibold text-[#14532d]">She isn't coming. / She didn't come.</span>
+                    </div>
+                    <span className="text-xs text-[#64748b] shrink-0">dùng V-ing hoặc mượn didn't</span>
+                </div>
+            </div>
+
+            <p className="text-xs text-[#64748b]">
+                Muốn nêu 2 hành động trong một câu, nối bằng từ nối (<em>and, but, so, because...</em>).
+            </p>
+        </div>
+    </section>
+);
+
+const VerbSectionParagraphs = () => (
+    <section id="verb-paragraphs" className="space-y-4 scroll-mt-20">
+        <VerbHeading
+            step="BT"
+            title="Diễn đạt đoạn văn: Động từ thường & tobe"
+            subtitle="Viết cả đoạn sang tiếng Anh rồi bấm Nộp bài để xem bài viết mẫu."
+            action={
+                <div className="flex items-center gap-1.5 shrink-0">
+                    <span className="px-2 py-0.5 rounded-[5px] bg-[#f0eee8] border border-[#d4d0c5] text-[#0f172a] text-[11px] font-semibold">
+                        động từ thường
+                    </span>
+                    <span className="px-2 py-0.5 rounded-[5px] bg-[#fef3c7] border border-[#fcd34d] text-[#92400e] text-[11px] font-semibold">
+                        tobe
+                    </span>
+                </div>
+            }
+        />
+
+        <div className="space-y-3">
+            {VERB_PARAGRAPHS.map((para) => (
+                <VerbParagraphCard key={para.id} para={para} />
+            ))}
+        </div>
+
+    </section>
+);
+
+const VerbSectionModals = () => (
+    <section id="verb-modals" className="space-y-4 scroll-mt-20">
+        <VerbHeading
+            step="04"
+            title="Động từ khiếm khuyết (Modal Verbs)"
+            subtitle="Thể hiện khả năng, lời khuyên, quy định hoặc mức độ chắc chắn."
+        />
+
+        <div className="rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] px-4 py-5 shadow-[0_1px_2px_rgba(15,23,42,0.05)] text-center space-y-2.5">
+            <VerbFormulaStrip parts={["S", "+", "Modal Verb", "+", "Vo"]} accent="amber" centered={true} />
+            <p className="text-xs text-[#64748b]">
+                Luôn đi với <strong className="text-[#0f172a]"><VerbFormat text="Vo" /> nguyên mẫu</strong> — không thêm <em>-s/-es</em>, <em>-ing</em> hay <em>to</em> sau Modal Verb.
+            </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+            {VERB_MODALS.map((m) => (
+                <div key={m.name} className="rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-4 shadow-[0_1px_2px_rgba(15,23,42,0.05)] flex flex-col gap-3">
+                    <div className="space-y-1.5">
+                        <h3 className="text-[14.5px] font-extrabold text-[#0f172a] font-mono">{m.name}</h3>
+                        <span className="inline-block px-2 py-0.5 rounded-[5px] bg-[#fef3c7] border border-[#fcd34d] text-[#92400e] text-[11px] font-semibold">
+                            {m.meaning}
+                        </span>
+                        <p className="text-xs text-[#475569] leading-relaxed">{m.desc}</p>
+                    </div>
+
+                    <div className="pt-2 border-t border-[#e6e3da] mt-auto">
+                        {m.examples.map((ex, i) => (
+                            <VerbContextExample key={i} item={ex} />
                         ))}
-                        </div>
-                    </div>
-                    ))}
-                </div>
-
-                <MiniQuiz 
-                    color="amber" num="1" title="Bài tập: Chọn ý nghĩa Modal Verbs" desc="Dịch nghĩa ngữ cảnh để chọn từ khuyên bảo, khả năng hay bắt buộc (7 câu)."
-                    questions={[
-                    { text: "You look really tired. You ________ go to bed early.", options: ["can", "should", "will"], correct: "should", exp: "Đưa ra lời khuyên (bạn trông mệt mỏi, bạn NÊN đi ngủ sớm)." },
-                    { text: "All passengers ________ wear seatbelts during takeoff.", options: ["must", "can", "may"], correct: "must", exp: "Đây là quy định bắt buộc trên máy bay (hành khách PHẢI thắt dây an toàn)." },
-                    { text: "Take an umbrella. It ________ rain a lot this afternoon.", options: ["should", "might", "must"], correct: "might", exp: "Chỉ một dự đoán, khả năng có thể xảy ra (có khả năng mưa, không chắc chắn 100%)." },
-                    { text: "I ________ speak basic English.", options: ["can", "must", "should"], correct: "can", exp: "Thể hiện năng lực của bản thân (tôi CÓ THỂ nói tiếng Anh)." },
-                    { text: "Tomorrow is Sunday, so I ________ wake up early.", options: ["don't have to", "mustn't", "shouldn't"], correct: "don't have to", exp: "Chủ nhật thì 'không cần thiết phải' dậy sớm. Dùng 'don't have to'." },
-                    { text: "Applicants ________ submit their CVs before the deadline to be considered.", options: ["must", "may", "can"], correct: "must", exp: "Trong ngữ cảnh công việc/tuyển dụng, đây là luật lệ bắt buộc (PHẢI nộp trước hạn)." },
-                    { text: "The economic situation ________ improve in the next quarter, but it remains uncertain.", options: ["may", "must", "should"], correct: "may", exp: "Vế sau 'remains uncertain' (vẫn chưa chắc chắn) chứng tỏ đây chỉ là khả năng thấp (may - có khả năng)." }
-                    ]}
-                />
-                <MiniQuiz 
-                    color="amber" num="2" title="Bài tập: Cấu trúc theo sau Modal" desc="Nhớ lại quy tắc bất di bất dịch của Modal Verb (7 câu)."
-                    questions={[
-                    { text: "She can ________ three languages.", options: ["speaks", "speak", "to speak"], correct: "speak", exp: "Sau Modal Verb luôn cộng với Động từ nguyên mẫu (Vo), không thêm s/es." },
-                    { text: "We shouldn't ________ time on this small problem.", options: ["waste", "wasting", "to waste"], correct: "waste", exp: "Sau Modal Verb (kể cả thể phủ định) luôn cộng với Động từ nguyên mẫu (Vo)." },
-                    { text: "He will ________ his homework tomorrow.", options: ["finish", "finishes", "finished"], correct: "finish", exp: "Will + Vo. Luôn giữ nguyên động từ." },
-                    { text: "They must ________ the school rules.", options: ["following", "to follow", "follow"], correct: "follow", exp: "Must + Vo. Cấm dùng 'to V'." },
-                    { text: "You don't have to ________ early if you don't want to.", options: ["arrive", "arrived", "arriving"], correct: "arrive", exp: "have to + Vo. (Arrive giữ nguyên)." },
-                    { text: "The government should ________ stricter environmental regulations.", options: ["implement", "implements", "implemented"], correct: "implement", exp: "Should + Vo. Không chia theo chủ ngữ số ít." },
-                    { text: "Companies must not ________ customer data without explicit consent.", options: ["exploits", "exploit", "exploiting"], correct: "exploit", exp: "Must not + Vo. Hành động khai thác dữ liệu phải giữ nguyên nguyên mẫu." }
-                    ]}
-                />
-                </section>
-            );
-        }
-
-        function SectionPassiveVoice() {
-            const passiveForms = [
-                { tense: "Hiện tại đơn", tobe: "am - is - are", ex: { en: "The room <strong class='text-purple-600'>is cleaned</strong> every day.", vn: "Căn phòng được dọn dẹp mỗi ngày." } },
-                { tense: "Quá khứ đơn", tobe: "was - were", ex: { en: "The house <strong class='text-purple-600'>was built</strong> in 1990.", vn: "Ngôi nhà được xây năm 1990." } },
-                { tense: "Tương lai đơn", tobe: "will be", ex: { en: "The letter <strong class='text-purple-600'>will be sent</strong> tomorrow.", vn: "Bức thư sẽ được gửi vào ngày mai." } },
-                { tense: "Can (Modal)", tobe: "can be", ex: { en: "This phone <strong class='text-purple-600'>can be used</strong> easily.", vn: "Chiếc điện thoại này rất dễ dùng." } },
-                { tense: "Should (Modal)", tobe: "should be", ex: { en: "The room <strong class='text-purple-600'>should be cleaned</strong> today.", vn: "Căn phòng nên được dọn dẹp hôm nay." } },
-            ];
-
-            return (
-                <section className="mb-14 relative z-20">
-                <div className="mb-6">
-                    <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 flex items-center gap-3">
-                    <span className="flex items-center justify-center w-10 h-10 rounded-full bg-purple-600 text-white text-lg shrink-0 shadow-md">4</span>
-                    Câu Bị Động (Passive Voice)
-                    </h2>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-                    <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-                    <div className="flex items-center gap-3 mb-4">
-                        <div className="bg-slate-100 p-2 rounded-lg"><Activity className="text-slate-600" /></div>
-                        <h3 className="font-bold text-lg">Chủ động (Active)</h3>
-                    </div>
-                    <p className="text-slate-600 text-sm mb-4">Chủ ngữ là người hay vật <strong>tự tạo ra</strong> hành động.</p>
-                    <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 text-center overflow-x-auto hide-scrollbar">
-                        <p className="font-mono mb-2 whitespace-nowrap">S + V + O</p>
-                        <ClickableSentence en="My dad <strong class='text-blue-600'>baked</strong> a cake." vn="Bố tôi đã nướng một cái bánh." />
-                    </div>
-                    </div>
-
-                    <div className="bg-purple-50 p-6 rounded-2xl border border-purple-200 shadow-sm relative overflow-hidden">
-                    <div className="flex items-center gap-3 mb-4 relative z-10">
-                        <div className="bg-purple-200 p-2 rounded-lg"><ArrowRight className="text-purple-700" /></div>
-                        <h3 className="font-bold text-lg text-purple-900">Bị động (Passive)</h3>
-                    </div>
-                    <p className="text-purple-800/80 text-sm mb-4 relative z-10">Chủ ngữ là người hay vật <strong>chịu tác động</strong> của hành động.</p>
-                    <div className="bg-white p-4 rounded-xl border border-purple-200 text-center relative z-10 shadow-sm overflow-x-auto hide-scrollbar">
-                        <div className="mb-2 w-full flex justify-center">
-                        <FormulaBox parts={["S", "+", "tobe", "+", "V3/ed"]} color="purple" align="center" />
-                        </div>
-                        <ClickableSentence en="The cake <strong class='text-purple-600'>was baked</strong> by my dad." vn="Cái bánh được bố tôi nướng." />
-                    </div>
                     </div>
                 </div>
+            ))}
+        </div>
 
-                <div className="bg-white border-2 border-purple-100 rounded-3xl p-5 sm:p-8 shadow-md overflow-hidden relative">
-                    <div className="text-center mb-8 bg-purple-50/50 -mx-8 -mt-8 p-8 border-b border-purple-100">
-                    <h4 className="text-base sm:text-lg font-bold text-slate-500 mb-4 uppercase tracking-widest">Công thức gốc xuyên suốt</h4>
-                    
-                    <div className="w-full overflow-x-auto hide-scrollbar pb-3">
-                        <div className="inline-flex flex-nowrap justify-center items-center gap-1.5 sm:gap-3 bg-white px-3 py-3 sm:px-6 sm:py-5 rounded-2xl border-2 border-purple-200 shadow-sm min-w-max mx-auto">
-                        <div className="px-2.5 py-1.5 sm:px-5 sm:py-2.5 rounded-xl font-bold text-sm sm:text-lg border-2 shadow-sm shrink-0 whitespace-nowrap flex items-center justify-center tracking-wide leading-none bg-purple-100 text-purple-800 border-purple-200">S</div>
-                        <span className="text-slate-300 font-black text-base sm:text-2xl shrink-0">+</span>
-                        <div className="px-2.5 py-1.5 sm:px-5 sm:py-2.5 rounded-xl font-bold text-sm sm:text-lg border-2 shadow-sm shrink-0 whitespace-nowrap flex items-center justify-center tracking-wide leading-none bg-purple-100 text-purple-800 border-purple-200">tobe <span className="text-xs sm:text-sm font-semibold opacity-70 ml-1 sm:ml-2">(Chia theo thì)</span></div>
-                        <span className="text-slate-300 font-black text-base sm:text-2xl shrink-0">+</span>
-                        <div className="px-2.5 py-1.5 sm:px-5 sm:py-2.5 rounded-xl font-bold text-sm sm:text-lg border-2 shadow-sm shrink-0 whitespace-nowrap flex items-center justify-center tracking-wide leading-none bg-purple-100 text-purple-800 border-purple-200"><FormatVerb text="V3/ed" /></div>
-                        </div>
+        <div className="rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-4 shadow-[0_1px_2px_rgba(15,23,42,0.05)] space-y-3">
+            <div className="text-xs font-bold text-[#0f172a] uppercase tracking-wide">
+                Phân biệt nhanh: must vs have to
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs leading-relaxed">
+                <div className="rounded-[8px] border border-[#e6e3da] bg-[#f6f5f1]/70 p-3 space-y-1">
+                    <div className="font-mono font-bold text-[#0f172a] text-sm">must</div>
+                    <p className="text-[#475569]">Cảm thấy tự mình bắt buộc, hoặc nhấn mạnh quy định nghiêm.</p>
+                    <p className="text-[#0f172a]"><em>VD: I <strong className="text-[#b45309]">must call</strong> my mom tonight.</em> (tự nhắc mình)</p>
+                </div>
+                <div className="rounded-[8px] border border-[#e6e3da] bg-[#f6f5f1]/70 p-3 space-y-1">
+                    <div className="font-mono font-bold text-[#0f172a] text-sm">have to / has to</div>
+                    <p className="text-[#475569]">Do hoàn cảnh, lịch trình hoặc luật lệ bên ngoài yêu cầu.</p>
+                    <p className="text-[#0f172a]"><em>VD: She <strong className="text-[#b45309]">has to wear</strong> a uniform at work.</em> (quy định công ty)</p>
+                </div>
+            </div>
+            <p className="text-xs text-[#64748b] pt-2 border-t border-[#e6e3da]">
+                Ở dạng phủ định, nghĩa khác hẳn nhau: <strong className="text-[#0f172a]">mustn't</strong> = cấm làm · <strong className="text-[#0f172a]">don't / doesn't have to</strong> = không cần phải làm.
+            </p>
+        </div>
+
+        <div className="space-y-3 pt-2">
+            <div className="flex flex-wrap items-end justify-between gap-2">
+                <div>
+                    <div className="flex items-center gap-2">
+                        <span className="inline-flex items-center justify-center h-6 px-2 rounded-[5px] bg-[#0f172a] text-white text-[11px] font-bold">
+                            BT
+                        </span>
+                        <h3 className="text-base sm:text-lg font-extrabold text-[#0f172a]">
+                            Diễn đạt đoạn văn: Động từ khiếm khuyết
+                        </h3>
                     </div>
-                    <p className="text-sm text-purple-700 mt-2 font-medium max-w-lg mx-auto leading-relaxed">
-                        Trong câu Bị động, <strong><FormatVerb text="V3/ed" /> luôn đứng yên</strong>. Ta chỉ thay đổi động từ <strong>tobe</strong> sao cho khớp với thì của câu.
+                    <p className="text-xs sm:text-sm text-[#475569] mt-0.5">
+                        Viết cả đoạn sang tiếng Anh rồi bấm Nộp bài để xem bài viết mẫu.
                     </p>
-                    </div>
+                </div>
+                <span className="px-2 py-0.5 rounded-[5px] bg-[#fef3c7] border border-[#fcd34d] text-[#92400e] text-[11px] font-semibold">
+                    modal verb + Vo
+                </span>
+            </div>
 
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                    {passiveForms.map((f, i) => (
-                        <div key={i} className="bg-slate-50 hover:bg-purple-50 p-3 sm:p-4 rounded-xl border border-slate-200 transition-colors group">
-                        <div className="flex flex-col gap-2.5">
-                            <div className="flex items-center justify-between gap-2">
-                                <div className="font-bold text-slate-700 text-sm sm:text-base group-hover:text-purple-700 transition-colors">
-                                {f.tense}
-                                </div>
-                                <div className="bg-purple-100 text-purple-800 px-3 py-1.5 rounded-lg font-bold text-xs sm:text-sm text-center border border-purple-200 shadow-sm relative overflow-hidden font-mono tracking-wide shrink-0">
-                                <span className="relative z-10">{f.tobe}</span>
-                                <div className="absolute inset-0 bg-white/40 transform -skew-x-12 -translate-x-full group-hover:animate-[slideRight_0.5s_ease-in-out]"></div>
-                                </div>
-                            </div>
-                            <div className="bg-white rounded-lg border border-slate-100 p-2.5 sm:p-3 shadow-sm flex items-center">
-                            <ClickableSentence en={f.ex.en} vn={f.ex.vn} />
-                            </div>
-                        </div>
-                        </div>
-                    ))}
+            {VERB_MODAL_PARAGRAPHS.map((para) => (
+                <VerbParagraphCard key={para.id} para={para} />
+            ))}
+        </div>
+    </section>
+);
+
+const VerbSectionPassive = () => (
+    <section id="verb-passive" className="space-y-4 scroll-mt-20">
+        <VerbHeading
+            step="05"
+            title="Câu bị động (Passive Voice)"
+            subtitle="Dùng khi muốn nhấn mạnh sự việc hoặc đối tượng nhận tác động hơn là ai làm."
+        />
+
+        <div className="rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] px-4 py-5 shadow-[0_1px_2px_rgba(15,23,42,0.05)] text-center space-y-2.5">
+            <VerbFormulaStrip parts={["S", "+", "tobe (chia theo thì)", "+", "V3/ed"]} accent="amber" centered={true} />
+            <p className="text-xs text-[#64748b]">
+                <strong className="text-[#0f172a]"><VerbFormat text="V3/ed" /> luôn đứng yên</strong> — chỉ cần đổi <strong>tobe</strong> theo thì của câu.
+            </p>
+        </div>
+
+        <div className="rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-4 shadow-[0_1px_2px_rgba(15,23,42,0.05)] space-y-3">
+            <div className="divide-y divide-[#e6e3da] rounded-[8px] border border-[#e6e3da] bg-[#f6f5f1]/50">
+                <div className="px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-4">
+                    <span className="text-xs font-bold text-[#64748b] sm:w-32 shrink-0">Chủ động · S tự làm</span>
+                    <div className="flex-1">
+                        <VerbContextExample item={{ en: "Our team <strong class='text-[#0f172a]'>sent</strong> the proposal this morning.", vn: "Sáng nay nhóm chúng tôi đã gửi bản đề xuất." }} />
                     </div>
                 </div>
+                <div className="px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-4">
+                    <span className="text-xs font-bold text-[#92400e] sm:w-32 shrink-0">Bị động · S nhận</span>
+                    <div className="flex-1">
+                        <VerbContextExample item={{ en: "The proposal <strong class='text-[#b45309]'>was sent</strong> this morning.", vn: "Bản đề xuất đã được gửi sáng nay." }} />
+                    </div>
+                </div>
+            </div>
 
-                <MiniQuiz 
-                    color="purple" num="1" title="Bài tập: Nhận diện Bị động" desc="Hãy xác định xem câu mang ý nghĩa Chủ động hay Bị động (7 câu)."
-                    questions={[
-                    { text: "The room ________ by my mom yesterday.", options: ["cleaned", "was cleaned"], correct: "was cleaned", exp: "Căn phòng không tự dọn được, nó ĐƯỢC dọn bởi mẹ (Bị động)." },
-                    { text: "My brother ________ a new shop next month.", options: ["will open", "will be opened"], correct: "will open", exp: "Anh trai CHỦ ĐỘNG mở cửa hàng mới." },
-                    { text: "My car ________ every week.", options: ["washes", "is washed"], correct: "is washed", exp: "Xe hơi BỊ/ĐƯỢC rửa (bởi con người), không tự rửa." },
-                    { text: "They ________ the house in 1990.", options: ["built", "were built"], correct: "built", exp: "Chủ ngữ 'Họ' là người tự thực hiện hành động xây dựng (Chủ động)." },
-                    { text: "English ________ all over the world.", options: ["speaks", "is spoken"], correct: "is spoken", exp: "Tiếng Anh ĐƯỢC nói trên toàn thế giới." },
-                    { text: "The new policy ________ to reduce greenhouse gas emissions.", options: ["designed", "was designed"], correct: "was designed", exp: "Chính sách ĐƯỢC thiết kế để giảm khí thải (Bị động)." },
-                    { text: "The results of the study ________ in a reputable journal.", options: ["will publish", "will be published"], correct: "will be published", exp: "Kết quả nghiên cứu SẼ ĐƯỢC xuất bản. Chủ thể tiếp nhận hành động." }
-                    ]}
-                />
-                <MiniQuiz 
-                    color="purple" num="2" title="Bài tập: Cấu trúc gốc Bị động" desc="Điền phần còn thiếu vào công thức Bị động (7 câu)."
-                    questions={[
-                    { text: "Trong câu bị động, động từ chính luôn ở dạng: tobe + ________", options: ["Vo", "Ving", "V3/ed"], correct: "V3/ed", exp: "Trong câu bị động, động từ chính luôn ở dạng V3/ed." },
-                    { text: "The room is ________ every day.", options: ["clean", "cleaned", "cleaning"], correct: "cleaned", exp: "Dựa vào công thức 'tobe + V3/ed', ta chọn 'cleaned'." },
-                    { text: "The letter will be ________ tomorrow.", options: ["send", "sending", "sent"], correct: "sent", exp: "'Sent' là V3 (bất quy tắc) của động từ 'send'." },
-                    { text: "This phone can be ________ easily.", options: ["use", "used", "using"], correct: "used", exp: "Câu bị động với Modal Verb (can be + V3/ed)." },
-                    { text: "Mistakes should be ________ right away.", options: ["fix", "fixing", "fixed"], correct: "fixed", exp: "Bị động với Should (should be + V3/ed)." },
-                    { text: "The budget proposal must be ________ by the board of directors.", options: ["approve", "approved", "approving"], correct: "approved", exp: "Must be + V3/ed (đề xuất ngân sách phải ĐƯỢC phê duyệt)." },
-                    { text: "The ancient artifacts were carefully ________ by the archaeologists.", options: ["preserve", "preserved", "preserving"], correct: "preserved", exp: "tobe ở quá khứ (were) + trạng từ + V3/ed (được bảo tồn cẩn thận)." }
-                    ]}
-                />
-                </section>
-            );
-        }
+            <div className="overflow-x-auto">
+                <div className="min-w-[600px]">
+                    <div className="grid grid-cols-12 gap-2 px-2 pb-2 border-b border-[#e6e3da] text-[10.5px] font-bold uppercase tracking-wider items-end">
+                        <div className="col-span-2 text-[#64748b]">Thì / Dạng</div>
+                        <div className="col-span-2 text-center text-[#92400e]">tobe · Đổi theo thì</div>
+                        <div className="col-span-2 text-center text-[#475569]"><VerbFormat text="V3/ed" /> · Giữ nguyên</div>
+                        <div className="col-span-6 text-[#64748b] pl-2">Cùng 1 câu ví dụ (chỉ đổi tobe)</div>
+                    </div>
+
+                    <div className="divide-y divide-[#e6e3da]">
+                        {VERB_PASSIVE_FORMS.map((f) => (
+                            <div key={f.tense} className="grid grid-cols-12 gap-2 px-2 py-2 items-center">
+                                <div className="col-span-2 text-xs sm:text-[13px] font-semibold text-[#0f172a]">
+                                    {f.tense}
+                                </div>
+                                <div className="col-span-2 flex justify-center">
+                                    <span className="w-full text-center font-mono text-xs font-bold px-2 py-1 rounded-[6px] bg-[#fef3c7] border border-[#fcd34d] text-[#92400e]">
+                                        {f.tobe}
+                                    </span>
+                                </div>
+                                <div className="col-span-2 flex items-center gap-1.5">
+                                    <span className="text-[#94a3b8] text-xs font-bold">+</span>
+                                    <span className="flex-1 text-center font-mono text-xs font-bold px-2 py-1 rounded-[6px] bg-[#f0eee8] border border-[#d4d0c5] text-[#0f172a]">
+                                        {f.v3}
+                                    </span>
+                                </div>
+                                <div className="col-span-6 pl-2">
+                                    <VerbContextExample item={{ en: f.en, vn: f.vn }} />
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <VerbMiniQuiz
+            code="BT 5A"
+            title="Phân biệt Chủ động hay Bị động"
+            desc="Xét xem chủ ngữ tự làm hành động hay nhận tác động của hành động (7 câu)."
+            questions={VERB_PASSIVE_QUIZ_1}
+        />
+
+        <div className="space-y-3 pt-2">
+            <div className="flex flex-wrap items-end justify-between gap-2">
+                <div>
+                    <div className="flex items-center gap-2">
+                        <span className="inline-flex items-center justify-center h-6 px-2 rounded-[5px] bg-[#0f172a] text-white text-[11px] font-bold">
+                            BT 5B
+                        </span>
+                        <h3 className="text-base sm:text-lg font-extrabold text-[#0f172a]">
+                            Diễn đạt đoạn văn: Chủ động &amp; Bị động
+                        </h3>
+                    </div>
+                    <p className="text-xs sm:text-sm text-[#475569] mt-0.5">
+                        Viết cả đoạn sang tiếng Anh rồi bấm Nộp bài để xem bài viết mẫu.
+                    </p>
+                </div>
+                <div className="flex items-center gap-1.5 shrink-0">
+                    <span className="px-2 py-0.5 rounded-[5px] bg-[#f0eee8] border border-[#d4d0c5] text-[#0f172a] text-[11px] font-semibold">
+                        chủ động
+                    </span>
+                    <span className="px-2 py-0.5 rounded-[5px] bg-[#fef3c7] border border-[#fcd34d] text-[#92400e] text-[11px] font-semibold">
+                        bị động
+                    </span>
+                </div>
+            </div>
+
+            <VerbParagraphCard para={VERB_PASSIVE_PARAGRAPH} hideHeader={true} />
+        </div>
+    </section>
+);
+
+const VerbModule = () => (
+    <div className="space-y-8 animate-pop w-full text-[#0f172a]">
+        <header className="rounded-[10px] border border-[#e6e3da] bg-[#fdfcfa] p-5 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.05)]">
+            <div className="flex items-center gap-2 mb-2">
+                <span className="px-2 py-0.5 rounded-[6px] bg-[#0f172a] text-white text-[11px] font-bold uppercase tracking-wide">
+                    Từ &amp; Cụm từ
+                </span>
+                <span className="text-xs text-[#64748b] font-medium">
+                    Nền tảng cốt lõi
+                </span>
+            </div>
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0f172a] tracking-tight leading-tight">
+                Động Từ (Verbs)
+            </h1>
+            <p className="mt-1.5 text-sm text-[#475569]">
+                Cách chia động từ thường, động từ tobe, Modal Verbs và câu bị động — kèm ví dụ giao tiếp theo tình huống thực tế và bài tập thực hành.
+            </p>
+        </header>
+
+        <VerbSectionRegular />
+        <VerbSectionToBe />
+        <VerbSectionComparison />
+        <VerbSectionParagraphs />
+        <VerbSectionModals />
+        <VerbSectionPassive />
+    </div>
+);

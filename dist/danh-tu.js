@@ -588,7 +588,10 @@ var DanhTuSectionDefinition = function DanhTuSectionDefinition() {
       }, "(", w.vn, ")"));
     })));
   };
-  return /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement(DanhTuHeading, {
+  return /*#__PURE__*/React.createElement("section", {
+    id: "dt-definition",
+    className: "scroll-mt-20"
+  }, /*#__PURE__*/React.createElement(DanhTuHeading, {
     step: "02",
     title: "\u0110\u1ECBnh ngh\u0129a Danh t\u1EEB",
     subtitle: "Chia l\xE0m 2 nh\xF3m ch\xEDnh. B\u1EA5m v\xE0o t\u1EEBng t\u1EEB ti\u1EBFng Anh \u0111\u1EC3 xem ngh\u0129a ti\u1EBFng Vi\u1EC7t.",
@@ -647,7 +650,10 @@ var DanhTuSectionSuffix = function DanhTuSectionSuffix() {
       return _objectSpread(_objectSpread({}, prev), {}, _defineProperty({}, key, !prev[key]));
     });
   };
-  return /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement(DanhTuHeading, {
+  return /*#__PURE__*/React.createElement("section", {
+    id: "dt-suffix",
+    className: "scroll-mt-20"
+  }, /*#__PURE__*/React.createElement(DanhTuHeading, {
     step: "03",
     title: "H\u1EADu t\u1ED1 Danh t\u1EEB",
     subtitle: "B\u1EA5m v\xE0o t\u1EEBng h\u1EADu t\u1ED1 \u0111\u1EC3 xem \xFD ngh\u0129a v\xE0 v\xED d\u1EE5 nh\u1EADn di\u1EC7n.",
@@ -705,7 +711,10 @@ var DanhTuSectionCountable = function DanhTuSectionCountable() {
   var visibleTraits = activeNode === 'all' ? DT_COUNTABLE_TRAITS : DT_COUNTABLE_TRAITS.filter(function (t) {
     return t.id === activeNode;
   });
-  return /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement(DanhTuHeading, {
+  return /*#__PURE__*/React.createElement("section", {
+    id: "dt-countable",
+    className: "scroll-mt-20"
+  }, /*#__PURE__*/React.createElement(DanhTuHeading, {
     step: "04",
     title: "\u0110\u1EBFm \u0111\u01B0\u1EE3c & Kh\xF4ng \u0111\u1EBFm \u0111\u01B0\u1EE3c",
     subtitle: "Ch\u1ECDn t\u1EEBng \u0111\u1EB7c \u0111i\u1EC3m \u0111\u1EC3 so s\xE1nh nhanh Countable v\xE0 Uncountable."
@@ -911,7 +920,8 @@ var DanhTuSectionExercises = function DanhTuSectionExercises() {
     return html;
   };
   return /*#__PURE__*/React.createElement("section", {
-    className: "space-y-4"
+    id: "dt-practice",
+    className: "space-y-4 scroll-mt-20"
   }, /*#__PURE__*/React.createElement(DanhTuHeading, {
     step: "05",
     title: "B\xE0i t\u1EADp th\u1EF1c h\xE0nh",
@@ -1175,7 +1185,10 @@ var LessonDanhTu = function LessonDanhTu() {
     className: "text-2xl sm:text-3xl font-extrabold text-[#0f172a] tracking-tight leading-tight"
   }, "Danh T\u1EEB (Nouns)"), /*#__PURE__*/React.createElement("p", {
     className: "mt-1.5 text-sm text-[#475569]"
-  }, "V\u1ECB tr\xED trong c\xE2u, ph\xE2n lo\u1EA1i c\u1EE5 th\u1EC3 \u2013 tr\u1EEBu t\u01B0\u1EE3ng, h\u1EADu t\u1ED1, \u0111\u1EBFm \u0111\u01B0\u1EE3c / kh\xF4ng \u0111\u1EBFm \u0111\u01B0\u1EE3c v\xE0 3 b\xE0i t\u1EADp th\u1EF1c h\xE0nh.")), /*#__PURE__*/React.createElement("section", null, /*#__PURE__*/React.createElement(DanhTuHeading, {
+  }, "V\u1ECB tr\xED trong c\xE2u, ph\xE2n lo\u1EA1i c\u1EE5 th\u1EC3 \u2013 tr\u1EEBu t\u01B0\u1EE3ng, h\u1EADu t\u1ED1, \u0111\u1EBFm \u0111\u01B0\u1EE3c / kh\xF4ng \u0111\u1EBFm \u0111\u01B0\u1EE3c v\xE0 3 b\xE0i t\u1EADp th\u1EF1c h\xE0nh.")), /*#__PURE__*/React.createElement("section", {
+    id: "dt-position",
+    className: "scroll-mt-20"
+  }, /*#__PURE__*/React.createElement(DanhTuHeading, {
     step: "01",
     title: "V\u1ECB tr\xED danh t\u1EEB trong c\xE2u",
     subtitle: "B\u1EA5m v\xE0o th\xE0nh ph\u1EA7n (S, V, O...) \u0111\u1EC3 xem ch\u1EE9c n\u0103ng; b\u1EA5m t\u1EEBng v\xED d\u1EE5 \u0111\u1EC3 xem gi\u1EA3i ngh\u0129a v\xE0 l\u1ED7i sai."

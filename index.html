@@ -23,9 +23,9 @@
             --text: #0f172a;
             --text-muted: #475569;
             --text-soft: #64748b;
-            --primary: #2563eb;
-            --primary-hover: #1d4ed8;
-            --primary-soft: #eff6ff;
+            --primary: #0f172a;
+            --primary-hover: #1e293b;
+            --primary-soft: #f0eee8;
             --ok: #15803d;
             --ok-bg: #dcfce7;
             --ok-border: #86efac;
@@ -212,15 +212,6 @@
             margin-bottom: 32px;
         }
 
-        /* Remove distracting ambient blobs and flashing hint pills */
-        .app-shell .blur-3xl {
-            display: none;
-        }
-
-        .app-shell .animate-pulse {
-            animation: none;
-        }
-
         /* Re-apply light text color on dark containers where .text-slate-900 won't apply */
         .app-shell .bg-slate-900 .text-white,
         .app-shell .bg-slate-800 .text-white {
@@ -250,35 +241,6 @@
         @keyframes fadeInPage {
             from { opacity: 0; }
             to { opacity: 1; }
-        }
-
-        .glass-panel {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            box-shadow: var(--shadow);
-        }
-
-        .flip-card {
-            perspective: 1000px;
-        }
-
-        .flip-card-inner {
-            transition: transform 0.6s;
-            transform-style: preserve-3d;
-        }
-
-        .flip-card.flipped .flip-card-inner {
-            transform: rotateY(180deg);
-        }
-
-        .flip-card-front,
-        .flip-card-back {
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
-        }
-
-        .flip-card-back {
-            transform: rotateY(180deg);
         }
 
         ::-webkit-scrollbar {
@@ -341,23 +303,19 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
-
-        @keyframes slideRight {
-            100% { transform: translateX(200%); }
-        }
     </style>
 
-    <script src="dist/dung-chung.js" defer></script>
+    <script src="dist/dung-chung.js?v=20261230o" defer></script>
 
     <script src="dist/dai-tu.js" defer></script>
-    <script src="dist/danh-tu.js?v=20261223a" defer></script>
+    <script src="dist/danh-tu.js?v=20261230a" defer></script>
     <script src="dist/cum-danh-tu.js?v=20261223a" defer></script>
-    <script src="dist/dong-tu.js" defer></script>
+    <script src="dist/dong-tu.js?v=20261230o" defer></script>
     <script src="dist/gioi-tu.js" defer></script>
     <script src="dist/tu-noi.js" defer></script>
     <script src="dist/cau-don.js" defer></script>
     <script src="dist/cau-ghep.js" defer></script>
-    <script src="dist/menh-de-quan-he.js" defer></script>
+    <script src="dist/menh-de-quan-he.js?v=20261230a" defer></script>
     <script src="dist/cau-phuc.js" defer></script>
     <script src="dist/tinh-tu.js" defer></script>
     <script src="dist/trang-tu.js" defer></script>
@@ -366,7 +324,7 @@
 <body>
     <div id="root"></div>
 
-    <script src="dist/main.js" defer></script>
+    <script src="dist/main.js?v=20261230o" defer></script>
 </body>
 
 </html>

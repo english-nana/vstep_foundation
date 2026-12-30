@@ -6,11 +6,6 @@ const IconInfo = ({ size = 20 }) => <svg xmlns="http://www.w3.org/2000/svg" widt
 const IconCheck = ({ size = 16 }) => <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></svg>;
 const IconX = ({ size = 16 }) => <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><path d="m15 9-6 6" /><path d="m9 9 6 6" /></svg>;
 const IconRefresh = ({ size = 16 }) => <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" /><path d="M16 21h5v-5" /></svg>;
-const IconGamepad = ({ size = 20 }) => <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="6" x2="10" y1="12" y2="12" /><line x1="8" x2="8" y1="10" y2="14" /><line x1="15" x2="15.01" y1="13" y2="13" /><line x1="18" x2="18.01" y1="11" y2="11" /><rect width="20" height="12" x="2" y="6" rx="2" /></svg>;
-const Activity = ({ size = 20 }) => <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2" /></svg>;
-const Zap = ({ size = 20 }) => <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" /></svg>;
-const Layers = ({ size = 20 }) => <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" /><path d="m2.6 10.08 8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9" /><path d="m2.6 14.08 8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9" /></svg>;
-const ArrowRight = ({ size = 20 }) => <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>;
 const MapPin = ({ size = 20 }) => <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>;
 const Clock = ({ size = 20 }) => <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>;
 const Settings = ({ size = 20 }) => <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2l-.05.1a2 2 0 0 1-2.81.8l-.12-.07a2 2 0 0 0-2.71.53l-.22.39a2 2 0 0 0 .53 2.71l.1.07a2 2 0 0 1 .8 2.81l-.07.12a2 2 0 0 0 .53 2.71l.22.39a2 2 0 0 0 2.71-.53l.07-.1a2 2 0 0 1 2.81-.8l.12.07a2 2 0 0 0 2.71-.53l.22-.39a2 2 0 0 0-.53-2.71l-.1-.07a2 2 0 0 1-.8-2.81l.07-.12a2 2 0 0 0-.53-2.71l-.22-.39a2 2 0 0 0-2.71.53Z" /><circle cx="12" cy="12" r="3" /></svg>;
@@ -18,11 +13,8 @@ const Users = ({ size = 20 }) => <svg xmlns="http://www.w3.org/2000/svg" width={
 const Repeat = ({ size = 20 }) => <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m17 2 4 4-4 4" /><path d="M3 11V9a4 4 0 0 1 4-4h14" /><path d="m7 22-4-4 4-4" /><path d="M21 13v2a4 4 0 0 1-4 4H3" /></svg>;
 const HelpCircle = ({ size = 20 }) => <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /><line x1="12" x2="12.01" y1="17" y2="17" /></svg>;
 const CheckCircle2 = ({ size = 20 }) => <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z" /><path d="m9 12 2 2 4-4" /></svg>;
-const XCircle = ({ size = 20 }) => <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><path d="m15 9-6 6" /><path d="m9 9 6 6" /></svg>;
 const ChevronDown = ({ size = 20 }) => <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></svg>;
 const ChevronUp = ({ size = 20 }) => <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m18 15-6-6-6 6" /></svg>;
-const AlertTriangle = ({ size = 20, className = "" }) => <svg className={className} xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" /><line x1="12" y1="9" x2="12" y2="13" /><line x1="12" y1="17" x2="12.01" y2="17" /></svg>;
-const ShieldAlert = ({ size = 20, className = "" }) => <svg className={className} xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="M12 8v4" /><path d="M12 16h.01" /></svg>;
 
 // --- 2. DỮ LIỆU MENU MỚI ---
 const MENU_DATA = {
@@ -66,13 +58,13 @@ const Header = ({ activePage, setActivePage }) => {
                 onClick={(e) => handleNavigate(e, item.name)}
                 className={`w-full flex items-center justify-between px-3 py-2 rounded-[7px] text-left text-[13.5px] transition-colors ${
                     isActive
-                        ? 'bg-[#eff6ff] text-[#2563eb] font-semibold'
-                        : 'text-[#475569] font-normal hover:bg-[#f0eee8] hover:text-[#0f172a]'
+                        ? 'bg-[#f0eee8] text-[#0f172a] font-semibold'
+                        : 'text-[#475569] font-normal hover:bg-[#f0eee8]/70 hover:text-[#0f172a]'
                 }`}
             >
                 <span className="truncate">{item.name}</span>
                 {isActive && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#2563eb] shrink-0"></span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#0f172a] shrink-0"></span>
                 )}
             </button>
         );
@@ -177,7 +169,7 @@ const Header = ({ activePage, setActivePage }) => {
                                 onClick={(e) => handleNavigate(e, item.name)}
                                 className={`shrink-0 px-2.5 py-1 rounded-[6px] text-xs transition-colors ${
                                     isActive
-                                        ? 'bg-[#2563eb] text-white font-semibold'
+                                        ? 'bg-[#0f172a] text-white font-semibold'
                                         : 'bg-[#fdfcfa] text-[#475569] border border-[#e6e3da] font-normal'
                                 }`}
                             >
@@ -226,7 +218,7 @@ const ClickableSentence = ({ en, vn }) => {
             <div className="cursor-pointer group inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 w-full" onClick={() => setShow(!show)}>
                 <span className="hover:bg-[#f0eee8] transition-colors rounded-[6px] px-2 py-1 leading-snug text-[#0f172a] font-normal whitespace-normal" dangerouslySetInnerHTML={{ __html: en }}></span>
                 {show && (
-                    <span className="text-[13px] text-[#475569] bg-[#fdfcfa] px-2.5 py-1 rounded-[6px] border border-[#e6e3da] border-l-[3px] border-l-[#2563eb] animate-pop whitespace-normal">
+                    <span className="text-[13px] text-[#475569] bg-[#fdfcfa] px-2.5 py-1 rounded-[6px] border border-[#e6e3da] border-l-[3px] border-l-[#0f172a] animate-pop whitespace-normal">
                         {vn}
                     </span>
                 )}
@@ -253,7 +245,7 @@ const ClickableItem = ({ en, vn, textClass = "text-[#0f172a]" }) => {
         <li className="mb-1.5 last:mb-0 text-[#0f172a]">
             <span
                 onClick={() => setShow(!show)}
-                className={`cursor-pointer transition-colors rounded-[5px] px-1.5 py-0.5 leading-snug font-normal ${show ? 'bg-[#2563eb] text-white' : `hover:bg-[#eff6ff] ${textClass}`}`}
+                className={`cursor-pointer transition-colors rounded-[5px] px-1.5 py-0.5 leading-snug font-normal ${show ? 'bg-[#0f172a] text-white' : `hover:bg-[#f0eee8] ${textClass}`}`}
                 dangerouslySetInnerHTML={{ __html: en }}
             ></span>
             {show && <span className="ml-2 text-[#64748b] text-sm animate-pop">({vn})</span>}
@@ -432,23 +424,5 @@ const InlinePronounInput = ({ expected, vietnamese }) => {
                 disabled={isOk}
             />
         </span>
-    );
-};
-// --- THÊM MỚI: COMPONENT SO SÁNH ĐÚNG/SAI ---
-const WrongRightPair = ({ wrong, right, note }) => {
-    return (
-        <div className="bg-[#fdfcfa] rounded-[10px] border border-[#e6e3da] shadow-[0_1px_2px_rgba(15,23,42,0.05)] overflow-hidden mb-3">
-            <div className="p-3 sm:p-3.5 bg-[#fee2e2]/60 border-b border-[#fca5a5]/70 flex items-start gap-2.5">
-                <div className="mt-0.5 text-[#b91c1c] shrink-0"><XCircle size={18} /></div>
-                <div className="text-[#7f1d1d] line-through decoration-[#b91c1c]/50 text-sm sm:text-[15px]">{wrong}</div>
-            </div>
-            <div className="p-3 sm:p-3.5 bg-[#dcfce7]/50 flex items-start gap-2.5 border-l-[3px] border-l-[#15803d]">
-                <div className="mt-0.5 text-[#15803d] shrink-0"><CheckCircle2 size={18} /></div>
-                <div>
-                    <div className="text-[#0f172a] font-medium text-sm sm:text-[15px]" dangerouslySetInnerHTML={{ __html: right }}></div>
-                    {note && <div className="text-xs text-[#14532d] mt-1 bg-[#dcfce7] border border-[#86efac] inline-block px-2 py-0.5 rounded-[5px]">{note}</div>}
-                </div>
-            </div>
-        </div>
     );
 };
